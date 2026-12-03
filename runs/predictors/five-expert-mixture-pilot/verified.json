@@ -1,0 +1,42 @@
+{
+  "classic": {
+    "symbols": 58499,
+    "body_bytes": 22960,
+    "file_bytes": 23036,
+    "raw_bytes": 65536,
+    "bpb": 2.81201171875,
+    "checkpoint_bytes": 0,
+    "verified": true,
+    "raw_sha256": "1de0ac7132230904c4da65ddc6f4f790b29d11a1a7710e094832be02b09932f7"
+  },
+  "control": {
+    "symbols": 58499,
+    "body_bytes": 18600,
+    "file_bytes": 18676,
+    "raw_bytes": 65536,
+    "bpb": 2.27978515625,
+    "checkpoint_bytes": 2523950,
+    "verified": true,
+    "raw_sha256": "1de0ac7132230904c4da65ddc6f4f790b29d11a1a7710e094832be02b09932f7"
+  },
+  "masked": {
+    "symbols": 58499,
+    "body_bytes": 19536,
+    "file_bytes": 19612,
+    "raw_bytes": 65536,
+    "bpb": 2.39404296875,
+    "checkpoint_bytes": 2521985,
+    "verified": true,
+    "raw_sha256": "1de0ac7132230904c4da65ddc6f4f790b29d11a1a7710e094832be02b09932f7"
+  },
+  "mixture": {
+    "symbols": 58499,
+    "body_bytes": 20275,
+    "file_bytes": 20351,
+    "raw_bytes": 65536,
+    "bpb": 2.4842529296875,
+    "checkpoint_bytes": 2523950,
+    "verified": true,
+    "raw_sha256": "1de0ac7132230904c4da65ddc6f4f790b29d11a1a7710e094832be02b09932f7"
+  }
+}

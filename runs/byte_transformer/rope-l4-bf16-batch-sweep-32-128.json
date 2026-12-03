@@ -1,0 +1,54 @@
+{
+  "variant": "rope",
+  "optimizer": "anvil2-only",
+  "train_precision": "bf16",
+  "context": 1024,
+  "warmup": 8,
+  "windows": 3,
+  "steps_per_window": 10,
+  "slice_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "gpu": "NVIDIA L4",
+  "gpu_bytes": 23712694272,
+  "torch_version": "2.9.1+cu128",
+  "results": [
+    {
+      "batch": 32,
+      "status": "ok",
+      "window_seconds": [
+        0.8742657359999999,
+        0.8755312479999997,
+        0.8767746380000006
+      ],
+      "ms_per_step": 87.55312479999996,
+      "bytes_per_second": 374264.1975926371,
+      "peak_allocated_bytes": 2535588864,
+      "peak_reserved_bytes": 2629828608
+    },
+    {
+      "batch": 64,
+      "status": "ok",
+      "window_seconds": [
+        2.0026831830000003,
+        2.000005721000001,
+        1.9997614460000008
+      ],
+      "ms_per_step": 200.00057210000008,
+      "bytes_per_second": 327679.0626740411,
+      "peak_allocated_bytes": 4824105984,
+      "peak_reserved_bytes": 4987027456
+    },
+    {
+      "batch": 128,
+      "status": "ok",
+      "window_seconds": [
+        4.2722576960000005,
+        4.276087307000001,
+        4.2797437860000045
+      ],
+      "ms_per_step": 427.6087307000001,
+      "bytes_per_second": 306523.2082269081,
+      "peak_allocated_bytes": 9401140736,
+      "peak_reserved_bytes": 9753853952
+    }
+  ]
+}

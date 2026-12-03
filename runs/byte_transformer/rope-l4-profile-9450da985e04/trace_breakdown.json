@@ -1,0 +1,12 @@
+{
+  "kernel_ms": {
+    "other pre-optimizer": 3.187506999999999,
+    "LayerNorm incl fused neighbors": 5.269622,
+    "dense matmul/reduce": 8.249278999999998,
+    "flash": 4.0165,
+    "GELU": 3.981522,
+    "optimizer kernels": 2.4286989999999995
+  },
+  "first_to_last_device_activity_ms": 28.9725654296875,
+  "uncovered_within_span_ms": 1.3949453125
+}

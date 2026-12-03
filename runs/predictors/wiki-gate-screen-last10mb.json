@@ -1,0 +1,76 @@
+{
+  "source": "wiki-gate-v1; cold local order-4 PPM, not cmix-neif PPMd",
+  "slice": [
+    990000000,
+    1000000000
+  ],
+  "original_bytes": 10000000,
+  "stream_sha256": "0708546dd1ccd3068d026f948dd047af5fc60cd604d4098059f07884820a2221",
+  "sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "bytes": 8649890,
+  "baseline_ppm_bpb": 2.4318685297666573,
+  "matched_packed_ptq_file_bytes": 1718999,
+  "two_copy_weight_bpb": 3.179691764866374,
+  "rows": [
+    {
+      "threshold": 0.5,
+      "skipped_hits": 3845008,
+      "confident_misses": 1370751,
+      "supervised_targets": 4804882,
+      "fixed_bpb": 0.40709926775442906,
+      "miss_headroom_bpb": 0.5200235364006279,
+      "low_headroom_bpb": 1.5047457256116006,
+      "oracle_headroom_bpb": 2.0247692620122284
+    },
+    {
+      "threshold": 0.7,
+      "skipped_hits": 2820788,
+      "confident_misses": 423680,
+      "supervised_targets": 5829102,
+      "fixed_bpb": 0.18008831465764824,
+      "miss_headroom_bpb": 0.15718799434259703,
+      "low_headroom_bpb": 2.0945922207664123,
+      "oracle_headroom_bpb": 2.25178021510901
+    },
+    {
+      "threshold": 0.8,
+      "skipped_hits": 2327496,
+      "confident_misses": 213405,
+      "supervised_targets": 6322394,
+      "fixed_bpb": 0.10805934841990904,
+      "miss_headroom_bpb": 0.0803055248207637,
+      "low_headroom_bpb": 2.243503656525985,
+      "oracle_headroom_bpb": 2.323809181346749
+    },
+    {
+      "threshold": 0.9,
+      "skipped_hits": 1729233,
+      "confident_misses": 78636,
+      "supervised_targets": 6920657,
+      "fixed_bpb": 0.04959064248823664,
+      "miss_headroom_bpb": 0.030787216498776287,
+      "low_headroom_bpb": 2.3514906707796444,
+      "oracle_headroom_bpb": 2.382277887278421
+    },
+    {
+      "threshold": 0.95,
+      "skipped_hits": 1307567,
+      "confident_misses": 32368,
+      "supervised_targets": 7342323,
+      "fixed_bpb": 0.024193816442101904,
+      "miss_headroom_bpb": 0.01335232293731349,
+      "low_headroom_bpb": 2.3943223903872424,
+      "oracle_headroom_bpb": 2.407674713324556
+    },
+    {
+      "threshold": 0.99,
+      "skipped_hits": 753033,
+      "confident_misses": 6008,
+      "supervised_targets": 7896857,
+      "fixed_bpb": 0.005991929858434658,
+      "miss_headroom_bpb": 0.0026156230203561934,
+      "low_headroom_bpb": 2.4232609768878666,
+      "oracle_headroom_bpb": 2.425876599908223
+    }
+  ]
+}

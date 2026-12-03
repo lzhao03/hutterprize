@@ -1,0 +1,33 @@
+{
+  "workflow": "prediction",
+  "slice": [
+    990000000,
+    1000000000
+  ],
+  "bytes": 10000000,
+  "original_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "steps": 19532,
+  "epochs": 2,
+  "schedule": "epochs",
+  "eval_cadence": 200,
+  "probe_blocks": 64,
+  "context": 1024,
+  "batch_size": 1,
+  "smoothing": "scan",
+  "config": {
+    "context": 1024,
+    "width": 256,
+    "heads": 4,
+    "inner_layers": 4
+  },
+  "parameters": 5197824,
+  "device": "mps",
+  "train_elapsed_s": 1011.2248518695123,
+  "overall_elapsed_s": 1315.1939810826443,
+  "effective_targets": 20000000,
+  "targets_per_s": 19777.994936561136,
+  "estimated_bits_per_byte": 2.4281664002485805,
+  "top1_accuracy": 0.5114641,
+  "bytes_per_chunk": 5.554194777834986,
+  "hnet_probabilities": "runs/hnet/predict-10mb-ctx1024-2epochs/hnet-probs.npy"
+}

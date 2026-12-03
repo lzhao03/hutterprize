@@ -1,0 +1,34 @@
+{
+  "other": {
+    "calls": 71,
+    "ms": 0.613731
+  },
+  "LayerNorm": {
+    "calls": 26,
+    "ms": 2.557859
+  },
+  "copy_cast_cat": {
+    "calls": 273,
+    "ms": 5.974514
+  },
+  "gemm": {
+    "calls": 147,
+    "ms": 9.535247
+  },
+  "other_elementwise": {
+    "calls": 346,
+    "ms": 6.976437
+  },
+  "flash": {
+    "calls": 24,
+    "ms": 4.393993999999999
+  },
+  "GELU forward": {
+    "calls": 6,
+    "ms": 1.483076
+  },
+  "GELU backward": {
+    "calls": 6,
+    "ms": 2.384646
+  }
+}

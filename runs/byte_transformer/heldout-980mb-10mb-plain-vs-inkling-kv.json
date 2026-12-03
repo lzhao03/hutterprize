@@ -1,0 +1,45 @@
+{
+  "corpus": "enwik9",
+  "heldout_slice": [
+    980000000,
+    990000000
+  ],
+  "heldout_sha256": "609081a95988869d193666cef2836c86c0714bc1dac6c9e9af3fc031344830e2",
+  "context": 1024,
+  "protocol": "zero BOS per row; preceding bytes only; masked right padding; frozen; no mixer",
+  "device": "mps",
+  "results": {
+    "plain": {
+      "checkpoint": "runs/byte_transformer/plain-anvil2-only-10mb-ctx1024-3epochs/trained.pt",
+      "checkpoint_sha256": "c3708ac5745c58a8020f0ce996f2e4f7fc8e9578a9321f4407b9048ca797eb74",
+      "train_slice": [
+        990000000,
+        1000000000
+      ],
+      "train_bits_per_byte": 1.443398102064849,
+      "train_top1": 0.705097,
+      "scored_bytes": 10000000,
+      "correct": 6763330,
+      "heldout_bits_per_byte": 1.626800169932348,
+      "heldout_top1": 0.676333,
+      "heldout_minus_train_bpb": 0.18340206786749902,
+      "elapsed_s": 41.64779658289626
+    },
+    "inkling-kv": {
+      "checkpoint": "runs/byte_transformer/inkling-kv4-anvil2-10mb-ctx1024-3epochs/trained.pt",
+      "checkpoint_sha256": "e777ba56cd4fe60f897819ff3e2eda39d7dc7fdb5094e339c1b0a36ba2b20e04",
+      "train_slice": [
+        990000000,
+        1000000000
+      ],
+      "train_bits_per_byte": 2.320656445210464,
+      "train_top1": 0.5542963,
+      "scored_bytes": 10000000,
+      "correct": 5422279,
+      "heldout_bits_per_byte": 2.406606652653265,
+      "heldout_top1": 0.5422279,
+      "heldout_minus_train_bpb": 0.08595020744280069,
+      "elapsed_s": 94.55912316637114
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "slice": [
+    200000000,
+    200004096
+  ],
+  "bytes": 4096,
+  "steps": 2000,
+  "device": "mps",
+  "train_elapsed_s": 49.201995208859444,
+  "effective_targets": 2048000,
+  "targets_per_s": 41624.328267712845,
+  "overall_elapsed_s": 58.399354457855225,
+  "step0_cache_key": "212fbb1cf21cba9fb6c90ad821e7b4236994c35ab3071469654f40b6b8632043",
+  "step0_cache_status": "hit",
+  "step0_cache_elapsed_s": 0.030724792275577784,
+  "encode_mode": "prefix",
+  "encode_threads": 1,
+  "trained_encode_elapsed_s": 3.5502447499893606,
+  "step0_payload_bytes": 4178,
+  "trained_payload_bytes": 65,
+  "step0_stream_bits_per_byte": 8.16015625,
+  "trained_stream_bits_per_byte": 0.126953125,
+  "gzip_bytes": 1758,
+  "gzip_bits_per_byte": 3.43359375,
+  "bundle_bytes": 19844435,
+  "bundle_file_bytes": {
+    "codec.py": 7061,
+    "model.py": 4100,
+    "payload.bin": 65,
+    "weights.pt": 19833209
+  },
+  "original_sha256": "7f813cd99ba27c27333a1bf67103e2e5d308e57e6201ed662957dd6c2ffcbc16",
+  "recovered_sha256": "7f813cd99ba27c27333a1bf67103e2e5d308e57e6201ed662957dd6c2ffcbc16",
+  "byte_exact": true
+}

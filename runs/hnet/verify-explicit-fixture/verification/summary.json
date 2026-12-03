@@ -1,0 +1,23 @@
+{
+  "workflow": "verification",
+  "byte_exact": true,
+  "bytes": 64,
+  "checkpoint": "runs/hnet/verify-explicit-fixture/legacy-checkpoint.pt",
+  "encode_mode": "prefix",
+  "encode_threads": 1,
+  "trained_encode_elapsed_s": 0.015135082881897688,
+  "standalone_decode_elapsed_s": 0.6008610418066382,
+  "overall_elapsed_s": 0.6202154168859124,
+  "trained_payload_bytes": 75,
+  "trained_stream_bits_per_byte": 9.375,
+  "bundle_bytes": 87721,
+  "bundle_file_bytes": {
+    "codec.py": 7061,
+    "model.py": 4100,
+    "payload.bin": 75,
+    "weights.pt": 76485
+  },
+  "gzip_bytes": 87,
+  "original_sha256": "cc78432f81444b1d8f0b919d679003257c381c9eafccf285fcc6e62f6d5a9cda",
+  "recovered_sha256": "cc78432f81444b1d8f0b919d679003257c381c9eafccf285fcc6e62f6d5a9cda"
+}

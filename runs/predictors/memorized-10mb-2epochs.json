@@ -1,0 +1,143 @@
+{
+  "workflow": "predictor_comparison",
+  "label": "estimated prediction-only evaluation; not an archive or compressed size",
+  "input": {
+    "offset": 990000000,
+    "bytes": 10000000,
+    "end": 1000000000,
+    "sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d"
+  },
+  "checkpoint": {
+    "path": "runs/hnet/predict-10mb-2epochs/trained.pt",
+    "sha256": "eff1c09e65457e66e84cd946155b95104b4fbd182e8f72450bee2323d1774732",
+    "config": {
+      "context": 64,
+      "width": 256,
+      "heads": 4,
+      "inner_layers": 4
+    },
+    "parameters": 4952064
+  },
+  "device": "mps",
+  "hyperparameters": {
+    "hnet_context": 64,
+    "hnet_batch_rows": 32,
+    "first_byte_probability": 0.00390625,
+    "ppm_max_order": 4,
+    "ppm_max_entries_per_order": 65536,
+    "copy_bytes": 8,
+    "copy_max_entries": 131072,
+    "copy_weight": 0.8,
+    "initial_hnet_weight": 0.5,
+    "posterior_uniform_share": 0.01
+  },
+  "timing": {
+    "hnet_elapsed_s": 48.894793208222836,
+    "scoring_elapsed_s": 53.03227420756593,
+    "overall_elapsed_s": 102.00835366686806
+  },
+  "results": {
+    "bytes": 10000000,
+    "overall": {
+      "models": {
+        "hnet": {
+          "bits": 22531302.080764327,
+          "bits_per_byte": 2.2531302080764326
+        },
+        "ppm": {
+          "bits": 21299361.807879146,
+          "bits_per_byte": 2.1299361807879147
+        },
+        "ppm_copy": {
+          "bits": 21608747.91343058,
+          "bits_per_byte": 2.160874791343058
+        },
+        "mix": {
+          "bits": 19030389.200393353,
+          "bits_per_byte": 1.9030389200393352
+        }
+      },
+      "copy_bits_saved_vs_ppm": -309386.1055514328,
+      "mix_bits_saved_vs_hnet": 3500912.8803709745
+    },
+    "buckets": {
+      "copy_correct": {
+        "count": 3361036,
+        "models": {
+          "hnet": {
+            "bits": 4613883.736493885,
+            "bits_per_byte": 1.3727564169184396
+          },
+          "ppm": {
+            "bits": 2392912.379198522,
+            "bits_per_byte": 0.7119567833247016
+          },
+          "ppm_copy": {
+            "bits": 277924.60039730836,
+            "bits_per_byte": 0.08269015874787071
+          },
+          "mix": {
+            "bits": 1312292.6274530243,
+            "bits_per_byte": 0.39044289542064536
+          }
+        },
+        "copy_bits_saved_vs_ppm": 2114987.7788012135,
+        "mix_bits_saved_vs_hnet": 3301591.10904086
+      },
+      "copy_wrong": {
+        "count": 1044121,
+        "models": {
+          "hnet": {
+            "bits": 3711294.5923005785,
+            "bits_per_byte": 3.554467913489508
+          },
+          "ppm": {
+            "bits": 4357476.263524767,
+            "bits_per_byte": 4.1733441464397005
+          },
+          "ppm_copy": {
+            "bits": 6781850.147886466,
+            "bits_per_byte": 6.495272241326883
+          },
+          "mix": {
+            "bits": 4745614.469535003,
+            "bits_per_byte": 4.545080952815817
+          }
+        },
+        "copy_bits_saved_vs_ppm": -2424373.884361699,
+        "mix_bits_saved_vs_hnet": -1034319.8772344249
+      },
+      "no_candidate": {
+        "count": 5594843,
+        "models": {
+          "hnet": {
+            "bits": 14206123.751972167,
+            "bits_per_byte": 2.539146094353705
+          },
+          "ppm": {
+            "bits": 14548973.165170213,
+            "bits_per_byte": 2.600425635745313
+          },
+          "ppm_copy": {
+            "bits": 14548973.165170213,
+            "bits_per_byte": 2.600425635745313
+          },
+          "mix": {
+            "bits": 12972482.103405654,
+            "bits_per_byte": 2.3186498894438423
+          }
+        },
+        "copy_bits_saved_vs_ppm": 0.0,
+        "mix_bits_saved_vs_hnet": 1233641.6485665124
+      }
+    },
+    "copy": {
+      "attempts": 4405157,
+      "correct": 3361036,
+      "wrong": 1044121,
+      "coverage": 0.4405157,
+      "unconditional_copy_hit_rate": 0.3361036,
+      "accuracy_on_attempts": 0.7629775737845439
+    }
+  }
+}

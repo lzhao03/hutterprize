@@ -1,0 +1,37 @@
+{
+  "workflow": "prediction",
+  "model": "byte_transformer",
+  "variant": "ppm",
+  "slice": [
+    990000000,
+    1000000000
+  ],
+  "bytes": 10000000,
+  "original_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "steps": 19532,
+  "epochs": 2,
+  "eval_cadence": 200,
+  "probe_blocks": 64,
+  "context": 1024,
+  "batch_size": 1,
+  "config": {
+    "context": 1024,
+    "width": 256,
+    "heads": 4,
+    "layers": 6,
+    "ppm_input": true
+  },
+  "parameters": 5132288,
+  "device": "mps",
+  "feature_cache": "runs/byte_transformer/cache/ppm-features-6a8c32ad25cd285fa7a261a0cc0448cd8993f0be5256e4fca220d3394b425f45.u8",
+  "feature_cache_status": "generated",
+  "feature_elapsed_s": 17.419312041718513,
+  "train_elapsed_s": 714.3246946725994,
+  "mixture_elapsed_s": 51.63104645907879,
+  "overall_elapsed_s": 973.7179966252297,
+  "effective_targets": 20000000,
+  "targets_per_s": 27998.472052218098,
+  "estimated_bits_per_byte": 1.884254268479756,
+  "top1_accuracy": 0.6153507,
+  "probabilities": "runs/byte_transformer/ppm-10mb-ctx1024/probs.npy"
+}

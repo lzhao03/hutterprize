@@ -1,0 +1,37 @@
+{
+  "workflow": "prediction",
+  "model": "byte_transformer",
+  "variant": "plain",
+  "slice": [
+    990000000,
+    1000000000
+  ],
+  "bytes": 10000000,
+  "original_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "steps": 19532,
+  "epochs": 2,
+  "eval_cadence": 200,
+  "probe_blocks": 64,
+  "context": 1024,
+  "batch_size": 1,
+  "config": {
+    "context": 1024,
+    "width": 256,
+    "heads": 4,
+    "layers": 6,
+    "ppm_input": false
+  },
+  "parameters": 5066752,
+  "device": "mps",
+  "feature_cache": null,
+  "feature_cache_status": "not_used",
+  "feature_elapsed_s": 0.0,
+  "train_elapsed_s": 692.2515939613804,
+  "mixture_elapsed_s": 53.427654874976724,
+  "overall_elapsed_s": 905.8369177090935,
+  "effective_targets": 20000000,
+  "targets_per_s": 28891.22997254632,
+  "estimated_bits_per_byte": 1.758432118436191,
+  "top1_accuracy": 0.6498143,
+  "probabilities": "runs/byte_transformer/plain-10mb-ctx1024/probs.npy"
+}

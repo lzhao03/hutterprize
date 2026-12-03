@@ -1,0 +1,28 @@
+{
+  "slice": [
+    200000000,
+    200004096
+  ],
+  "bytes": 4096,
+  "steps": 2000,
+  "device": "mps",
+  "train_elapsed_s": 41.84667620854452,
+  "effective_targets": 2048000,
+  "targets_per_s": 48940.56554918993,
+  "step0_payload_bytes": 4178,
+  "trained_payload_bytes": 64,
+  "step0_stream_bits_per_byte": 8.16015625,
+  "trained_stream_bits_per_byte": 0.125,
+  "gzip_bytes": 1758,
+  "gzip_bits_per_byte": 3.43359375,
+  "bundle_bytes": 19843994,
+  "bundle_file_bytes": {
+    "codec.py": 7061,
+    "model.py": 3660,
+    "payload.bin": 64,
+    "weights.pt": 19833209
+  },
+  "original_sha256": "7f813cd99ba27c27333a1bf67103e2e5d308e57e6201ed662957dd6c2ffcbc16",
+  "recovered_sha256": "7f813cd99ba27c27333a1bf67103e2e5d308e57e6201ed662957dd6c2ffcbc16",
+  "byte_exact": true
+}

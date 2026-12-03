@@ -1,0 +1,28 @@
+{
+  "workflow": "verification",
+  "byte_exact": true,
+  "bytes": 4096,
+  "checkpoint": "runs/hnet/predict-split-demo/trained.pt",
+  "encode_mode": "prefix",
+  "encode_threads": 1,
+  "trained_encode_elapsed_s": 3.2394266249611974,
+  "standalone_decode_elapsed_s": 4.015786417294294,
+  "overall_elapsed_s": 7.324854000005871,
+  "trained_payload_bytes": 66,
+  "trained_stream_bits_per_byte": 0.12890625,
+  "bundle_bytes": 19844436,
+  "bundle_file_bytes": {
+    "codec.py": 7061,
+    "model.py": 4100,
+    "payload.bin": 66,
+    "weights.pt": 19833209
+  },
+  "gzip_bytes": 1758,
+  "original_sha256": "7f813cd99ba27c27333a1bf67103e2e5d308e57e6201ed662957dd6c2ffcbc16",
+  "recovered_sha256": "7f813cd99ba27c27333a1bf67103e2e5d308e57e6201ed662957dd6c2ffcbc16",
+  "step0_cache_key": "212fbb1cf21cba9fb6c90ad821e7b4236994c35ab3071469654f40b6b8632043",
+  "step0_cache_status": "hit",
+  "step0_cache_elapsed_s": 0.026251042261719704,
+  "step0_payload_bytes": 4178,
+  "step0_stream_bits_per_byte": 8.16015625
+}

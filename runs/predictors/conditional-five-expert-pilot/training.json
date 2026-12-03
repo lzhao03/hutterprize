@@ -1,0 +1,43 @@
+{
+  "initial_checkpoint": "runs/predictors/offline-mask-copy-pilot/control.pt",
+  "initial_sha256": "c266b6991e6f6a6a04b65bf486647975988cec7297683951f9d094962bfa1c12",
+  "train_raw_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030",
+  "train_range": [
+    990000000,
+    991000000
+  ],
+  "train_tokens": 852659,
+  "threshold": 0.8,
+  "hits": 243331,
+  "misses": 31509,
+  "low": 577819,
+  "route_sha256": "8d87654ad3709f4317d638d6c723053521b468700b7cc7a5034cc282fbbd45b5",
+  "batch": 16,
+  "epochs": 10,
+  "seed": 43,
+  "device": "mps",
+  "config": {
+    "width": 128,
+    "heads": 4,
+    "layers": 3,
+    "context": 256,
+    "position_encoding": "rope"
+  },
+  "optimizer": "anvil2-only, fresh state for both arms",
+  "arms": {
+    "ordinary": {
+      "updates": 2090,
+      "batch_order_sha256": "f247623cfe6c8b07fab51ff1efc89dc3d1c7309ce368d802caf280e6e9b76033",
+      "checkpoint_sha256": "a27499e36d65310ee7fee3c046a20fba9706afb70b2f4f1459deb4e911496ad8",
+      "checkpoint_bytes": 2521940,
+      "seconds": 49.1225772080943
+    },
+    "conditional": {
+      "updates": 2090,
+      "batch_order_sha256": "f247623cfe6c8b07fab51ff1efc89dc3d1c7309ce368d802caf280e6e9b76033",
+      "checkpoint_sha256": "d8754ca0470ea09dab7ea8e75d753956263ffd8a7636957ce87b5d9a03a11c81",
+      "checkpoint_bytes": 2521940,
+      "seconds": 49.434705208987
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "control": "runs/predictors/offline-mask-copy-pilot/control.pt",
+  "masked": "runs/predictors/offline-mask-copy-pilot/masked.pt",
+  "protocol": [
+    [
+      990000000,
+      991000000
+    ],
+    [
+      991000000,
+      991065536
+    ]
+  ],
+  "epochs": 10,
+  "steps": 2090,
+  "neural_weight": 0.5,
+  "train_seconds": 52.18701629107818,
+  "classical_experts": [
+    "order4 PPM",
+    "copy4",
+    "copy8",
+    "lag2 transition",
+    "recent8 histogram"
+  ],
+  "share": 0.01,
+  "train_classical_bpb_raw": 2.1981866589847243
+}

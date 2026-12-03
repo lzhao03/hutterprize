@@ -1,0 +1,125 @@
+{
+  "input": {
+    "offset": 990000000,
+    "bytes": 10000000,
+    "end": 1000000000,
+    "sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d"
+  },
+  "variant": "inkling-kv",
+  "kv_taps": 4,
+  "label_mapping": {
+    "hnet": "neural expert (ByteTransformer; not an HNet)",
+    "variant": "inkling-kv"
+  },
+  "block_protocol": "zero BOS per row; padding excluded",
+  "results": {
+    "bytes": 10000000,
+    "overall": {
+      "models": {
+        "hnet": {
+          "bits": 23206564.468606416,
+          "bits_per_byte": 2.3206564468606414
+        },
+        "ppm": {
+          "bits": 21299361.807879146,
+          "bits_per_byte": 2.1299361807879147
+        },
+        "ppm_copy": {
+          "bits": 21608747.91343058,
+          "bits_per_byte": 2.160874791343058
+        },
+        "mix": {
+          "bits": 19131409.081999257,
+          "bits_per_byte": 1.9131409081999258
+        }
+      },
+      "copy_bits_saved_vs_ppm": -309386.1055514328,
+      "mix_bits_saved_vs_hnet": 4075155.386607159
+    },
+    "buckets": {
+      "copy_correct": {
+        "count": 3361036,
+        "models": {
+          "hnet": {
+            "bits": 4151268.654653969,
+            "bits_per_byte": 1.2351157960384742
+          },
+          "ppm": {
+            "bits": 2392912.379198522,
+            "bits_per_byte": 0.7119567833247016
+          },
+          "ppm_copy": {
+            "bits": 277924.60039730836,
+            "bits_per_byte": 0.08269015874787071
+          },
+          "mix": {
+            "bits": 1192274.7521649553,
+            "bits_per_byte": 0.3547342998304556
+          }
+        },
+        "copy_bits_saved_vs_ppm": 2114987.7788012135,
+        "mix_bits_saved_vs_hnet": 2958993.902489014
+      },
+      "copy_wrong": {
+        "count": 1044121,
+        "models": {
+          "hnet": {
+            "bits": 3839248.8440799434,
+            "bits_per_byte": 3.6770152540557497
+          },
+          "ppm": {
+            "bits": 4357476.263524767,
+            "bits_per_byte": 4.1733441464397005
+          },
+          "ppm_copy": {
+            "bits": 6781850.147886466,
+            "bits_per_byte": 6.495272241326883
+          },
+          "mix": {
+            "bits": 4693757.939763918,
+            "bits_per_byte": 4.49541570350938
+          }
+        },
+        "copy_bits_saved_vs_ppm": -2424373.884361699,
+        "mix_bits_saved_vs_hnet": -854509.0956839742
+      },
+      "no_candidate": {
+        "count": 5594843,
+        "models": {
+          "hnet": {
+            "bits": 15216046.969870036,
+            "bits_per_byte": 2.7196557561794026
+          },
+          "ppm": {
+            "bits": 14548973.165170213,
+            "bits_per_byte": 2.600425635745313
+          },
+          "ppm_copy": {
+            "bits": 14548973.165170213,
+            "bits_per_byte": 2.600425635745313
+          },
+          "mix": {
+            "bits": 13245376.390069889,
+            "bits_per_byte": 2.3674259295694067
+          }
+        },
+        "copy_bits_saved_vs_ppm": 0.0,
+        "mix_bits_saved_vs_hnet": 1970670.5798001476
+      }
+    },
+    "copy": {
+      "attempts": 4405157,
+      "correct": 3361036,
+      "wrong": 1044121,
+      "coverage": 0.4405157,
+      "unconditional_copy_hit_rate": 0.3361036,
+      "accuracy_on_attempts": 0.7629775737845439
+    }
+  },
+  "historical_comparison": {
+    "path": "runs/hnet/predict-10mb-ctx1024-2epochs/mixer.json",
+    "input_sha256_match": true,
+    "ppm_bits_match": true,
+    "ppm_copy_bits_match": true
+  }
+}

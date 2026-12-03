@@ -1,0 +1,2418 @@
+[
+  {
+    "stage": "model",
+    "storage_id": 0,
+    "existing": "tokens",
+    "shape": [
+      16,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.int64",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 1,
+    "existing": "rope_cos",
+    "shape": [
+      1024,
+      32
+    ],
+    "stride": [
+      32,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 2,
+    "existing": "rope_sin",
+    "shape": [
+      1024,
+      32
+    ],
+    "stride": [
+      32,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 3,
+    "existing": "blocks.0.n1.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 4,
+    "existing": "blocks.0.n2.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 5,
+    "existing": "blocks.1.n1.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 6,
+    "existing": "blocks.1.n2.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 7,
+    "existing": "blocks.2.n1.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 8,
+    "existing": "blocks.2.n2.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 9,
+    "existing": "blocks.3.n1.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 10,
+    "existing": "blocks.3.n2.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 11,
+    "existing": "blocks.4.n1.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 12,
+    "existing": "blocks.4.n2.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 13,
+    "existing": "blocks.5.n1.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 14,
+    "existing": "blocks.5.n2.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 15,
+    "existing": "norm.weight",
+    "shape": [
+      256
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 1024,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 16,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 17,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 18,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 19,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 20,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 25165824,
+    "offset": 512
+  },
+  {
+    "stage": "model",
+    "storage_id": 21,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 22,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 23,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 24,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024
+    ],
+    "stride": [
+      4096,
+      1024,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 262144,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 25,
+    "existing": null,
+    "shape": [
+      2
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.uint64",
+    "storage_bytes": 16,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 26,
+    "existing": null,
+    "shape": [],
+    "stride": [],
+    "dtype": "torch.uint64",
+    "storage_bytes": 8,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 27,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 28,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 29,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 30,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 31,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 32,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 33,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 34,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 35,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 36,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 25165824,
+    "offset": 512
+  },
+  {
+    "stage": "model",
+    "storage_id": 37,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 38,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 39,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 40,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024
+    ],
+    "stride": [
+      4096,
+      1024,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 262144,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 41,
+    "existing": null,
+    "shape": [
+      2
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.uint64",
+    "storage_bytes": 16,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 42,
+    "existing": null,
+    "shape": [],
+    "stride": [],
+    "dtype": "torch.uint64",
+    "storage_bytes": 8,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 43,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 44,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 45,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 46,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 47,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 48,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 49,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 50,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 25165824,
+    "offset": 512
+  },
+  {
+    "stage": "model",
+    "storage_id": 51,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 52,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 53,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 54,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024
+    ],
+    "stride": [
+      4096,
+      1024,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 262144,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 55,
+    "existing": null,
+    "shape": [
+      2
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.uint64",
+    "storage_bytes": 16,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 56,
+    "existing": null,
+    "shape": [],
+    "stride": [],
+    "dtype": "torch.uint64",
+    "storage_bytes": 8,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 57,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 58,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 59,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 60,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 61,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 62,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 63,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 64,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 25165824,
+    "offset": 512
+  },
+  {
+    "stage": "model",
+    "storage_id": 65,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 66,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 67,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 68,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024
+    ],
+    "stride": [
+      4096,
+      1024,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 262144,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 69,
+    "existing": null,
+    "shape": [
+      2
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.uint64",
+    "storage_bytes": 16,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 70,
+    "existing": null,
+    "shape": [],
+    "stride": [],
+    "dtype": "torch.uint64",
+    "storage_bytes": 8,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 71,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 72,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 73,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 74,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 75,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 76,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 77,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 78,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 25165824,
+    "offset": 512
+  },
+  {
+    "stage": "model",
+    "storage_id": 79,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 80,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 81,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 82,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024
+    ],
+    "stride": [
+      4096,
+      1024,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 262144,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 83,
+    "existing": null,
+    "shape": [
+      2
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.uint64",
+    "storage_bytes": 16,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 84,
+    "existing": null,
+    "shape": [],
+    "stride": [],
+    "dtype": "torch.uint64",
+    "storage_bytes": 8,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 85,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 86,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 87,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 88,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 89,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 90,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 91,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 92,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 25165824,
+    "offset": 512
+  },
+  {
+    "stage": "model",
+    "storage_id": 93,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 94,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 95,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024,
+      64
+    ],
+    "stride": [
+      262144,
+      65536,
+      64,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 96,
+    "existing": null,
+    "shape": [
+      16,
+      4,
+      1024
+    ],
+    "stride": [
+      4096,
+      1024,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 262144,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 97,
+    "existing": null,
+    "shape": [
+      2
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.uint64",
+    "storage_bytes": 16,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 98,
+    "existing": null,
+    "shape": [],
+    "stride": [],
+    "dtype": "torch.uint64",
+    "storage_bytes": 8,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 99,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 100,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 101,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 102,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 103,
+    "existing": null,
+    "shape": [
+      16384,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 33554432,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 104,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      256
+    ],
+    "stride": [
+      262144,
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 105,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 8388608,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 106,
+    "existing": null,
+    "shape": [
+      256,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 107,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 108,
+    "existing": null,
+    "shape": [
+      256,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 109,
+    "existing": null,
+    "shape": [
+      1024,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 110,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 111,
+    "existing": null,
+    "shape": [
+      256,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 112,
+    "existing": null,
+    "shape": [
+      768,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 393216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 113,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 114,
+    "existing": null,
+    "shape": [
+      256,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 115,
+    "existing": null,
+    "shape": [
+      1024,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 116,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 117,
+    "existing": null,
+    "shape": [
+      256,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 118,
+    "existing": null,
+    "shape": [
+      768,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 393216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 119,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 120,
+    "existing": null,
+    "shape": [
+      256,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 121,
+    "existing": null,
+    "shape": [
+      1024,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 122,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 123,
+    "existing": null,
+    "shape": [
+      256,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 124,
+    "existing": null,
+    "shape": [
+      768,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 393216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 125,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 126,
+    "existing": null,
+    "shape": [
+      256,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 127,
+    "existing": null,
+    "shape": [
+      1024,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 128,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 129,
+    "existing": null,
+    "shape": [
+      256,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 130,
+    "existing": null,
+    "shape": [
+      768,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 393216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 131,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 132,
+    "existing": null,
+    "shape": [
+      256,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 133,
+    "existing": null,
+    "shape": [
+      1024,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 134,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 135,
+    "existing": null,
+    "shape": [
+      256,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 136,
+    "existing": null,
+    "shape": [
+      768,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 393216,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 137,
+    "existing": null,
+    "shape": [
+      16,
+      1024,
+      1
+    ],
+    "stride": [
+      1024,
+      1,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 65536,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 138,
+    "existing": null,
+    "shape": [
+      256,
+      1024
+    ],
+    "stride": [
+      1024,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 139,
+    "existing": null,
+    "shape": [
+      1024,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 524288,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 140,
+    "existing": null,
+    "shape": [
+      256,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "model",
+    "storage_id": 141,
+    "existing": null,
+    "shape": [
+      768,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.bfloat16",
+    "storage_bytes": 393216,
+    "offset": 0
+  },
+  {
+    "stage": "cross_entropy",
+    "storage_id": 142,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "cross_entropy",
+    "storage_id": 142,
+    "existing": null,
+    "shape": [
+      16384,
+      256
+    ],
+    "stride": [
+      256,
+      1
+    ],
+    "dtype": "torch.float32",
+    "storage_bytes": 16777216,
+    "offset": 0
+  },
+  {
+    "stage": "cross_entropy",
+    "storage_id": 143,
+    "existing": "targets",
+    "shape": [
+      16384
+    ],
+    "stride": [
+      1
+    ],
+    "dtype": "torch.int64",
+    "storage_bytes": 131072,
+    "offset": 0
+  },
+  {
+    "stage": "cross_entropy",
+    "storage_id": 144,
+    "existing": null,
+    "shape": [],
+    "stride": [],
+    "dtype": "torch.float32",
+    "storage_bytes": 4,
+    "offset": 0
+  }
+]

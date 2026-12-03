@@ -1,0 +1,10 @@
+{
+  "symbols": 58499,
+  "body_bytes": 17577,
+  "file_bytes": 17653,
+  "verified": true,
+  "raw_bytes": 65536,
+  "raw_bpb": 2.1549072265625,
+  "raw_sha256": "1de0ac7132230904c4da65ddc6f4f790b29d11a1a7710e094832be02b09932f7",
+  "checkpoint_sha256": "a27499e36d65310ee7fee3c046a20fba9706afb70b2f4f1459deb4e911496ad8"
+}

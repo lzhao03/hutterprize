@@ -1,0 +1,24 @@
+{
+  "control": {
+    "neural_body_bytes": 21435,
+    "mixed_body_bytes": 19998,
+    "candidates": 11383,
+    "copy_hits": 8446,
+    "symbols": 58499,
+    "file_bytes": 20074,
+    "raw_bpb": 2.450439453125,
+    "raw_verified": true,
+    "raw_sha256": "1de0ac7132230904c4da65ddc6f4f790b29d11a1a7710e094832be02b09932f7"
+  },
+  "masked": {
+    "neural_body_bytes": 24510,
+    "mixed_body_bytes": 22300,
+    "candidates": 11383,
+    "copy_hits": 8446,
+    "symbols": 58499,
+    "file_bytes": 22376,
+    "raw_bpb": 2.7314453125,
+    "raw_verified": true,
+    "raw_sha256": "1de0ac7132230904c4da65ddc6f4f790b29d11a1a7710e094832be02b09932f7"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "workflow": "prediction",
+  "slice": [
+    200000000,
+    200004096
+  ],
+  "bytes": 4096,
+  "original_sha256": "7f813cd99ba27c27333a1bf67103e2e5d308e57e6201ed662957dd6c2ffcbc16",
+  "steps": 2000,
+  "device": "mps",
+  "train_elapsed_s": 40.27016029274091,
+  "overall_elapsed_s": 41.785473708063364,
+  "effective_targets": 2048000,
+  "targets_per_s": 50856.514727337,
+  "estimated_bits_per_byte": 0.10179771880087896,
+  "top1_accuracy": 0.978271484375,
+  "bytes_per_chunk": 3.7000903342366755
+}

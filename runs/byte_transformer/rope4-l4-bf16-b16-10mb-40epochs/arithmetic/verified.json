@@ -1,0 +1,23 @@
+{
+  "input_slice": [
+    990000000,
+    1000000000
+  ],
+  "decoded_bytes": 10000000,
+  "identical": true,
+  "sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "checkpoint_sha256": "7d11a4f8de73600e322fe55c3c6f14a8ea7860c8cde79c47a68573fb1aef1282",
+  "payload_sha256": "e78ea663569fe876219bbc0b98eeec299ce7113862e34fe83d5d9a45f86fb4b0",
+  "input_bytes": 10000000,
+  "header_bytes": 76,
+  "body_bytes": 1210600,
+  "file_bytes": 1210676,
+  "file_bits_per_byte": 0.9685408,
+  "checkpoint_file_bytes": 12917770,
+  "payload_plus_checkpoint_bytes": 14128446,
+  "neural_ideal_bpb": 0.9632616738003721,
+  "wall_seconds": {
+    "encode": 1809.0065037496388,
+    "decode": 1748.9053019583225
+  }
+}

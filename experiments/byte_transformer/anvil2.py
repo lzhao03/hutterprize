@@ -1,0 +1,208 @@
+"""Portable PyTorch port of the ANVIL II matrix-update rule.
+
+Algorithmic reference: modded-nanogpt train_gpt.py at
+https://github.com/KellerJordan/modded-nanogpt/blob/4f5270e5753b432a10d012bef3b2c4ca2d933707/train_gpt.py
+(lines 213-317, with rail equalization and scheduling adapted as documented in
+experiments/byte_transformer/README.md). This file ports the optimizer rule only;
+it does not port CUDA code, distributed sharding, or the complete speedrun recipe.
+
+Upstream license attribution:
+
+MIT License
+
+Copyright (c) 2024 Keller Jordan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+"""
+
+import math
+from collections import defaultdict
+
+import torch
+
+DECAY_REFERENCE_LR = 3e-4
+
+MAPS = (
+    (3.923798038567, -6.095026865488, 3.905234618423),
+    (3.278126713798, -3.328923386476, 0.989127286973),
+    (3.505298394150, -5.137358782410, 1.968325560615),
+    (2.815058591845, -3.685181239622, 1.417196497642),
+    (2.245503932403, -2.443826979899, 0.963091710461),
+    (2.256537145403, -2.166840097229, 0.929501253245),
+)
+
+
+def schedule(t, total_steps):
+    progress = min(
+        1.0,
+        t / 240.0,
+        max(0.0, (total_steps - t) / 50.0),
+    )
+    momentum = 0.85 + (0.93 - 0.85) * progress
+    engaged = t >= 514
+    fast_beta = 0.85 if engaged else momentum
+    blend_weight = 0.4385 if engaged else 1.0
+    return momentum, fast_beta, blend_weight
+
+
+def _addmm_portable(input_tensor, mat1, mat2, *, beta, alpha):
+    if input_tensor.ndim == 2:
+        return torch.addmm(input_tensor, mat1, mat2, beta=beta, alpha=alpha)
+    return torch.baddbmm(input_tensor, mat1, mat2, beta=beta, alpha=alpha)
+
+
+def spectral_equalized_update(g, lane):
+    rows, cols = g.shape[-2:]
+    transposed = rows > cols
+    x = (g.mT if transposed else g).to(torch.bfloat16).contiguous()
+    A = x @ x.mT
+    d = (
+        A.diagonal(dim1=-2, dim2=-1)
+        .float()
+        .sum(-1, keepdim=True)
+        .unsqueeze(-1)
+        .sqrt()
+        * 1.05
+        + 1e-6
+    )
+    x = (x.float() / d).bfloat16()
+    A = (A.float() / d.square()).bfloat16()
+    for k, (a, b, c) in enumerate(MAPS):
+        if k:
+            A = x @ x.mT
+        B = _addmm_portable(A, A, A, beta=b, alpha=c)
+        x = _addmm_portable(x, B, x, beta=a, alpha=1.0)
+    if transposed:
+        x = x.mT
+
+    red = -1 if rows >= cols else -2
+    lp = x.float().square().mean(dim=red, keepdim=True)
+    lane.lerp_(lp, 0.1)
+    gain = lane.clamp_min(1e-10).rsqrt()
+    lane_length = (rows, cols)[red]
+    pre = (lp.sum((-2, -1), keepdim=True) * lane_length).sqrt()
+    post = (
+        (lp * lane_length * gain.square())
+        .sum((-2, -1), keepdim=True)
+        .sqrt()
+        .clamp_min(1e-10)
+    )
+    update = (x * (gain * pre / post).bfloat16()).float()
+    return update
+
+
+class Anvil2(torch.optim.Optimizer):
+    """Strict matrix-only portable ANVIL II optimizer.
+
+    Parameters must be two-dimensional FP32 tensors. Weights and optimizer state
+    are FP32; spectral-map intermediates are BF16. The zero-based step is stored
+    in the parameter group so it is included in the serializable optimizer state.
+    """
+
+    def __init__(self, params, *, total_steps, lr=3e-4, weight_decay=0.01):
+        if total_steps <= 0:
+            raise ValueError("total_steps must be positive")
+        if lr <= 0:
+            raise ValueError("lr must be positive")
+        if weight_decay < 0:
+            raise ValueError("weight_decay must be nonnegative")
+        defaults = {
+            "lr": lr,
+            "weight_decay": weight_decay,
+            "total_steps": int(total_steps),
+            "step": 0,
+        }
+        super().__init__(params, defaults)
+        for group in self.param_groups:
+            for parameter in group["params"]:
+                if parameter.ndim != 2:
+                    raise ValueError("Anvil2 only accepts two-dimensional parameters")
+
+    def _initialize_state(self, parameter):
+        state = self.state[parameter]
+        if state:
+            return state
+        rows, cols = parameter.shape
+        lane_shape = (rows, 1) if rows >= cols else (1, cols)
+        state["fast"] = torch.zeros_like(parameter, dtype=torch.float32)
+        state["slow"] = torch.zeros_like(parameter, dtype=torch.float32)
+        state["lane"] = torch.zeros(
+            lane_shape, device=parameter.device, dtype=torch.float32
+        )
+        return state
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        loss = None
+        if closure is not None:
+            with torch.enable_grad():
+                loss = closure()
+
+        for group in self.param_groups:
+            t = group["step"]
+            lr = group["lr"]
+            shrink = lr * group["weight_decay"] * (lr / DECAY_REFERENCE_LR)
+            momentum, fast_beta, blend_weight = schedule(t, group["total_steps"])
+            entries_by_shape = defaultdict(list)
+            for parameter in group["params"]:
+                if parameter.grad is None:
+                    continue
+                if parameter.grad.ndim != 2:
+                    raise ValueError("Anvil2 gradients must be two-dimensional")
+                state = self._initialize_state(parameter)
+                entries_by_shape[tuple(parameter.shape)].append((parameter, state))
+
+            for shape, entries in entries_by_shape.items():
+                rows, cols = shape
+                grad = torch.stack(
+                    [parameter.grad.detach().float() for parameter, _ in entries]
+                )
+                fast = torch.stack([state["fast"] for _, state in entries])
+                slow = torch.stack([state["slow"] for _, state in entries])
+                lane = torch.stack([state["lane"] for _, state in entries])
+
+                fast.lerp_(grad, 1.0 - fast_beta)
+                slow.lerp_(grad, 0.02)
+                g = torch.lerp(
+                    grad,
+                    blend_weight * fast + (1.0 - blend_weight) * slow,
+                    momentum,
+                )
+                update = spectral_equalized_update(g, lane)
+
+                weights = torch.stack([parameter.detach() for parameter, _ in entries])
+                aligned = (slow * weights) >= 0
+                weights.addcmul_(
+                    weights,
+                    aligned.to(weights.dtype),
+                    value=-shrink,
+                )
+                weights.add_(
+                    update,
+                    alpha=-lr * 0.2 * math.sqrt(max(rows, cols)),
+                )
+
+                for index, (parameter, state) in enumerate(entries):
+                    state["fast"].copy_(fast[index])
+                    state["slow"].copy_(slow[index])
+                    state["lane"].copy_(lane[index])
+                    parameter.copy_(weights[index])
+
+            group["step"] += 1
+        return loss

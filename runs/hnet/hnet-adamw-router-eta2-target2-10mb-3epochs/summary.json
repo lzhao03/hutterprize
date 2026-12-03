@@ -1,0 +1,55 @@
+{
+  "workflow": "prediction",
+  "slice": [
+    990000000,
+    1000000000
+  ],
+  "bytes": 10000000,
+  "original_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "steps": 29298,
+  "epochs": 3,
+  "schedule": "epochs",
+  "eval_cadence": 200,
+  "probe_blocks": 64,
+  "train_log_every": 10,
+  "context": 1024,
+  "batch_size": 1,
+  "target_bytes": 2,
+  "smoothing": "scan",
+  "config": {
+    "context": 1024,
+    "width": 256,
+    "heads": 4,
+    "inner_layers": 4
+  },
+  "parameters": 5197824,
+  "optimizer": "adamw",
+  "router_decay": "eta2",
+  "router_lr_range": [
+    0.0003,
+    3e-05
+  ],
+  "router_reference_weight_decay": 0.01,
+  "router_final_stats": {
+    "q_norm": 12.130199432373047,
+    "k_norm": 12.183876037597656,
+    "factor": 0.09999999999999998,
+    "lr": 2.999999999999999e-05,
+    "weight_decay": 0.0009999999999999998,
+    "shrink": 2.9999999999999984e-08
+  },
+  "nominal_lr": 0.0003,
+  "optimizer_details": {},
+  "trainable_parameter_tensors": 78,
+  "frozen_parameter_tensors": 0,
+  "trainable_parameters": 5197824,
+  "frozen_parameters": 0,
+  "device": "mps",
+  "train_elapsed_s": 1232.8613837938756,
+  "overall_elapsed_s": 1479.6654250831343,
+  "effective_targets": 30000000,
+  "targets_per_s": 24333.63587695578,
+  "estimated_bits_per_byte": 2.215702589777964,
+  "top1_accuracy": 0.5528195,
+  "bytes_per_chunk": 4.088904226822966
+}

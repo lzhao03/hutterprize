@@ -1,0 +1,4 @@
+torch>=2.9,<3
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+trackio>=0.10,<1

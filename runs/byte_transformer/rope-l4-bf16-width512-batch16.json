@@ -1,0 +1,32 @@
+{
+  "variant": "rope",
+  "optimizer": "anvil2-only",
+  "train_precision": "bf16",
+  "context": 1024,
+  "width": 512,
+  "heads": 8,
+  "layers": 6,
+  "warmup": 8,
+  "windows": 3,
+  "steps_per_window": 10,
+  "slice_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "gpu": "NVIDIA L4",
+  "gpu_bytes": 23712694272,
+  "torch_version": "2.9.1+cu128",
+  "results": [
+    {
+      "batch": 16,
+      "status": "ok",
+      "parameters": 19046400,
+      "window_seconds": [
+        1.1493119949999997,
+        1.1434276610000005,
+        1.1473981769999995
+      ],
+      "ms_per_step": 114.73981769999995,
+      "bytes_per_second": 142792.62707944855,
+      "peak_allocated_bytes": 2745886720,
+      "peak_reserved_bytes": 2858418176
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "source": "raw enwik9; cold local order-4 PPM, not cmix-neif PPMd",
+  "slice": [
+    990000000,
+    1000000000
+  ],
+  "sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "bytes": 10000000,
+  "baseline_ppm_bpb": 2.1299361807892283,
+  "matched_packed_ptq_file_bytes": 1718999,
+  "two_copy_weight_bpb": 2.7503984,
+  "rows": [
+    {
+      "threshold": 0.5,
+      "skipped_hits": 4968369,
+      "confident_misses": 1415417,
+      "supervised_targets": 5031631,
+      "fixed_bpb": 0.379238671269261,
+      "miss_headroom_bpb": 0.42186795760479906,
+      "low_headroom_bpb": 1.328829551915168,
+      "oracle_headroom_bpb": 1.750697509519967
+    },
+    {
+      "threshold": 0.7,
+      "skipped_hits": 3909956,
+      "confident_misses": 475059,
+      "supervised_targets": 6090044,
+      "fixed_bpb": 0.18152520133566857,
+      "miss_headroom_bpb": 0.14434146405455825,
+      "low_headroom_bpb": 1.8040695153990012,
+      "oracle_headroom_bpb": 1.9484109794535591
+    },
+    {
+      "threshold": 0.8,
+      "skipped_hits": 3364350,
+      "confident_misses": 255768,
+      "supervised_targets": 6635650,
+      "fixed_bpb": 0.11527004914554055,
+      "miss_headroom_bpb": 0.07810764488125894,
+      "low_headroom_bpb": 1.9365584867624286,
+      "oracle_headroom_bpb": 2.0146661316436876
+    },
+    {
+      "threshold": 0.9,
+      "skipped_hits": 2580087,
+      "confident_misses": 94326,
+      "supervised_targets": 7419913,
+      "fixed_bpb": 0.05310591051511908,
+      "miss_headroom_bpb": 0.0313543945299622,
+      "low_headroom_bpb": 2.0454758757441467,
+      "oracle_headroom_bpb": 2.0768302702741086
+    },
+    {
+      "threshold": 0.95,
+      "skipped_hits": 2067925,
+      "confident_misses": 41120,
+      "supervised_targets": 7932075,
+      "fixed_bpb": 0.027544588625252282,
+      "miss_headroom_bpb": 0.014383472474282665,
+      "low_headroom_bpb": 2.088008119689693,
+      "oracle_headroom_bpb": 2.102391592163976
+    },
+    {
+      "threshold": 0.99,
+      "skipped_hits": 1330617,
+      "confident_misses": 9065,
+      "supervised_targets": 8669383,
+      "fixed_bpb": 0.008168400354987271,
+      "miss_headroom_bpb": 0.0033584179594318988,
+      "low_headroom_bpb": 2.118409362474809,
+      "oracle_headroom_bpb": 2.121767780434241
+    }
+  ]
+}

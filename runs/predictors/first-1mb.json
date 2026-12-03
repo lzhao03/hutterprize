@@ -1,0 +1,143 @@
+{
+  "workflow": "predictor_comparison",
+  "label": "estimated prediction-only evaluation; not an archive or compressed size",
+  "input": {
+    "offset": 990000000,
+    "bytes": 1000000,
+    "end": 991000000,
+    "sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030"
+  },
+  "checkpoint": {
+    "path": "runs/hnet/standalone-5m.pt",
+    "sha256": "fa1ba63324c3dac17dd4957bf2c3b45eb46cada02941f141d7e6d07b802b5436",
+    "config": {
+      "context": 64,
+      "width": 256,
+      "heads": 4,
+      "inner_layers": 4
+    },
+    "parameters": 4952064
+  },
+  "device": "mps",
+  "hyperparameters": {
+    "hnet_context": 64,
+    "hnet_batch_rows": 32,
+    "first_byte_probability": 0.00390625,
+    "ppm_max_order": 4,
+    "ppm_max_entries_per_order": 65536,
+    "copy_bytes": 8,
+    "copy_max_entries": 131072,
+    "copy_weight": 0.8,
+    "initial_hnet_weight": 0.5,
+    "posterior_uniform_share": 0.01
+  },
+  "timing": {
+    "hnet_elapsed_s": 4.365156082902104,
+    "scoring_elapsed_s": 4.470427334308624,
+    "overall_elapsed_s": 8.909738208167255
+  },
+  "results": {
+    "bytes": 1000000,
+    "overall": {
+      "models": {
+        "hnet": {
+          "bits": 3745247.5994635522,
+          "bits_per_byte": 3.745247599463552
+        },
+        "ppm": {
+          "bits": 2233606.544626085,
+          "bits_per_byte": 2.233606544626085
+        },
+        "ppm_copy": {
+          "bits": 2270064.5521871625,
+          "bits_per_byte": 2.2700645521871623
+        },
+        "mix": {
+          "bits": 2192673.6741976645,
+          "bits_per_byte": 2.1926736741976645
+        }
+      },
+      "copy_bits_saved_vs_ppm": -36458.007561077364,
+      "mix_bits_saved_vs_hnet": 1552573.9252658878
+    },
+    "buckets": {
+      "copy_correct": {
+        "count": 342566,
+        "models": {
+          "hnet": {
+            "bits": 1117338.3100785736,
+            "bits_per_byte": 3.2616731084771216
+          },
+          "ppm": {
+            "bits": 224403.58405953078,
+            "bits_per_byte": 0.6550667143252126
+          },
+          "ppm_copy": {
+            "bits": 26414.18995168575,
+            "bits_per_byte": 0.07710686393771053
+          },
+          "mix": {
+            "bits": 82470.44700174997,
+            "bits_per_byte": 0.24074323488539426
+          }
+        },
+        "copy_bits_saved_vs_ppm": 197989.39410784503,
+        "mix_bits_saved_vs_hnet": 1034867.8630768236
+      },
+      "copy_wrong": {
+        "count": 100971,
+        "models": {
+          "hnet": {
+            "bits": 473661.3300631938,
+            "bits_per_byte": 4.691063078143168
+          },
+          "ppm": {
+            "bits": 440716.3934282156,
+            "bits_per_byte": 4.364781902013604
+          },
+          "ppm_copy": {
+            "bits": 675163.7950970859,
+            "bits_per_byte": 6.686709996900951
+          },
+          "mix": {
+            "bits": 603510.0398735615,
+            "bits_per_byte": 5.977063115880416
+          }
+        },
+        "copy_bits_saved_vs_ppm": -234447.4016688703,
+        "mix_bits_saved_vs_hnet": -129848.70981036767
+      },
+      "no_candidate": {
+        "count": 556463,
+        "models": {
+          "hnet": {
+            "bits": 2154247.9593218146,
+            "bits_per_byte": 3.8713229079414346
+          },
+          "ppm": {
+            "bits": 1568486.5671382847,
+            "bits_per_byte": 2.8186718023269917
+          },
+          "ppm_copy": {
+            "bits": 1568486.5671382847,
+            "bits_per_byte": 2.8186718023269917
+          },
+          "mix": {
+            "bits": 1506693.187322436,
+            "bits_per_byte": 2.707625102338225
+          }
+        },
+        "copy_bits_saved_vs_ppm": 0.0,
+        "mix_bits_saved_vs_hnet": 647554.7719993787
+      }
+    },
+    "copy": {
+      "attempts": 443537,
+      "correct": 342566,
+      "wrong": 100971,
+      "coverage": 0.443537,
+      "unconditional_copy_hit_rate": 0.342566,
+      "accuracy_on_attempts": 0.7723504465241907
+    }
+  }
+}

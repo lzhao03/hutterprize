@@ -1,0 +1,71 @@
+{
+  "parent_sha256": "9c4332f7fe0a826c4eb6ed513a7777e009512dca202ee103fbf8075b3997d8d1",
+  "slice": [
+    990000000,
+    991000000
+  ],
+  "data_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030",
+  "device": "mps",
+  "seed": 42,
+  "batch": 16,
+  "epochs": 5,
+  "lr": 3e-05,
+  "optimizer": "adamw",
+  "weight_decay": 0,
+  "format": "rope-int4-row-v1",
+  "scales": "fixed FP32 per original matrix row",
+  "fp32": {
+    "bpb": 0.1854699166742901,
+    "top1": 0.970131,
+    "scored_bytes": 1000000
+  },
+  "ptq": {
+    "bpb": 2.5340016873518376,
+    "top1": 0.620969,
+    "scored_bytes": 1000000,
+    "file_bytes": 2559799
+  },
+  "qat": {
+    "bpb": 0.4597432107044582,
+    "top1": 0.902888,
+    "scored_bytes": 1000000,
+    "file_bytes": 2559799
+  },
+  "curve": [
+    {
+      "epoch": 1,
+      "train_seconds": 36.15487120905891,
+      "bpb": 0.5839396967935274,
+      "top1": 0.875745,
+      "scored_bytes": 1000000
+    },
+    {
+      "epoch": 2,
+      "train_seconds": 36.165942083112895,
+      "bpb": 0.49980622497146865,
+      "top1": 0.894669,
+      "scored_bytes": 1000000
+    },
+    {
+      "epoch": 3,
+      "train_seconds": 33.411832000128925,
+      "bpb": 0.4654996775307202,
+      "top1": 0.902346,
+      "scored_bytes": 1000000
+    },
+    {
+      "epoch": 4,
+      "train_seconds": 32.84871858404949,
+      "bpb": 0.4766742807706224,
+      "top1": 0.899975,
+      "scored_bytes": 1000000
+    },
+    {
+      "epoch": 5,
+      "train_seconds": 35.51276662526652,
+      "bpb": 0.4597432107044582,
+      "top1": 0.902888,
+      "scored_bytes": 1000000
+    }
+  ]
+}

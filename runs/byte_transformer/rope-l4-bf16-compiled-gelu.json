@@ -1,0 +1,67 @@
+{
+  "gpu": "NVIDIA L4",
+  "torch_version": "2.9.1+cu128",
+  "slice_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "variant": "rope",
+  "width": 256,
+  "context": 1024,
+  "batch": 16,
+  "precision": "bf16",
+  "optimizer": "anvil2-only",
+  "warmup": 12,
+  "windows": 8,
+  "steps_per_window": 10,
+  "probe_bytes": 65536,
+  "results": {
+    "none": {
+      "ms_windows": [
+        33.036385500000165,
+        32.9498184000002,
+        33.47599989999992,
+        33.39858339999893,
+        33.14197869999873,
+        33.246684899999934,
+        33.242305999999644,
+        33.45928629999975
+      ],
+      "median_ms": 33.24449544999979,
+      "bytes_per_s": 492833.4684652314,
+      "probe_bpb": 5.674037837155883,
+      "activation_kernels_calls_and_ms_over_three_steps": {
+        "triton_poi_fused_gelu_view_10": [
+          18,
+          4.511392
+        ],
+        "triton_poi_fused_gelu_gelu_backward_view_3": [
+          18,
+          7.275556999999999
+        ]
+      }
+    },
+    "tanh": {
+      "ms_windows": [
+        33.90575810000058,
+        33.02345830000064,
+        33.00073660000038,
+        32.8444024999996,
+        33.06833479999938,
+        33.18551920000061,
+        33.30304280000007,
+        33.21677099999931
+      ],
+      "median_ms": 33.126926999999995,
+      "bytes_per_s": 494582.54911480326,
+      "probe_bpb": 5.674363851768424,
+      "activation_kernels_calls_and_ms_over_three_steps": {
+        "triton_poi_fused_gelu_view_10": [
+          18,
+          4.474233000000002
+        ],
+        "triton_poi_fused_gelu_gelu_backward_view_3": [
+          18,
+          7.239386
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "config": {
+    "width": 128,
+    "heads": 4,
+    "layers": 3,
+    "context": 256,
+    "position_encoding": "rope"
+  },
+  "device": "mps",
+  "epochs": 10,
+  "seed": 42,
+  "batch": 16,
+  "steps": 2090,
+  "slices": [
+    [
+      990000000,
+      991000000
+    ],
+    [
+      991000000,
+      991065536
+    ]
+  ],
+  "train_raw_bytes": 1000000,
+  "train_tokens": 852659,
+  "test_raw_bytes": 65536,
+  "test_tokens": 58499,
+  "heldout_raw_sha256": "1de0ac7132230904c4da65ddc6f4f790b29d11a1a7710e094832be02b09932f7",
+  "skipped": 234122,
+  "filter_threshold": 0.8,
+  "optimizer": "anvil2-only",
+  "loss_denominator": "all valid tokens per batch",
+  "arms": {
+    "control": {
+      "seconds": 51.79337208438665,
+      "checkpoint_bytes": 2523950,
+      "train_neural_bits_per_raw_byte": 2.0637449148399143,
+      "heldout_neural_bits_per_raw_byte": 2.6126232864926413
+    },
+    "masked": {
+      "seconds": 50.590776042081416,
+      "checkpoint_bytes": 2521985,
+      "train_neural_bits_per_raw_byte": 2.624531250777049,
+      "heldout_neural_bits_per_raw_byte": 2.9879000613528963
+    }
+  }
+}

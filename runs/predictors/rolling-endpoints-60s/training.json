@@ -1,0 +1,56 @@
+{
+  "seed": 47,
+  "budget_seconds": 60,
+  "batch": 8,
+  "context": 1024,
+  "device": "mps",
+  "rounds": 3,
+  "raw_training_range": [
+    990000000,
+    991000000
+  ],
+  "config": {
+    "width": 128,
+    "heads": 4,
+    "layers": 3,
+    "context": 1024,
+    "position_encoding": "rope"
+  },
+  "gate_threshold": 0.8,
+  "base_sha256": "c266b6991e6f6a6a04b65bf486647975988cec7297683951f9d094962bfa1c12",
+  "hard_sampling": "uniform with replacement; weighted by eligible fraction",
+  "optimizer": "fresh anvil2-only; common step schedule without terminal cooldown",
+  "excluded": "shared gate pass, model setup, two discarded warmup steps per arm, evaluation and checkpoint I/O",
+  "arms": {
+    "uniform": {
+      "updates": 592,
+      "seconds": 60.07394733419642,
+      "input_slots": 4849664,
+      "sampled_or_dense_targets": 4736,
+      "supervised": 3180,
+      "distinct_supervised": 3176,
+      "checkpoint_sha256": "b0b356ce20ded09e73a94a21235db19957915912085e0907db6ecd2ff021fe82",
+      "checkpoint_bytes": 2521940
+    },
+    "hard": {
+      "updates": 609,
+      "seconds": 60.049324959050864,
+      "input_slots": 4988928,
+      "sampled_or_dense_targets": 4872,
+      "supervised": 4872,
+      "distinct_supervised": 4852,
+      "checkpoint_sha256": "1bc37199697d3fe512cf7fe0fe297ae083ed629de3d8038cb86771844c2a3254",
+      "checkpoint_bytes": 2521940
+    },
+    "blocks": {
+      "updates": 606,
+      "seconds": 60.00177774997428,
+      "input_slots": 4928512,
+      "sampled_or_dense_targets": 4926514,
+      "supervised": 3314868,
+      "distinct_supervised": 573662,
+      "checkpoint_sha256": "f1acf8496685cd953ad4fe72d2bf81a87c9f5a6420ebeb00e78553b5b1c27a7a",
+      "checkpoint_bytes": 2521940
+    }
+  }
+}

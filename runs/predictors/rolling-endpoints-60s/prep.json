@@ -1,0 +1,12 @@
+{
+  "train_raw_bytes": 1000000,
+  "train_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030",
+  "transformed_bytes": 852659,
+  "stream_sha256": "1a7533595db9016bb1fe9e76aa6b615b194cb02a448b07f851bf9fa0364f746d",
+  "routes_sha256": "2155fac2f327b565c2b6d7892276d9023a8e2fe661055ba94593dbf244dd9b8a",
+  "hits": 278997,
+  "low": 538392,
+  "misses": 35270,
+  "gate_seconds": 52.85945399990305,
+  "initial_checkpoint_sha256": "c266b6991e6f6a6a04b65bf486647975988cec7297683951f9d094962bfa1c12"
+}

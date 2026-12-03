@@ -1,0 +1,73 @@
+{
+  "raw_bytes": 8192,
+  "transformed_bytes": 7204,
+  "raw_range": [
+    991000000,
+    991008192
+  ],
+  "raw_sha256": "0304767759e8d0eca54d8ce60be0b2bdf531ad17a5a22a81cfa0c230eaa81e5a",
+  "transformed_sha256": "cb78d86f090434926a3f7e20708f565367ade153f279c82fdfaaf65f99c2d417",
+  "header_bytes": 76,
+  "results": {
+    "initial": {
+      "hits": 1686,
+      "misses": 359,
+      "low": 5159,
+      "gate_bits": 1385.0017738900037,
+      "miss_bits": 1535.2750486740956,
+      "low_bits": 19833.237460687935,
+      "symbols": 7204,
+      "body_bytes": 2845,
+      "file_bytes": 2921,
+      "raw_bpb": 2.8525390625,
+      "checkpoint_bytes": 2521940,
+      "identical": true,
+      "payload_sha256": "1d10b9c76714b9e88f9cf3c7c9094ce93adf034511f8c610bdc4ad94d4ecf6b2"
+    },
+    "uniform": {
+      "hits": 1686,
+      "misses": 359,
+      "low": 5159,
+      "gate_bits": 1385.0017738900037,
+      "miss_bits": 1601.7401776171394,
+      "low_bits": 21360.87809185534,
+      "symbols": 7204,
+      "body_bytes": 3044,
+      "file_bytes": 3120,
+      "raw_bpb": 3.046875,
+      "checkpoint_bytes": 2521940,
+      "identical": true,
+      "payload_sha256": "a90360c55bd86945926f491062b896c98e51dc6670aed64cf677686ead5a4f00"
+    },
+    "hard": {
+      "hits": 1686,
+      "misses": 359,
+      "low": 5159,
+      "gate_bits": 1385.0017738900037,
+      "miss_bits": 1569.1253319700143,
+      "low_bits": 20749.929892908727,
+      "symbols": 7204,
+      "body_bytes": 2964,
+      "file_bytes": 3040,
+      "raw_bpb": 2.96875,
+      "checkpoint_bytes": 2521940,
+      "identical": true,
+      "payload_sha256": "38159ecb2050ac7829cf7db4e6e2631edb09a7845ded8ee2750fa6bac6b74a82"
+    },
+    "blocks": {
+      "hits": 1686,
+      "misses": 359,
+      "low": 5159,
+      "gate_bits": 1385.0017738900037,
+      "miss_bits": 1067.7296757669806,
+      "low_bits": 14093.642181611738,
+      "symbols": 7204,
+      "body_bytes": 2069,
+      "file_bytes": 2145,
+      "raw_bpb": 2.0947265625,
+      "checkpoint_bytes": 2521940,
+      "identical": true,
+      "payload_sha256": "a410812ba41172bd7bcf9ee0768316bc5edb4416867bb19cefefc96426db56fe"
+    }
+  }
+}

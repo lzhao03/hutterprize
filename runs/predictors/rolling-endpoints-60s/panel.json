@@ -1,0 +1,16 @@
+{
+  "sample_size": 4096,
+  "uniform_without_replacement": true,
+  "seed": 481,
+  "indices_sha256": "a2f84ffbb3ebca7624e235d048b78fe529840f66ee6a1ac9fe948386428d8328",
+  "total_transformed": 58499,
+  "raw_bytes": 65536,
+  "inference": "mps",
+  "estimated_body_bpb": {
+    "initial": 2.9937687115825193,
+    "uniform": 3.0260225102191014,
+    "hard": 2.955793573924953,
+    "blocks": 2.2467377120302405
+  },
+  "description": "Sampled integer-CDF costs, scaled to original bytes; no header or archive"
+}

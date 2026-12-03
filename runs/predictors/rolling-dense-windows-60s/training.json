@@ -1,0 +1,67 @@
+{
+  "seed": 47,
+  "budget_seconds": 60,
+  "batch": 8,
+  "context": 1024,
+  "device": "mps",
+  "rounds": 3,
+  "raw_training_range": [
+    990000000,
+    991000000
+  ],
+  "config": {
+    "width": 128,
+    "heads": 4,
+    "layers": 3,
+    "context": 1024,
+    "position_encoding": "rope"
+  },
+  "gate_threshold": 0.8,
+  "base_sha256": "c266b6991e6f6a6a04b65bf486647975988cec7297683951f9d094962bfa1c12",
+  "sample_loss": "window",
+  "hard_sampling": "uniform hard anchors with replacement",
+  "loss_normalization": "all valid targets per batch; eligible fraction only for hard endpoint-only loss",
+  "optimizer": "fresh anvil2-only; common step schedule without terminal cooldown",
+  "excluded": "shared gate pass, model setup, two discarded warmup steps per arm, evaluation and checkpoint I/O",
+  "arms": {
+    "uniform": {
+      "updates": 614,
+      "seconds": 60.03236162522808,
+      "windows": 4912,
+      "hard_anchors": 3300,
+      "supervised_interior": 3375984,
+      "input_slots": 5029888,
+      "sampled_or_dense_targets": 5026777,
+      "supervised": 3379284,
+      "distinct_supervised": 571818,
+      "checkpoint_sha256": "f4eb279c79aa2f7cbd05c8518c08abbd2736bd493432326099c7f046ef325624",
+      "checkpoint_bytes": 2521940
+    },
+    "hard": {
+      "updates": 597,
+      "seconds": 60.085139750503004,
+      "windows": 4776,
+      "hard_anchors": 4776,
+      "supervised_interior": 3400223,
+      "input_slots": 4890624,
+      "sampled_or_dense_targets": 4886051,
+      "supervised": 3404999,
+      "distinct_supervised": 569789,
+      "checkpoint_sha256": "9d853bfe05c2e165b024b06110aea4513a8f43de6ba2baad57785e90b790b181",
+      "checkpoint_bytes": 2521940
+    },
+    "blocks": {
+      "updates": 608,
+      "seconds": 60.093663041014224,
+      "windows": 4829,
+      "hard_anchors": 3189,
+      "supervised_interior": 3322844,
+      "input_slots": 4944896,
+      "sampled_or_dense_targets": 4942898,
+      "supervised": 3326033,
+      "distinct_supervised": 573662,
+      "checkpoint_sha256": "6992e5af63582a8bcf86862a7c31481c11ad8e33b787a979fd2ecf22f0344d94",
+      "checkpoint_bytes": 2521940
+    }
+  }
+}

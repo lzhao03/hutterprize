@@ -47,3 +47,17 @@ JSON contains raw bit totals as well as bits/byte for every model, overall and s
 ```
 
 The tests cover normalized hand-populated PPM distributions, exact cold-start counts, copy misses/zero continuations/FIFO overwrite behavior, HNet prefix invariance across a context boundary and padded partial block, bucket reconciliation, and degenerate no-attempt/no-hit cases.
+
+## Rolling-window training
+
+`endpoint_trial.py` compares **window selection** separately from **which positions get a loss**. By default (`--sample-loss window`), a uniform or hard anchor `e` selects the targets `max(0, e-1023)..e`, inclusive. Each logit uses only preceding bytes. Every valid position is evaluated with the same conditional objective as disjoint blocks: zero direct loss on confident hits, exclude the guessed token on confident misses, and use the full vocabulary otherwise. Hard anchors do not mask their neighbors or reweight the whole window. Use `--sample-loss endpoint` only to reproduce the earlier final-target-only ablation.
+
+Given the frozen pilot checkpoint and cached training stream/routes, use a fresh output directory:
+
+```sh
+.venv/bin/python -m experiments.predictors.endpoint_trial train runs/predictors/new-dense-run \
+  --prepared-from runs/predictors/rolling-endpoints-60s
+.venv/bin/python -m experiments.predictors.endpoint_trial verify runs/predictors/new-dense-run
+```
+
+Without cached routes, run `prepare` on the new directory first and omit `--prepared-from`. The held-out codec is identical for all arms; `verified.json` measures actual file sizes, while `panel.json` estimates payload rates on a larger slice.

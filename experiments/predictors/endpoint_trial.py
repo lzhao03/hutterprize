@@ -24,6 +24,7 @@ from .conditional_trial import (
     BASE, BASE_SHA, OFFSET, TRAIN_LEN, TRAIN_SHA, TEST_LEN, TEST_SHA,
     conditional_loss, digest, slice_bytes, write_json,
 )
+from .training_windows import dense_window_batch
 from .wiki_gate import inverse, transform
 
 
@@ -86,8 +87,9 @@ def synchronize(device):
 
 
 class Arm:
-    def __init__(self, name, data, tags, pool, init, config, device):
+    def __init__(self, name, data, tags, pool, init, config, device, sample_loss):
         self.name, self.data, self.tags, self.pool = name, data, tags, pool
+        self.sample_loss = sample_loss
         self.fraction = len(pool)/len(data)
         self.device = device
         self.model = ByteTransformer(**config).to(device).train()
@@ -104,6 +106,7 @@ class Arm:
         self.seen = np.zeros(len(self.data), dtype=bool)
         self.seconds = 0.
         self.steps = self.targets = self.active = self.context_slots = 0
+        self.num_windows = self.hard_anchors = 0
 
     def step(self):
         if self.name == "blocks":
@@ -118,20 +121,27 @@ class Arm:
             y[valid], tg[valid] = self.data[chosen], self.tags[chosen]
             x = np.zeros_like(y)
             x[:, 1:] = y[:, :-1].clip(min=0)
-            logits = self.model(as_long(x, self.device))
-            loss = conditional_loss(logits, as_long(y, self.device), as_long(tg, self.device))
+            ends = np.minimum((rows + 1) * WINDOW, len(self.data)) - 1
         else:
             if self.name == "hard":
-                chosen = self.pool[self.rng.integers(len(self.pool), size=BATCH)].astype(np.int64)
+                ends = self.pool[self.rng.integers(len(self.pool), size=BATCH)].astype(np.int64)
             else:
-                chosen = self.rng.integers(len(self.data), size=BATCH)
-            x, last = windows(self.data, chosen)
+                ends = self.rng.integers(len(self.data), size=BATCH)
+            if self.sample_loss == "window":
+                x, y, tg, chosen = dense_window_batch(self.data, self.tags, ends, WINDOW)
+            else:
+                chosen = ends
+                x, last = windows(self.data, ends)
+                y, tg = self.data[ends, None], self.tags[ends, None]
+        if self.name == "blocks" or self.sample_loss == "window":
+            logits = self.model(as_long(x, self.device))
+        else:
             logits = endpoint_logits(self.model, as_long(x, self.device), as_long(last, self.device))
-            y, tg = self.data[chosen, None], self.tags[chosen, None]
-            loss = conditional_loss(logits[:, None, :], as_long(y, self.device), as_long(tg, self.device))
-            if self.name == "hard":
-                # Match the expected all-token-normalized loss of uniform sampling.
-                loss = loss * self.fraction
+            logits = logits[:, None, :]
+        loss = conditional_loss(logits, as_long(y, self.device), as_long(tg, self.device))
+        if self.name == "hard" and self.sample_loss == "endpoint":
+            # Only an endpoint-only hard batch conditions EVERY loss term on being hard.
+            loss = loss * self.fraction
         self.opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1)
@@ -139,25 +149,31 @@ class Arm:
         self.seen[chosen] = True
         self.targets += len(chosen)
         self.active += int((self.tags[chosen] != self.data[chosen]).sum())
+        self.num_windows += len(ends)
+        self.hard_anchors += int((self.tags[ends] != self.data[ends]).sum())
         self.steps += 1
         self.context_slots += x.size
         synchronize(self.device)
         return loss
 
 
-def train(out):
-    meta = json.loads((out/"prep.json").read_text())
-    data = np.memmap(out/"train.wiki", mode="r", dtype="u1")
-    tags = np.memmap(out/"routes.i16", mode="r", dtype="<i2")
+def train(out, sample_loss="window", prepared_from=None):
+    source = out if prepared_from is None else prepared_from
+    meta = json.loads((source/"prep.json").read_text())
+    data = np.memmap(source/"train.wiki", mode="r", dtype="u1")
+    tags = np.memmap(source/"routes.i16", mode="r", dtype="<i2")
     assert digest(data) == meta["stream_sha256"] and digest(tags) == meta["routes_sha256"]
     assert len(data) == len(tags) and digest(BASE.read_bytes()) == BASE_SHA
+    if prepared_from is not None:
+        out.mkdir(exist_ok=False)
+        write_json(out/"prep.json", dict(meta, reused_from=str(source)))
     pool = np.flatnonzero(tags != data).astype(np.int32)
     assert len(pool) == meta["misses"] + meta["low"]
     init = torch.load(BASE, map_location="cpu", weights_only=True)
     config = {**init["config"], "context": WINDOW}
     device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     torch.manual_seed(SEED)
-    states = [Arm(name, data, tags, pool, init["model"], config, device) for name in ARMS]
+    states = [Arm(name, data, tags, pool, init["model"], config, device, sample_loss) for name in ARMS]
     for arm in states:
         for _ in range(2):
             assert torch.isfinite(arm.step()).item()
@@ -177,7 +193,8 @@ def train(out):
             print(f"{arm.name}: {arm.seconds:.2f}s, {arm.steps} updates, {arm.active} supervised", flush=True)
     report = dict(seed=SEED, budget_seconds=SECONDS, batch=BATCH, context=WINDOW, device=str(device),
                   rounds=ROUNDS, raw_training_range=[OFFSET, OFFSET+TRAIN_LEN], config=config, gate_threshold=.8,
-                  base_sha256=BASE_SHA, hard_sampling="uniform with replacement; weighted by eligible fraction",
+                  base_sha256=BASE_SHA, sample_loss=sample_loss, hard_sampling="uniform hard anchors with replacement",
+                  loss_normalization="all valid targets per batch; eligible fraction only for hard endpoint-only loss",
                   optimizer="fresh anvil2-only; common step schedule without terminal cooldown",
                   excluded="shared gate pass, model setup, two discarded warmup steps per arm, evaluation and checkpoint I/O",
                   arms={})
@@ -187,8 +204,13 @@ def train(out):
         path = directory/"model.pt"
         torch.save(dict(config=config, model=arm.model.cpu().state_dict()), path)
         if arm.name == "hard":
-            assert arm.active == arm.targets and not np.any(arm.seen & (tags == data))
+            assert arm.hard_anchors == arm.num_windows
+            if sample_loss == "endpoint":
+                assert arm.active == arm.targets and not np.any(arm.seen & (tags == data))
+            else:
+                assert arm.hard_anchors < arm.active < arm.targets
         report["arms"][arm.name] = dict(updates=arm.steps, seconds=arm.seconds,
+                windows=arm.num_windows, hard_anchors=arm.hard_anchors, supervised_interior=arm.active-arm.hard_anchors,
                 input_slots=arm.context_slots, sampled_or_dense_targets=arm.targets, supervised=arm.active,
                 distinct_supervised=int((arm.seen & (tags != data)).sum()), checkpoint_sha256=digest(path.read_bytes()),
                 checkpoint_bytes=path.stat().st_size)
@@ -242,7 +264,7 @@ def score_panel(out, paths, data, device):
     print("Full-slice sampled body bpb:", totals, flush=True)
 
 
-def verify(out):
+def verify(out, include_initial=True):
     info = json.loads((out/"training.json").read_text())
     raw = slice_bytes(OFFSET+TRAIN_LEN, TEST_LEN, TEST_SHA)
     source = out/"prefix.wiki"
@@ -251,11 +273,13 @@ def verify(out):
     assert len(data) > WINDOW and inverse(data) == prefix
     with source.open("xb") as f:
         f.write(data)
-    init = torch.load(BASE, map_location="cpu", weights_only=True)
     assert digest(BASE.read_bytes()) == BASE_SHA
-    (out/"initial").mkdir()
-    torch.save(dict(config=info["config"], model=init["model"]), out/"initial"/"model.pt")
-    paths = {arm: out/arm/"model.pt" for arm in ("initial", *ARMS)}
+    paths = {arm: out/arm/"model.pt" for arm in ARMS}
+    if include_initial:
+        init = torch.load(BASE, map_location="cpu", weights_only=True)
+        (out/"initial").mkdir()
+        torch.save(dict(config=info["config"], model=init["model"]), out/"initial"/"model.pt")
+        paths = {"initial": out/"initial"/"model.pt", **paths}
     for arm in ARMS:
         assert digest(paths[arm].read_bytes()) == info["arms"][arm]["checkpoint_sha256"]
 
@@ -293,5 +317,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["prepare", "train", "verify"])
     parser.add_argument("out", type=Path)
+    parser.add_argument("--prepared-from", type=Path, help="train from an existing verified stream and gate cache")
+    parser.add_argument("--sample-loss", choices=["window", "endpoint"], default="window",
+                        help="supervise all eligible targets in sampled windows (endpoint is the historical ablation)")
+    parser.add_argument("--skip-initial", action="store_true", help="do not remeasure the unchanged pretrained baseline")
     args = parser.parse_args()
-    {"prepare": prepare, "train": train, "verify": verify}[args.stage](args.out)
+    if args.stage == "train":
+        train(args.out, args.sample_loss, args.prepared_from)
+    elif args.stage == "verify":
+        verify(args.out, not args.skip_initial)
+    else:
+        prepare(args.out)

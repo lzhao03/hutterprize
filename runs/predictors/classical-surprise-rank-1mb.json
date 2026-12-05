@@ -1,0 +1,67 @@
+{
+  "scope": "1 MB in-sample; contiguous wiki tokens; ideal classical surprisal ranks with stable offset tie-break",
+  "reference_model": "uniform dense-window BRG1",
+  "checkpoint_sha256": "f4eb279c79aa2f7cbd05c8518c08abbd2736bd493432326099c7f046ef325624",
+  "raw_bytes": 1000000,
+  "transformed_tokens": 852659,
+  "stream_sha256": "1a7533595db9016bb1fe9e76aa6b615b194cb02a448b07f851bf9fa0364f746d",
+  "classical_ideal_bits": 2135785.839599464,
+  "source_panel_positions_sha256": "c29e28d5139261bd243911dce8e4062a3a591d750673380fb68ab6b966b309e7",
+  "notes": "Classical ideal share is exact for this stream. Savings use classical integer-CDF costs minus all hybrid gate costs and stratified sample estimate of neural costs. No archive or weights.",
+  "rows": [
+    {
+      "fraction": 0.01,
+      "positions": 8527,
+      "classical_ideal_bit_share": 0.06121472973831082,
+      "classical_quantized_bits": 122924.83448717547,
+      "estimated_hybrid_bits": 66693.56107409488,
+      "estimated_savings_bits": 56231.27341308059,
+      "approx_sampling_se_bits": 5432.109678589482
+    },
+    {
+      "fraction": 0.05,
+      "positions": 42633,
+      "classical_ideal_bit_share": 0.22633204719050667,
+      "classical_quantized_bits": 474438.4037486783,
+      "estimated_hybrid_bits": 289019.7236196613,
+      "estimated_savings_bits": 185418.68012901698,
+      "approx_sampling_se_bits": 10665.238311964622
+    },
+    {
+      "fraction": 0.1,
+      "positions": 85266,
+      "classical_ideal_bit_share": 0.3797201994545358,
+      "classical_quantized_bits": 802074.252040166,
+      "estimated_hybrid_bits": 499138.42408289085,
+      "estimated_savings_bits": 302935.8279572751,
+      "approx_sampling_se_bits": 13121.159651136819
+    },
+    {
+      "fraction": 0.2,
+      "positions": 170532,
+      "classical_ideal_bit_share": 0.605230276460781,
+      "classical_quantized_bits": 1284093.744942333,
+      "estimated_hybrid_bits": 855869.4827805442,
+      "estimated_savings_bits": 428224.2621617889,
+      "approx_sampling_se_bits": 15288.321446442984
+    },
+    {
+      "fraction": 0.5,
+      "positions": 426330,
+      "classical_ideal_bit_share": 0.9401677010016161,
+      "classical_quantized_bits": 2000842.7473411544,
+      "estimated_hybrid_bits": 1542141.6451979198,
+      "estimated_savings_bits": 458701.1021432346,
+      "approx_sampling_se_bits": 15094.606782929399
+    },
+    {
+      "fraction": 1.0,
+      "positions": 852659,
+      "classical_ideal_bit_share": 1.0,
+      "classical_quantized_bits": 2131027.0488698455,
+      "estimated_hybrid_bits": 1782628.3625294927,
+      "estimated_savings_bits": 348398.68634035275,
+      "approx_sampling_se_bits": 13795.736805282362
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "checkpoint_run": "attn-loop10-window-gradients-20261204T151057Z",
+  "checkpoint_sha256": "1bfd14e248dec19d6ebf4d235d4ad53bec4cc12ed123e6b4a19d639aa8eba831",
+  "config": {
+    "context": 1024,
+    "width": 256,
+    "heads": 4,
+    "layers": 4,
+    "position_encoding": "rope",
+    "mixer": "attention",
+    "loop_middle": true
+  },
+  "input_offset": 990000000,
+  "input_bytes": 10000000,
+  "input_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "context": 1024,
+  "batch_rows": 32,
+  "forward_dtype": "float32",
+  "matmul_precision": "highest",
+  "cdf_dtype": "float64",
+  "cdf_total": 65536,
+  "body_bytes": 1433492,
+  "body_bpb": 1.1467936,
+  "body_sha256": "62d79506e41d20d72613961c7b645201dec1efdad78127c7efd49b74d6e70ad1",
+  "attempts": [
+    {
+      "encode_seconds": 18.291492249,
+      "prepare_seconds": 0.025642174999999767,
+      "forward_seconds": 6.959301448000002,
+      "bounds_seconds": 0.22733372000001584,
+      "transfer_seconds": 0.023962532999973973,
+      "arithmetic_seconds": 10.900363156000012,
+      "interval_checks_seconds": 0.06740075100000453,
+      "quantized_information_bits": 11467927.08749808,
+      "symbols_encoded": 10000000
+    },
+    {
+      "encode_seconds": 18.309244277999998,
+      "prepare_seconds": 0.021183338000000163,
+      "forward_seconds": 6.986304697999984,
+      "bounds_seconds": 0.22768569900000557,
+      "transfer_seconds": 0.024015027000057643,
+      "arithmetic_seconds": 10.894136833000083,
+      "interval_checks_seconds": 0.06733950300000657,
+      "quantized_information_bits": 11467927.08749808,
+      "symbols_encoded": 10000000
+    }
+  ],
+  "independent_decode_verified": false
+}

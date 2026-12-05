@@ -1,0 +1,105 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "raw_bytes": 100000000,
+  "raw_sha256": "e11a1da1dfae17d4567e35dfd3de0ff482e12a27be2d8b766b9a04326831ebc5",
+  "batch": 16,
+  "context": 1024,
+  "rounded_up_windows": 97657,
+  "epoch_steps": 6104,
+  "optimizer_schedule_horizon": 30520,
+  "seed": 42,
+  "order_sha256": "7f1956126d65333e34a25611ceb51dea5f4deaaf9967f7305a5373ce576f5083",
+  "stage_seconds": 30.409268714,
+  "warmup_seconds": 46.437912042,
+  "rounds": [
+    {
+      "first_step": 1,
+      "last_step": 1017,
+      "windows": 16272,
+      "seconds": {
+        "byte_only": 11.414370558000002,
+        "fused_prefetch4": 14.19439380899999
+      },
+      "order": [
+        "byte_only",
+        "fused_prefetch4"
+      ]
+    },
+    {
+      "first_step": 1018,
+      "last_step": 2034,
+      "windows": 16272,
+      "seconds": {
+        "fused_prefetch4": 14.381317964999994,
+        "byte_only": 11.452067918000012
+      },
+      "order": [
+        "fused_prefetch4",
+        "byte_only"
+      ]
+    },
+    {
+      "first_step": 2035,
+      "last_step": 3052,
+      "windows": 16288,
+      "seconds": {
+        "byte_only": 11.455716123999991,
+        "fused_prefetch4": 13.895948492000002
+      },
+      "order": [
+        "byte_only",
+        "fused_prefetch4"
+      ]
+    },
+    {
+      "first_step": 3053,
+      "last_step": 4069,
+      "windows": 16272,
+      "seconds": {
+        "fused_prefetch4": 12.969484615000027,
+        "byte_only": 11.553878834000017
+      },
+      "order": [
+        "fused_prefetch4",
+        "byte_only"
+      ]
+    },
+    {
+      "first_step": 4070,
+      "last_step": 5086,
+      "windows": 16272,
+      "seconds": {
+        "byte_only": 11.314758178999995,
+        "fused_prefetch4": 13.712649473999988
+      },
+      "order": [
+        "byte_only",
+        "fused_prefetch4"
+      ]
+    },
+    {
+      "first_step": 5087,
+      "last_step": 6104,
+      "windows": 16281,
+      "seconds": {
+        "fused_prefetch4": 14.323170943999997,
+        "byte_only": 11.536859295
+      },
+      "order": [
+        "fused_prefetch4",
+        "byte_only"
+      ]
+    }
+  ],
+  "train_seconds": {
+    "byte_only": 68.72765090800002,
+    "fused_prefetch4": 83.476965299
+  },
+  "step_ms": {
+    "byte_only": 11.25944477522936,
+    "fused_prefetch4": 13.675780684633027
+  },
+  "feature_time_overhead_pct": 21.460524543089154,
+  "note": "One full epoch per arm from identical cold shared weights. Six alternating blocks carry forward all optimizer/model state. Training time includes the hybrid's six queue fills and drains. It excludes compilation, warmup, staging, scoring and checkpoint writes."
+}

@@ -1,0 +1,234 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "shape": [
+    16,
+    1024
+  ],
+  "wave": 16,
+  "seed": 2520,
+  "checkpoint_sha256": "0763c89f91d5a40f43b4330f67e39b36423fbf0b8c6aaa725e2658326efcf362",
+  "sha256": {
+    "binding.cpp": "cae66a9d65ad098c4c64c043be5270ab92c2fa2c16ba2b26966af2561482aa90",
+    "megakernel.cu": "4d3e214b29ee92fbdb01026e07f5a31dd367cdc9944f0dc0754dd6bf00258a38",
+    "megakernel_types.h": "df666bed89d72735f1520cdaa6f83588355d5ff8dc9d153da49246ad03631190",
+    "common.cuh": "7114049ab17688de93fb229e650a1b6bf0c85a97e58f83f17c9f3a3f73d991a0",
+    "gemm_stages.cuh": "da70aaf48ed4b5890c0f7e489af38f7155345511e778f3cd9ca21d840e972f1e",
+    "mlp_stages.cuh": "eb91594ca349f9b9b969dde3a92d226c11cbcb1f30af30d2461635dde3346341",
+    "flash_attn_stages.cuh": "7891d03295790d27e6bf1ce34af85f268d7e3efe34adfebb1f1fb490598a9746",
+    "compare_mlp_dx.py": "5464edd1bd739f766571d31cd4fb63cc4154180453bf5b2391e7e8bf9900442d"
+  },
+  "scope": "Graph replays, synthetic bytes, no optimizer. Micro includes recomputation, dW and dX; both split arms include writing and reading BF16 dZ, plus output initialization.",
+  "tail_check": {
+    "rows": 80,
+    "relative_l2": {
+      "dz": 0.0,
+      "dx": 6.337098752987408e-10,
+      "dw_up": 7.927707587977682e-08,
+      "dw_down": 8.481507469430433e-08
+    },
+    "passed": true
+  },
+  "micro_parity": {
+    "owner_vs_library_dx_relative_l2": 0.0,
+    "owner_vs_atomic_relative_l2": {
+      "dx": 1.4960976043278021e-06,
+      "dw_up": 5.786471092721646e-08,
+      "dw_down": 5.874922218547034e-08
+    },
+    "passed": true
+  },
+  "mlp_backward": {
+    "window_ms_per_call": {
+      "atomic": [
+        0.9509546915690105,
+        0.965017573038737,
+        0.9618090947469076,
+        0.9525930404663085,
+        0.9826304117838541,
+        0.9600277582804362
+      ],
+      "owner": [
+        0.4571136156717936,
+        0.4575231870015462,
+        0.4606634775797526,
+        0.4590250651041667,
+        0.4582058588663737,
+        0.4599808057149251
+      ],
+      "library": [
+        0.3887637456258138,
+        0.38891518910725914,
+        0.39471785227457684,
+        0.3898026784261068,
+        0.39096320470174156,
+        0.3954005241394043
+      ]
+    },
+    "median_ms": {
+      "atomic": 0.9609184265136719,
+      "owner": 0.4586154619852702,
+      "library": 0.39038294156392417
+    },
+    "calls_per_window": 15
+  },
+  "dx_only": {
+    "window_ms_per_call": {
+      "owner": [
+        0.11059199968973796,
+        0.1102847973505656,
+        0.11025599638621013,
+        0.11021653016408285
+      ],
+      "library": [
+        0.043383467197418216,
+        0.043656531969706217,
+        0.04331733385721843,
+        0.043315200010935466
+      ]
+    },
+    "median_ms": {
+      "owner": 0.11027039686838785,
+      "library": 0.043350400527318325
+    },
+    "calls_per_window": 30
+  },
+  "full_step": {
+    "window_ms_per_call": {
+      "compiled_pytorch": [
+        8.047411346435547,
+        8.049868774414062,
+        8.06456298828125,
+        8.03082275390625,
+        8.063590240478515,
+        8.05765151977539
+      ],
+      "staged_atomic": [
+        16.438656616210938,
+        16.236749267578126,
+        16.436224365234374,
+        16.4421630859375,
+        16.206028747558594,
+        16.475546264648436
+      ],
+      "staged_owner": [
+        13.472154235839843,
+        13.45269775390625,
+        13.7027587890625,
+        13.453900146484376,
+        13.474815368652344,
+        13.71094970703125
+      ]
+    },
+    "median_ms": {
+      "compiled_pytorch": 8.053760147094726,
+      "staged_atomic": 16.437440490722658,
+      "staged_owner": 13.473484802246094
+    },
+    "calls_per_window": 5
+  },
+  "full_parity": {
+    "atomic_vs_eager": {
+      "passed": false,
+      "loss_abs_diff": 0.00037670135498046875,
+      "logits_relative_l2": 0.010460971175661669,
+      "grads_relative_l2": {
+        "emb.weight": 0.002872692058346807,
+        "blocks.0.qkv.weight": 0.0021707853505355695,
+        "blocks.0.out.weight": 0.002098787490943921,
+        "blocks.0.ff.0.weight": 0.0020985845276934984,
+        "blocks.0.ff.2.weight": 0.0021736324541639725,
+        "blocks.1.qkv.weight": 0.0027037629153249675,
+        "blocks.1.out.weight": 0.0026874535579118216,
+        "blocks.1.ff.0.weight": 0.0026360910158800977,
+        "blocks.1.ff.2.weight": 0.002756611131455407,
+        "blocks.2.qkv.weight": 0.0025582797590810386,
+        "blocks.2.out.weight": 0.002547665928257857,
+        "blocks.2.ff.0.weight": 0.0027023498190863844,
+        "blocks.2.ff.2.weight": 0.0026762786845079844,
+        "blocks.3.qkv.weight": 0.0019039699821773656,
+        "blocks.3.out.weight": 0.0018644529681562474,
+        "blocks.3.ff.0.weight": 0.0018394411141286308,
+        "blocks.3.ff.2.weight": 0.0017396278476159502
+      }
+    },
+    "owner_vs_eager": {
+      "passed": false,
+      "loss_abs_diff": 0.0003719329833984375,
+      "logits_relative_l2": 0.010460971175661669,
+      "grads_relative_l2": {
+        "emb.weight": 0.0028952944685799926,
+        "blocks.0.qkv.weight": 0.0022460569971002936,
+        "blocks.0.out.weight": 0.002105428327135404,
+        "blocks.0.ff.0.weight": 0.002096006322568828,
+        "blocks.0.ff.2.weight": 0.00217317670883198,
+        "blocks.1.qkv.weight": 0.002698662412641297,
+        "blocks.1.out.weight": 0.0026898008393811726,
+        "blocks.1.ff.0.weight": 0.002642625619113136,
+        "blocks.1.ff.2.weight": 0.0027523620515484686,
+        "blocks.2.qkv.weight": 0.002561092442321009,
+        "blocks.2.out.weight": 0.0025552741485532983,
+        "blocks.2.ff.0.weight": 0.002707258956436338,
+        "blocks.2.ff.2.weight": 0.002679084608714841,
+        "blocks.3.qkv.weight": 0.001903803718099406,
+        "blocks.3.out.weight": 0.0018645624145564898,
+        "blocks.3.ff.0.weight": 0.0018394405429312784,
+        "blocks.3.ff.2.weight": 0.0017396277338772796
+      }
+    },
+    "owner_vs_atomic": {
+      "passed": false,
+      "loss_abs_diff": 4.76837158203125e-06,
+      "logits_relative_l2": 0.0,
+      "grads_relative_l2": {
+        "emb.weight": 0.0009609845541775922,
+        "blocks.0.qkv.weight": 0.0006913291330213729,
+        "blocks.0.out.weight": 0.0004843944886151108,
+        "blocks.0.ff.0.weight": 0.00045506292185028166,
+        "blocks.0.ff.2.weight": 0.00047621380194356994,
+        "blocks.1.qkv.weight": 0.0003857762850391294,
+        "blocks.1.out.weight": 0.000338538584498757,
+        "blocks.1.ff.0.weight": 0.00032704454397319653,
+        "blocks.1.ff.2.weight": 0.0003253297472727024,
+        "blocks.2.qkv.weight": 0.0002347003716743435,
+        "blocks.2.out.weight": 0.00023044191899781024,
+        "blocks.2.ff.0.weight": 0.00026896305673439495,
+        "blocks.2.ff.2.weight": 0.00022126186507946693,
+        "blocks.3.qkv.weight": 2.6583897456554848e-05,
+        "blocks.3.out.weight": 5.9144642044656335e-06,
+        "blocks.3.ff.0.weight": 5.794572153990402e-08,
+        "blocks.3.ff.2.weight": 5.837731351737553e-08
+      }
+    },
+    "atomic_repeat_vs_atomic": {
+      "passed": false,
+      "loss_abs_diff": 2.86102294921875e-06,
+      "logits_relative_l2": 0.0,
+      "grads_relative_l2": {
+        "emb.weight": 0.0009150704221370967,
+        "blocks.0.qkv.weight": 0.0006063886578377278,
+        "blocks.0.out.weight": 0.0004727845502944714,
+        "blocks.0.ff.0.weight": 0.0004535528922846607,
+        "blocks.0.ff.2.weight": 0.0004658068510357853,
+        "blocks.1.qkv.weight": 0.00037502820468033005,
+        "blocks.1.out.weight": 0.00034473724539812306,
+        "blocks.1.ff.0.weight": 0.00029851355088321424,
+        "blocks.1.ff.2.weight": 0.00029464347453886884,
+        "blocks.2.qkv.weight": 0.00022254962196664372,
+        "blocks.2.out.weight": 0.0002017789130911264,
+        "blocks.2.ff.0.weight": 0.00023281533516818467,
+        "blocks.2.ff.2.weight": 0.0001879972127280756,
+        "blocks.3.qkv.weight": 8.762537322627615e-06,
+        "blocks.3.out.weight": 1.1910685286184737e-06,
+        "blocks.3.ff.0.weight": 5.9384115815110265e-08,
+        "blocks.3.ff.2.weight": 5.866591767772594e-08
+      }
+    }
+  },
+  "workspace_bytes": {
+    "atomic": 613941504,
+    "owner": 647495936
+  },
+  "checkpoint_run": "attn-loop5-100mb-cautious-20261204T183636Z",
+  "local_launch_to_results_seconds": 45.74
+}

@@ -5,7 +5,15 @@ import torch
 from .anvil2 import DECAY_REFERENCE_LR, Anvil2
 
 
-def optimizer_details(optimizer_name):
+def optimizer_details(optimizer_name, *, cautious_decay=False):
+    if cautious_decay and optimizer_name not in ("anvil2-only", "shampoo-only"):
+        raise ValueError("update-aligned cautious decay requires anvil2-only or shampoo-only")
+    if optimizer_name == "shampoo-only":
+        return {
+            "rule": "two-sided block Shampoo with Adam norm grafting",
+            "weight_decay_reference_lr": DECAY_REFERENCE_LR,
+            "precision": "FP32 weights, Gram factors, and inverse fourth roots",
+        }
     if optimizer_name == "anvil2-only":
         return {
             "rule": "portable strict matrix-only ANVIL II",
@@ -23,7 +31,7 @@ def optimizer_details(optimizer_name):
             "weight_decay_rule": "eta_squared",
             "weight_decay_reference_lr": DECAY_REFERENCE_LR,
             "weight_decay_formula": "shrink = lr * weight_decay * (lr / 3e-4)",
-            "weight_decay_gate": "slow rail sign",
+            "weight_decay_gate": "update * weight > 0" if cautious_decay else "slow rail sign",
             "precision": "fp32 weights/state; bf16 spectral maps",
             "shape_batching": "same-shaped matrices",
             "excluded": "CUDA graph/sharding recipe, per-bank multipliers, weight EMA",
@@ -38,7 +46,7 @@ def optimizer_group_counts(model, optimizer_name):
     if optimizer_name == "adamw":
         trainable = parameters
         frozen = []
-    elif optimizer_name in ("muon-only", "anvil2-only"):
+    elif optimizer_name in ("muon-only", "anvil2-only", "shampoo-only"):
         trainable = [parameter for parameter in parameters if parameter.ndim == 2]
         frozen = [parameter for parameter in parameters if parameter.ndim != 2]
     else:
@@ -63,7 +71,13 @@ def matrix_parameters_and_freeze(model):
     return matrices
 
 
-def make_optimizer(model, name, *, total_steps=None):
+def make_optimizer(model, name, *, total_steps=None, cautious_decay=False):
+    if cautious_decay and name not in ("anvil2-only", "shampoo-only"):
+        raise ValueError("update-aligned cautious decay requires anvil2-only or shampoo-only")
+    if name == "shampoo-only":
+        from .block_shampoo import BlockShampoo
+
+        return BlockShampoo(matrix_parameters_and_freeze(model), cautious_decay=cautious_decay)
     if name == "adamw":
         return torch.optim.AdamW(model.parameters(), lr=3e-4)
     if name == "muon-only":
@@ -81,6 +95,6 @@ def make_optimizer(model, name, *, total_steps=None):
             total_steps=total_steps,
             lr=3e-4,
             weight_decay=0.01,
+            cautious_decay=cautious_decay,
         )
     raise ValueError(f"unknown optimizer: {name}")
-

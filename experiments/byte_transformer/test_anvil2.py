@@ -1,10 +1,11 @@
 import io
 import math
 import unittest
+from unittest.mock import patch
 
 import torch
 
-from .anvil2 import DECAY_REFERENCE_LR, MAPS, Anvil2, schedule
+from .anvil2 import DECAY_REFERENCE_LR, MAPS, Anvil2, schedule, spectral_equalized_update
 from .model import ByteTransformer
 from .train import make_optimizer
 
@@ -88,6 +89,40 @@ def reference_step(parameters, states, t, total_steps, lr=3e-4, weight_decay=0.0
 
 
 class TestAnvil2(unittest.TestCase):
+    def test_vector_update_matches_fp64_polynomial_in_both_orientations(self) -> None:
+        # Equal component magnitudes make rail equalization the identity.
+        signs = torch.tensor([1.0, -1.0] * 8)
+        rows = torch.stack((torch.zeros_like(signs), 1e-8 * signs, signs)).unsqueeze(1)
+        x = rows.bfloat16().double()
+        x = x / (1.05 * torch.linalg.vector_norm(x, dim=(-2, -1), keepdim=True) + 1e-6)
+        for a, b, c in MAPS:
+            gram = x @ x.mT
+            x = a * x + (b * gram + c * (gram @ gram)) @ x
+        expected = x.bfloat16().float()
+        for g, ref in ((rows, expected), (rows.mT, expected.mT)):
+            lane = torch.zeros_like(g)
+            actual = spectral_equalized_update(g, lane)
+            torch.testing.assert_close(actual, ref, rtol=0.01, atol=0)
+            torch.testing.assert_close(lane, 0.1 * ref.square(), rtol=0.02, atol=0)
+
+    def test_cautious_decay_uses_final_update_not_slow_gradient(self):
+        # All slow gradients point positive. The prescribed post-spectral
+        # update disagrees on two weights and is zero on a nonzero weight.
+        w = torch.tensor([[2., -3., 4., -5., 6.]])
+        direction = torch.tensor([[-1., -1., 1., 1., 0.]])
+        lr, wd = 1e-3, 0.5
+        with patch("experiments.byte_transformer.anvil2.spectral_equalized_update",
+                   return_value=direction.unsqueeze(0)):
+            for cautious, mask in ((True, [0, 1, 1, 0, 0]), (False, [1, 0, 1, 0, 1])):
+                with self.subTest(cautious=cautious):
+                    p = torch.nn.Parameter(w.clone())
+                    opt = Anvil2([p], total_steps=2, lr=lr, weight_decay=wd, cautious_decay=cautious)
+                    p.grad = torch.ones_like(w)
+                    opt.step()
+                    expected = (w - lr**2 / DECAY_REFERENCE_LR * wd * w * torch.tensor(mask)
+                                - lr * 0.2 * math.sqrt(w.shape[1]) * direction)
+                    torch.testing.assert_close(p, expected, atol=1e-6, rtol=0)
+
     def test_batched_optimizer_matches_textbook_reference_tall_wide_square(self):
         torch.manual_seed(123)
         shapes = [(8, 4), (8, 4), (4, 8), (4, 8), (4, 4), (4, 4), (5, 5)]

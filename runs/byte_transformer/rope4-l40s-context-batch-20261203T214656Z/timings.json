@@ -1,0 +1,145 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "warmup_steps": 10,
+  "timed_windows": 5,
+  "steps_per_window": 20,
+  "results": [
+    {
+      "context": 1024,
+      "kv_taps": 0,
+      "batch": 16,
+      "tokens_per_step": 16384,
+      "compile_and_warmup_s": 19.004380060000003,
+      "window_ms_per_step": [
+        10.463809600000218,
+        10.705343349999907,
+        10.73599265000027,
+        10.547158600000017,
+        10.619157000000001
+      ],
+      "median_ms_per_step": 10.619157000000001,
+      "tokens_per_s": 1542872.0001032096,
+      "analytical_matmul_flops_per_update": 418859974656,
+      "effective_model_tflops": 39.44380657108657,
+      "peak_allocated_bytes": 863952896
+    },
+    {
+      "context": 2048,
+      "kv_taps": 0,
+      "batch": 8,
+      "tokens_per_step": 16384,
+      "compile_and_warmup_s": 11.451127702999997,
+      "window_ms_per_step": [
+        10.634649100000004,
+        10.6465484000001,
+        11.095243200000127,
+        10.774324349999986,
+        10.75488089999972
+      ],
+      "median_ms_per_step": 10.75488089999972,
+      "tokens_per_s": 1523401.3423617205,
+      "analytical_matmul_flops_per_update": 521939189760,
+      "effective_model_tflops": 48.53044813913408,
+      "peak_allocated_bytes": 864215040
+    },
+    {
+      "context": 2048,
+      "kv_taps": 0,
+      "batch": 16,
+      "tokens_per_step": 32768,
+      "compile_and_warmup_s": 13.248669663999998,
+      "window_ms_per_step": [
+        15.110901299999924,
+        15.099641049999946,
+        15.110295799999918,
+        15.095102500000124,
+        15.1330377499999
+      ],
+      "median_ms_per_step": 15.110295799999918,
+      "tokens_per_s": 2168587.593103252,
+      "analytical_matmul_flops_per_update": 1043878379520,
+      "effective_model_tflops": 69.08391426195678,
+      "peak_allocated_bytes": 1663442944
+    },
+    {
+      "context": 2048,
+      "kv_taps": 0,
+      "batch": 32,
+      "tokens_per_step": 65536,
+      "compile_and_warmup_s": 13.535394736000008,
+      "window_ms_per_step": [
+        33.66156820000015,
+        33.68609859999978,
+        33.68785750000001,
+        33.66485339999983,
+        33.687597600000174
+      ],
+      "median_ms_per_step": 33.68609859999978,
+      "tokens_per_s": 1945490.9509764488,
+      "analytical_matmul_flops_per_update": 2087756759040,
+      "effective_model_tflops": 61.97680484851438,
+      "peak_allocated_bytes": 3261898752
+    },
+    {
+      "context": 2048,
+      "kv_taps": 4,
+      "batch": 8,
+      "tokens_per_step": 16384,
+      "compile_and_warmup_s": 32.161637779,
+      "window_ms_per_step": [
+        16.116491950000267,
+        16.312294349999945,
+        16.84423594999984,
+        16.478288799999774,
+        16.15915455000021
+      ],
+      "median_ms_per_step": 16.312294349999945,
+      "tokens_per_s": 1004395.8040764546,
+      "analytical_matmul_flops_per_update": 525160415232,
+      "effective_model_tflops": 32.194147798222005,
+      "peak_allocated_bytes": 910925824
+    },
+    {
+      "context": 2048,
+      "kv_taps": 4,
+      "batch": 16,
+      "tokens_per_step": 32768,
+      "compile_and_warmup_s": 31.460803182999996,
+      "window_ms_per_step": [
+        19.73527100000041,
+        19.754499900000155,
+        19.784317950001196,
+        19.819882150000012,
+        19.776671299999293
+      ],
+      "median_ms_per_step": 19.776671299999293,
+      "tokens_per_s": 1656901.684966629,
+      "analytical_matmul_flops_per_update": 1050320830464,
+      "effective_model_tflops": 53.10908061985324,
+      "peak_allocated_bytes": 1756291072
+    },
+    {
+      "context": 2048,
+      "kv_taps": 4,
+      "batch": 32,
+      "tokens_per_step": 65536,
+      "compile_and_warmup_s": 31.937180861,
+      "window_ms_per_step": [
+        44.71264490000095,
+        44.7251165499992,
+        44.72257354999982,
+        44.7335273500002,
+        44.74607249999991
+      ],
+      "median_ms_per_step": 44.7251165499992,
+      "tokens_per_s": 1465306.4106995864,
+      "analytical_matmul_flops_per_update": 2100641660928,
+      "effective_model_tflops": 46.967829778143695,
+      "peak_allocated_bytes": 3447021568
+    }
+  ],
+  "method": "Compiled BF16 backbone, eager conditional loss + ANVIL, GPU-resident identical targets; effective TFLOP/s = analytical model matmul FLOPs / measured synchronized time, not counters.",
+  "modal_app": "ap-2aCmQvTCmygm2qkIcXeapZ",
+  "tokens_definition": "All input positions, including masked hits. Equal number and identity for batch 16 x 1024 vs batch 8 x 2048; for larger batches, nested samples with replacement from the same slice."
+}

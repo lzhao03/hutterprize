@@ -18,6 +18,7 @@ __pycache__/
 !/runs/**/
 !/runs/*/*.json
 !/runs/**/summary.json
+!/runs/**/comparison.json
 !/runs/**/training.json
 !/runs/**/verified.json
 !/runs/**/mixer.json

@@ -1,0 +1,260 @@
+{
+  "scope": "Modal NVIDIA L40S. Same four-block, six-application loop at batch 16 x context 1024, width 256 and MLP width 1024. BF16 autocast, existing frozen biases, cautious ANVIL II. Each transformation applies only to the MLP. Whole-step Nsight app-range counts GDDR6 bytes on warm update 521. Timings use unprofiled alternating original and candidate on the same GPU and checkpoint. Each of six pairs compares 12 full updates 526\u2013537 after five priming updates. Ratios are medians of within-pair candidate time divided by original time.",
+  "variants": {
+    "original": "Existing full-batch compiled PyTorch MLP.",
+    "tile4": "Native row-tiled 4096-token GEMMs; forward saves preactivation and backward recomputes GELU within each tile; FP32 tilewise accumulation of the weight gradients.",
+    "tile8": "Native row-tiled 8192-token GEMMs, same method as tile4.",
+    "epilogue": "Full-size forward GEMMs and native weight gradients. One custom full-size backward GEMM applies the GELU derivative before writing its output.",
+    "chain": "Forward kernel takes a token-row tile through both projections and exact-erf GELU on chip. Saves rounded BF16 preactivation for backward. Uses native full-size backward GEMMs and recomputes GELU values for the down-projection weight gradient.",
+    "chain_both": "Tile-fused back-to-back projections in forward and input-gradient backward. The forward saves GELU activations and both weight gradients use full-size library GEMMs."
+  },
+  "results": {
+    "original": {
+      "read_bytes": 2231395840,
+      "write_bytes": 3156207104,
+      "total_bytes": 5387602944,
+      "matched_original_bytes": 5387602944,
+      "evidence_directory": "runs/byte_transformer/attn-loop-w256-mlp-tiles-20261204-v1",
+      "step_521_loss_nats": 1.450657844543457,
+      "logits_vs_original": null,
+      "max_per_matrix_grad_relative_l2": 0.004451935131275278,
+      "canonical_grad_sha256": "71bd0354f5835b680b5e1ed27a4bc5a02e332202973dbcefe340c627e523f258",
+      "percent_bytes_saved": 0.0
+    },
+    "tile4": {
+      "read_bytes": 1851953664,
+      "write_bytes": 2881759360,
+      "total_bytes": 4733713024,
+      "matched_original_bytes": 5387602944,
+      "evidence_directory": "runs/byte_transformer/attn-loop-w256-mlp-tiles-20261204-v1",
+      "step_521_loss_nats": 1.4506555795669556,
+      "logits_vs_original": {
+        "relative_l2": 0.003744027426201202,
+        "max_abs": 0.25,
+        "identical_fraction": 0.5131161212921143
+      },
+      "max_per_matrix_grad_relative_l2": 0.010968202415368543,
+      "canonical_grad_sha256": "71bd0354f5835b680b5e1ed27a4bc5a02e332202973dbcefe340c627e523f258",
+      "percent_bytes_saved": 12.13693597684692,
+      "paired_wall_time": {
+        "baseline_ms": 11.511098083333357,
+        "candidate_ms": 17.030415625,
+        "median_ratio": 1.4955582342636111,
+        "ratios": [
+          1.4999882984932782,
+          1.494338208042426,
+          1.4120395421844905,
+          1.4677377045548379,
+          1.5011740884544682,
+          1.4967782604847963
+        ],
+        "pairs_faster": 0
+      }
+    },
+    "tile8": {
+      "read_bytes": 2104621312,
+      "write_bytes": 3330147456,
+      "total_bytes": 5434768768,
+      "matched_original_bytes": 5387602944,
+      "evidence_directory": "runs/byte_transformer/attn-loop-w256-mlp-tiles-20261204-v1",
+      "step_521_loss_nats": 1.4507204294204712,
+      "logits_vs_original": {
+        "relative_l2": 0.0037445605031104752,
+        "max_abs": 0.25,
+        "identical_fraction": 0.512235164642334
+      },
+      "max_per_matrix_grad_relative_l2": 0.010985708348451551,
+      "canonical_grad_sha256": "71bd0354f5835b680b5e1ed27a4bc5a02e332202973dbcefe340c627e523f258",
+      "percent_bytes_saved": -0.8754510027975781,
+      "paired_wall_time": {
+        "baseline_ms": 11.084293041668284,
+        "candidate_ms": 14.331474041666088,
+        "median_ratio": 1.2955507151655592,
+        "ratios": [
+          1.3020439427991424,
+          1.2895924824791467,
+          1.3109897394920416,
+          1.2877615510273206,
+          1.301508947851972,
+          1.2313155564350287
+        ],
+        "pairs_faster": 0
+      }
+    },
+    "epilogue": {
+      "read_bytes": 2286689664,
+      "write_bytes": 3119782272,
+      "total_bytes": 5406471936,
+      "matched_original_bytes": 5387602944,
+      "evidence_directory": "runs/byte_transformer/attn-loop-w256-mlp-tiles-20261204-v1",
+      "step_521_loss_nats": 1.450657844543457,
+      "logits_vs_original": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "identical_fraction": 1.0
+      },
+      "max_per_matrix_grad_relative_l2": 0.005140612636655687,
+      "canonical_grad_sha256": "71bd0354f5835b680b5e1ed27a4bc5a02e332202973dbcefe340c627e523f258",
+      "percent_bytes_saved": -0.35022981827221855,
+      "paired_wall_time": {
+        "baseline_ms": 11.302179416665819,
+        "candidate_ms": 11.419044666666878,
+        "median_ratio": 1.007510671992811,
+        "ratios": [
+          1.0051447766306285,
+          1.0631348665701637,
+          1.0352404494195702,
+          0.9995503457055763,
+          1.0098765673549936,
+          1.0014377035851394
+        ],
+        "pairs_faster": 1
+      }
+    },
+    "chain": {
+      "read_bytes": 2067658112,
+      "write_bytes": 3201059712,
+      "total_bytes": 5268717824,
+      "matched_original_bytes": 5369292672,
+      "evidence_directory": "runs/byte_transformer/attn-loop-w256-mlp-chain-20261204-v2",
+      "step_521_loss_nats": 1.4479327201843262,
+      "logits_vs_original": {
+        "relative_l2": 0.0037582244077925494,
+        "max_abs": 0.25,
+        "identical_fraction": 0.5142917633056641
+      },
+      "max_per_matrix_grad_relative_l2": 0.011243575894455411,
+      "canonical_grad_sha256": "1db701804755ed4f3dccca7aeb001e36a365ee204e16351cc39a602b494f0693",
+      "percent_bytes_saved": 1.8731489256393452,
+      "paired_wall_time": {
+        "baseline_ms": 15.197861999999656,
+        "candidate_ms": 15.032963791666631,
+        "median_ratio": 1.0498939872282047,
+        "ratios": [
+          1.0785189215702888,
+          1.3505544478841003,
+          0.9939429868562597,
+          1.092032250615307,
+          1.0212690528861206,
+          0.8942487746589197
+        ],
+        "pairs_faster": 2
+      }
+    },
+    "chain_both": {
+      "read_bytes": 2252127616,
+      "write_bytes": 3075083264,
+      "total_bytes": 5327210880,
+      "matched_original_bytes": 5365170944,
+      "evidence_directory": "runs/byte_transformer/attn-loop-w256-mlp-chain-both-20261204-v1",
+      "step_521_loss_nats": 1.443793535232544,
+      "logits_vs_original": {
+        "relative_l2": 0.003745073283429283,
+        "max_abs": 0.25,
+        "identical_fraction": 0.5146529674530029
+      },
+      "max_per_matrix_grad_relative_l2": 0.012028075904147976,
+      "canonical_grad_sha256": "56e8270907744ef6256f655f1c2f4f21deed014b9d84b7429e47e6ddb40e3bf8",
+      "percent_bytes_saved": 0.7075275773356648,
+      "paired_wall_time": {
+        "baseline_ms": 9.74630491666654,
+        "candidate_ms": 10.31362837500005,
+        "median_ratio": 1.0586101333875413,
+        "ratios": [
+          1.061072772615696,
+          1.0585523913938015,
+          1.0602982431432213,
+          1.0536169864339948,
+          1.058667875381281,
+          1.055027695373272
+        ],
+        "pairs_faster": 0
+      }
+    }
+  },
+  "isolated_mlp_measurements": {
+    "report": "runs/byte_transformer/attn-loop-w256-mlp-tiles-isolated-20261204-v2/isolated.json",
+    "ordinary_ms": {
+      "original": 0.6268540024757385,
+      "tile4": 1.2125439643859863,
+      "tile8": 0.990786999464035,
+      "epilogue": 0.6342689990997314,
+      "chain": 0.7263050079345703
+    },
+    "ordinary_phase_ms": {
+      "original": {
+        "forward": 0.32102400064468384,
+        "backward": 0.3199999928474426
+      },
+      "tile4": {
+        "forward": 0.5304319858551025,
+        "backward": 0.746399998664856
+      },
+      "tile8": {
+        "forward": 0.4418559968471527,
+        "backward": 0.5754880011081696
+      },
+      "epilogue": {
+        "forward": 0.35891199111938477,
+        "backward": 0.32307200133800507
+      },
+      "chain": {
+        "forward": 0.2919199913740158,
+        "backward": 0.44806399941444397
+      }
+    },
+    "graph_ms": {
+      "original": 0.3941730111837387,
+      "tile4": 0.4997069835662842,
+      "tile8": 0.5548160076141357,
+      "epilogue": 0.3989400118589401,
+      "chain": 0.6417279839515686
+    },
+    "graph_failures": {},
+    "note": "Single application, fixed synthetic input with shape [16,1024,256], no optimizer. CUDA-event timings for forward, dX and both weight gradients. Captured graph timing removes per-kernel host submission."
+  },
+  "graph_replay": {
+    "tile4": {
+      "baseline_ordinary_ms": 8.938797458333408,
+      "baseline_graph_ms": 8.852833833333424,
+      "candidate_graph_ms": 9.023915958333184,
+      "median_time_ratio_vs_ordinary": 1.0093923313679194,
+      "median_time_ratio_vs_graph": 1.0189519287798197,
+      "candidate_faster_than_graphed_baseline_pairs": 0,
+      "timing_report": "runs/byte_transformer/attn-loop-w256-mlp-tiles-graphs-20261204-v1/whole_tile4_graph.json",
+      "graphed_traffic": {
+        "read_bytes": 1833277440,
+        "write_bytes": 2822388736,
+        "total_bytes": 4655666176
+      },
+      "graphed_original_traffic": {
+        "read_bytes": 2198400768,
+        "write_bytes": 3195948416,
+        "total_bytes": 5394349184
+      },
+      "percent_graphed_bytes_saved": 13.69364464189643,
+      "graph_counter_directory": "runs/byte_transformer/attn-loop-w256-mlp-graph-counters-20261204-v1"
+    },
+    "epilogue": {
+      "baseline_ordinary_ms": 8.92459987500042,
+      "baseline_graph_ms": 8.835490625000256,
+      "candidate_graph_ms": 8.696987999999333,
+      "median_time_ratio_vs_ordinary": 0.9737191322874699,
+      "median_time_ratio_vs_graph": 0.9837805419485754,
+      "candidate_faster_than_graphed_baseline_pairs": 6,
+      "timing_report": "runs/byte_transformer/attn-loop-w256-mlp-tiles-graphs-20261204-v1/whole_epilogue_graph.json",
+      "graphed_traffic": {
+        "read_bytes": 2266241664,
+        "write_bytes": 3058657920,
+        "total_bytes": 5324899584
+      },
+      "graphed_original_traffic": {
+        "read_bytes": 2198400768,
+        "write_bytes": 3195948416,
+        "total_bytes": 5394349184
+      },
+      "percent_graphed_bytes_saved": 1.2874509534160694,
+      "graph_counter_directory": "runs/byte_transformer/attn-loop-w256-mlp-graph-counters-20261204-v1"
+    }
+  }
+}

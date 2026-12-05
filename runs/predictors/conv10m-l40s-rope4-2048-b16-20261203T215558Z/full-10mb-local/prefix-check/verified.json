@@ -1,0 +1,26 @@
+{
+  "arms": {
+    "hybrid": {
+      "file_bytes": 1122,
+      "body_bytes": 1046,
+      "file_bpb": 2.19140625,
+      "body_bpb": 2.04296875,
+      "archive_sha256": "d8f1956547aa4f8f1c7771bcc32563042560e34cff5230bd228232709b9773fa"
+    },
+    "classical": {
+      "file_bytes": 1690,
+      "body_bytes": 1614,
+      "file_bpb": 3.30078125,
+      "body_bpb": 3.15234375,
+      "archive_sha256": "6ec1d459f85323ba2648e441b6be6727eb1d7e9cc090833027b8d13eb463b046"
+    }
+  },
+  "restored_raw_bytes": 4096,
+  "restored_raw_sha256": "cd1ea3668e9c20c626fa3e2c8421e69471063bec0447e9aaa9915ba46be45957",
+  "identical": true,
+  "prefix_reference": {
+    "classical_identical_to_cpu": true,
+    "hybrid_body_identical_to_cpu": false
+  },
+  "hybrid_file_plus_checkpoint_bytes": 13081322
+}

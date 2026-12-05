@@ -12,6 +12,26 @@ def _pad_time_to_chunks(x, chunk_size):
     return x.reshape(*x.shape[:2], chunk_count, chunk_size, x.size(-1))
 
 
+def _bf16_unit_lower_solve(lower, rhs):
+    """Solve (I-L)X=rhs by block substitution; avoid large powers of L in BF16."""
+    n = lower.size(-1)
+    if n & (n - 1):
+        raise ValueError("BF16 chunk size must be a power of two")
+    inv = torch.ones_like(lower[..., 0, :]).unsqueeze(-1).unsqueeze(-1)
+    w = 1
+    while w < n:
+        size = 2 * w
+        blocks = lower.unflatten(-2, (n // size, size)).unflatten(-1, (n // size, size))
+        diag = blocks.diagonal(dim1=-4, dim2=-2).movedim(-1, -3)
+        a, d = inv[..., ::2, :, :], inv[..., 1::2, :, :]
+        # Inverse of [[A, 0], [-C, D]] has lower left D^-1 C A^-1.
+        c = (d @ diag[..., w:, :w]) @ a
+        inv = torch.cat((torch.cat((a, torch.zeros_like(a)), -1),
+                         torch.cat((c, d), -1)), -2)
+        w = size
+    return inv.squeeze(-3) @ rhs
+
+
 def gdn2_chunkwise(q, k, v, beta, write, log_decay, chunk_size=32):
     """Vectorized chunked evaluation of the local gated delta recurrence.
 
@@ -25,7 +45,9 @@ def gdn2_chunkwise(q, k, v, beta, write, log_decay, chunk_size=32):
         for x in (q, k, v, beta, write, log_decay)
     )
 
-    decay_prefix = log_decay.cumsum(-2).exp()
+    # Compute log-prefix sums/exponentials in gate precision, then cast
+    # once so the gate doesn't promote the entire chunk/state scan to FP32.
+    decay_prefix = log_decay.cumsum(-2).exp().to(q.dtype)
     erase_keys = beta * k * decay_prefix
     normalized_keys = k / decay_prefix
     scaled_queries = q * decay_prefix
@@ -35,15 +57,17 @@ def gdn2_chunkwise(q, k, v, beta, write, log_decay, chunk_size=32):
     in_chunk_query = (scaled_queries @ normalized_keys.mT).tril()
     unknowns = torch.cat((write * v, erase_keys), -1)
 
-    # Invert the unit lower-triangular causal system by nilpotent doubling.
-    # This is a finite exact recurrence expansion, not a matrix inverse call.
-    nilpotent = lower_system
-    stride = 1
-    while stride < chunk_size:
-        unknowns = unknowns + nilpotent @ unknowns
-        stride *= 2
-        if stride < chunk_size:
-            nilpotent = nilpotent @ nilpotent
+    if q.dtype == torch.bfloat16:
+        unknowns = _bf16_unit_lower_solve(lower_system, unknowns)
+    else:
+        # In higher precision the finite nilpotent expansion is sufficient.
+        nilpotent = lower_system
+        stride = 1
+        while stride < chunk_size:
+            unknowns = unknowns + nilpotent @ unknowns
+            stride *= 2
+            if stride < chunk_size:
+                nilpotent = nilpotent @ nilpotent
 
     corrections, erasures = unknowns.split(channels, dim=-1)
     state_decay = torch.diag_embed(decay_prefix[..., -1, :])

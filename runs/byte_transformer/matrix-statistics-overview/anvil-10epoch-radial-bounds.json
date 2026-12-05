@@ -1,0 +1,681 @@
+{
+  "scope": "One seed, 17 trainable matrices, final 10,000,000 bytes of enwik9, byte-only width-256 RoPE loop. Windows below include every optimizer update in the stated interval.",
+  "reference": "https://reflection.ai/documents/beam-model-tech-report.pdf#page=148 (Appendix A.1\u2013A.2, equation A.9)",
+  "decay_provenance": {
+    "committed_before_runs": "git show 93c8040:experiments/byte_transformer/anvil2.py (2026-12-03T19:43:57Z, lines 39, 160, 190-199)",
+    "earlier_run_record": "runs/byte_transformer/rope4-l40s-bf16-b16-10mb-40epochs-20261203T210347Z/summary.json records eta_squared, reference LR 0.0003, decay 0.01",
+    "historical_run_check": "Each saved optimizer.pt confirms coefficient 0.01, final LR, gate, total schedule steps, and final update number. The exponent is specified by the source, not serialized with the param group.",
+    "standard_gate": "(slow * W) >= 0",
+    "cautious_gate": "(raw_descent_direction * W) > 0"
+  },
+  "method": {
+    "inputs": "For every matrix i and update t, w = weight_before.l2, d = update.l2 (norm of observed end-minus-start), h = 0.01*lr^2/0.0003. The same bounds allow any binary decay mask M. Per-matrix norms are accumulated across matrices and updates before forming ratios.",
+    "sign": "S is the signed, additive optimizer-only displacement excluding decay and already including LR and ANVIL shape scale. Positive ratios mean outward radial contribution. A descent-vector dot-product convention has the opposite sign.",
+    "post_decay_ratio": "R = sum 2 <W-h*M*W,S> / sum ||S||^2, where multiplication by M is elementwise.",
+    "pre_decay_ratio": "R0 = sum 2 <W,S> / sum ||S||^2.",
+    "per_step_identity": "W_next-W = S-h*M*W; ||W_next||^2-||W||^2 = -h*(2-h)*||M*W||^2 + 2<W-h*M*W,S> + ||S||^2.",
+    "inputs_to_bounds": "G=sum_i(||W_end||^2-||W_start||^2); N=sum d^2; L=sum max(0,d-h*w)^2; H=sum (d+h*w)^2; A=sum h*(2-h)*w^2; B=sum 2*h*w^2.",
+    "interval": "L <= sum ||S||^2 <= H by the triangle inequalities, since ||M*W||<=w. For G>0 and L>0, G/H-1 <= R <= (G+A)/L-1. For G-N>=0, (G-N)/H <= R0 <= (G-N+B)/L. For G-N<0, divide its lower bound by L; if G-N+B<0, divide that upper bound by H.",
+    "net_ratio": "Rnet=(G-N)/N includes the decay displacement and is separately recoverable.",
+    "endpoints": "Initial w_i comes from the pre-update sample at the first included step. Epoch endpoints before epoch 10 use the first sample of the next epoch. The final endpoint uses float64 accumulation from the matching FP32 trained.pt checkpoint.",
+    "precision": "Algebraic bounds use recorded FP32 tensor norm diagnostics and neglect optimizer FP32 rounding. Endpoints are not interval-arithmetic certificates. Neither the individual masks nor the optimizer-only updates were saved."
+  },
+  "arms": {
+    "standard": {
+      "source_directory": "runs/byte_transformer/attn-loop10-tensor-stats-20261204T054605Z",
+      "source_sha256": {
+        "tensor_stats.jsonl": "7bc2f008f574be3d49fe52724531538d4b01f28670b953436c0a075f1aa5af91",
+        "optimizer.pt": "bd7610a53a9bee43ae435d6355ed78197f5ac1cff1d81f4fbe995ba5ff1ed93b",
+        "summary.json": "30c162523348dd3f5ae289b83e4b3fa7279a373b5c579332aa80b2919da1b4fb",
+        "trained.pt": "939efc13baa68d2b125c6de1c76503d85372582c9a0809958d088053be29afa0"
+      },
+      "verified_steps_inclusive": [
+        1,
+        6110
+      ],
+      "epochs": 10,
+      "matrices": 17,
+      "weight_decay_coefficient": 0.01,
+      "schedule": "1e-3 * (5e-5/1e-3)^((step-1)/(24440-1))",
+      "first_lr": 0.001,
+      "final_lr": 0.0004729142798723955,
+      "max_abs_error_recorded_vs_schedule_lr": 1.0842021724855044e-19,
+      "first_h": 3.3333333333333335e-05,
+      "last_h": 7.454930536907547e-06,
+      "full_period": {
+        "all": {
+          "G": 8831.083247994977,
+          "N": 367.6183662567664,
+          "L": 363.3029489626844,
+          "H": 371.9605886499171,
+          "A": 1516.4913638262287,
+          "B": 1516.504766375766,
+          "post_decay_growth_ratio_bounds": [
+            22.74198642939196,
+            27.48194500310545
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            22.75366030701677,
+            27.470103605294543
+          ],
+          "net_displacement_ratio": 23.022421235142605
+        },
+        "embedding": {
+          "G": 1049.5811882649803,
+          "N": 4.797766440792065,
+          "L": 4.685520195180584,
+          "H": 4.911392493604385,
+          "A": 91.43718117954859,
+          "B": 91.43787108314905,
+          "post_decay_growth_ratio_bounds": [
+            212.7033824178672,
+            242.5201049006583
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            212.72651761892482,
+            242.49629615854133
+          ],
+          "net_displacement_ratio": 217.7645441306027
+        },
+        "block_1": {
+          "G": 1012.3340683050882,
+          "N": 79.250258644254,
+          "L": 78.43563095343563,
+          "H": 80.06937121353951,
+          "A": 242.73137679617804,
+          "B": 242.73361923541222,
+          "post_decay_growth_ratio_bounds": [
+            11.643212416459008,
+            15.001215644537272
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            11.65344245269972,
+            14.99085829492831
+          ],
+          "net_displacement_ratio": 11.773889771758958
+        },
+        "block_2": {
+          "G": 2064.6032121874046,
+          "N": 97.05262438137238,
+          "L": 95.92791823031844,
+          "H": 98.18405267836974,
+          "A": 377.1822949852666,
+          "B": 377.18565605823966,
+          "post_decay_growth_ratio_bounds": [
+            20.02788748138773,
+            24.454378164551205
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            20.03941102585481,
+            24.44268870960662
+          ],
+          "net_displacement_ratio": 20.2730281674245
+        },
+        "block_3": {
+          "G": 2182.2076737037373,
+          "N": 97.35046892878331,
+          "L": 96.21126013029728,
+          "H": 98.4965638863484,
+          "A": 388.22633913826513,
+          "B": 388.2297822178049,
+          "post_decay_growth_ratio_bounds": [
+            21.155165496145706,
+            25.716561131835373
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            21.16680138385939,
+            25.70475621713611
+          ],
+          "net_displacement_ratio": 21.415995502806773
+        },
+        "block_4": {
+          "G": 2522.357105533766,
+          "N": 89.16724786156465,
+          "L": 88.04261945345247,
+          "H": 90.29920837805506,
+          "A": 416.9141717269704,
+          "B": 416.9178377811602,
+          "post_decay_growth_ratio_bounds": [
+            26.93332467515586,
+            32.38464138739885
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            26.945860338943202,
+            32.371909345112044
+          ],
+          "net_displacement_ratio": 27.287932688578838
+        }
+      },
+      "by_epoch_all_matrices": [
+        {
+          "epoch": 1,
+          "first_step": 1,
+          "last_step": 611,
+          "G": 1161.6625250136456,
+          "N": 60.485702322923586,
+          "L": 59.804328343602094,
+          "H": 61.17124887429802,
+          "A": 135.10510386740552,
+          "B": 135.10719015343184,
+          "post_decay_growth_ratio_bounds": [
+            17.990335270099983,
+            20.683507946624736
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            18.001542276070765,
+            20.672149442782136
+          ],
+          "net_displacement_ratio": 18.205572232785087
+        },
+        {
+          "epoch": 2,
+          "first_step": 612,
+          "last_step": 1222,
+          "G": 1342.7271447624707,
+          "N": 56.31227042708561,
+          "L": 55.63294999070663,
+          "H": 56.99587101325977,
+          "A": 160.82866774224217,
+          "B": 160.83080781713963,
+          "post_decay_growth_ratio_bounds": [
+            22.558323101161008,
+            26.026354215548142
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            22.57031696271661,
+            26.01418192625565
+          ],
+          "net_displacement_ratio": 22.844308435424637
+        },
+        {
+          "epoch": 3,
+          "first_step": 1223,
+          "last_step": 1833,
+          "G": 1169.577152696311,
+          "N": 49.15450211748103,
+          "L": 48.54153181056887,
+          "H": 49.771456704611836,
+          "A": 173.71911690314067,
+          "B": 173.7211090432498,
+          "post_decay_growth_ratio_bounds": [
+            22.498953619895513,
+            26.673133077909544
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            22.51134937095404,
+            26.660546368260835
+          ],
+          "net_displacement_ratio": 22.79389684185956
+        },
+        {
+          "epoch": 4,
+          "first_step": 1834,
+          "last_step": 2444,
+          "G": 1032.2680134079874,
+          "N": 42.66175159833069,
+          "L": 42.12854602234258,
+          "H": 43.198438743795585,
+          "A": 176.22687457681874,
+          "B": 176.22861536155696,
+          "post_decay_growth_ratio_bounds": [
+            22.895956507369096,
+            27.685891208870327
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            22.908380269918663,
+            27.673275895942886
+          ],
+          "net_displacement_ratio": 23.196568934323338
+        },
+        {
+          "epoch": 5,
+          "first_step": 2445,
+          "last_step": 3055,
+          "G": 919.4427050143393,
+          "N": 36.95448437351965,
+          "L": 36.5002450167753,
+          "H": 37.41165036840299,
+          "A": 172.01204800044997,
+          "B": 172.0135113195193,
+          "post_decay_growth_ratio_bounds": [
+            23.57637382901662,
+            28.90266921532069
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            23.588593712138096,
+            28.890264475641082
+          ],
+          "net_displacement_ratio": 23.88040952543181
+        },
+        {
+          "epoch": 6,
+          "first_step": 3056,
+          "last_step": 3666,
+          "G": 804.6238612899788,
+          "N": 32.00162467350854,
+          "L": 31.61974391815455,
+          "H": 32.38590116418466,
+          "A": 163.51452530118604,
+          "B": 163.5157231688469,
+          "post_decay_growth_ratio_bounds": [
+            23.8448810243331,
+            29.618160257626435
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            23.8567465731325,
+            29.606120853111378
+          ],
+          "net_displacement_ratio": 24.143219117748714
+        },
+        {
+          "epoch": 7,
+          "first_step": 3667,
+          "last_step": 4277,
+          "G": 716.4455392288219,
+          "N": 27.662839407613863,
+          "L": 27.345123186708832,
+          "H": 27.982479110173642,
+          "A": 152.46632979233055,
+          "B": 152.46729153315792,
+          "post_decay_growth_ratio_bounds": [
+            24.603361889702704,
+            30.7757525935553
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            24.614784741169913,
+            30.764169011433
+          ],
+          "net_displacement_ratio": 24.899204657625596
+        },
+        {
+          "epoch": 8,
+          "first_step": 4278,
+          "last_step": 4888,
+          "G": 627.196850718854,
+          "N": 23.910253391697275,
+          "L": 23.647692970472505,
+          "H": 24.174336779349314,
+          "A": 140.20520937513848,
+          "B": 140.20597085835215,
+          "post_decay_growth_ratio_bounds": [
+            24.944738688948465,
+            31.45145566851712
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            24.955662810262005,
+            31.440384866035966
+          ],
+          "net_displacement_ratio": 25.231292510544666
+        },
+        {
+          "epoch": 9,
+          "first_step": 4889,
+          "last_step": 5499,
+          "G": 564.8257510630101,
+          "N": 20.651750578121202,
+          "L": 20.436027225726562,
+          "H": 20.868666228220565,
+          "A": 127.48671603617566,
+          "B": 127.487312185028,
+          "post_decay_growth_ratio_bounds": [
+            26.065733137233266,
+            32.87705738753595
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            26.07612745988557,
+            32.866530527243285
+          ],
+          "net_displacement_ratio": 26.350018049384907
+        },
+        {
+          "epoch": 10,
+          "first_step": 5500,
+          "last_step": 6110,
+          "G": 492.313704799558,
+          "N": 17.823187366478646,
+          "L": 17.64676047762661,
+          "H": 18.00053966362067,
+          "A": 114.92677223133842,
+          "B": 114.92723493548343,
+          "post_decay_growth_ratio_bounds": [
+            26.349941390620113,
+            33.410875457894065
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            26.359794000622713,
+            33.400903985513615
+          ],
+          "net_displacement_ratio": 26.62209108150251
+        }
+      ]
+    },
+    "cautious": {
+      "source_directory": "runs/byte_transformer/attn-loop10-cautious-decay-20261204T062902Z",
+      "source_sha256": {
+        "tensor_stats.jsonl": "7ab7162cbd593c5fe511543277745b6835b8b188c658c9fff9e23a0f9ebed3ca",
+        "optimizer.pt": "0192eef561f11db421fb24668bb73c91d5403d5b03077a194608782575c406b3",
+        "summary.json": "4aa896291196a597112c068e47d07ab25881cec61e7dae9b31bf6dc06756750c",
+        "trained.pt": "a29fa9244d25e7a8e171fcae188adbe0fd250bc2476ef09c6b55a4dd6f1b12fb"
+      },
+      "verified_steps_inclusive": [
+        1,
+        6110
+      ],
+      "epochs": 10,
+      "matrices": 17,
+      "weight_decay_coefficient": 0.01,
+      "schedule": "1e-3 * (5e-5/1e-3)^((step-1)/(24440-1))",
+      "first_lr": 0.001,
+      "final_lr": 0.0004729142798723955,
+      "max_abs_error_recorded_vs_schedule_lr": 1.0842021724855044e-19,
+      "first_h": 3.3333333333333335e-05,
+      "last_h": 7.454930536907547e-06,
+      "full_period": {
+        "all": {
+          "G": 8759.177976504358,
+          "N": 368.1187772976188,
+          "L": 363.80976327790614,
+          "H": 372.4544845365306,
+          "A": 1509.1865800405617,
+          "B": 1509.199926650165,
+          "post_decay_growth_ratio_bounds": [
+            22.51744532598117,
+            27.22454368466507
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            22.529086230894176,
+            27.212736229660543
+          ],
+          "net_displacement_ratio": 22.794434070454077
+        },
+        "embedding": {
+          "G": 1041.1575728094256,
+          "N": 4.805630464062645,
+          "L": 4.693680030317471,
+          "H": 4.918949907318758,
+          "A": 90.54611965993685,
+          "B": 90.54680416469243,
+          "post_decay_growth_ratio_bounds": [
+            210.66256872433655,
+            240.11223712725393
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            210.68560604843847,
+            240.08853164919174
+          ],
+          "net_displacement_ratio": 215.6536899987184
+        },
+        "block_1": {
+          "G": 986.7917215832335,
+          "N": 79.25042533652447,
+          "L": 78.43951435562647,
+          "H": 80.06578509811055,
+          "A": 240.34505373840733,
+          "B": 240.34727812875218,
+          "post_decay_growth_ratio_bounds": [
+            11.324761699070887,
+            14.64436987406741
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            11.334945321957829,
+            14.634060190265867
+          ],
+          "net_displacement_ratio": 11.451563728433982
+        },
+        "block_2": {
+          "G": 2054.8458620692954,
+          "N": 97.21090105869942,
+          "L": 96.08737041674577,
+          "H": 98.34112847063383,
+          "A": 375.7540429697378,
+          "B": 375.7573913547292,
+          "post_decay_growth_ratio_bounds": [
+            19.895081173315027,
+            24.295727154329917
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            19.906574100328488,
+            24.284069199157415
+          ],
+          "net_displacement_ratio": 20.138018881529614
+        },
+        "block_3": {
+          "G": 2174.6280381535994,
+          "N": 97.51515713366062,
+          "L": 96.37617791125768,
+          "H": 98.66100865683256,
+          "A": 387.3594014820502,
+          "B": 387.3628376324351,
+          "post_decay_growth_ratio_bounds": [
+            21.0414129934298,
+            25.583202355199273
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            21.05302701946472,
+            25.57141995111739
+          ],
+          "net_displacement_ratio": 21.300410542054635
+        },
+        "block_4": {
+          "G": 2501.7547818888042,
+          "N": 89.33666330467162,
+          "L": 88.21302056395874,
+          "H": 90.46761240363486,
+          "A": 415.18196219042943,
+          "B": 415.18561536955593,
+          "post_decay_growth_ratio_bounds": [
+            26.65359575012159,
+            32.06696364585218
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            26.66609689908435,
+            32.05426722581773
+          ],
+          "net_displacement_ratio": 27.0036738484051
+        }
+      },
+      "by_epoch_all_matrices": [
+        {
+          "epoch": 1,
+          "first_step": 1,
+          "last_step": 611,
+          "G": 1153.4357832412195,
+          "N": 60.59181564045472,
+          "L": 59.91009080351279,
+          "H": 61.27770988428725,
+          "A": 134.9997279469466,
+          "B": 135.00181265039174,
+          "post_decay_growth_ratio_bounds": [
+            17.8230889408121,
+            20.506151867034387
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            17.83428215030259,
+            20.49480753214219
+          ],
+          "net_displacement_ratio": 18.036164720423344
+        },
+        {
+          "epoch": 2,
+          "first_step": 612,
+          "last_step": 1222,
+          "G": 1331.5459497199845,
+          "N": 56.3785424517579,
+          "L": 55.69996903681321,
+          "H": 57.061382348944115,
+          "A": 160.31183765106127,
+          "B": 160.3139708921818,
+          "post_decay_growth_ratio_bounds": [
+            22.335325835207776,
+            25.783817175644167
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            22.3472925957221,
+            25.77167282106872
+          ],
+          "net_displacement_ratio": 22.61795626162851
+        },
+        {
+          "epoch": 3,
+          "first_step": 1223,
+          "last_step": 1833,
+          "G": 1159.1990574003512,
+          "N": 49.21849376918069,
+          "L": 48.6064037842596,
+          "H": 49.834552407214225,
+          "A": 173.03576498500755,
+          "B": 173.03774931156354,
+          "post_decay_growth_ratio_bounds": [
+            22.26095051337396,
+            26.408627642944065
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            22.273312591656502,
+            26.396075682484845
+          ],
+          "net_displacement_ratio": 22.552103460065876
+        },
+        {
+          "epoch": 4,
+          "first_step": 1834,
+          "last_step": 2444,
+          "G": 1023.0827687668509,
+          "N": 42.71365036331965,
+          "L": 42.181485603078876,
+          "H": 43.2492802415501,
+          "A": 175.3932413931238,
+          "B": 175.3949739521184,
+          "post_decay_growth_ratio_bounds": [
+            22.6554865896696,
+            27.412370807359533
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            22.66787130162871,
+            27.39979580689043
+          ],
+          "net_displacement_ratio": 22.952126780656126
+        },
+        {
+          "epoch": 5,
+          "first_step": 2445,
+          "last_step": 3055,
+          "G": 910.3304567672365,
+          "N": 37.00911332941911,
+          "L": 36.55570378587278,
+          "H": 37.465435139919045,
+          "A": 171.16646327950576,
+          "B": 171.16791941298234,
+          "post_decay_growth_ratio_bounds": [
+            23.29787491770751,
+            28.58490216415132
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            23.31005472581052,
+            28.572538747139383
+          ],
+          "net_displacement_ratio": 23.597467349848692
+        },
+        {
+          "epoch": 6,
+          "first_step": 3056,
+          "last_step": 3666,
+          "G": 799.2640873504608,
+          "N": 32.045298892880645,
+          "L": 31.664234725165898,
+          "H": 32.42874538739516,
+          "A": 162.59934118091857,
+          "B": 162.6005323443183,
+          "post_decay_growth_ratio_bounds": [
+            23.64677796820131,
+            29.376967480187222
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            23.658602246012055,
+            29.36497056923668
+          ],
+          "net_displacement_ratio": 23.941695504922553
+        },
+        {
+          "epoch": 7,
+          "first_step": 3667,
+          "last_step": 4277,
+          "G": 706.7149318192203,
+          "N": 27.70524337411717,
+          "L": 27.388206417192983,
+          "H": 28.024192599095613,
+          "A": 151.57712797898546,
+          "B": 151.57808411301258,
+          "post_decay_growth_ratio_bounds": [
+            24.2180300759861,
+            30.338016324406397
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            24.229411286126258,
+            30.326475560543212
+          ],
+          "net_displacement_ratio": 24.508345921243503
+        },
+        {
+          "epoch": 8,
+          "first_step": 4278,
+          "last_step": 4888,
+          "G": 617.1870372212597,
+          "N": 23.939753382144914,
+          "L": 23.677872188093815,
+          "H": 24.203147516990256,
+          "A": 139.2817351808797,
+          "B": 139.28249165127684,
+          "post_decay_growth_ratio_bounds": [
+            24.5002799444991,
+            30.94834258724153
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            24.511162584232647,
+            30.9373143697742
+          ],
+          "net_displacement_ratio": 24.780843577176487
+        },
+        {
+          "epoch": 9,
+          "first_step": 4889,
+          "last_step": 5499,
+          "G": 558.9829103079401,
+          "N": 20.673889487999134,
+          "L": 20.45876788103912,
+          "H": 20.890195379616454,
+          "A": 126.63016116817785,
+          "B": 126.63075331050649,
+          "post_decay_growth_ratio_bounds": [
+            25.758146592222204,
+            32.51194341041104
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            25.76850101388685,
+            32.50145746786168
+          ],
+          "net_displacement_ratio": 26.038110590289307
+        },
+        {
+          "epoch": 10,
+          "first_step": 5500,
+          "last_step": 6110,
+          "G": 499.43499390983476,
+          "N": 17.842976606338848,
+          "L": 17.667029052877197,
+          "H": 18.019843631518583,
+          "A": 114.19117927595448,
+          "B": 114.19163901181342,
+          "post_decay_growth_ratio_bounds": [
+            26.715833950760313,
+            33.73284451784246
+          ],
+          "pre_decay_growth_ratio_bounds": [
+            26.725649076174076,
+            33.722911448899325
+          ],
+          "net_displacement_ratio": 26.990564855216302
+        }
+      ]
+    }
+  }
+}

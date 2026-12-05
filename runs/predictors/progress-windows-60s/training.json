@@ -1,0 +1,48 @@
+{
+  "raw_training_bytes": 1000000,
+  "base_sha256": "c266b6991e6f6a6a04b65bf486647975988cec7297683951f9d094962bfa1c12",
+  "budget_seconds": 60,
+  "batch": 8,
+  "context": 1024,
+  "device": "mps",
+  "schedule": "3 rounds, sampler rescores included",
+  "candidate_windows": 256,
+  "candidate_seed": 7201,
+  "candidate_sha256": "a52fcd20ef0fd2ee02f0b8a2f6bdc39b325ade0bfe074dbd53575c807e69a318",
+  "uniform_share": 0.5,
+  "priority": "positive decrease of neural bits per all valid transformed tokens",
+  "rescore_seconds": 1.4028298328630626,
+  "draws_from_priority": 1338,
+  "refresh": [
+    {
+      "round": 2,
+      "improving": 256,
+      "mean_signed_gain": 0.2763098172727041,
+      "max_gain": 0.48254895210266113
+    },
+    {
+      "round": 3,
+      "improving": 247,
+      "mean_signed_gain": 0.14661674422677606,
+      "max_gain": 0.4938511848449707
+    }
+  ],
+  "arms": {
+    "uniform": {
+      "seconds": 60.08277495903894,
+      "updates": 536,
+      "windows": 4288,
+      "supervised": 2949498,
+      "distinct_supervised": 570395,
+      "checkpoint_sha256": "f795b908d8c8624a43fa1c44ab59a5f68988cc48b7d12584ee524504a2da3dbf"
+    },
+    "progress": {
+      "seconds": 60.09773895749822,
+      "updates": 495,
+      "windows": 3960,
+      "supervised": 2754094,
+      "distinct_supervised": 557089,
+      "checkpoint_sha256": "9aefeec5116978591ece32fdc69072856c6fe48ebd085e53a646a499aa36fd97"
+    }
+  }
+}

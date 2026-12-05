@@ -1,0 +1,320 @@
+{
+  "workload": "One real warm training update, number 521, on one Modal NVIDIA L40S. BF16 autocast, 16 sequences of 1024, width 256, four physical blocks and six applications, matrix-only cautious ANVIL II, 10 MB enwik9 slice.",
+  "profiling": "Nsight Compute application-range replay. Read plus written device-memory bytes, including cache effects, with cache and clock controls disabled. Each whole step ran inside a single range. Each phase was also profiled in its own synchronized range. Those ranges can change cache state, so their sum may differ from a whole step. Single observations per arm.",
+  "eager_phases": {
+    "forward_loss": {
+      "read_bytes": 683962496,
+      "write_bytes": 1520587776,
+      "total_bytes": 2204550272
+    },
+    "backward_zero_grad": {
+      "read_bytes": 1479493504,
+      "write_bytes": 1473875072,
+      "total_bytes": 2953368576
+    },
+    "clip": {
+      "read_bytes": 11836160,
+      "write_bytes": 8839168,
+      "total_bytes": 20675328
+    },
+    "optimizer": {
+      "read_bytes": 54431232,
+      "write_bytes": 134017280,
+      "total_bytes": 188448512
+    }
+  },
+  "fused_optimizer_phases": {
+    "forward_loss": {
+      "read_bytes": 685755136,
+      "write_bytes": 1529564800,
+      "total_bytes": 2215319936
+    },
+    "backward_zero_grad": {
+      "read_bytes": 1478224256,
+      "write_bytes": 1472928640,
+      "total_bytes": 2951152896
+    },
+    "clip": {
+      "read_bytes": 11845632,
+      "write_bytes": 8888960,
+      "total_bytes": 20734592
+    },
+    "optimizer": {
+      "read_bytes": 53217024,
+      "write_bytes": 80534272,
+      "total_bytes": 133751296
+    }
+  },
+  "eager_phase_sum_bytes": 5367042688,
+  "optimizer_delta": {
+    "bytes_saved": 54697216,
+    "percent_saved": 29.025018780726697
+  },
+  "matched_whole_step": {
+    "eager": {
+      "read_bytes": 2220509056,
+      "write_bytes": 3148675456,
+      "total_bytes": 5369184512
+    },
+    "fused_optimizer": {
+      "read_bytes": 2221959936,
+      "write_bytes": 3101782272,
+      "total_bytes": 5323742208
+    },
+    "bytes_saved": 45442304,
+    "percent_saved": 0.8463539276483706
+  },
+  "optimizer_correctness": {
+    "same_gradient_sha256": "dc6466ff651ab7a59dca37593ac2a4524d7b5cf3a7bc489c669e6b9da1ad37b5",
+    "same_final_state_sha256": "545d16701ffd409f23acb40d2ad28def7cf3847d3f0d8de6f526fadf503f0c85",
+    "note": "Optimizer ranges replayed identical clipped gradients and started from identical weights and state. Whole steps recomputed gradients and their final states were not bitwise reproducible, including for the independent eager run."
+  },
+  "previous_eager_whole_step_bytes": 5332643840,
+  "prior_unprofiled_step_ms": {
+    "eager": 9.71901965000015,
+    "fused": 9.427499349999557
+  },
+  "matched_whole_step_mlp": {
+    "baseline": {
+      "read_bytes": 2208722048,
+      "write_bytes": 3143659904,
+      "total_bytes": 5352381952
+    },
+    "fused_up_projection_gelu": {
+      "read_bytes": 2026053888,
+      "write_bytes": 3229747456,
+      "total_bytes": 5255801344
+    },
+    "bytes_saved": 96580608,
+    "percent_saved": 1.8044416274124675,
+    "source_directory": "runs/byte_transformer/attn-loop-w256-traffic-mlp-20261204-v1",
+    "whole_step_eager_validation": {
+      "mode": "whole",
+      "step": 521,
+      "loss_nats": 1.4482768774032593,
+      "canonical_loss_nats": 1.4482768774032593,
+      "warm_loss_nats": [
+        1.455869197845459,
+        1.4108047485351562,
+        1.5066733360290527,
+        1.5056992769241333,
+        1.3977231979370117
+      ],
+      "unclipped_grad_norm": 1.0857645273208618,
+      "used_canonical_grads": false,
+      "canonical_grad_sha256": "e8235186791f315a1cca23ea172a3d64e02e2c9ac36ff6766dcfbfcb475a3f9a",
+      "final_sha256": "950435b044e6a0ef36cc5dad0d1866856b685e8544339476eb021c642afa4f66",
+      "expected_final_sha256": "f3ce1d34eed2440642fad46bbc6f7d2b493717b6596b4b201ecab0054d08f33b",
+      "exact_match": false,
+      "clipped_grads_vs_canonical": {
+        "emb.weight": {
+          "relative_l2": 0.0022334842217909784,
+          "max_abs": 4.706624895334244e-05,
+          "identical_fraction": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "relative_l2": 0.004228648387621974,
+          "max_abs": 2.8666574507951736e-05,
+          "identical_fraction": 0.0
+        },
+        "blocks.0.out.weight": {
+          "relative_l2": 0.003887611223337753,
+          "max_abs": 5.716737359762192e-05,
+          "identical_fraction": 3.0517578125e-05
+        },
+        "blocks.0.ff.0.weight": {
+          "relative_l2": 0.003791965034175909,
+          "max_abs": 2.8755981475114822e-05,
+          "identical_fraction": 3.814697265625e-06
+        },
+        "blocks.0.ff.2.weight": {
+          "relative_l2": 0.0038137979547969896,
+          "max_abs": 5.7199038565158844e-05,
+          "identical_fraction": 2.288818359375e-05
+        },
+        "blocks.1.qkv.weight": {
+          "relative_l2": 0.0033058709098656366,
+          "max_abs": 5.5355019867420197e-05,
+          "identical_fraction": 0.00014241535973269492
+        },
+        "blocks.1.out.weight": {
+          "relative_l2": 0.003174847262135962,
+          "max_abs": 5.5375974625349045e-05,
+          "identical_fraction": 0.0002288818359375
+        },
+        "blocks.1.ff.0.weight": {
+          "relative_l2": 0.002394442913995154,
+          "max_abs": 1.4347024261951447e-05,
+          "identical_fraction": 0.000431060791015625
+        },
+        "blocks.1.ff.2.weight": {
+          "relative_l2": 0.0020297610335808696,
+          "max_abs": 1.6086967661976814e-05,
+          "identical_fraction": 0.000576019287109375
+        },
+        "blocks.2.qkv.weight": {
+          "relative_l2": 0.0024967017736976576,
+          "max_abs": 2.764631062746048e-05,
+          "identical_fraction": 0.00032552084303461015
+        },
+        "blocks.2.out.weight": {
+          "relative_l2": 0.002012812128559911,
+          "max_abs": 1.4423392713069916e-05,
+          "identical_fraction": 0.0004730224609375
+        },
+        "blocks.2.ff.0.weight": {
+          "relative_l2": 0.001617541988360925,
+          "max_abs": 7.255468517541885e-06,
+          "identical_fraction": 0.000545501708984375
+        },
+        "blocks.2.ff.2.weight": {
+          "relative_l2": 0.0012702214443623234,
+          "max_abs": 1.4328397810459137e-05,
+          "identical_fraction": 0.000629425048828125
+        },
+        "blocks.3.qkv.weight": {
+          "relative_l2": 0.00010954583242026147,
+          "max_abs": 2.252090780530125e-07,
+          "identical_fraction": 2.0345052689663135e-05
+        },
+        "blocks.3.out.weight": {
+          "relative_l2": 0.00010944799952989128,
+          "max_abs": 1.6530975699424744e-07,
+          "identical_fraction": 6.103515625e-05
+        },
+        "blocks.3.ff.0.weight": {
+          "relative_l2": 0.00010944781652961821,
+          "max_abs": 1.2689270079135895e-07,
+          "identical_fraction": 8.7738037109375e-05
+        },
+        "blocks.3.ff.2.weight": {
+          "relative_l2": 0.00010944797599629544,
+          "max_abs": 2.814922481775284e-07,
+          "identical_fraction": 0.000274658203125
+        }
+      }
+    },
+    "whole_step_fused_validation": {
+      "mode": "whole_mlp",
+      "step": 521,
+      "loss_nats": 1.4482768774032593,
+      "canonical_loss_nats": 1.4482768774032593,
+      "warm_loss_nats": [
+        1.455869197845459,
+        1.4109503030776978,
+        1.506737232208252,
+        1.5058701038360596,
+        1.3977508544921875
+      ],
+      "unclipped_grad_norm": 1.0859211683273315,
+      "used_canonical_grads": false,
+      "canonical_grad_sha256": "e8235186791f315a1cca23ea172a3d64e02e2c9ac36ff6766dcfbfcb475a3f9a",
+      "final_sha256": "15c4d8e4687314a5adfd08bfac30e8456080b1f4f6b3040a1992c160a7171ad6",
+      "expected_final_sha256": "f3ce1d34eed2440642fad46bbc6f7d2b493717b6596b4b201ecab0054d08f33b",
+      "exact_match": false,
+      "logits_vs_original": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "identical_fraction": 1.0
+      },
+      "clipped_grads_vs_canonical": {
+        "emb.weight": {
+          "relative_l2": 0.002130087560397277,
+          "max_abs": 4.0963757783174515e-05,
+          "identical_fraction": 0.0
+        },
+        "blocks.0.qkv.weight": {
+          "relative_l2": 0.004241115290494288,
+          "max_abs": 2.8302427381277084e-05,
+          "identical_fraction": 0.0
+        },
+        "blocks.0.out.weight": {
+          "relative_l2": 0.0038562122249511245,
+          "max_abs": 5.656201392412186e-05,
+          "identical_fraction": 0.0
+        },
+        "blocks.0.ff.0.weight": {
+          "relative_l2": 0.003796918928939902,
+          "max_abs": 2.829497680068016e-05,
+          "identical_fraction": 0.0
+        },
+        "blocks.0.ff.2.weight": {
+          "relative_l2": 0.0037959816161098467,
+          "max_abs": 5.6522898375988007e-05,
+          "identical_fraction": 3.814697265625e-05
+        },
+        "blocks.1.qkv.weight": {
+          "relative_l2": 0.0032719381723895083,
+          "max_abs": 5.593243986368179e-05,
+          "identical_fraction": 0.00016276042151730508
+        },
+        "blocks.1.out.weight": {
+          "relative_l2": 0.0032038629815473074,
+          "max_abs": 5.647260695695877e-05,
+          "identical_fraction": 0.0001678466796875
+        },
+        "blocks.1.ff.0.weight": {
+          "relative_l2": 0.0024640318106851915,
+          "max_abs": 1.4139339327812195e-05,
+          "identical_fraction": 0.000423431396484375
+        },
+        "blocks.1.ff.2.weight": {
+          "relative_l2": 0.002151115762243715,
+          "max_abs": 1.4562392607331276e-05,
+          "identical_fraction": 0.0005340576171875
+        },
+        "blocks.2.qkv.weight": {
+          "relative_l2": 0.0025568150139816965,
+          "max_abs": 2.824980765581131e-05,
+          "identical_fraction": 0.00030008950852788985
+        },
+        "blocks.2.out.weight": {
+          "relative_l2": 0.0021511776873604565,
+          "max_abs": 1.41938216984272e-05,
+          "identical_fraction": 0.0004119873046875
+        },
+        "blocks.2.ff.0.weight": {
+          "relative_l2": 0.001746821036166075,
+          "max_abs": 7.097143679857254e-06,
+          "identical_fraction": 0.00054168701171875
+        },
+        "blocks.2.ff.2.weight": {
+          "relative_l2": 0.0014891334133927264,
+          "max_abs": 1.4145392924547195e-05,
+          "identical_fraction": 0.000560760498046875
+        },
+        "blocks.3.qkv.weight": {
+          "relative_l2": 3.802747756320294e-05,
+          "max_abs": 8.733331924304366e-07,
+          "identical_fraction": 2.0345052689663135e-05
+        },
+        "blocks.3.out.weight": {
+          "relative_l2": 3.4821978907737996e-05,
+          "max_abs": 5.2619725465774536e-08,
+          "identical_fraction": 6.103515625e-05
+        },
+        "blocks.3.ff.0.weight": {
+          "relative_l2": 3.4822310291326575e-05,
+          "max_abs": 4.039611667394638e-08,
+          "identical_fraction": 8.7738037109375e-05
+        },
+        "blocks.3.ff.2.weight": {
+          "relative_l2": 3.482220358064718e-05,
+          "max_abs": 8.940696716308594e-08,
+          "identical_fraction": 0.000274658203125
+        }
+      }
+    },
+    "read_bytes_saved": 182668160,
+    "write_bytes_added": 86087552,
+    "separate_isolated_mlp_benchmark": {
+      "median_forward_backward_ms": {
+        "original": 0.7805958557128907,
+        "fused": 0.8757657623291015
+      },
+      "source_directory": "runs/byte_transformer/attn-loop-fusion-w256-mlp-20261204-v1"
+    },
+    "max_eager_per_matrix_gradient_relative_l2_vs_reference": 0.004228648387621974,
+    "max_fused_per_matrix_gradient_relative_l2_vs_reference": 0.004241115290494288
+  }
+}

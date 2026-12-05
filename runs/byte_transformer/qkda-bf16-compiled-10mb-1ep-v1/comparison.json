@@ -1,0 +1,45 @@
+{
+  "eager_run": "qkda-unlooped-10mb-1ep-v1",
+  "compiled_run": "qkda-bf16-compiled-10mb-1ep-v1",
+  "matched_fields": [
+    "blocks",
+    "loops",
+    "gpu",
+    "torch",
+    "parameters",
+    "trainable_parameter_tensors",
+    "frozen_parameter_tensors",
+    "trainable_parameters",
+    "frozen_parameters",
+    "offset",
+    "raw_bytes",
+    "sha256",
+    "epochs",
+    "steps",
+    "batch",
+    "seed",
+    "lr_schedule_horizon",
+    "first_lr",
+    "last_lr",
+    "optimizer"
+  ],
+  "checkpoint_sha256": "52745fc1d4194bb74037b41cf565e6f78f1895d37e458d92c9a96459a70bd486",
+  "speedup_warm_full_update": 2.7778559348445153,
+  "change_bpb": 0.002540682105582448,
+  "memory_gib": [
+    3.1890249252319336,
+    1.625108242034912
+  ],
+  "estimated_warm_epoch_s": [
+    30.965234800145822,
+    11.460736089000012
+  ],
+  "projected_40_epochs_train_minutes": [
+    20.653634328678116,
+    8.866497425966676
+  ],
+  "projected_40_epochs_train_plus_epochwise_full_eval_min": 17.996054753300005,
+  "first_projected_break_even_epoch": 4,
+  "warm_vs_compiled_quadratic_epoch_ratio": 1.9198450970456225,
+  "caveat": "One matched epoch, same raw slice; jointly changes KDA training precision/solver and full-batch compilation. Cold update includes compilation and other startup. No 40-epoch run."
+}

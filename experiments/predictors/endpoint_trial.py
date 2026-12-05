@@ -66,13 +66,13 @@ def prepare(out):
     print(meta, flush=True)
 
 
-def windows(data, ends):
+def windows(data, ends, width=WINDOW):
     # Row b has BOS+short prefix, or exactly the previous WINDOW real tokens.
     # Right padding is downstream of the selected hidden state, never context.
-    start = np.maximum(-1, ends - WINDOW)
-    offsets = start[:, None] + np.arange(WINDOW)
+    start = np.maximum(-1, ends - width)
+    offsets = start[:, None] + np.arange(width)
     valid = (offsets >= 0) & (offsets < ends[:, None])
-    x = np.zeros((len(ends), WINDOW), dtype=np.uint8)
+    x = np.zeros((len(ends), width), dtype=np.uint8)
     x[valid] = data[offsets[valid]]
     return x, ends - start - 1
 
@@ -108,7 +108,7 @@ class Arm:
         self.steps = self.targets = self.active = self.context_slots = 0
         self.num_windows = self.hard_anchors = 0
 
-    def step(self):
+    def step(self, sampled_ends=None):
         if self.name == "blocks":
             if not len(self.perm):
                 self.perm = self.rng.permutation(self.nrows)
@@ -123,7 +123,9 @@ class Arm:
             x[:, 1:] = y[:, :-1].clip(min=0)
             ends = np.minimum((rows + 1) * WINDOW, len(self.data)) - 1
         else:
-            if self.name == "hard":
+            if sampled_ends is not None:
+                ends = sampled_ends
+            elif self.name == "hard":
                 ends = self.pool[self.rng.integers(len(self.pool), size=BATCH)].astype(np.int64)
             else:
                 ends = self.rng.integers(len(self.data), size=BATCH)

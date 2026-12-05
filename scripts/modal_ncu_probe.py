@@ -16,15 +16,14 @@ image = (
 )
 
 
-@app.function(image=image, gpu="L4", cpu=1, memory=2048, timeout=180, retries=0)
-def probe() -> str:
+def _probe() -> str:
     ncu = "/opt/nvidia/nsight-compute/2025.2.1/ncu"
     result = {}
     for name, cmd in [
         ("gpu", ["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"]),
         ("version", [ncu, "--version"]),
         ("control", ["ncu_copy"]),
-        ("profile", [ncu, "--csv", "--page", "raw", "--units", "base",
+        ("profile", [ncu, "--csv", "--page", "raw", "--print-units", "base", "--clock-control", "none",
                      "--kernel-name", "traffic_probe", "--launch-count", "1",
                      "--metrics", "dram__bytes_read.sum,dram__bytes_write.sum", "ncu_copy"]),
     ]:
@@ -34,3 +33,14 @@ def probe() -> str:
         if name == "control" and run.returncode:
             break
     return json.dumps(result, indent=2)
+
+
+@app.function(image=image, gpu="L4", cpu=1, memory=2048, timeout=180, retries=0)
+def probe() -> str:
+    return _probe()
+
+
+@app.function(image=image, gpu="L40S", cpu=1, memory=2048, timeout=180, retries=0,
+              max_containers=1, scaledown_window=2)
+def probe_l40s() -> str:
+    return _probe()

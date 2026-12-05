@@ -1,0 +1,40 @@
+{
+  "source": "summary.json",
+  "units": "positive delta = hybrid worse. Exact classical ideal and gate totals over the full stream; neural conditional totals estimated on the original verified stratified panel, per original byte. Same-panel integer classical conditionals provided separately.",
+  "checkpoint_sha256": "1ef4e97a8bd1da1129f7ce8ce80d121fec1eea4537efd8ff4b8c688f4e42d9e2",
+  "rows": [
+    {
+      "route": "confident_hit",
+      "positions": 2846562,
+      "classical_ideal_bits": 254984.8570138702,
+      "gate_integer_bits": 254984.83435697458,
+      "hybrid_estimated_bits": 254984.83435697458,
+      "delta_bpb": -2.265689562773332e-09,
+      "delta_bytes": -0.002832111953466665
+    },
+    {
+      "route": "confident_miss",
+      "positions": 352663,
+      "classical_ideal_bits": 2453733.45127688,
+      "gate_integer_bits": 1168404.8990842071,
+      "hybrid_estimated_bits": 2365156.266550117,
+      "delta_bpb": -0.008857718472676305,
+      "delta_bytes": -11072.148090845381,
+      "classical_conditional_integer_bits_per_panel_target": 3.794849087040424,
+      "classical_conditional_ideal_bits_per_panel_target": 3.7946252183871927,
+      "neural_conditional_integer_bits_per_panel_target": 3.393470161218812
+    },
+    {
+      "route": "low_confidence",
+      "positions": 5450665,
+      "classical_ideal_bits": 17753216.3632219,
+      "gate_integer_bits": 0.0,
+      "hybrid_estimated_bits": 18425191.992717072,
+      "delta_bpb": 0.06719756294951737,
+      "delta_bytes": 83996.95368689671,
+      "classical_conditional_integer_bits_per_panel_target": 3.221054642897007,
+      "classical_conditional_ideal_bits_per_panel_target": 3.2237140248601586,
+      "neural_conditional_integer_bits_per_panel_target": 3.380356707432409
+    }
+  ]
+}

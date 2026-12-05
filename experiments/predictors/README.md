@@ -61,3 +61,57 @@ Given the frozen pilot checkpoint and cached training stream/routes, use a fresh
 ```
 
 Without cached routes, run `prepare` on the new directory first and omit `--prepared-from`. The held-out codec is identical for all arms; `verified.json` measures actual file sizes, while `panel.json` estimates payload rates on a larger slice.
+
+For the **in-sample** comparison on the saved dense-window pilot, run
+`.venv/bin/python -m experiments.predictors.encode_training_slice` from the project
+root. This takes hours on CPU. It checks the three checkpoint hashes and exact
+1,000,000-byte training slice before starting. It refuses to reuse an existing
+output directory. Look in `runs/predictors/rolling-dense-windows-60s/arithmetic-train-1mb/`:
+each arm writes `encode.log`, then `encoded.json` with the measured file size,
+then `decode.log` and `verified.json` after an independent decode and raw-byte
+comparison. The top-level `verified.json` ranks the three actual files once all
+checks pass. The original held-out reports and payloads are not overwritten.
+
+For fast **training-slice** iteration, `python -m experiments.predictors.fast_train_panel prepare`
+caches the fixed hit/miss cost and a reproducible sample of 1,024 confident misses
+and 7,168 low-confidence positions. Run `score` to batch the neural work on MPS
+(or CPU) with the same rolling context and integer-CDF rules. Use `--output` with
+a fresh JSON path for another score; the matching `.npz` holds paired per-position
+costs. Reported rates are stratified estimates of body bits per original byte, not
+arithmetic files. Paired intervals measure sampling uncertainty for these frozen
+models and this slice, not variability across training runs. GPU and reference CPU
+tables need not be bit-identical.
+
+## Capacity experiments
+
+Use a fresh output path for each command. The progress trial trains two arms from
+the same pretrained weights with equal synchronized wall-clock budgets. After
+an initial uniform round, the progress arm draws half its windows uniformly and
+the other half from a fixed pool proportional to positive recent improvement in
+conditional neural bits per valid token. The GPU training-slice panel is scored
+afterward; its sampled positions are not used to select windows.
+
+```sh
+.venv/bin/python -m experiments.predictors.progress_trial runs/predictors/new-progress
+.venv/bin/python -m experiments.predictors.capacity_trial residual runs/predictors/new-residual --steps 600
+.venv/bin/python -m experiments.predictors.capacity_trial specialist runs/predictors/new-specialist --steps 600
+```
+
+The last two are launch commands, not measured full runs. Add `--smoke` to train
+only two tiny CPU batches. Both use uniform dense windows and fine-tune the
+pretrained backbone plus a new head. The residual model learns a logit correction
+to the entire classical distribution, without the 80% gate. Its full training
+driver temporarily needs about 873 MB of float32 priors at this pilot scale; these
+are local training inputs and are never needed by the decoder. The specialist
+keeps the conditional gate and adds three rank-8 adapters selected by the preceding
+transformed byte (markup, digit, other). Compare against classical-only for the
+residual and the unmodified conditional model for the specialist; count added
+checkpoint bytes separately.
+
+The reference codec reads **transformed** bytes and regenerates the priors/routes.
+It takes `encode|decode CHECKPOINT SOURCE OUTPUT`:
+
+```sh
+.venv/bin/python -m experiments.predictors.capacity_codec encode "$CKPT" "$WIKI" "$PAYLOAD"
+.venv/bin/python -m experiments.predictors.capacity_codec decode "$CKPT" "$PAYLOAD" "$RESTORED"
+```

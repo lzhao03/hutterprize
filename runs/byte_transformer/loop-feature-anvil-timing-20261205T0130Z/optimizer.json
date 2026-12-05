@@ -1,0 +1,378 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "batch": 16,
+  "context": 1024,
+  "capture_data_sha256": "d07970b344a4c0121e5f4720ba4724a3ff3fdb3fdf2ff3c211b6cc17272e7225",
+  "capture_loss": 0.8599230051040649,
+  "capture_batch_rows": [
+    33,
+    2,
+    38,
+    99,
+    63,
+    104,
+    4,
+    3,
+    84,
+    94,
+    0,
+    50,
+    83,
+    24,
+    85,
+    76
+  ],
+  "optimizer": "cautious ANVIL II, engaged branch",
+  "rounds": 8,
+  "steps_per_timed_block": 32,
+  "adapter_shapes": {
+    "ppmd_gate": [
+      1,
+      256
+    ],
+    "ppmd_proj": [
+      256,
+      256
+    ],
+    "match_byte_emb": [
+      257,
+      256
+    ],
+    "match_length_emb": [
+      16,
+      256
+    ]
+  },
+  "same_shape_base_matrices": {
+    "ppmd_gate": [],
+    "ppmd_proj": [
+      "blocks.0.out.weight",
+      "blocks.1.out.weight",
+      "blocks.2.out.weight",
+      "blocks.3.out.weight",
+      "emb.weight"
+    ],
+    "match_byte_emb": [],
+    "match_length_emb": []
+  },
+  "median_ms": {
+    "shared_only": {
+      "clip": 0.2278265156250292,
+      "anvil": 5.3431398906250145,
+      "combined": 5.62626129687499
+    },
+    "all": {
+      "clip": 0.23826810937499499,
+      "anvil": 8.792163171874979,
+      "combined": 9.055221796874902
+    },
+    "minus_ppmd_gate": {
+      "clip": 0.23591243750004098,
+      "anvil": 7.874407406250006,
+      "combined": 8.169598109374954
+    },
+    "minus_ppmd_proj": {
+      "clip": 0.2355510000000005,
+      "anvil": 8.73102309375001,
+      "combined": 9.018954468749952
+    },
+    "minus_match_byte_emb": {
+      "clip": 0.2358827499999716,
+      "anvil": 7.501058625000001,
+      "combined": 7.805605656249936
+    },
+    "minus_match_length_emb": {
+      "clip": 0.23229607812497166,
+      "anvil": 7.521925906250059,
+      "combined": 7.798399359374986
+    }
+  },
+  "round_ms": [
+    {
+      "shared_only": {
+        "clip": 0.23736068749996564,
+        "anvil": 5.547534531250009,
+        "combined": 5.834069031249999
+      },
+      "all": {
+        "clip": 0.24568321874995913,
+        "anvil": 9.025761531250009,
+        "combined": 9.587941062499993
+      },
+      "minus_ppmd_gate": {
+        "clip": 0.246048843750013,
+        "anvil": 8.087300374999995,
+        "combined": 8.322678062500033
+      },
+      "minus_ppmd_proj": {
+        "clip": 0.24313206249998442,
+        "anvil": 9.023007968749997,
+        "combined": 9.195990656250041
+      },
+      "minus_match_byte_emb": {
+        "clip": 0.23747193750001117,
+        "anvil": 7.7066186875,
+        "combined": 8.045893249999992
+      },
+      "minus_match_length_emb": {
+        "clip": 0.23027075000003894,
+        "anvil": 7.73818671875004,
+        "combined": 8.021950374999975
+      }
+    },
+    {
+      "all": {
+        "anvil": 8.970941499999995,
+        "combined": 9.003359031249936,
+        "clip": 0.2316633750000241
+      },
+      "minus_ppmd_gate": {
+        "anvil": 7.842769999999999,
+        "combined": 8.172469812499973,
+        "clip": 0.2342920312500274
+      },
+      "minus_ppmd_proj": {
+        "anvil": 8.820865656249953,
+        "combined": 8.951247374999971,
+        "clip": 0.2372078749999229
+      },
+      "minus_match_byte_emb": {
+        "anvil": 7.436858281249958,
+        "combined": 7.715864406249939,
+        "clip": 0.23551146875000484
+      },
+      "minus_match_length_emb": {
+        "anvil": 7.4606426250000135,
+        "combined": 7.721589843750043,
+        "clip": 0.2284862500000484
+      },
+      "shared_only": {
+        "anvil": 5.278795218749965,
+        "combined": 5.578482031249998,
+        "clip": 0.22449812500002775
+      }
+    },
+    {
+      "minus_ppmd_gate": {
+        "combined": 8.079567937499977,
+        "clip": 0.24258984375002957,
+        "anvil": 7.779917687500082
+      },
+      "minus_ppmd_proj": {
+        "combined": 8.872805281250006,
+        "clip": 0.23418918749995576,
+        "anvil": 8.668574343750013
+      },
+      "minus_match_byte_emb": {
+        "combined": 7.702649374999981,
+        "clip": 0.23789634374993263,
+        "anvil": 7.446950718749901
+      },
+      "minus_match_length_emb": {
+        "combined": 7.780101062500044,
+        "clip": 0.23216746874998861,
+        "anvil": 7.462911656250015
+      },
+      "shared_only": {
+        "combined": 5.6074054687499375,
+        "clip": 0.22711021875010395,
+        "anvil": 5.291002374999909
+      },
+      "all": {
+        "combined": 8.956903281249984,
+        "clip": 0.23608965624999367,
+        "anvil": 8.641907375000034
+      }
+    },
+    {
+      "minus_ppmd_proj": {
+        "clip": 0.23646309375002783,
+        "anvil": 8.622164625000096,
+        "combined": 8.896762281250027
+      },
+      "minus_match_byte_emb": {
+        "clip": 0.23359818749990602,
+        "anvil": 7.413227499999953,
+        "combined": 7.698671375000021
+      },
+      "minus_match_length_emb": {
+        "clip": 0.23433265624994704,
+        "anvil": 7.463405218749997,
+        "combined": 7.753746312500032
+      },
+      "shared_only": {
+        "clip": 0.22657206249998563,
+        "anvil": 5.329211624999997,
+        "combined": 5.612359937500089
+      },
+      "all": {
+        "clip": 0.23857859374998291,
+        "anvil": 8.740322468750005,
+        "combined": 9.011502375000035
+      },
+      "minus_ppmd_gate": {
+        "clip": 0.23582743750005797,
+        "anvil": 7.863179343750026,
+        "combined": 8.124594062499991
+      }
+    },
+    {
+      "minus_match_byte_emb": {
+        "anvil": 7.49764862500002,
+        "combined": 7.819611249999969,
+        "clip": 0.23490425000005644
+      },
+      "minus_match_length_emb": {
+        "anvil": 7.542186843750076,
+        "combined": 7.8006220624999845,
+        "clip": 0.2324246874999547
+      },
+      "shared_only": {
+        "anvil": 5.339905906249998,
+        "combined": 5.6347251562499645,
+        "clip": 0.22854281249995445
+      },
+      "all": {
+        "anvil": 8.780523406250019,
+        "combined": 9.069136374999953,
+        "clip": 0.23795762500000706
+      },
+      "minus_ppmd_gate": {
+        "anvil": 7.870625812499976,
+        "combined": 8.166726406249936,
+        "clip": 0.2358855625000933
+      },
+      "minus_ppmd_proj": {
+        "anvil": 8.702722874999957,
+        "combined": 9.00692415624993,
+        "clip": 0.23146553125008573
+      }
+    },
+    {
+      "minus_match_length_emb": {
+        "combined": 7.796176656249987,
+        "clip": 0.23172306250007768,
+        "anvil": 7.501664968750044
+      },
+      "shared_only": {
+        "combined": 5.6209946249999865,
+        "clip": 0.22579040624992608,
+        "anvil": 5.347936437499978
+      },
+      "all": {
+        "combined": 9.074411843750019,
+        "clip": 0.23766978125006055,
+        "anvil": 8.803802937499938
+      },
+      "minus_ppmd_gate": {
+        "combined": 8.197153499999942,
+        "clip": 0.23593931249998867,
+        "anvil": 7.878189000000035
+      },
+      "minus_ppmd_proj": {
+        "combined": 9.030984781249973,
+        "clip": 0.2346389062499732,
+        "anvil": 8.717292187499947
+      },
+      "minus_match_byte_emb": {
+        "combined": 7.791600062499904,
+        "clip": 0.23625403124993838,
+        "anvil": 7.504468624999983
+      }
+    },
+    {
+      "shared_only": {
+        "clip": 0.2303016875000452,
+        "anvil": 5.346373875000032,
+        "combined": 5.631527968749994
+      },
+      "all": {
+        "clip": 0.23875831249997592,
+        "anvil": 8.759297718749949,
+        "combined": 9.04130721874985
+      },
+      "minus_ppmd_gate": {
+        "clip": 0.23543181249996437,
+        "anvil": 8.010893812500086,
+        "combined": 8.149308937499988
+      },
+      "minus_ppmd_proj": {
+        "clip": 0.23740068750011112,
+        "anvil": 8.744754000000077,
+        "combined": 9.212408500000047
+      },
+      "minus_match_byte_emb": {
+        "clip": 0.23945115625001456,
+        "anvil": 7.671755312499862,
+        "combined": 7.9720399687499555
+      },
+      "minus_match_length_emb": {
+        "clip": 0.23617590625013563,
+        "anvil": 7.650865406249929,
+        "combined": 8.027842281249864
+      }
+    },
+    {
+      "all": {
+        "anvil": 8.970359499999914,
+        "combined": 9.264562062500037,
+        "clip": 0.242155125000032
+      },
+      "minus_ppmd_gate": {
+        "anvil": 8.02052750000004,
+        "combined": 8.343183874999882,
+        "clip": 0.2387795312499552
+      },
+      "minus_ppmd_proj": {
+        "anvil": 8.913920874999981,
+        "combined": 9.195939125000052,
+        "clip": 0.2342867187499209
+      },
+      "minus_match_byte_emb": {
+        "anvil": 7.633686812499985,
+        "combined": 7.922209281250092,
+        "clip": 0.23525893749987148
+      },
+      "minus_match_length_emb": {
+        "anvil": 7.683805718749825,
+        "combined": 7.963243125000075,
+        "clip": 0.23662406250002377
+      },
+      "shared_only": {
+        "anvil": 5.4246599687501895,
+        "combined": 5.734335343750008,
+        "clip": 0.22967790625005868
+      }
+    }
+  ],
+  "paired_savings_vs_all_ms": {
+    "shared_only": {
+      "clip": 0.009197124999971162,
+      "anvil": 3.4482419999999907,
+      "combined": 3.429644109374963
+    },
+    "minus_ppmd_gate": {
+      "clip": 0.0019012656249928206,
+      "anvil": 0.9177557656249729,
+      "combined": 0.8894532968749527
+    },
+    "minus_ppmd_proj": {
+      "clip": 0.002333328124964895,
+      "anvil": 0.06711957812499758,
+      "combined": 0.06541757812500393
+    },
+    "minus_match_byte_emb": {
+      "clip": 0.0022345625000363967,
+      "anvil": 1.3092385781249822,
+      "combined": 1.2851532031250557
+    },
+    "minus_match_length_emb": {
+      "clip": 0.004888500000022056,
+      "anvil": 1.2817355156250483,
+      "combined": 1.2733747500000003
+    }
+  },
+  "base_matrix_count": 17,
+  "note": "Optimizer-only timing uses fixed actual gradients from one trained-model BF16 backward. Every active matrix is updated; original and hybrid shared matrices receive identical gradients. Omitting a matrix measures its marginal cost in this implementation."
+}

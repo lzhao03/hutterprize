@@ -1,0 +1,148 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "config": {
+    "context": 1024,
+    "width": 256,
+    "heads": 4,
+    "layers": 4,
+    "position_encoding": "rope",
+    "mixer": "attention",
+    "loop_middle": true
+  },
+  "application_order": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    4
+  ],
+  "optimizer": "anvil2-only",
+  "cautious_decay": true,
+  "lr_schedule": "cosine",
+  "lr_horizon": 3055,
+  "source_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "source_bytes": 10000000,
+  "offset": 990000000,
+  "seed": 42,
+  "train_autocast": "bf16",
+  "restore_update": 514,
+  "batch16_updates_before_snapshot": 514,
+  "matched_bytes_per_window": 1048576,
+  "timing_order": [
+    [
+      8,
+      16,
+      32,
+      64
+    ],
+    [
+      16,
+      64,
+      8,
+      32
+    ],
+    [
+      32,
+      8,
+      64,
+      16
+    ],
+    [
+      64,
+      32,
+      16,
+      8
+    ]
+  ],
+  "phase_steps": 12,
+  "model_flops_per_byte": 38151168,
+  "dense_bf16_peak_tflops": 362.05,
+  "measurements": [
+    {
+      "batch": 8,
+      "updates_per_window": 128,
+      "ms_per_step_by_window": [
+        7.848376820312586,
+        7.956489484374996,
+        7.8086673281250185,
+        7.819499578125
+      ],
+      "median_warm_step_ms": 7.833938199218792,
+      "bytes_per_s": 1045706.487806722,
+      "model_tflops": 39.894923895004204,
+      "model_mfu_pct": 11.019175223036653,
+      "peak_allocated_bytes": 795680256,
+      "phase_mean_ms": {
+        "forward_and_loss": 1.8204293549060822,
+        "backward_and_zero_grad": 2.997696022192637,
+        "clip": 0.047826667626698814,
+        "optimizer": 3.1966053247451782
+      }
+    },
+    {
+      "batch": 16,
+      "updates_per_window": 64,
+      "ms_per_step_by_window": [
+        9.671751359374925,
+        9.705003265624956,
+        9.718903218749908,
+        9.759843312499905
+      ],
+      "median_warm_step_ms": 9.711953242187432,
+      "bytes_per_s": 1686993.2949048895,
+      "model_tflops": 64.36076460878998,
+      "model_mfu_pct": 17.776761388976652,
+      "peak_allocated_bytes": 1358732800,
+      "phase_mean_ms": {
+        "forward_and_loss": 3.260256012280782,
+        "backward_and_zero_grad": 4.961061278978984,
+        "clip": 0.050141332360605397,
+        "optimizer": 1.4188560048739116
+      }
+    },
+    {
+      "batch": 32,
+      "updates_per_window": 32,
+      "ms_per_step_by_window": [
+        19.359931499999927,
+        19.359582999999958,
+        19.390092937499936,
+        19.415007718750044
+      ],
+      "median_warm_step_ms": 19.37501221874993,
+      "bytes_per_s": 1691250.5463242584,
+      "model_tflops": 64.52318372290856,
+      "model_mfu_pct": 17.82162235130743,
+      "peak_allocated_bytes": 2493881856,
+      "phase_mean_ms": {
+        "forward_and_loss": 6.604898611704509,
+        "backward_and_zero_grad": 11.351138591766357,
+        "clip": 0.049722666231294475,
+        "optimizer": 1.4316373368104298
+      }
+    },
+    {
+      "batch": 64,
+      "updates_per_window": 16,
+      "ms_per_step_by_window": [
+        44.76053687500059,
+        44.73573400000053,
+        44.725857000000424,
+        44.709360937499554
+      ],
+      "median_warm_step_ms": 44.730795500000475,
+      "bytes_per_s": 1465120.377749582,
+      "model_tflops": 55.896053671747765,
+      "model_mfu_pct": 15.4387663780549,
+      "peak_allocated_bytes": 4764179968,
+      "phase_mean_ms": {
+        "forward_and_loss": 15.16757583618164,
+        "backward_and_zero_grad": 28.159599622090656,
+        "clip": 0.04300533297161261,
+        "optimizer": 1.409850666920344
+      }
+    }
+  ]
+}

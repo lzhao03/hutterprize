@@ -1,0 +1,111 @@
+{
+  "scope": "One Modal NVIDIA L40S. Shared 4-block RoPE byte Transformer, 6 block applications, width 256, context 1024, BF16 autocast, cautious matrix-only ANVIL II. All modes use the same weights and optimizer state from step 520 and the same 16 sequences per effective update.",
+  "methods": "Whole-step Nsight Compute app-range for update 521, default clocks and cache flushing disabled. Decimal bytes read plus written off-chip. Unprofiled median of three synchronized eight-update wall-clock windows covering steps 526 through 549. Numerical comparisons use the shared saved clipped gradients and reference model outputs on update 521. This is a short throughput and traffic trial.",
+  "variations": {
+    "microbatch_4": "Four microbatches of four sequences, with forward and backward adjacent within each microbatch. One clipped optimizer step after accumulating gradients; cross-entropy normalized by the total valid-token count.",
+    "microbatch_1": "Sixteen microbatches of one sequence with the same objective, clipping and update schedule.",
+    "bf16_residual_stream": "Full batch of 16 with residual activations and LayerNorm outputs in BF16, FP32 statistics and FP32 master parameters. Rounding changes."
+  },
+  "runs": {
+    "original": {
+      "sequences_per_forward": 16,
+      "read_bytes": 2217508224,
+      "write_bytes": 3143175040,
+      "total_bytes": 5360683264,
+      "ms_per_full_update": 11.566364750000169,
+      "ms_per_full_update_windows": [
+        11.58076000000019,
+        11.518772750000572,
+        11.566364750000169
+      ],
+      "step_521_loss_nats": 1.4476141929626465,
+      "step_521_bits_per_byte": 2.0884658173076893,
+      "step_549_loss_nats": 1.3446229696273804,
+      "logits_vs_original": null,
+      "largest_per_matrix_clipped_grad_relative_l2_vs_reference": 0.004203119519014506,
+      "reference_grad_sha256": "0f1aeb79577d74de6c2a0ffedd584af51b0a63e743f7ae15d43cfcf6d1e4335b",
+      "bytes_saved": 0,
+      "percent_bytes_saved": 0.0,
+      "time_ratio_vs_original": 1.0,
+      "training_input_bytes_per_second": 1416521.1243229867
+    },
+    "microbatch_4": {
+      "sequences_per_forward": 4,
+      "read_bytes": 1134311424,
+      "write_bytes": 1931510400,
+      "total_bytes": 3065821824,
+      "ms_per_full_update": 28.002824250000558,
+      "ms_per_full_update_windows": [
+        26.98228725000007,
+        28.002824250000558,
+        28.02317612500005
+      ],
+      "step_521_loss_nats": 1.4476141929626465,
+      "step_521_bits_per_byte": 2.0884658173076893,
+      "step_549_loss_nats": 1.3444105386734009,
+      "logits_vs_original": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "identical_fraction": 1.0
+      },
+      "largest_per_matrix_clipped_grad_relative_l2_vs_reference": 0.004174396852090402,
+      "reference_grad_sha256": "0f1aeb79577d74de6c2a0ffedd584af51b0a63e743f7ae15d43cfcf6d1e4335b",
+      "bytes_saved": 2294861440,
+      "percent_bytes_saved": 42.809122027620695,
+      "time_ratio_vs_original": 2.42105664616881,
+      "training_input_bytes_per_second": 585083.8420342432
+    },
+    "microbatch_1": {
+      "sequences_per_forward": 1,
+      "read_bytes": 402372480,
+      "write_bytes": 1529990400,
+      "total_bytes": 1932362880,
+      "ms_per_full_update": 89.69396074999736,
+      "ms_per_full_update_windows": [
+        89.69396074999736,
+        89.15855349999902,
+        90.1773542500024
+      ],
+      "step_521_loss_nats": 1.4475945234298706,
+      "step_521_bits_per_byte": 2.0884374401702965,
+      "step_549_loss_nats": 1.344473123550415,
+      "logits_vs_original": {
+        "relative_l2": 0.003580240399764252,
+        "max_abs": 0.1875,
+        "identical_fraction": 0.567589282989502
+      },
+      "largest_per_matrix_clipped_grad_relative_l2_vs_reference": 0.010657558619714739,
+      "reference_grad_sha256": "0f1aeb79577d74de6c2a0ffedd584af51b0a63e743f7ae15d43cfcf6d1e4335b",
+      "bytes_saved": 3428320384,
+      "percent_bytes_saved": 63.95304880299677,
+      "time_ratio_vs_original": 7.754723518467292,
+      "training_input_bytes_per_second": 182665.58710309246
+    },
+    "bf16_residual_stream": {
+      "sequences_per_forward": 16,
+      "read_bytes": 1879149312,
+      "write_bytes": 2911373568,
+      "total_bytes": 4790522880,
+      "ms_per_full_update": 11.294466875000353,
+      "ms_per_full_update_windows": [
+        11.294466875000353,
+        11.251178624998914,
+        11.516845999999248
+      ],
+      "step_521_loss_nats": 1.4477094411849976,
+      "step_521_bits_per_byte": 2.0886032314457283,
+      "step_549_loss_nats": 1.3444353342056274,
+      "logits_vs_original": {
+        "relative_l2": 0.004431653004286879,
+        "max_abs": 0.25,
+        "identical_fraction": 0.46233677864074707
+      },
+      "largest_per_matrix_clipped_grad_relative_l2_vs_reference": 0.01364337074203866,
+      "reference_grad_sha256": "0f1aeb79577d74de6c2a0ffedd584af51b0a63e743f7ae15d43cfcf6d1e4335b",
+      "bytes_saved": 570160384,
+      "percent_bytes_saved": 10.635964781373064,
+      "time_ratio_vs_original": 0.9764923655031879,
+      "training_input_bytes_per_second": 1450621.811664704
+    }
+  }
+}

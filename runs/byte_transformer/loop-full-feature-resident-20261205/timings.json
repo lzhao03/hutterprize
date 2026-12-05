@@ -1,0 +1,63 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "raw_bytes": 100000000,
+  "raw_sha256": "e11a1da1dfae17d4567e35dfd3de0ff482e12a27be2d8b766b9a04326831ebc5",
+  "batch": 16,
+  "context": 1024,
+  "rounds": 4,
+  "steps_per_round": 48,
+  "staging_volume_to_ssd_s": 30.947335968999997,
+  "preload_local_file_to_device_s": 8.866384036999989,
+  "source_prior_bytes": 41600000000,
+  "source_match_bytes": 200000000,
+  "allocated_compact_cache_bytes": 41800321024,
+  "device_bytes": 47719186432,
+  "free_before_preload_bytes": 43905122304,
+  "free_after_preload_bytes": 2303918080,
+  "measured_resident_memory_bytes": [
+    {
+      "peak_allocated": 44662917120,
+      "peak_reserved": 44916801536,
+      "free_at_end": 2238906368
+    },
+    {
+      "peak_allocated": 44662917120,
+      "peak_reserved": 44916801536,
+      "free_at_end": 2238906368
+    },
+    {
+      "peak_allocated": 44662917120,
+      "peak_reserved": 44918898688,
+      "free_at_end": 2236809216
+    },
+    {
+      "peak_allocated": 44662917120,
+      "peak_reserved": 44918898688,
+      "free_at_end": 2236809216
+    }
+  ],
+  "exact_batch_and_tail": true,
+  "measured_round_ms": [
+    {
+      "stream": 17.611229249999916,
+      "resident": 15.444883479166727
+    },
+    {
+      "resident": 15.612648562499961,
+      "stream": 18.488662541666773
+    },
+    {
+      "stream": 17.9315088125002,
+      "resident": 16.393857645833343
+    },
+    {
+      "resident": 18.886844979166522,
+      "stream": 23.60537264583318
+    }
+  ],
+  "median_update_ms": {
+    "stream": 18.210085677083487,
+    "resident": 16.003253104166653
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "upstream_revision": "12b0502caffe35a97fbb54616843bc1b644a7aff",
+  "training_slice_check": "Fake-tensor trace of the project MLP, including backward. BF16 CPU autocast used to inspect shapes and operation types. No timings inferred from the trace.",
+  "config": {
+    "batch": 16,
+    "sequence": 1024,
+    "token_rows": 16384,
+    "hidden": 256,
+    "expanded": 1024,
+    "gelu_approximation": "none",
+    "mlp_layers": [
+      {
+        "in": 256,
+        "out": 1024,
+        "has_bias": true,
+        "bias_trainable": false
+      },
+      {
+        "in": 1024,
+        "out": 256,
+        "has_bias": true,
+        "bias_trainable": false
+      }
+    ]
+  },
+  "operations": [
+    {
+      "op": "aten.addmm.default",
+      "shape": [
+        16384,
+        1024
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "op": "aten.gelu.default",
+      "shape": [
+        16,
+        1024,
+        1024
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "op": "aten.addmm.default",
+      "shape": [
+        16384,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "op": "aten.mm.default",
+      "shape": [
+        16384,
+        1024
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "op": "aten.mm.default",
+      "shape": [
+        256,
+        1024
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "op": "aten.gelu_backward.default",
+      "shape": [
+        16,
+        1024,
+        1024
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "op": "aten.mm.default",
+      "shape": [
+        16384,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "op": "aten.mm.default",
+      "shape": [
+        1024,
+        256
+      ],
+      "dtype": "torch.bfloat16"
+    }
+  ],
+  "stock_persistent_layer_source": "https://github.com/mirage-project/mirage/blob/12b0502caffe35a97fbb54616843bc1b644a7aff/python/mirage/mpk/persistent_kernel.py#L2394-L2451",
+  "bias_guard_scope": "The exact unmodified assert extracted from upstream linear_layer, exercised locally with target compute capability and a present/absent bias. This check does not execute the full graph builder or a GPU kernel.",
+  "bias_guard_checks": {
+    "sm89_with_bias": {
+      "accepted_by_guard": false,
+      "message": "linear_layer(bias=...) is only implemented for sm100, got target_cc=89"
+    },
+    "sm89_no_bias": {
+      "accepted_by_guard": true
+    },
+    "sm100_with_bias": {
+      "accepted_by_guard": true
+    }
+  },
+  "persistent_task_registry": "https://github.com/mirage-project/mirage/blob/12b0502caffe35a97fbb54616843bc1b644a7aff/src/kernel/graph.cc#L521-L1158",
+  "persistent_builder_methods_matching_gelu_or_backward": [],
+  "persistent_task_names_matching_gelu_or_backward": [],
+  "separate_device_primitive": "https://github.com/mirage-project/mirage/blob/12b0502caffe35a97fbb54616843bc1b644a7aff/include/mirage/persistent_kernel/tasks/ampere/element_unary.cuh#L31-L46",
+  "whole_training_step_measured": false
+}

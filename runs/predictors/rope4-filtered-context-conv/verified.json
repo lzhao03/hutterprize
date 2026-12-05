@@ -1,0 +1,15 @@
+{
+  "fixture": "synthetic causal-boundary smoke, NOT a training archive",
+  "decoded_sha256": "507a54b6a0ceb6f471b33931414bbb67ceb2a77561ac5c9e00e97acca3ff4b63",
+  "identical": true,
+  "checkpoint_sha256": "ae88a308db377efa519d50a66fb6d0f6dcef4500a125d81c582fa6a278580fe9",
+  "hits": 2045,
+  "misses": 2,
+  "low": 10,
+  "gate_bits": 23.562224312850738,
+  "miss_bits": 16.264443976088465,
+  "low_bits": 85.12097445927078,
+  "symbols": 2057,
+  "body_bytes": 16,
+  "file_bytes": 92
+}

@@ -1,0 +1,58 @@
+{
+  "raw_range": [
+    990000000,
+    990004096
+  ],
+  "raw_bytes": 4096,
+  "raw_sha256": "cd1ea3668e9c20c626fa3e2c8421e69471063bec0447e9aaa9915ba46be45957",
+  "transformed_bytes": 3340,
+  "stream_sha256": "20273dfb8321bd8e72f3cf513bc929336ef277449f4447178169be0db3667a20",
+  "checkpoint_sha256": "1ef4e97a8bd1da1129f7ce8ce80d121fec1eea4537efd8ff4b8c688f4e42d9e2",
+  "checkpoint_bytes": 13080200,
+  "header_bytes": 76,
+  "scope": "In-sample raw prefix, cold sequential five-expert ensemble; BRG1 original 80% hard gate; BEC2 sequential classical, no checkpoint. No new mix.",
+  "arms": {
+    "hybrid": {
+      "identical": true,
+      "archive_sha256": "8eb247578b46ce2d842ed2ec7703648995a1995c024ce4e01a572bbd3727fd01",
+      "file_bytes": 1122,
+      "body_bytes": 1046,
+      "file_bpb": 2.19140625,
+      "body_bpb": 2.04296875,
+      "file_plus_model_bytes": 13081322
+    },
+    "classical": {
+      "identical": true,
+      "archive_sha256": "6ec1d459f85323ba2648e441b6be6727eb1d7e9cc090833027b8d13eb463b046",
+      "file_bytes": 1690,
+      "body_bytes": 1614,
+      "file_bpb": 3.30078125,
+      "body_bpb": 3.15234375,
+      "file_plus_model_bytes": 1690
+    }
+  },
+  "hybrid_interval_stats": {
+    "hits": 840,
+    "misses": 166,
+    "low": 2334,
+    "gate_bits": 653.9085474971,
+    "miss_bits": 530.373412087134,
+    "low_bits": 7180.356213542335,
+    "symbols": 3340,
+    "body_bytes": 1046,
+    "file_bytes": 1122
+  },
+  "savings_bytes": 568,
+  "file_savings_pct": 33.6094674556213,
+  "times": {
+    "encode": {
+      "seconds": 263.44,
+      "approx_full10mb_days_at_tail_rate": 11.061464397208896
+    },
+    "decode": {
+      "seconds": 231.92,
+      "approx_full10mb_days_at_tail_rate": 9.847507813427697
+    }
+  },
+  "extrapolation": "Assumes same full-context cost per neural prediction as final 1292 prefix tokens (1081 neural calls), scaled to 5803328 such calls on 10 MB; other CPU jobs also running."
+}

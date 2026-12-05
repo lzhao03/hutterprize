@@ -1,0 +1,59 @@
+{
+  "scope": "NVIDIA L40S, width 256, batch 16, 1024 positions, update 521. DRAM byte counters include reads plus writes. Peak spec is 864 GB/s. Default clock management, no profiler cache flushing.",
+  "unprofiled": {
+    "gpu": "NVIDIA L40S",
+    "width": 256,
+    "batch": 16,
+    "context": 1024,
+    "seed": 42,
+    "warmup_steps": 520,
+    "wall_steps": [
+      491,
+      520
+    ],
+    "ms_per_step_windows": [
+      9.740021600000048,
+      9.679138899999984,
+      9.699227000000121
+    ],
+    "median_ms_per_step": 9.699227000000121,
+    "torch": "2.9.1+cu128"
+  },
+  "counters": {
+    "gelu": [
+      {
+        "label": "triton_poi_fused_gelu_view_10",
+        "read_bytes": 29591680.0,
+        "write_bytes": 22075136.0,
+        "duration_ms": 0.066208,
+        "bandwidth_GBps": 780.3711938134364,
+        "ncu_dram_percent_sustained": 90.46
+      }
+    ],
+    "whole_step": [
+      {
+        "label": "range",
+        "read_bytes": 2209426688.0,
+        "write_bytes": 3123217152.0,
+        "duration_ms": 274.66902400000004,
+        "bandwidth_GBps": 19.41479880891119,
+        "ncu_dram_percent_sustained": 2.25
+      }
+    ]
+  },
+  "derived": {
+    "normal_step_ms": 9.699227000000121,
+    "unprofiled_ms_window": [
+      9.679138899999984,
+      9.740021600000048
+    ],
+    "counter_bytes_per_step": 5332643840,
+    "estimated_normal_step_GBps": 549.8009109385658,
+    "estimated_pct_nominal_peak": 63.63436469196364,
+    "nominal_bandwidth_lower_bound_ms_at_same_traffic": 6.1720414814814815,
+    "30pct_mfu_step_ms": 5.754902513575473,
+    "max_model_mfu_percent_at_same_traffic_and_nominal_bandwidth": 27.972442493342335,
+    "minimum_traffic_reduction_percent_for_30pct_mfu": 6.758525022192208,
+    "timing_note": "Nsight distorted elapsed time for whole-step range replay. The ordinary bandwidth estimate divides that measured byte count by the independent unprofiled timing; it assumes typical traffic is similar. The single GELU result uses bytes and duration directly from the kernel hardware report."
+  }
+}

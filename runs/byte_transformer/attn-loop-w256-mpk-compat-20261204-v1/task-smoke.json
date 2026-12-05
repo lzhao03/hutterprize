@@ -1,0 +1,73 @@
+{
+  "scope": "Two standalone native CUDA kernel launches of Mirage's Ampere-family no-bias linear task, each for [16,256] @ [1024,256].T. A thin CUDA grid wrapper dispatches the task. This measures compatibility and numerical correctness only, excluding the MPK graph compiler, persistent scheduler, GELU, backward, training and timing.",
+  "modal_app": "ap-PTCy8jBoYhjVsalBr2fBYx",
+  "gpu": "NVIDIA L40S, 8.9",
+  "compiler": "Build cuda_12.8.r12.8/compiler.35583870_0",
+  "commit": "12b0502caffe35a97fbb54616843bc1b644a7aff",
+  "upstream": "https://github.com/mirage-project/mirage/blob/12b0502caffe35a97fbb54616843bc1b644a7aff/include/mirage/persistent_kernel/tasks/ampere/linear.cuh",
+  "upstream_task_header_sha256": "1026a19307a96f0d2af69e111a292c412e09baabeca13bdc3ff1004dddbdf798",
+  "cuda_image": "nvidia/cuda:12.8.1-devel-ubuntu22.04",
+  "compile_flags": [
+    "-O3",
+    "-arch=sm_89",
+    "-std=c++17",
+    "--expt-relaxed-constexpr",
+    "-DMPK_TARGET_CC=89",
+    "-DMIRAGE_BACKEND_USE_CUDA",
+    "-I<upstream>/include",
+    "-I<upstream>/include/mirage/persistent_kernel"
+  ],
+  "cuda_wrapper": "#include <cassert>\n#include <cstdint>\n#include <cstdio>\n#include <cstdlib>\n#include <cuda_runtime.h>\n#include \"tasks/ampere/linear.cuh\"\nusing T = type::bfloat16_t;\n__global__ void projection(const T* x, const T* w, T* y) {\n  const unsigned col = 64 * blockIdx.x;\n  kernel::linear_kernel<T,16,64,256,1024>(x, w + col*256, nullptr, y + col, 16, false);\n}\n#define CHECK(expr) do { cudaError_t err=(expr); if(err!=cudaSuccess){fprintf(stderr,\"%s: %s\\n\",#expr,cudaGetErrorString(err)); return 2;} } while(0)\nint main(int argc, char** argv) {\n  unsigned short hx[16*256],hy[16*1024]; static unsigned short hw[1024*256];\n  FILE* fx=fopen(argv[1],\"rb\"); FILE* fw=fopen(argv[2],\"rb\");\n  if(!fx||!fw||fread(hx,1,sizeof(hx),fx)!=sizeof(hx)||fread(hw,1,sizeof(hw),fw)!=sizeof(hw)) return 3;\n  fclose(fx); fclose(fw);\n  T *dx,*dw,*dy;\n  CHECK(cudaMalloc(&dx,sizeof(hx))); CHECK(cudaMalloc(&dw,sizeof(hw))); CHECK(cudaMalloc(&dy,sizeof(hy)));\n  CHECK(cudaMemcpy(dx,hx,sizeof(hx),cudaMemcpyHostToDevice)); CHECK(cudaMemcpy(dw,hw,sizeof(hw),cudaMemcpyHostToDevice)); CHECK(cudaMemset(dy,0xff,sizeof(hy)));\n  projection<<<16,128,48*1024>>>(dx,dw,dy); CHECK(cudaGetLastError()); CHECK(cudaDeviceSynchronize());\n  CHECK(cudaMemcpy(hy,dy,sizeof(hy),cudaMemcpyDeviceToHost)); FILE* fy=fopen(argv[3],\"wb\");\n  if(!fy||fwrite(hy,1,sizeof(hy),fy)!=sizeof(hy)) return 4; fclose(fy);\n  CHECK(cudaFree(dx)); CHECK(cudaFree(dw)); CHECK(cudaFree(dy)); return 0;\n}",
+  "launch": {
+    "blocks": 16,
+    "threads_per_block": 128,
+    "dynamic_shared_bytes": 49152,
+    "output_cols_per_block": 64,
+    "output_stride": 1024,
+    "template": "kernel::linear_kernel<type::bfloat16_t, 16, 64, 256, 1024>(x, w + col*256, nullptr, y + col, 16, false)"
+  },
+  "reference": {
+    "torch": "2.15.0",
+    "backend": "CPU torch.float32 matmul of BF16 inputs, rounded to BF16",
+    "seed": 42,
+    "test_input_order": "Single torch.Generator().manual_seed(42). For each fixture in order, generate X [16,256] followed by W [1024,256]. Fixture 0: (torch.randint(-4,5,shape,generator=g).float()/8).bfloat16(). Fixture 1: (torch.randn(shape,generator=g)/8).bfloat16().",
+    "initial_device_output": "Every output byte initialized to 0xff (BF16 NaN sentinel)."
+  },
+  "fixtures": [
+    {
+      "name": "dyadic_integer",
+      "entries": 16384,
+      "finite_count": 16384,
+      "bitwise_equal_count": 16384,
+      "passing_count": 16384,
+      "passing": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_abs_diff": 0.0,
+      "relative_l2": 0.0,
+      "sha256_bf16_raw_le": {
+        "x": "f8dae127efa0868176345e747c94dd18a52055211cb87c53f70026ae24714cde",
+        "w": "6dd39bc92970d40f9c67d72e804371bfc600c483781de11c9bcd2b15c7d36b70",
+        "y": "9706bb09f5a532abf53e2f022c7af8a2e97914903e2565075d06022759750571"
+      }
+    },
+    {
+      "name": "gaussian",
+      "entries": 16384,
+      "finite_count": 16384,
+      "bitwise_equal_count": 16380,
+      "passing_count": 16384,
+      "passing": true,
+      "rtol": 0.01,
+      "atol": 0.0002,
+      "max_abs_diff": 0.00048828125,
+      "relative_l2": 1.7023805412463844e-05,
+      "sha256_bf16_raw_le": {
+        "x": "68403068dd48d637d4c4968c3f0fea4ac9238457b230af902a53f8ada39efef1",
+        "w": "22fb4bad394895562f4dff84a8992d30b6af7d915daf9b7400acf5d66a16e9a2",
+        "y": "43296f4d84f67c0a6f397ee66373848e22fa89b1502089e7eed528c6729bdd8e"
+      }
+    }
+  ],
+  "passing": true
+}

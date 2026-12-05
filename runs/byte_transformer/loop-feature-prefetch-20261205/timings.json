@@ -1,0 +1,235 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "raw_sha256": "e11a1da1dfae17d4567e35dfd3de0ff482e12a27be2d8b766b9a04326831ebc5",
+  "raw_bytes": 100000000,
+  "batch": 16,
+  "context": 1024,
+  "rounds": 8,
+  "steps_per_arm_per_round": 96,
+  "cache_staging_seconds": 57.540843992,
+  "compact_bytes_per_full_batch": 6848512,
+  "ring_bytes_per_side": {
+    "depth2": 13697024,
+    "depth4": 27394048
+  },
+  "exact_features_order_and_partial_rows": true,
+  "exact_forward_logits": true,
+  "round_data": [
+    {
+      "order": [
+        "stream",
+        "depth2",
+        "gpu_ready",
+        "depth4"
+      ],
+      "update_ms": {
+        "stream": 19.96414577083335,
+        "depth2": 16.92063855208333,
+        "gpu_ready": 15.22977847916662,
+        "depth4": 16.359795739583276
+      },
+      "max_abs_loss_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.0003268718719482422,
+        "gpu_ready": 0.00030666589736938477,
+        "depth4": 0.00033229589462280273
+      },
+      "max_abs_weight_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.004470132291316986,
+        "gpu_ready": 0.004803415387868881,
+        "depth4": 0.005608076229691505
+      }
+    },
+    {
+      "order": [
+        "depth2",
+        "gpu_ready",
+        "depth4",
+        "stream"
+      ],
+      "update_ms": {
+        "depth2": 16.300151031249932,
+        "gpu_ready": 14.702725833333355,
+        "depth4": 15.90969879166663,
+        "stream": 16.083720864583356
+      },
+      "max_abs_loss_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.00032210350036621094,
+        "gpu_ready": 0.00036650896072387695,
+        "depth4": 0.0003788471221923828
+      },
+      "max_abs_weight_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.004561766982078552,
+        "gpu_ready": 0.005634058266878128,
+        "depth4": 0.005382560193538666
+      }
+    },
+    {
+      "order": [
+        "gpu_ready",
+        "depth4",
+        "stream",
+        "depth2"
+      ],
+      "update_ms": {
+        "gpu_ready": 14.49786356250001,
+        "depth4": 16.533068614583403,
+        "stream": 16.620265802083384,
+        "depth2": 16.323595135416664
+      },
+      "max_abs_loss_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.0003539919853210449,
+        "gpu_ready": 0.0004029273986816406,
+        "depth4": 0.00039446353912353516
+      },
+      "max_abs_weight_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.004788108170032501,
+        "gpu_ready": 0.004113622009754181,
+        "depth4": 0.004057473503053188
+      }
+    },
+    {
+      "order": [
+        "depth4",
+        "stream",
+        "depth2",
+        "gpu_ready"
+      ],
+      "update_ms": {
+        "depth4": 16.54434447916664,
+        "stream": 16.352404437499857,
+        "depth2": 16.005144697916585,
+        "gpu_ready": 14.617210656250101
+      },
+      "max_abs_loss_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.0002918839454650879,
+        "gpu_ready": 0.00034505128860473633,
+        "depth4": 0.00029861927032470703
+      },
+      "max_abs_weight_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.004602201282978058,
+        "gpu_ready": 0.0050230324268341064,
+        "depth4": 0.0043371133506298065
+      }
+    },
+    {
+      "order": [
+        "depth4",
+        "gpu_ready",
+        "depth2",
+        "stream"
+      ],
+      "update_ms": {
+        "depth4": 16.503196708333334,
+        "gpu_ready": 14.804116437500051,
+        "depth2": 16.1500946354165,
+        "stream": 16.464831552083226
+      },
+      "max_abs_loss_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.0003495216369628906,
+        "gpu_ready": 0.00034302473068237305,
+        "depth4": 0.00031191110610961914
+      },
+      "max_abs_weight_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.006150748580694199,
+        "gpu_ready": 0.00440631527453661,
+        "depth4": 0.005000509321689606
+      }
+    },
+    {
+      "order": [
+        "gpu_ready",
+        "depth2",
+        "stream",
+        "depth4"
+      ],
+      "update_ms": {
+        "gpu_ready": 15.039610156250069,
+        "depth2": 16.79696415624991,
+        "stream": 16.302479552083565,
+        "depth4": 16.752198395833123
+      },
+      "max_abs_loss_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.00043696165084838867,
+        "gpu_ready": 0.0004616975784301758,
+        "depth4": 0.00034922361373901367
+      },
+      "max_abs_weight_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.004312977194786072,
+        "gpu_ready": 0.004581470973789692,
+        "depth4": 0.005086345598101616
+      }
+    },
+    {
+      "order": [
+        "depth2",
+        "stream",
+        "depth4",
+        "gpu_ready"
+      ],
+      "update_ms": {
+        "depth2": 17.63717638541677,
+        "stream": 17.544347656250164,
+        "depth4": 18.147900781250097,
+        "gpu_ready": 16.215254614583507
+      },
+      "max_abs_loss_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.00028574466705322266,
+        "gpu_ready": 0.0003775954246520996,
+        "depth4": 0.00033587217330932617
+      },
+      "max_abs_weight_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.004753962159156799,
+        "gpu_ready": 0.005038686096668243,
+        "depth4": 0.005515765398740768
+      }
+    },
+    {
+      "order": [
+        "stream",
+        "depth4",
+        "gpu_ready",
+        "depth2"
+      ],
+      "update_ms": {
+        "stream": 21.0059892395833,
+        "depth4": 18.29416465625015,
+        "gpu_ready": 16.18103857291686,
+        "depth2": 17.98881780208313
+      },
+      "max_abs_loss_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.0003611445426940918,
+        "gpu_ready": 0.0002923011779785156,
+        "depth4": 0.00038373470306396484
+      },
+      "max_abs_weight_delta_vs_stream": {
+        "stream": 0.0,
+        "depth2": 0.006497889757156372,
+        "gpu_ready": 0.00592394731938839,
+        "depth4": 0.004469271749258041
+      }
+    }
+  ],
+  "median_step_ms": {
+    "stream": 16.542548677083303,
+    "depth2": 16.560279645833287,
+    "gpu_ready": 14.92186329687506,
+    "depth4": 16.53870654687502
+  },
+  "note": "Timed prefetch includes constructing, filling and draining each bounded queue. Fully prepared GPU batches give a reference for model work. First access to each fresh row set is rotated among arms. The OS page cache is enabled."
+}

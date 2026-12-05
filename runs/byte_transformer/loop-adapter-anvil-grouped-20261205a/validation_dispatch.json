@@ -1,0 +1,245 @@
+{
+  "passed": true,
+  "exact": true,
+  "rtol": 2e-06,
+  "atol": 1e-10,
+  "per_adapter_max_abs": {
+    "ppmd_gate.weight": {
+      "weight": 0.0,
+      "fast": 0.0,
+      "slow": 0.0,
+      "lane": 0.0
+    },
+    "match_length_emb.weight": {
+      "weight": 0.0,
+      "fast": 0.0,
+      "slow": 0.0,
+      "lane": 0.0
+    },
+    "match_byte_emb.weight": {
+      "weight": 0.0,
+      "fast": 0.0,
+      "slow": 0.0,
+      "lane": 0.0
+    }
+  },
+  "steps": [
+    {
+      "step": 0,
+      "case": "zero",
+      "lr": 0.001,
+      "preclip_norm": 0.0,
+      "clipped_grads_equal": true,
+      "counters_equal": true,
+      "max_abs": 0.0,
+      "exact": true,
+      "outside_tolerance": []
+    },
+    {
+      "step": 1,
+      "case": "tiny",
+      "lr": 0.0009999018452358055,
+      "preclip_norm": 2.4875479454067317e-09,
+      "clipped_grads_equal": true,
+      "counters_equal": true,
+      "max_abs": 0.0,
+      "exact": true,
+      "outside_tolerance": []
+    },
+    {
+      "step": 2,
+      "case": "real",
+      "lr": 0.0009998037001059687,
+      "preclip_norm": 1.281725525856018,
+      "clipped_grads_equal": true,
+      "counters_equal": true,
+      "max_abs": 0.0,
+      "exact": true,
+      "outside_tolerance": []
+    },
+    {
+      "step": 513,
+      "case": "signed",
+      "lr": 0.0009508909750799237,
+      "preclip_norm": 248.7548065185547,
+      "clipped_grads_equal": true,
+      "counters_equal": true,
+      "max_abs": 0.0,
+      "exact": true,
+      "outside_tolerance": []
+    },
+    {
+      "step": 514,
+      "case": "opposite",
+      "lr": 0.0009507976406004902,
+      "preclip_norm": 248.7548065185547,
+      "clipped_grads_equal": true,
+      "counters_equal": true,
+      "max_abs": 0.0,
+      "exact": true,
+      "outside_tolerance": []
+    },
+    {
+      "step": 515,
+      "case": "real",
+      "lr": 0.0009507043152822803,
+      "preclip_norm": 1.281725525856018,
+      "clipped_grads_equal": true,
+      "counters_equal": true,
+      "max_abs": 0.0,
+      "exact": true,
+      "outside_tolerance": []
+    },
+    {
+      "step": 30518,
+      "case": "cooldown",
+      "lr": 5.0004908219974905e-05,
+      "preclip_norm": 24.87548065185547,
+      "clipped_grads_equal": true,
+      "counters_equal": true,
+      "max_abs": 0.0,
+      "exact": true,
+      "outside_tolerance": []
+    },
+    {
+      "step": 30519,
+      "case": "real",
+      "lr": 5e-05,
+      "preclip_norm": 1.281725525856018,
+      "clipped_grads_equal": true,
+      "counters_equal": true,
+      "max_abs": 0.0,
+      "exact": true,
+      "outside_tolerance": []
+    }
+  ],
+  "cautious_decay_gates": {
+    "ppmd_gate": {
+      "aligned": 118,
+      "elements": 256,
+      "mismatches": 0
+    },
+    "match_length_emb": {
+      "aligned": 1791,
+      "elements": 4096,
+      "mismatches": 0
+    },
+    "match_byte_emb": {
+      "aligned": 28896,
+      "elements": 65792,
+      "mismatches": 0
+    }
+  },
+  "rank_one_stress": {
+    "scope": "gate_alone",
+    "steps": 512,
+    "start_step": 257,
+    "last_step": 768,
+    "lr_first": 0.00036696892131362556,
+    "lr_last": 5e-05,
+    "real_clipped_rms": 0.022875601425766945,
+    "midpoint_probes": 64,
+    "within_1_over_1024_ulp": 50,
+    "closest_midpoint_ulps": 0.0,
+    "exact": true,
+    "passed": true,
+    "per_field": {
+      "weight": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "fast": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "slow": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "lane": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      }
+    }
+  },
+  "grouped_stress": {
+    "scope": "all_three_adapters",
+    "steps": 32,
+    "all_grads_present_steps": 31,
+    "absent_step": 523,
+    "grouped_dispatches": 31,
+    "absent_parameter": "match_length_emb.weight",
+    "absent_weight_and_state_unchanged": true,
+    "reload_before": 516,
+    "reload_replaced_lane_storage": true,
+    "counters_ok": true,
+    "passed": true,
+    "exact": true,
+    "per_field": {
+      "ppmd_gate.weight/weight": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "ppmd_gate.weight/fast": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "ppmd_gate.weight/slow": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "ppmd_gate.weight/lane": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "match_length_emb.weight/weight": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "match_length_emb.weight/fast": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "match_length_emb.weight/slow": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "match_length_emb.weight/lane": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "match_byte_emb.weight/weight": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "match_byte_emb.weight/fast": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "match_byte_emb.weight/slow": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      },
+      "match_byte_emb.weight/lane": {
+        "max_abs": 0.0,
+        "first_bit_difference": null,
+        "first_outside_tolerance": null
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "raw_sha256": "e11a1da1dfae17d4567e35dfd3de0ff482e12a27be2d8b766b9a04326831ebc5",
+  "raw_bytes": 100000000,
+  "batch": 16,
+  "context": 1024,
+  "rounds": 8,
+  "steps_per_arm_per_round": 160,
+  "cache_staging_seconds": 20.742192535,
+  "compact_bytes_per_full_batch": 6848512,
+  "fresh_only": true,
+  "unique_measured_rows": 40960,
+  "ring_bytes_per_side": {
+    "depth4": 27394048
+  },
+  "exact_features_order_and_partial_rows": true,
+  "exact_forward_logits": true,
+  "round_data": [
+    {
+      "order": [
+        "stream",
+        "depth4"
+      ],
+      "update_ms": {
+        "stream": 17.509202081249953,
+        "depth4": 17.110584987500044
+      },
+      "window_order_sha256": {
+        "stream": "05cb3aba57a3fce65117abfec346e2c9229940da65a002d76e48933232533542",
+        "depth4": "23be75f4b926a24edb7b0e59a5fbbf01245c690c56d7c478e50b493a1382540a"
+      }
+    },
+    {
+      "order": [
+        "depth4",
+        "stream"
+      ],
+      "update_ms": {
+        "depth4": 17.063043606249995,
+        "stream": 17.87388377500001
+      },
+      "window_order_sha256": {
+        "depth4": "c8c6c770846d1596c48020c7b85e143cdb417847ff92b371484ae0362a0d6239",
+        "stream": "3af6e5d035b3bc00eeaf72cc0e2c61d26152e328bc9188f0d52a002db19146ed"
+      }
+    },
+    {
+      "order": [
+        "stream",
+        "depth4"
+      ],
+      "update_ms": {
+        "stream": 17.890522074999993,
+        "depth4": 17.60401031250005
+      },
+      "window_order_sha256": {
+        "stream": "5828ddd5e5f922aedbf03b69a0b70fa9addf1f2d64945e1bd619f2737c9b9ef0",
+        "depth4": "fd879b0c1886b87fc435946f8d6d05236e1652e4bcd9063ab640cb536d185cba"
+      }
+    },
+    {
+      "order": [
+        "depth4",
+        "stream"
+      ],
+      "update_ms": {
+        "depth4": 17.519308593750083,
+        "stream": 18.098174837500025
+      },
+      "window_order_sha256": {
+        "depth4": "bdbe5ea356876b834e6cb54b437c27e91c0a672a16fddb640e6153215b48c0b8",
+        "stream": "f5e21f8c51cf363bbbdf2708021fd9b5c79a59c82cadb1ccf54f245cecb8855f"
+      }
+    },
+    {
+      "order": [
+        "stream",
+        "depth4"
+      ],
+      "update_ms": {
+        "stream": 18.14480138750003,
+        "depth4": 17.101125487500024
+      },
+      "window_order_sha256": {
+        "stream": "b2735bf39bffc1a8a7f1842ccf27e4f32f0f37c3f66db701644ca428f40bf4f4",
+        "depth4": "f4631078a2e6a9c26ec3be7085fe412e7dbe1acc2968093fa30dd60f893d0fc5"
+      }
+    },
+    {
+      "order": [
+        "depth4",
+        "stream"
+      ],
+      "update_ms": {
+        "depth4": 16.824454549999945,
+        "stream": 17.577977812499945
+      },
+      "window_order_sha256": {
+        "depth4": "16173fe75139abc309c6cbb9126208c1a87538b38db1d2995a35087bfac72884",
+        "stream": "41c21229ef0cc39dd532449ba22bbdb5c4182bfe08206a0a9efafe99b5adfdf6"
+      }
+    },
+    {
+      "order": [
+        "stream",
+        "depth4"
+      ],
+      "update_ms": {
+        "stream": 18.20420724374996,
+        "depth4": 17.191317824999963
+      },
+      "window_order_sha256": {
+        "stream": "feed51a4dd040dbf43767cb3ffd6ad660ee25dc7ce9169bf357ba78d7650d797",
+        "depth4": "fd0aa8fcd47e3a0fad6f0683a97fc2c1ebf5c97def39b2f369a2e0be8d063e88"
+      }
+    },
+    {
+      "order": [
+        "depth4",
+        "stream"
+      ],
+      "update_ms": {
+        "depth4": 17.187706168749983,
+        "stream": 18.010517706249995
+      },
+      "window_order_sha256": {
+        "depth4": "5c8170dfa48f13ef4585ef89e881e95913050fab79dd6f7faeb53c9cefc5c24d",
+        "stream": "b5677a22ed8ff1f968ee807c1cefa0e6f34feddd2bbcb3e5922a87e5daf3e147"
+      }
+    }
+  ],
+  "repeated_warm_windows": {
+    "stream_repeat": {
+      "steps": 32,
+      "max_abs_loss_delta": 0.0011676549911499023,
+      "max_abs_weight_delta": 0.00238838791847229
+    },
+    "depth4": {
+      "steps": 32,
+      "max_abs_loss_delta": 0.0012527704238891602,
+      "max_abs_weight_delta": 0.002043234184384346
+    }
+  },
+  "median_step_ms": {
+    "stream": 17.950519890624996,
+    "depth4": 17.149145578125015
+  },
+  "note": "Timed prefetch includes constructing, filling and draining each bounded queue. The OS page cache and filesystem readahead are enabled. Every timed arm gets a distinct block of the global permutation; each window is gathered exactly once across all rounds, excluding separate warmup and checks."
+}

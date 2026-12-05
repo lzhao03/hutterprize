@@ -1,0 +1,122 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "batch": 16,
+  "context": 1024,
+  "total_training_bytes": 100000000,
+  "raw_sha256": "e11a1da1dfae17d4567e35dfd3de0ff482e12a27be2d8b766b9a04326831ebc5",
+  "rounds": 6,
+  "measured_steps_per_arm_per_round": 48,
+  "staging_seconds": 39.055438436,
+  "paired_round_ms": [
+    {
+      "disk_first": 18.21782529166664,
+      "byte_only": 11.531550979166619,
+      "disk_reread": 16.935659145833466,
+      "disk_preindexed": 16.948900583333426,
+      "gpu_compact": 15.283069687500076,
+      "gpu_ready": 15.464541166666734
+    },
+    {
+      "disk_first": 17.111798583333265,
+      "disk_reread": 16.587569999999847,
+      "disk_preindexed": 16.82588164583354,
+      "gpu_compact": 15.65359979166677,
+      "gpu_ready": 14.8787872500001,
+      "byte_only": 11.484510937499989
+    },
+    {
+      "disk_first": 17.942806708333297,
+      "disk_preindexed": 17.314238500000023,
+      "gpu_compact": 15.583516687499946,
+      "gpu_ready": 15.658073354166765,
+      "byte_only": 11.640597250000143,
+      "disk_reread": 16.924894687499876
+    },
+    {
+      "disk_first": 18.20546108333332,
+      "gpu_compact": 15.137128604166902,
+      "gpu_ready": 15.387829958333358,
+      "byte_only": 11.496418645833137,
+      "disk_reread": 16.74085633333326,
+      "disk_preindexed": 17.048670000000026
+    },
+    {
+      "disk_first": 17.846859770833372,
+      "gpu_ready": 15.266555145833452,
+      "byte_only": 11.48541272916681,
+      "disk_reread": 16.490884083333174,
+      "disk_preindexed": 16.83629070833348,
+      "gpu_compact": 15.367920041666908
+    },
+    {
+      "disk_first": 17.248732520833105,
+      "byte_only": 11.43956462499999,
+      "disk_reread": 16.600504833333158,
+      "disk_preindexed": 16.471123416666938,
+      "gpu_compact": 15.181720812499874,
+      "gpu_ready": 15.118196208333323
+    }
+  ],
+  "median_step_ms": {
+    "byte_only": 11.490915687499974,
+    "disk_first": 17.894833239583335,
+    "disk_reread": 16.67068058333321,
+    "disk_preindexed": 16.892595645833453,
+    "gpu_compact": 15.325494864583492,
+    "gpu_ready": 15.327192552083405
+  },
+  "global_peak_bytes_with_all_probe_models": {
+    "disk_first": {
+      "allocated": 3118717952,
+      "reserved": 4412407808
+    },
+    "byte_only": {
+      "allocated": 4242481152,
+      "reserved": 4412407808
+    },
+    "disk_reread": {
+      "allocated": 4275821568,
+      "reserved": 4412407808
+    },
+    "disk_preindexed": {
+      "allocated": 4275821056,
+      "reserved": 4412407808
+    },
+    "gpu_compact": {
+      "allocated": 4275821056,
+      "reserved": 4412407808
+    },
+    "gpu_ready": {
+      "allocated": 4258650624,
+      "reserved": 4412407808
+    }
+  },
+  "device_free_bytes_before_rings": 43623251968,
+  "device_total_bytes": 47719186432,
+  "diagnostic_gpu_event_phase_ms": {
+    "byte_only": {
+      "forward_and_loss": 3.505776047706604,
+      "backward": 4.999168157577515,
+      "clip_and_optimizer": 2.7284480333328247
+    },
+    "gpu_ready": {
+      "forward_and_loss": 3.6270079612731934,
+      "backward": 5.494384050369263,
+      "clip_and_optimizer": 5.731328010559082
+    }
+  },
+  "isolated_median_ms": {
+    "first_host_gather": 1.3488989999999035,
+    "host_reread": 0.6848900000022695,
+    "compact_h2d": 0.6123170000051914,
+    "gpu_decode": 0.1863130000003821
+  },
+  "isolated_mean_ms": {
+    "first_host_gather": 1.3617561041675923,
+    "host_reread": 0.7543985208346982,
+    "compact_h2d": 0.6205752291664387,
+    "gpu_decode": 0.1952016249999744
+  },
+  "note": "First selections uniformly sample distinct windows on local SSD. OS page cache remains enabled. Each arm sees identical batches in identical order, with independent optimizer states. GPU-resident compact and fully prepared rings hold only the current round."
+}

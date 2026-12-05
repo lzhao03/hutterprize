@@ -3,7 +3,10 @@
 import argparse
 import hashlib
 import json
+import os
+import sys
 from pathlib import Path
+from time import monotonic
 
 import numpy as np
 import torch
@@ -39,30 +42,30 @@ def endpoint_logits(model, x, positions=None):
     return F.linear(model.norm(last), model.emb.weight)
 
 
-def rolling_inputs(prefix):
-    return (b"\0" + bytes(prefix)) if len(prefix) < WINDOW else bytes(prefix[-WINDOW:])
+def rolling_inputs(prefix, context=WINDOW):
+    return (b"\0" + bytes(prefix)) if len(prefix) < context else bytes(prefix[-context:])
 
 
 def check_rolling_model(model):
-    if model.context != WINDOW:
-        raise ValueError("rolling codec requires context 1024")
+    if model.context not in (WINDOW, 2048):
+        raise ValueError("rolling codec requires context 1024 or 2048")
     if model.mixer != "attention" or model.position_encoding != "rope":
         raise ValueError("rolling codec requires a plain RoPE attention model")
-    if model.ppm_input or model.kv_taps:
-        raise ValueError("rolling codec requires a plain RoPE attention model")
+    if model.ppm_input or model.kv_taps not in (0, 4):
+        raise ValueError("rolling codec supports RoPE attention with zero or four K/V taps")
 
 
 def load_rolling_checkpoint(checkpoint_path):
     if checkpoint_path is None:
         raise ValueError("--checkpoint is required")
     configure_deterministic_cpu()
-    model, digest = load_rope_checkpoint(checkpoint_path)
+    model, digest = load_rope_checkpoint(checkpoint_path, allow_kv_taps=True)
     check_rolling_model(model)
     return model, digest
 
 
 def numpy_endpoint_logits(model, prefix):
-    window = rolling_inputs(prefix)
+    window = rolling_inputs(prefix, model.context)
     x = torch.tensor(list(window), dtype=torch.long).unsqueeze(0)
     logits = endpoint_logits(model, x)[0]
     return np.asarray(logits.detach().cpu().numpy(), dtype=np.float64)
@@ -91,6 +94,8 @@ def run_rolling_stream(model, data=None, byte_count=None, payload=None):
 
     coder = EventCoder(stats, encoder=arithmetic_encoder, decoder=arithmetic_decoder)
     state = Ensemble()
+    progress_every = int(os.environ.get("HUTTER_BRG_PROGRESS_EVERY", "0"))
+    started = monotonic()
     prefix = bytearray()
     output = bytearray()
 
@@ -106,13 +111,22 @@ def run_rolling_stream(model, data=None, byte_count=None, payload=None):
             symbol = conditional_symbol(coder, dist, lazy_logits, known)
             state.observe(history, symbol)
             prefix.append(symbol)
-            if len(prefix) > WINDOW:
+            if len(prefix) > model.context:
                 del prefix[0]
             if encoding:
                 if symbol != known:
                     raise RuntimeError("rolling encoder recovered a different byte")
             else:
                 output.append(symbol)
+            done = position + 1
+            if progress_every > 0 and (done % progress_every == 0 or done == count):
+                print(
+                    f"{'encode' if encoding else 'decode'} {done}/{count} transformed tokens "
+                    f"({100 * done / count:.1f}%), "
+                    f"{done / max(monotonic() - started, 1e-9):.1f} tokens/s",
+                    file=sys.stderr,
+                    flush=True,
+                )
 
     if encoding:
         arithmetic_encoder.finish()

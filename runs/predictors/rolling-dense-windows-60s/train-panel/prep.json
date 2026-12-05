@@ -1,0 +1,17 @@
+{
+  "raw_bytes": 1000000,
+  "transformed_sha256": "1a7533595db9016bb1fe9e76aa6b615b194cb02a448b07f851bf9fa0364f746d",
+  "routes_sha256": "2155fac2f327b565c2b6d7892276d9023a8e2fe661055ba94593dbf244dd9b8a",
+  "positions_sha256": "c29e28d5139261bd243911dce8e4062a3a591d750673380fb68ab6b966b309e7",
+  "pool_sizes": [
+    35270,
+    538392
+  ],
+  "sample_sizes": [
+    1024,
+    7168
+  ],
+  "seed": 481,
+  "gate_bits": 142818.68625029206,
+  "preparation_seconds": 26.134635915979743
+}

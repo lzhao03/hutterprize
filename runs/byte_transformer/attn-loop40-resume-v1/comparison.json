@@ -1,0 +1,77 @@
+{
+  "scores": [
+    {
+      "epoch": 1,
+      "loop": 1.9561324523038293,
+      "plain": 1.944929,
+      "delta_bpb": 0.011203452303829353,
+      "kda": 1.874054184699204
+    },
+    {
+      "epoch": 5,
+      "loop": 1.3187955655072494,
+      "plain": 1.305054,
+      "delta_bpb": 0.013741565507249476,
+      "kda": 1.3116851003577439
+    },
+    {
+      "epoch": 10,
+      "loop": 1.1383735816618767,
+      "plain": 1.139052,
+      "delta_bpb": -0.0006784183381232101,
+      "kda": 1.1400002615787042
+    },
+    {
+      "epoch": 15,
+      "loop": 1.0250794518415736,
+      "plain": 1.037707,
+      "delta_bpb": -0.012627548158426372,
+      "kda": 1.0317697136282828
+    },
+    {
+      "epoch": 20,
+      "loop": 0.9439876005788361,
+      "plain": 0.964738,
+      "delta_bpb": -0.020750399421163856,
+      "kda": 0.9528325220443552
+    },
+    {
+      "epoch": 25,
+      "loop": 0.885751318488892,
+      "plain": 0.913685,
+      "delta_bpb": -0.027933681511107977,
+      "kda": null
+    },
+    {
+      "epoch": 30,
+      "loop": 0.8438929289146199,
+      "plain": 0.878417,
+      "delta_bpb": -0.03452407108538014,
+      "kda": null
+    },
+    {
+      "epoch": 35,
+      "loop": 0.814319783356811,
+      "plain": 0.853708,
+      "delta_bpb": -0.039388216643189033,
+      "kda": null
+    },
+    {
+      "epoch": 40,
+      "loop": 0.7933416219841183,
+      "plain": 0.8367174923034615,
+      "delta_bpb": -0.0433758703193432,
+      "kda": null
+    }
+  ],
+  "sha256_model": "0ea68ee1f636d648e4d8a33433303adfe5137b0a34b2fe733aeaf551771801c4",
+  "sha256_parent": "62591c05aadfa2677ef31fff8ff426e0e1a3befea4c9d3628552c78e21676369",
+  "parameters": 3225088,
+  "warm_loop_seconds": 7.332156413999996,
+  "warm_plain_seconds": 5.969615000000005,
+  "warm_loop_over_plain": 1.2282461120189478,
+  "relative_bpb_reduction": 0.05184052050821904,
+  "continuation_train_s": 242.67200339299995,
+  "continuation_worker_s": 291.995559227,
+  "scope": "Same-epoch in-sample FP32 block prediction bpb; no archive or held-out score."
+}

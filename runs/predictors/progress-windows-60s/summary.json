@@ -1,0 +1,43 @@
+{
+  "method": "in-sample estimated body bits / original byte; no archive, header or weights",
+  "raw_bytes": 1000000,
+  "device": "mps",
+  "cached_gate_bits": 142818.68625029206,
+  "sample_sizes": [
+    1024,
+    7168
+  ],
+  "pool_sizes": [
+    35270,
+    538392
+  ],
+  "preparation_seconds": 26.134635915979743,
+  "scoring_wall_seconds": 27.3914156248793,
+  "arms": {
+    "uniform": {
+      "estimated_body_bpb": 1.8109572516475045,
+      "sampling_se_bpb": 0.013741397764894291,
+      "score_seconds": 11.941694375127554,
+      "checkpoint_sha256": "f795b908d8c8624a43fa1c44ab59a5f68988cc48b7d12584ee524504a2da3dbf",
+      "cpu_spotcheck_n": 32,
+      "max_abs_spotcheck_delta_bits": 0.0001584595576185066
+    },
+    "progress": {
+      "estimated_body_bpb": 1.838901299108454,
+      "sampling_se_bpb": 0.014197846249163886,
+      "score_seconds": 13.744964082725346,
+      "checkpoint_sha256": "9aefeec5116978591ece32fdc69072856c6fe48ebd085e53a646a499aa36fd97",
+      "cpu_spotcheck_n": 32,
+      "max_abs_spotcheck_delta_bits": 5.120206700759411e-05
+    }
+  },
+  "paired_differences": {
+    "uniform minus progress": {
+      "bpb": -0.027944047460949566,
+      "approx_95pct_sampling_interval": [
+        -0.037240887015081034,
+        -0.018647207906818102
+      ]
+    }
+  }
+}

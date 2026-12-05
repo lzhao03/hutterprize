@@ -1,0 +1,90 @@
+{
+  "evaluation": "in-sample (training bytes)",
+  "format": "BRG1",
+  "raw_range": [
+    990000000,
+    991000000
+  ],
+  "raw_bytes": 1000000,
+  "raw_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030",
+  "transformed_bytes": 852659,
+  "transformed_sha256": "1a7533595db9016bb1fe9e76aa6b615b194cb02a448b07f851bf9fa0364f746d",
+  "run": "runs/predictors/rolling-dense-windows-60s",
+  "checkpoint_sha256": {
+    "uniform": "f4eb279c79aa2f7cbd05c8518c08abbd2736bd493432326099c7f046ef325624",
+    "hard": "9d853bfe05c2e165b024b06110aea4513a8f43de6ba2baad57785e90b790b181",
+    "blocks": "6992e5af63582a8bcf86862a7c31481c11ad8e33b787a979fd2ecf22f0344d94"
+  },
+  "header_bytes": 76,
+  "results": {
+    "uniform": {
+      "hits": 278997,
+      "misses": 35270,
+      "low": 538392,
+      "gate_bits": 142818.68625029904,
+      "miss_bits": 102665.05361339972,
+      "low_bits": 1540673.9738960576,
+      "symbols": 852659,
+      "body_bytes": 223270,
+      "file_bytes": 223346,
+      "encode_seconds": 11333.110367166344,
+      "raw_bytes": 1000000,
+      "coded_file_bpb": 1.786768,
+      "checkpoint_bytes": 2521940,
+      "one_copy_plus_file_bytes": 2745286,
+      "two_copies_plus_file_bytes": 5267226,
+      "coded_sha256": "12c677ed3373a7349df5b10b7b7c543292153276fd2f437ae14c1ed721a5b696",
+      "decode_seconds": 11464.3330085841,
+      "identical": true,
+      "restored_raw_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030"
+    },
+    "hard": {
+      "hits": 278997,
+      "misses": 35270,
+      "low": 538392,
+      "gate_bits": 142818.68625029904,
+      "miss_bits": 104202.83200253952,
+      "low_bits": 1544020.76287773,
+      "symbols": 852659,
+      "body_bytes": 223881,
+      "file_bytes": 223957,
+      "encode_seconds": 11265.468502874952,
+      "raw_bytes": 1000000,
+      "coded_file_bpb": 1.791656,
+      "checkpoint_bytes": 2521940,
+      "one_copy_plus_file_bytes": 2745897,
+      "two_copies_plus_file_bytes": 5267837,
+      "coded_sha256": "3f40ca4e689fc8e9916568e1549f5e2e720e12dc871f383076bb9b41e3b8e80e",
+      "decode_seconds": 11669.525341957808,
+      "identical": true,
+      "restored_raw_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030"
+    },
+    "blocks": {
+      "hits": 278997,
+      "misses": 35270,
+      "low": 538392,
+      "gate_bits": 142818.68625029904,
+      "miss_bits": 103310.2157264524,
+      "low_bits": 1541493.3989394256,
+      "symbols": 852659,
+      "body_bytes": 223453,
+      "file_bytes": 223529,
+      "encode_seconds": 11150.381304624956,
+      "raw_bytes": 1000000,
+      "coded_file_bpb": 1.788232,
+      "checkpoint_bytes": 2521940,
+      "one_copy_plus_file_bytes": 2745469,
+      "two_copies_plus_file_bytes": 5267409,
+      "coded_sha256": "40e4bf99e7c9b59a4895f686c9f77ff16adf3c4be1dcd0adc1006372bb44d449",
+      "decode_seconds": 11645.342286082916,
+      "identical": true,
+      "restored_raw_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030"
+    }
+  },
+  "ranking": [
+    "uniform",
+    "blocks",
+    "hard"
+  ],
+  "note": "Actual file incl. header per original byte; weights and codec code excluded from bpb."
+}

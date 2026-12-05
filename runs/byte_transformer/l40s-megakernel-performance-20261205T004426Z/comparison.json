@@ -1,0 +1,71 @@
+{
+  "gpu": "NVIDIA L40S",
+  "scope": "Warmed forward, mean cross-entropy and backward; no clipping or optimizer. Synthetic bytes.",
+  "weights": "/workspace/runs/byte_transformer/attn-loop5-100mb-cautious-20261204T183636Z/trained.pt",
+  "warmup_per_arm": 4,
+  "repetitions_per_window": 2,
+  "timing_windows": 4,
+  "torch": "2.9.1+cu128",
+  "batch_size": 16,
+  "seq_len": 1024,
+  "step_flops_estimate": 625068736512,
+  "results": {
+    "compiled_bf16_ref": {
+      "median_ms": 8.45849609375,
+      "windows_ms": [
+        8.628735542297363,
+        8.584192276000977,
+        8.332799911499023,
+        8.321023941040039
+      ],
+      "estimated_tflops": 73.89833010313318,
+      "estimated_mfu_percent": 20.41108413289136,
+      "tokens_per_s": 1936987.3578479479
+    },
+    "megakernel_w4": {
+      "median_ms": 22.71897602081299,
+      "windows_ms": [
+        22.72256088256836,
+        22.539264678955078,
+        23.06662368774414,
+        22.715391159057617
+      ],
+      "estimated_tflops": 27.513068191954197,
+      "estimated_mfu_percent": 7.5992454611115035,
+      "tokens_per_s": 721159.2628554439,
+      "workspace_mib": 108.968994140625,
+      "speedup_vs_compiled_ref": 0.3723097416891114
+    },
+    "megakernel_w1": {
+      "median_ms": 43.691518783569336,
+      "windows_ms": [
+        43.6387825012207,
+        43.516414642333984,
+        44.10521697998047,
+        43.74425506591797
+      ],
+      "estimated_tflops": 14.306408976267123,
+      "estimated_mfu_percent": 3.95150089111093,
+      "tokens_per_s": 374992.6863645989,
+      "workspace_mib": 31.836181640625,
+      "speedup_vs_compiled_ref": 0.193595835742174
+    },
+    "megakernel_w16": {
+      "median_ms": 19.39174461364746,
+      "windows_ms": [
+        19.3940486907959,
+        19.264511108398438,
+        19.595775604248047,
+        19.389440536499023
+      ],
+      "estimated_tflops": 32.23375456750246,
+      "estimated_mfu_percent": 8.903122377434736,
+      "tokens_per_s": 844895.6154501601,
+      "workspace_mib": 417.500244140625,
+      "speedup_vs_compiled_ref": 0.4361905678046681
+    }
+  },
+  "verified_checkpoint_sha256": "0763c89f91d5a40f43b4330f67e39b36423fbf0b8c6aaa725e2658326efcf362",
+  "timing_method": "CUDA events, rotated order over four windows of two calls; four warmup calls per arm. Fixed synthetic inputs and trained weights; no updates or data loading.",
+  "correctness_context": "Performance only. Prior smoke check at wave 4 did not pass logits parity. No speed/quality equivalence implied."
+}

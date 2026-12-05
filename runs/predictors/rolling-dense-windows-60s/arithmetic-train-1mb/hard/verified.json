@@ -1,0 +1,21 @@
+{
+  "hits": 278997,
+  "misses": 35270,
+  "low": 538392,
+  "gate_bits": 142818.68625029904,
+  "miss_bits": 104202.83200253952,
+  "low_bits": 1544020.76287773,
+  "symbols": 852659,
+  "body_bytes": 223881,
+  "file_bytes": 223957,
+  "encode_seconds": 11265.468502874952,
+  "raw_bytes": 1000000,
+  "coded_file_bpb": 1.791656,
+  "checkpoint_bytes": 2521940,
+  "one_copy_plus_file_bytes": 2745897,
+  "two_copies_plus_file_bytes": 5267837,
+  "coded_sha256": "3f40ca4e689fc8e9916568e1549f5e2e720e12dc871f383076bb9b41e3b8e80e",
+  "decode_seconds": 11669.525341957808,
+  "identical": true,
+  "restored_raw_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030"
+}

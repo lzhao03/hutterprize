@@ -1,0 +1,71 @@
+{
+  "control_run": "attn-loop10-kda20-v1-loop-quadratic",
+  "instrumented_run": "attn-loop10-tensor-stats-20261204T054605Z",
+  "modal_app": "ap-4IlqCVOTtbS4vff75Egkg9",
+  "scope": "One instrumented 10-epoch L40S run compared with the saved 10-epoch control. Warm medians exclude epoch 1. Training seconds include lazy compilation and stats collection. Worker seconds include setup, evaluation, and artifact preparation inside the worker.",
+  "instrumented_checkpoint_sha256": "939efc13baa68d2b125c6de1c76503d85372582c9a0809958d088053be29afa0",
+  "same_config": true,
+  "same_epoch_order": true,
+  "same_checkpoint_sha256": false,
+  "final_bpb": {
+    "baseline": 1.1383735816618767,
+    "instrumented": 1.1388659395296816,
+    "delta": 0.0004923578678048823
+  },
+  "max_abs_evaluated_epoch_bpb_delta": 0.0004923578678048823,
+  "timing": {
+    "warm_full_step_ms": {
+      "baseline": 11.590179,
+      "instrumented": 14.859429,
+      "delta": 3.26925,
+      "overhead_pct": 28.207
+    },
+    "warm_epoch_seconds": {
+      "baseline": 7.149881,
+      "instrumented": 9.024413,
+      "delta": 1.874533,
+      "overhead_pct": 26.218
+    },
+    "train_seconds": {
+      "baseline": 95.7559,
+      "instrumented": 111.781838,
+      "delta": 16.025938,
+      "overhead_pct": 16.736
+    },
+    "worker_seconds": {
+      "baseline": 121.665295,
+      "instrumented": 136.171444,
+      "delta": 14.506149,
+      "overhead_pct": 11.923
+    },
+    "eval_seconds": {
+      "baseline": 25.022293,
+      "instrumented": 23.435961,
+      "delta": -1.586331,
+      "overhead_pct": -6.34
+    },
+    "first_update_seconds": {
+      "baseline": 22.021226,
+      "instrumented": 21.625534,
+      "delta": -0.395693,
+      "overhead_pct": -1.797
+    }
+  },
+  "telemetry": {
+    "samples": 6110,
+    "parameter_tensors": 17,
+    "tensor_rows": 103870,
+    "bytes": 85379607,
+    "steps_clipped": 902,
+    "clipped_pct": 14.7627,
+    "missing_gradient_records": 0,
+    "gradient_norm_before_clip": {
+      "min": 0.5640891194343567,
+      "median": 0.7435348629951477,
+      "max": 6.4079179763793945
+    }
+  },
+  "exact_model_tensors": false,
+  "exact_optimizer_state": false,
+  "same_order_rng_state": true
+}

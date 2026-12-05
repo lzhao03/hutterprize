@@ -14,7 +14,7 @@ python3 -m venv .venv-modal
 .venv-modal/bin/modal token new
 ```
 
-The token command is the only credential setup step. Creating volumes or starting functions incurs remote resources/costs; even the small default smoke run is billable. Timing on Modal L4 is not comparable to local Apple-silicon timing.
+The token command is the only credential setup step. Creating volumes or starting functions incurs remote resources/costs; even the small default smoke run is billable.
 
 ## Corpus preparation
 
@@ -28,7 +28,7 @@ The preparation image contains only curl/unzip and `download.sh`. The script ver
 
 ## Smoke training
 
-Defaults are a deliberately small 4 KiB, one-epoch RoPE smoke:
+The default training GPU is **L40S**. Pass `--gpu L4` to the same `train` command for a matched L4 run. The default workload is still a small 4 KiB, one-epoch RoPE smoke:
 
 ```sh
 .venv-modal/bin/modal run scripts/modal_experiments.py::train
@@ -49,6 +49,33 @@ Explicit small smoke with a shell-safe label:
 ```
 
 Labels must match `[A-Za-z0-9][A-Za-z0-9_-]{0,79}`. Existing remote output directories are refused rather than overwritten or resumed. If a process fails after creating files, the scaffold still commits the runs volume to preserve partial diagnostics. Avoid reusing a label accidentally.
+
+## CPU mixer handoff
+
+`::train` is a small CPU coordinator. For a byte Transformer it calls the GPU worker for training and neural evaluation, then calls a **separate CPU-only worker** after the GPU call returns and its volume commit completes. The CPU worker loads `original.bin`, `probs.npy`, and `training.json` directly from the runs volume, checks their identities, and produces `mixer.json` and the final `summary.json`. The GPU worker never waits for scoring. H-Net still exports probabilities but does not invoke this mixer. The named 40-epoch L40S replay uses the same split; the historical L4 profiling/sweep entry points stay pinned to L4.
+
+If training finished but mixing failed, retry **only scoring**, with the original run label:
+
+```sh
+.venv-modal/bin/modal run scripts/modal_experiments.py::mix --run-name rope-smoke-001
+```
+
+This command needs a training export from the split pipeline. It does not start a GPU, alter the checkpoint, or require the corpus volume. Running it again on a completed matching export returns the existing result. In the final summary, `train_elapsed_s` is the optimizer-loop clock, `training_stage_elapsed_s` includes evaluation and export before the handoff, and `mixer_stage_elapsed_s` is the CPU stage. `overall_elapsed_s` sums stage times, not Modal startup, volume synchronization, or billed time. For a cost estimate, price the two stages separately; the small coordinator and container overhead can also be billed.
+
+## Four-layer LR replay
+
+`replay_rope4_l40s` trains plain four-layer RoPE on all raw bytes in the last
+10 MB, with context 1024, batch 16, BF16, and 40 epochs (24,440 updates).
+It defaults to the original flat `3e-4`. Pass `--lr-schedule exp` for `1e-3`
+on the first optimizer update, then exponential decay to `5e-5` on the last,
+with the same ANVIL momentum and LR-dependent weight-decay rule. The actual
+LR for each diagnostic step is in `diagnostics.csv`; step zero is pretraining
+and has no update LR. This command allocates a paid L40S:
+
+```sh
+.venv-modal/bin/modal run scripts/modal_experiments.py::replay_rope4_l40s \
+  --lr-schedule exp --run-name rope4-l40s-exp-lr-10mb-NEW
+```
 
 ## Precision
 
@@ -133,9 +160,9 @@ Choose a fresh local destination. Large probability/cache files can make downloa
 
 ## Limits
 
-- L4 training requests 1 CPU core and 2 GiB of host RAM, with no explicit CPU or memory cap. Extra capacity may be available but is not guaranteed; GPU memory is separate.
+- Training and CPU mixing each request 1 CPU core and 2 GiB of host RAM. Only the training worker requests a GPU.
 - No local launchd Trackio integration or cloud metrics writer.
 - The corpus volume is mounted read-only for training; the runs volume remains writable.
-- No automatic volume deletion, cost control, archival compression, codec verification, or downstream scoring.
+- No automatic volume deletion, archival compression, or codec verification.
 - `target_bytes` is accepted only for H-Net.
 - No remote jobs are started merely by importing, byte-compiling, or reading these files.

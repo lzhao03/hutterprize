@@ -1,0 +1,111 @@
+{
+  "config": {
+    "context": 1024,
+    "width": 256,
+    "heads": 4,
+    "layers": 4,
+    "position_encoding": "rope",
+    "mixer": "qkda",
+    "kda_bf16": true,
+    "kda_kernel": "fla"
+  },
+  "blocks": [
+    "quadratic",
+    "kda",
+    "quadratic",
+    "kda"
+  ],
+  "application_order": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "loops": false,
+  "arm": "fla-kda",
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "parameters": 3489280,
+  "trainable_parameter_tensors": 19,
+  "frozen_parameter_tensors": 34,
+  "trainable_parameters": 3475456,
+  "frozen_parameters": 13824,
+  "offset": 990000000,
+  "raw_bytes": 10000000,
+  "sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+  "epochs": 1,
+  "steps": 611,
+  "batch": 16,
+  "seed": 42,
+  "lr_schedule_horizon": 24440,
+  "first_lr": 0.001,
+  "last_lr": 0.0009279533736659336,
+  "optimizer": "anvil2-only",
+  "compiled_full_batches": true,
+  "eval_precision": "fp32",
+  "kda_training_matmul_dtype": "bf16",
+  "implementation": "FLA 0.4.2 chunk_kda BF16 + Inductor around external kernels",
+  "kernel_preflight": {
+    "package": "fla-core",
+    "version": "0.4.2",
+    "shape": [
+      2,
+      4,
+      131,
+      64
+    ],
+    "checks": {
+      "output": {
+        "relative_l2": 0.0037143223453313112,
+        "cosine": 0.9999933242797852
+      },
+      "dq": {
+        "relative_l2": 0.003269484266638756,
+        "cosine": 0.9999948740005493
+      },
+      "dk": {
+        "relative_l2": 0.0034075097646564245,
+        "cosine": 0.9999945163726807
+      },
+      "dv": {
+        "relative_l2": 0.003557965625077486,
+        "cosine": 0.9999938607215881
+      },
+      "dg": {
+        "relative_l2": 0.003184602363035083,
+        "cosine": 0.999995231628418
+      },
+      "dbeta": {
+        "relative_l2": 0.0035609297920018435,
+        "cosine": 0.9999940395355225
+      }
+    }
+  },
+  "fullgraph": false,
+  "setup_seconds": 119.325451296,
+  "first_update_seconds": 23.844077029999994,
+  "train_seconds": 35.198481297,
+  "raw_targets_per_s": 284103.1667139658,
+  "warm_full_step_ms": 13.962753854166602,
+  "warm_epoch_estimate_s": 11.368360281041623,
+  "estimated_40_epoch_train_seconds": 478.5645322576233,
+  "train_elapsed_by_step": {
+    "0": 0.0,
+    "1": 23.844077029999994,
+    "100": 25.234985929000004,
+    "200": 26.63148674499999,
+    "300": 28.029188687000016,
+    "400": 29.421137455000007,
+    "500": 30.811005388000012,
+    "514": 31.00697649700001,
+    "600": 32.20673162099999,
+    "610": 32.347400867000005,
+    "611": 35.198481297
+  },
+  "peak_train_allocated_bytes": 1361888768,
+  "full_train_block_bpb": 1.8770861095910172,
+  "full_eval_seconds": 10.245165025000006,
+  "total_worker_seconds": 164.81855956400003,
+  "checkpoint_sha256": "7c54595c3b09b74af6660a13bf069babde37894290db6cde74c039269be10f61",
+  "scope": "Train-only extrapolation excludes evaluations/exports. BPB is prediction loss, not an archive."
+}

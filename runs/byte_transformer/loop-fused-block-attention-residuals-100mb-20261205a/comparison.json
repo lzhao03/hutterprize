@@ -1,0 +1,172 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "raw_bytes": 100000000,
+  "raw_sha256": "e11a1da1dfae17d4567e35dfd3de0ff482e12a27be2d8b766b9a04326831ebc5",
+  "batch": 16,
+  "context": 1024,
+  "rounded_up_windows": 97657,
+  "epoch_steps": 6104,
+  "optimizer_schedule_horizon": 30520,
+  "seed": 42,
+  "order_sha256": "7f1956126d65333e34a25611ceb51dea5f4deaaf9967f7305a5373ce576f5083",
+  "stage_seconds": 22.705218308000003,
+  "warmup_seconds": 98.51628262800001,
+  "rounds": [
+    {
+      "first_step": 1,
+      "last_step": 1017,
+      "windows": 16272,
+      "seconds": {
+        "fused_prefetch4": 14.860189003000016,
+        "block_attention_residuals": 25.11621027000001
+      },
+      "order": [
+        "fused_prefetch4",
+        "block_attention_residuals"
+      ]
+    },
+    {
+      "first_step": 1018,
+      "last_step": 2034,
+      "windows": 16272,
+      "seconds": {
+        "block_attention_residuals": 23.868637499000016,
+        "fused_prefetch4": 14.517113776999992
+      },
+      "order": [
+        "block_attention_residuals",
+        "fused_prefetch4"
+      ]
+    },
+    {
+      "first_step": 2035,
+      "last_step": 3052,
+      "windows": 16288,
+      "seconds": {
+        "fused_prefetch4": 14.787004261999982,
+        "block_attention_residuals": 23.903583534000006
+      },
+      "order": [
+        "fused_prefetch4",
+        "block_attention_residuals"
+      ]
+    },
+    {
+      "first_step": 3053,
+      "last_step": 4069,
+      "windows": 16272,
+      "seconds": {
+        "block_attention_residuals": 23.946041084,
+        "fused_prefetch4": 13.657051951000028
+      },
+      "order": [
+        "block_attention_residuals",
+        "fused_prefetch4"
+      ]
+    },
+    {
+      "first_step": 4070,
+      "last_step": 5086,
+      "windows": 16272,
+      "seconds": {
+        "fused_prefetch4": 13.93204431700002,
+        "block_attention_residuals": 23.935417118000032
+      },
+      "order": [
+        "fused_prefetch4",
+        "block_attention_residuals"
+      ]
+    },
+    {
+      "first_step": 5087,
+      "last_step": 6104,
+      "windows": 16281,
+      "seconds": {
+        "block_attention_residuals": 24.015497239000013,
+        "fused_prefetch4": 13.756439272000023
+      },
+      "order": [
+        "block_attention_residuals",
+        "fused_prefetch4"
+      ]
+    }
+  ],
+  "train_seconds": {
+    "fused_prefetch4": 85.50984258200006,
+    "block_attention_residuals": 144.78538674400008
+  },
+  "step_ms": {
+    "fused_prefetch4": 14.008820868610757,
+    "block_attention_residuals": 23.719755364351258
+  },
+  "parameters": {
+    "fused_prefetch4": 3360768,
+    "block_attention_residuals": 3364352
+  },
+  "configs": {
+    "fused_prefetch4": {
+      "context": 1024,
+      "width": 256,
+      "heads": 4,
+      "layers": 4,
+      "position_encoding": "rope",
+      "mixer": "attention",
+      "loop_middle": true,
+      "ppmd_match": true
+    },
+    "block_attention_residuals": {
+      "context": 1024,
+      "width": 256,
+      "heads": 4,
+      "layers": 4,
+      "position_encoding": "rope",
+      "mixer": "attention",
+      "loop_middle": true,
+      "ppmd_match": true,
+      "block_attention_residuals": true,
+      "attn_res_block_size": 2
+    }
+  },
+  "block_attention_time_overhead_pct": 69.32014183648796,
+  "note": "One full epoch per arm from identical cold shared weights. Six alternating blocks carry forward all optimizer/model state. Training time for each hybrid includes six queue fills and drains. It excludes compilation, warmup, staging, scoring and checkpoint writes.",
+  "new_parameter_change_l2": {
+    "blocks.0.attn_res_mlp.query": 0.9579444527626038,
+    "blocks.1.attn_res_qkv.query": 26.022804260253906,
+    "blocks.1.attn_res_mlp.query": 1.7022778987884521,
+    "blocks.2.attn_res_qkv.query": 2.9190049171447754,
+    "blocks.2.attn_res_mlp.query": 1.4710111618041992,
+    "blocks.3.attn_res_qkv.query": 2.5652899742126465,
+    "blocks.3.attn_res_mlp.query": 2.028944969177246,
+    "final_attn_res.query": 2.772256851196289
+  },
+  "heldout_bytes": 10000000,
+  "heldout_sha256": "01a34332af39608174cd4b3c83e8e5dec6f7f0a887a1690d2181ad605efffe5e",
+  "eval_precision": "fp32",
+  "scores": {
+    "fused_prefetch4": {
+      "train_bpb": 1.1389741095989887,
+      "heldout_bpb": 1.2285892051670568,
+      "score_seconds": 84.96552819099998
+    },
+    "block_attention_residuals": {
+      "train_bpb": 1.1358631698681545,
+      "heldout_bpb": 1.2295965399464366,
+      "score_seconds": 109.40184869399997
+    }
+  },
+  "uniform_depth_reads": {
+    "heldout_bpb": 1.3809300110285714,
+    "delta_from_learned_bpb": 0.1513334710821348,
+    "learned_query_l2": {
+      "blocks.0.attn_res_mlp.query": 0.9579444527626038,
+      "blocks.1.attn_res_qkv.query": 26.022804260253906,
+      "blocks.1.attn_res_mlp.query": 1.7022778987884521,
+      "blocks.2.attn_res_qkv.query": 2.9190049171447754,
+      "blocks.2.attn_res_mlp.query": 1.4710111618041992,
+      "blocks.3.attn_res_qkv.query": 2.5652899742126465,
+      "blocks.3.attn_res_mlp.query": 2.028944969177246,
+      "final_attn_res.query": 2.772256851196289
+    }
+  }
+}

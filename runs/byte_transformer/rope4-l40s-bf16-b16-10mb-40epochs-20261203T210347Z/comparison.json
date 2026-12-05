@@ -1,0 +1,85 @@
+{
+  "source": "https://modal.com/pricing",
+  "timing": "trainer clocks, not Modal billing or client wall time",
+  "requested_host_usd_per_second": 1.7539999999999998e-05,
+  "quality_target_bpb": 1.0,
+  "bpb_definition": "neural in-sample prediction loss, not an archive",
+  "useful_tflops_definition": "analytical dense train FLOPs / warm median epoch; not counters or measured DRAM bandwidth",
+  "matched_fields": [
+    "original_sha256",
+    "slice",
+    "bytes",
+    "epochs",
+    "steps",
+    "batch_size",
+    "config",
+    "optimizer",
+    "nominal_lr",
+    "compiled_full_training_batches",
+    "train_precision",
+    "eval_precision",
+    "eval_cadence",
+    "probe_blocks",
+    "effective_targets",
+    "parameters"
+  ],
+  "L4": {
+    "run": "rope4-l4-bf16-b16-10mb-40epochs",
+    "gpu_price_per_second": 0.000206,
+    "bpb": 0.9632616738003721,
+    "accuracy": 0.7984084,
+    "train_seconds": 584.9217093190002,
+    "workload_seconds": 1388.978568386,
+    "mixer_seconds": 126.60175808299982,
+    "other_nontrain_seconds": 677.455100984,
+    "warm_median_epoch_seconds": 14.15501900000001,
+    "targets_per_second": 683852.2038542614,
+    "warm_estimated_model_tflops": 18.06086166327292,
+    "gpu_usd_train": 0.12049387211971405,
+    "gpu_usd_workload": 0.286129585087516,
+    "gpu_and_requested_host_usd_workload": 0.31049226917700645,
+    "first_full_epoch_at_or_below_target": {
+      "epoch": 35,
+      "bpb": 0.99818,
+      "train_seconds": 514.055938,
+      "train_gpu_usd": 0.10589552322799999
+    }
+  },
+  "L40S": {
+    "run": "rope4-l40s-bf16-b16-10mb-40epochs-20261203T210347Z",
+    "gpu_price_per_second": 0.000553,
+    "bpb": 0.9654191970139834,
+    "accuracy": 0.7980213,
+    "train_seconds": 197.33019916600028,
+    "workload_seconds": 534.4052367549999,
+    "mixer_seconds": 114.94570384399992,
+    "other_nontrain_seconds": 222.1293337449997,
+    "warm_median_epoch_seconds": 4.5372349999999955,
+    "targets_per_second": 2027059.222007411,
+    "warm_estimated_model_tflops": 56.345293995131456,
+    "gpu_usd_train": 0.10912360013879815,
+    "gpu_usd_workload": 0.29552609592551493,
+    "gpu_and_requested_host_usd_workload": 0.30489956377819766,
+    "first_full_epoch_at_or_below_target": {
+      "epoch": 35,
+      "bpb": 0.998908,
+      "train_seconds": 174.617996,
+      "train_gpu_usd": 0.096563751788
+    }
+  },
+  "speedup_train": 2.964177362568544,
+  "speedup_workload": 2.599111073125173,
+  "l40s_over_l4_gpu_cost_train": 0.9056360976629649,
+  "l40s_over_l4_gpu_cost_workload": 1.032840053345497,
+  "l40s_check": {
+    "checkpoint_sha256": "f029a5e837a09e85f180ff4398e7e6b99fb10c38d1ea9367cb627d061e9d3768",
+    "export_bpb": 0.9654192073039715,
+    "local_checked_rows": [
+      0,
+      4882,
+      9765
+    ],
+    "local_checked_tokens": 2688,
+    "max_abs_bit_difference": 5.279610759068021e-05
+  }
+}

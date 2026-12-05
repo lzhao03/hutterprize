@@ -1,0 +1,185 @@
+{
+  "device": "NVIDIA L40S (SM89), Modal",
+  "torch": "2.9.1+cu128",
+  "checkpoint": "attn-loop5-100mb-cautious-20261204T183636Z/trained.pt",
+  "verified_checkpoint_sha256": "0763c89f91d5a40f43b4330f67e39b36423fbf0b8c6aaa725e2658326efcf362",
+  "scope": "Synthetic tokens with trained weights. Eager PyTorch BF16 autocast vs single-launch forward, CE and backward. No optimizer step or timing benchmark.",
+  "strict_thresholds": {
+    "loss_abs_diff_nats": 0.0005,
+    "logits_relative_l2": 0.005,
+    "each_matrix_grad_relative_l2": 0.03
+  },
+  "jit_build_seconds": 21.91,
+  "cases": [
+    {
+      "batch_size": 2,
+      "seq_len": 80,
+      "wave_size": 1,
+      "with_ignore": true,
+      "ref_loss": 8.644857406616211,
+      "mk_loss": 8.641623497009277,
+      "loss_abs_diff": 0.0032339096069335938,
+      "logits": {
+        "relative_l2": 0.00565322521124696,
+        "max_abs": 0.09375
+      },
+      "worst_grad_relative_l2": 0.008072221349858731,
+      "grads": {
+        "emb.weight": {
+          "relative_l2": 0.008072221349858731,
+          "max_abs": 0.003333836793899536
+        },
+        "blocks.0.qkv.weight": {
+          "relative_l2": 0.007545718621921613,
+          "max_abs": 0.0041474997997283936
+        },
+        "blocks.0.out.weight": {
+          "relative_l2": 0.007025711276557393,
+          "max_abs": 0.004933685064315796
+        },
+        "blocks.0.ff.0.weight": {
+          "relative_l2": 0.007246472052373277,
+          "max_abs": 0.0028909146785736084
+        },
+        "blocks.0.ff.2.weight": {
+          "relative_l2": 0.0070323271472335054,
+          "max_abs": 0.004248142242431641
+        },
+        "blocks.1.qkv.weight": {
+          "relative_l2": 0.00625950348856717,
+          "max_abs": 0.0025551021099090576
+        },
+        "blocks.1.out.weight": {
+          "relative_l2": 0.006444733558028157,
+          "max_abs": 0.0018701553344726562
+        },
+        "blocks.1.ff.0.weight": {
+          "relative_l2": 0.006571549908222389,
+          "max_abs": 0.0019661039113998413
+        },
+        "blocks.1.ff.2.weight": {
+          "relative_l2": 0.006363080220771709,
+          "max_abs": 0.0015812218189239502
+        },
+        "blocks.2.qkv.weight": {
+          "relative_l2": 0.005759819163161717,
+          "max_abs": 0.002079196274280548
+        },
+        "blocks.2.out.weight": {
+          "relative_l2": 0.005335925283984013,
+          "max_abs": 0.001474522054195404
+        },
+        "blocks.2.ff.0.weight": {
+          "relative_l2": 0.0059387922056097124,
+          "max_abs": 0.0017931461334228516
+        },
+        "blocks.2.ff.2.weight": {
+          "relative_l2": 0.005748975569232345,
+          "max_abs": 0.001824021339416504
+        },
+        "blocks.3.qkv.weight": {
+          "relative_l2": 0.00419732124696868,
+          "max_abs": 0.0012282729148864746
+        },
+        "blocks.3.out.weight": {
+          "relative_l2": 0.0033616924501468607,
+          "max_abs": 0.0007637739181518555
+        },
+        "blocks.3.ff.0.weight": {
+          "relative_l2": 0.0035580421671979143,
+          "max_abs": 0.0008859932422637939
+        },
+        "blocks.3.ff.2.weight": {
+          "relative_l2": 0.0025515272716682266,
+          "max_abs": 0.001485675573348999
+        }
+      },
+      "passed": false
+    },
+    {
+      "batch_size": 16,
+      "seq_len": 1024,
+      "wave_size": 4,
+      "with_ignore": false,
+      "ref_loss": 8.319978713989258,
+      "mk_loss": 8.319605827331543,
+      "loss_abs_diff": 0.00037288665771484375,
+      "logits": {
+        "relative_l2": 0.010460971175661669,
+        "max_abs": 0.25
+      },
+      "worst_grad_relative_l2": 0.0029269035338604543,
+      "grads": {
+        "emb.weight": {
+          "relative_l2": 0.0029269035338604543,
+          "max_abs": 0.00026053935289382935
+        },
+        "blocks.0.qkv.weight": {
+          "relative_l2": 0.0023062412451307127,
+          "max_abs": 0.0006919205188751221
+        },
+        "blocks.0.out.weight": {
+          "relative_l2": 0.002206430346543158,
+          "max_abs": 0.0013994574546813965
+        },
+        "blocks.0.ff.0.weight": {
+          "relative_l2": 0.0022206602162244218,
+          "max_abs": 0.0008245855569839478
+        },
+        "blocks.0.ff.2.weight": {
+          "relative_l2": 0.0024406089497870207,
+          "max_abs": 0.0017752647399902344
+        },
+        "blocks.1.qkv.weight": {
+          "relative_l2": 0.002738695858462268,
+          "max_abs": 0.001688241958618164
+        },
+        "blocks.1.out.weight": {
+          "relative_l2": 0.002760332781223597,
+          "max_abs": 0.0009009689092636108
+        },
+        "blocks.1.ff.0.weight": {
+          "relative_l2": 0.002717096779547856,
+          "max_abs": 0.0011403262615203857
+        },
+        "blocks.1.ff.2.weight": {
+          "relative_l2": 0.00291340083730633,
+          "max_abs": 0.0009143054485321045
+        },
+        "blocks.2.qkv.weight": {
+          "relative_l2": 0.0025894538987408238,
+          "max_abs": 0.0008927285671234131
+        },
+        "blocks.2.out.weight": {
+          "relative_l2": 0.002612034035129682,
+          "max_abs": 0.0005637854337692261
+        },
+        "blocks.2.ff.0.weight": {
+          "relative_l2": 0.002763158258973677,
+          "max_abs": 0.0008275508880615234
+        },
+        "blocks.2.ff.2.weight": {
+          "relative_l2": 0.0028173786783771484,
+          "max_abs": 0.0007966756820678711
+        },
+        "blocks.3.qkv.weight": {
+          "relative_l2": 0.001971844159811418,
+          "max_abs": 0.00048713386058807373
+        },
+        "blocks.3.out.weight": {
+          "relative_l2": 0.0019766547318887774,
+          "max_abs": 0.0003354772925376892
+        },
+        "blocks.3.ff.0.weight": {
+          "relative_l2": 0.0019538837538711717,
+          "max_abs": 0.0006167739629745483
+        },
+        "blocks.3.ff.2.weight": {
+          "relative_l2": 0.0019985570550032396,
+          "max_abs": 0.0013329386711120605
+        }
+      },
+      "passed": false
+    }
+  ]
+}

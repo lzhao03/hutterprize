@@ -82,10 +82,13 @@ class ArithmeticEncoder:
     def encode(self, cdf, symbol):
         if not 0 <= symbol < 256:
             raise ValueError("symbol outside byte range")
+        self.encode_interval(int(cdf[symbol]), int(cdf[symbol + 1]))
+
+    def encode_interval(self, lower: int, upper: int) -> None:
         width = self.high - self.low + 1
         base = self.low
-        self.high = base + width * int(cdf[symbol + 1]) // TOTAL - 1
-        self.low = base + width * int(cdf[symbol]) // TOTAL
+        self.high = base + width * upper // TOTAL - 1
+        self.low = base + width * lower // TOTAL
         while True:
             if self.high < HALF:
                 self._bit_plus_follow(0)
@@ -167,7 +170,7 @@ def fixed_cdf(logits):
     return cdf.numpy()
 
 
-def load_rope_checkpoint(path):
+def load_rope_checkpoint(path, *, allow_kv_taps=False):
     blob = Path(path).read_bytes()
     digest = hashlib.sha256(blob).digest()
     checkpoint = torch.load(io.BytesIO(blob), map_location="cpu", weights_only=True)
@@ -185,9 +188,11 @@ def load_rope_checkpoint(path):
         raise ValueError("only attention-mixer checkpoints are supported")
     if config.get("position_encoding") != "rope":
         raise ValueError("only RoPE checkpoints are supported")
+    if config.get("ppmd_match"):
+        raise ValueError("decoding this checkpoint requires synchronized PPMd and match state")
     if config.get("ppm_input"):
         raise ValueError("PPM-input checkpoints are unsupported")
-    if config.get("kv_taps"):
+    if config.get("kv_taps") and not allow_kv_taps:
         raise ValueError("K/V-tap checkpoints are unsupported")
     for name, tensor in state.items():
         if torch.is_tensor(tensor) and tensor.dtype != torch.float32:

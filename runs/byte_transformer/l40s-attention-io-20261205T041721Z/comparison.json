@@ -1,0 +1,96 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "shape": [
+    16,
+    4,
+    1024,
+    64
+  ],
+  "scope": "Single block application, graph replay: zero dQ scratch, causal attention backward, inverse RoPE, packed dQKV. Synthetic Q/K/V; same precomputed softmax statistics. No optimizer.",
+  "sha256": {
+    "binding.cpp": "4af5ba796d1e99fd25c5db27e197f3f93c38e288a53ba39f09b5f6a76b7387e1",
+    "megakernel.cu": "4542ca9987edd3d94784353713de16ccdd74135f2088c771d3e00270947173d3",
+    "megakernel_types.h": "6dd107ff45205f2201ab54675966081ce006dced95c6d6dc30e6b7f6a503d906",
+    "common.cuh": "4bb877f17063a8f0dccac0e5fc6b8c88b02fa63f6e12039ae4655823245401f2",
+    "gemm_stages.cuh": "717fc84c462aa3f3361e7fb47a12878250e58cfcafe10296940a2c6428c45ebf",
+    "mlp_stages.cuh": "eb91594ca349f9b9b969dde3a92d226c11cbcb1f30af30d2461635dde3346341",
+    "flash_attn_stages.cuh": "3015e251f29775b8225327a354eb273edb0aefab9d201658b91210af5878881e",
+    "compare_attn_io.py": "0f4082353eba52cd5f8cf55d2b27494663126c22fcd680339c4bfb057de18b9c"
+  },
+  "checks": {
+    "partial_tile_2x80": {
+      "packed_kv_bitwise_equal": true,
+      "direct_vs_separate": {
+        "q": 0.0,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "separate_repeat": {
+        "q": 0.0,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "direct_vs_torch_flash": {
+        "q": 0.0,
+        "k": 0.0,
+        "v": 2.1745299600184325e-05
+      },
+      "passed": true
+    },
+    "16x1024": {
+      "packed_kv_bitwise_equal": true,
+      "direct_vs_separate": {
+        "q": 4.843467518186834e-06,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "separate_repeat": {
+        "q": 4.264508016173244e-06,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "direct_vs_torch_flash": {
+        "q": 8.377770184779579e-05,
+        "k": 0.00016286017318121839,
+        "v": 0.0001575750581958527
+      },
+      "passed": true
+    }
+  },
+  "timing": {
+    "window_ms_per_call": {
+      "separate": [
+        0.3071146607398987,
+        0.30719999472300213,
+        0.30719999472300213,
+        0.30685333410898846
+      ],
+      "direct": [
+        0.30472532908121747,
+        0.30139466126759845,
+        0.3039413293202718,
+        0.30139732360839844
+      ]
+    },
+    "median_ms": {
+      "separate": 0.30715732773145044,
+      "direct": 0.3026693264643351
+    },
+    "calls_per_window": 12
+  },
+  "eliminated_temporary_global_access_bytes": 33554432,
+  "dram_bytes_per_replay": {
+    "separate": {
+      "read": 6332928,
+      "write": 42643712
+    },
+    "direct": {
+      "read": 0,
+      "write": 900352
+    }
+  },
+  "modal_app_id": "ap-oc7975v3QoRdGnJW2Mlaad",
+  "local_launch_to_completion_seconds": 105.6,
+  "counter_scope": "Warm isolated CUDA graph, repeated input addresses; profiler cache control none. Does not include downstream consumers or subsequent dirty-cache writebacks."
+}

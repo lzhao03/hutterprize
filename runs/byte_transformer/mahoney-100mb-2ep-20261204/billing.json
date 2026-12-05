@@ -1,0 +1,73 @@
+{
+  "source": "Modal workspace billing report, hourly, by resource",
+  "retrieved_utc": "2026-12-04T23:54:27+00:00",
+  "amounts": "USD usage before account credits",
+  "total_usd": "1.34451073",
+  "rates": {
+    "gpu_hour_cost_l40s": "1.99000",
+    "cpu_hour_cost": "0.04730",
+    "mem_gib_hour_cost": "0.00800",
+    "volume_storage_gib_month_cost": "0"
+  },
+  "apps": [
+    {
+      "app_id": "ap-vwTKN7wpAleJHxctcDwakR",
+      "purpose": "two_epoch_training_and_evaluation",
+      "cost_usd": "0.93689939",
+      "resources_usd": {
+        "CPU": "0.08000024",
+        "L40S": "0.77500312",
+        "Memory": "0.08189456",
+        "Network Egress": "0.00000147"
+      }
+    },
+    {
+      "app_id": "ap-cyqxYs1afQbzn7XWbw2NUz",
+      "purpose": "training_heldout_and_smoke_feature_preparation",
+      "cost_usd": "0.20387106",
+      "resources_usd": {
+        "CPU": "0.08664069",
+        "Memory": "0.11723037"
+      }
+    },
+    {
+      "app_id": "ap-CZszNIsSGSMmxBhrwJw0rx",
+      "purpose": "l40s_smoke_test",
+      "cost_usd": "0.20263994",
+      "resources_usd": {
+        "CPU": "0.01608202",
+        "L40S": "0.16915017",
+        "Memory": "0.01740775"
+      }
+    },
+    {
+      "app_id": "ap-ZPq8sElrjeC4tl4pWSHb8c",
+      "purpose": "training_image_build",
+      "cost_usd": "0.00108453",
+      "resources_usd": {
+        "CPU": "0.00102415",
+        "Memory": "0.00005327",
+        "Network Egress": "0.00000711"
+      }
+    },
+    {
+      "app_id": "ap-QSeeFWievrKiOpZOtSg5ca",
+      "purpose": "training_image_check",
+      "cost_usd": "0.00000385",
+      "resources_usd": {
+        "CPU": "0.00000329",
+        "Memory": "5.6E-7"
+      }
+    },
+    {
+      "app_id": "ap-EXttyL2LDwl37JAbLHzCyT",
+      "purpose": "feature_preparation_image_build",
+      "cost_usd": "0.00001196",
+      "resources_usd": {
+        "CPU": "0.00000986",
+        "Memory": "0.00000167",
+        "Network Egress": "4.3E-7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "smoke_only": true,
+  "raw_bytes": 2048,
+  "transformed_bytes": 1687,
+  "raw_sha256": "dbdf3c18863ec21652e3491dfa40467dacde554b60d4745aa937930b4ec4f0c6",
+  "format": "BCR1",
+  "checkpoint_sha256": "896107b3c7a33f5f708b6e0092e1be74b46f8b2652b044e9590c59cd674a37ac",
+  "file_bytes": 940,
+  "identical": true
+}

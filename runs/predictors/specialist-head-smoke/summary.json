@@ -1,0 +1,14 @@
+{
+  "variant": "specialist",
+  "smoke_only": true,
+  "steps": 2,
+  "batch": 2,
+  "width_in_tokens": 48,
+  "transformed_tokens": 192,
+  "source_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030",
+  "initial_sha256": "c266b6991e6f6a6a04b65bf486647975988cec7297683951f9d094962bfa1c12",
+  "head_parameters": 9216,
+  "checkpoint_bytes": 2560502,
+  "checkpoint_sha256": "222a43577e2b2c53ac09bbf544294613e223762d9d2c7280d2834b7f086a309f",
+  "last_batch_nats": 1.6517877578735352
+}

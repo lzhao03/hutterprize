@@ -1,0 +1,80 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "triton": "3.5.1",
+  "rows": 16384,
+  "width": 256,
+  "expanded_width": 1024,
+  "seed": 42,
+  "exact_gelu": true,
+  "operation": "Single MLP forward and backward on fixed synthetic normalized-scale activations and upstream gradient; includes both projections, input/weight gradients, and frozen biases.",
+  "candidate": "Triton up-projection and exact-erf GELU in one kernel; saves rounded BF16 preactivation for backward.",
+  "comparison": "BF16 autocast with FP32 input and master weights. Both paths use fullgraph Inductor.",
+  "numerical_errors_vs_original": {
+    "mlp_output": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "identical_fraction": 1.0
+    },
+    "input_gradient": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "identical_fraction": 1.0
+    },
+    "up_weight_gradient": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "identical_fraction": 1.0
+    },
+    "down_weight_gradient": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "identical_fraction": 1.0
+    },
+    "saved_preactivation": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "identical_fraction": 1.0
+    },
+    "activation": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "identical_fraction": 1.0
+    }
+  },
+  "max_relative_l2_allowed": 0.01,
+  "numerical_check_passed": true,
+  "warm_window_ms": {
+    "original": [
+      0.773653793334961,
+      0.7922483062744141,
+      0.8344780731201172,
+      0.7681228637695312,
+      0.7392845153808594,
+      0.7875379180908203
+    ],
+    "fused": [
+      0.9045247650146484,
+      0.8805977630615235,
+      0.8767897796630859,
+      0.8747417449951171,
+      0.8456511688232422,
+      0.8695398712158203
+    ]
+  },
+  "median_step_ms": {
+    "original": 0.7805958557128907,
+    "fused": 0.8757657623291015
+  },
+  "median_phase_ms": {
+    "original": {
+      "forward_ms": 0.3661919981241226,
+      "backward_ms": 0.4352000057697296
+    },
+    "fused": {
+      "forward_ms": 0.4535840004682541,
+      "backward_ms": 0.4285439997911453
+    }
+  },
+  "fused_over_original": 1.121919564291429
+}

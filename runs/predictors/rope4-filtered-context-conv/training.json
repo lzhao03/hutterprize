@@ -1,0 +1,55 @@
+{
+  "device": "mps",
+  "steps": 256,
+  "tokens_per_update": 4096,
+  "seed": 47,
+  "anchors_sha256": "90e76facbbf2f02b67ae4abdac4822cc2891a36b3f11a2f6d78054a823134bee",
+  "supervised_presentations_per_arm": 707229,
+  "valid_presentations_per_arm": 1048576,
+  "stream_sha256": "1a7533595db9016bb1fe9e76aa6b615b194cb02a448b07f851bf9fa0364f746d",
+  "description": "Shared random backbone; zero new gate weights and identity lag-0 static taps. Equal targets and updates, not equal time.",
+  "arms": {
+    "plain1024": {
+      "seconds": 27.792673874646425,
+      "checkpoint_sha256": "7686a36bfc12aba45aeb2598edc2cc430b294f68dc1a55461f8d5cf1edc9112a",
+      "params": 3225088,
+      "config": {
+        "width": 256,
+        "layers": 4,
+        "heads": 4,
+        "position_encoding": "rope",
+        "kv_taps": 0,
+        "context": 1024
+      },
+      "last_loss_nats": 2.6161932945251465
+    },
+    "plain2048": {
+      "seconds": 41.72316562477499,
+      "checkpoint_sha256": "abb6c11f8185c8427ce53946e90d3839668c49c5b6fbb63140f4c68e5e229aa1",
+      "params": 3225088,
+      "config": {
+        "width": 256,
+        "layers": 4,
+        "heads": 4,
+        "position_encoding": "rope",
+        "kv_taps": 0,
+        "context": 2048
+      },
+      "last_loss_nats": 2.6287481784820557
+    },
+    "conv2048": {
+      "seconds": 49.69635370885953,
+      "checkpoint_sha256": "ae88a308db377efa519d50a66fb6d0f6dcef4500a125d81c582fa6a278580fe9",
+      "params": 3266048,
+      "config": {
+        "width": 256,
+        "layers": 4,
+        "heads": 4,
+        "position_encoding": "rope",
+        "kv_taps": 4,
+        "context": 2048
+      },
+      "last_loss_nats": 3.1083643436431885
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "shampoo_run": "attn-loop1-100mb-shampoo-20261204T194049Z",
+  "anvil2_run": "attn-loop5-100mb-cautious-20261204T183636Z",
+  "compared_epoch": 1,
+  "modal_billing": {
+    "app_id": "ap-6wxNQQr8lrjc7b9zfddLG9",
+    "source": "Modal workspace billing report",
+    "currency": "USD",
+    "gpu": 0.09176111,
+    "cpu": 0.00248818,
+    "memory": 0.00295111,
+    "total_before_credits": 0.09720040
+  },
+  "matched_fields": [
+    "config",
+    "blocks",
+    "application_order",
+    "loops",
+    "arm",
+    "gpu",
+    "torch",
+    "parameters",
+    "trainable_parameters",
+    "frozen_parameters",
+    "trainable_parameter_tensors",
+    "frozen_parameter_tensors",
+    "offset",
+    "raw_bytes",
+    "sha256",
+    "heldout_offset",
+    "heldout_bytes",
+    "heldout_sha256",
+    "batch",
+    "seed",
+    "steps_per_epoch",
+    "lr_schedule_horizon",
+    "first_lr",
+    "cautious_decay",
+    "compiled_full_batches",
+    "fullgraph",
+    "implementation",
+    "eval_precision",
+    "resumed_from",
+    "parent_sha256",
+    "segment_start_epoch",
+    "segment_first_step"
+  ],
+  "train_sha256": "e11a1da1dfae17d4567e35dfd3de0ff482e12a27be2d8b766b9a04326831ebc5",
+  "heldout_sha256": "01a34332af39608174cd4b3c83e8e5dec6f7f0a887a1690d2181ad605efffe5e",
+  "epoch_order_sha256": "7f1956126d65333e34a25611ceb51dea5f4deaaf9967f7305a5373ce576f5083",
+  "steps": 6104,
+  "schedule_horizon": 30520,
+  "end_lr": 0.0005493234070440537,
+  "warm_window_inclusive": [
+    101,
+    6100
+  ],
+  "warm_full_updates": 6000,
+  "warm_window_root_refreshes": 60,
+  "shampoo": {
+    "training_s": 83.129665991,
+    "first_update_s": 25.277396368000005,
+    "evaluation_s": 83.05615398299999,
+    "warm_full_step_ms": 9.463468054499998,
+    "train_bpb": 1.3581464157324443,
+    "heldout_bpb": 1.343855786071077
+  },
+  "anvil2": {
+    "training_s": 95.616215889,
+    "first_update_s": 26.103765044,
+    "evaluation_s": 82.81532254800001,
+    "warm_full_step_ms": 11.3772571325,
+    "train_bpb": 1.3424558674981808,
+    "heldout_bpb": 1.3327819443414592
+  },
+  "shampoo_minus_anvil2": {
+    "training_s": -12.486549898000007,
+    "first_update_s": -0.8263686759999942,
+    "evaluation_s": 0.2408314349999756,
+    "warm_full_step_ms": -1.9137890780000024,
+    "train_bpb": 0.015690548234263524,
+    "heldout_bpb": 0.011073841729617673
+  },
+  "warm_step_overhead_percent": -16.82118155291681,
+  "trial_worker_s": 167.986043628,
+  "trial_peak_gpu_allocated_bytes": 3018235904,
+  "refresh_updates": 62,
+  "ordinary_updates": 6042,
+  "ordinary_optimizer_median_ms": 0.5416960120201111,
+  "warm_refresh_optimizer_median_ms": 40.994815826416016,
+  "checkpoint": {
+    "model_sha256": "ad166c1feaa73d39ddcc334d5d2a748e26ea29e746ef88c6a7d8cc3000dab1aa",
+    "optimizer_sha256": "144a7e49ae1d1302228c24046eb40e07e6b2f9f85c00c53dd1cd36c89aade396",
+    "all_model_and_optimizer_tensors_finite": true,
+    "optimizer_state_keys": [
+      "first_moment",
+      "left",
+      "left_root",
+      "right",
+      "right_root",
+      "second_moment"
+    ],
+    "optimizer_tensor_shape": [
+      196,
+      128,
+      128
+    ],
+    "solver_from_summary": "batched_fp64_inverse_fourth_root",
+    "order_rng_verified": true,
+    "next_step": 6105,
+    "next_root_step": 6201
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "checkpoint": "trained.pt",
+  "checkpoint_sha256": "0763c89f91d5a40f43b4330f67e39b36423fbf0b8c6aaa725e2658326efcf362",
+  "cuda_sources_sha256": {
+    "binding.cpp": "5c4c0e64cf232e76c0be4e1cdfa39ab4211855abde10b439179f47d46be3ae79",
+    "megakernel.cu": "546ce8616743c16dd53828e79c54c011cc40d3858b1b3838955a6f7119ab7245",
+    "megakernel_types.h": "5d1398f3a2c7e59e38f7f35a1073806e9cbdcf6b4be00fa83944803c9f3305fa",
+    "common.cuh": "7114049ab17688de93fb229e650a1b6bf0c85a97e58f83f17c9f3a3f73d991a0",
+    "gemm_stages.cuh": "da70aaf48ed4b5890c0f7e489af38f7155345511e778f3cd9ca21d840e972f1e",
+    "mlp_stages.cuh": "0d79a421f5973fdab1ddf95f75b1a7b4dc5443a1706d71f97d834811f4d64c89",
+    "flash_attn_stages.cuh": "7891d03295790d27e6bf1ce34af85f268d7e3efe34adfebb1f1fb490598a9746"
+  },
+  "shape": [
+    16,
+    1024
+  ],
+  "wave_size": 16,
+  "seed": 2520,
+  "workspace_bytes_per_cuda_arm": 613941504,
+  "scope": "Graph replay, synthetic bytes, forward + mean CE + matrix gradients; no optimizer",
+  "parity": {
+    "persistent_vs_eager": {
+      "passed": false,
+      "loss_abs_diff": 0.00037097930908203125,
+      "logits_relative_l2": 0.010460971175661669,
+      "grads_relative_l2": {
+        "emb.weight": 0.0029335900249126785,
+        "blocks.0.qkv.weight": 0.0022871902811844873,
+        "blocks.0.out.weight": 0.0022001348817055006,
+        "blocks.0.ff.0.weight": 0.002191250596265039,
+        "blocks.0.ff.2.weight": 0.002421912596792709,
+        "blocks.1.qkv.weight": 0.002735800105468742,
+        "blocks.1.out.weight": 0.0027696763135952565,
+        "blocks.1.ff.0.weight": 0.0027122002821423946,
+        "blocks.1.ff.2.weight": 0.002903267492977928,
+        "blocks.2.qkv.weight": 0.002600483658987874,
+        "blocks.2.out.weight": 0.0026144941449412463,
+        "blocks.2.ff.0.weight": 0.002761186863318588,
+        "blocks.2.ff.2.weight": 0.0028136389047316314,
+        "blocks.3.qkv.weight": 0.001971508522194247,
+        "blocks.3.out.weight": 0.001976624281543672,
+        "blocks.3.ff.0.weight": 0.001953783982973181,
+        "blocks.3.ff.2.weight": 0.0019984826694535397
+      }
+    },
+    "staged_vs_eager": {
+      "passed": false,
+      "loss_abs_diff": 0.00037097930908203125,
+      "logits_relative_l2": 0.010460971175661669,
+      "grads_relative_l2": {
+        "emb.weight": 0.002934349841963092,
+        "blocks.0.qkv.weight": 0.0022784222237525087,
+        "blocks.0.out.weight": 0.002158890697793488,
+        "blocks.0.ff.0.weight": 0.0021833468645263776,
+        "blocks.0.ff.2.weight": 0.0024037203902886324,
+        "blocks.1.qkv.weight": 0.002708679261978965,
+        "blocks.1.out.weight": 0.002757443696556071,
+        "blocks.1.ff.0.weight": 0.0027129966537086567,
+        "blocks.1.ff.2.weight": 0.002900248409703437,
+        "blocks.2.qkv.weight": 0.002596414059901034,
+        "blocks.2.out.weight": 0.002611280761287365,
+        "blocks.2.ff.0.weight": 0.002759627305710295,
+        "blocks.2.ff.2.weight": 0.002810436396635605,
+        "blocks.3.qkv.weight": 0.0019715522631943375,
+        "blocks.3.out.weight": 0.0019765836810835317,
+        "blocks.3.ff.0.weight": 0.0019537834117657497,
+        "blocks.3.ff.2.weight": 0.0019984824419747946
+      }
+    },
+    "staged_vs_persistent": {
+      "passed": false,
+      "loss_abs_diff": 0.0,
+      "logits_relative_l2": 0.0,
+      "grads_relative_l2": {
+        "emb.weight": 0.0009210564463545208,
+        "blocks.0.qkv.weight": 0.0006313772779930217,
+        "blocks.0.out.weight": 0.0004986328335612931,
+        "blocks.0.ff.0.weight": 0.00044335478498995555,
+        "blocks.0.ff.2.weight": 0.00048525889055720954,
+        "blocks.1.qkv.weight": 0.00039731385706329907,
+        "blocks.1.out.weight": 0.0003494945445793419,
+        "blocks.1.ff.0.weight": 0.00030239860480175094,
+        "blocks.1.ff.2.weight": 0.00028205088723443647,
+        "blocks.2.qkv.weight": 0.00022118458782103314,
+        "blocks.2.out.weight": 0.00019649102704734307,
+        "blocks.2.ff.0.weight": 0.0002311004742763346,
+        "blocks.2.ff.2.weight": 0.00017671326538778198,
+        "blocks.3.qkv.weight": 8.655568820035042e-06,
+        "blocks.3.out.weight": 1.4403413246314425e-06,
+        "blocks.3.ff.0.weight": 5.844181304182454e-08,
+        "blocks.3.ff.2.weight": 5.842639066317304e-08
+      }
+    }
+  },
+  "replays_per_window": 5,
+  "window_ms_per_step": {
+    "compiled_pytorch": [
+      7.917362976074219,
+      7.94439697265625,
+      7.933132934570312,
+      7.945625305175781,
+      7.912242889404297,
+      7.954598236083984
+    ],
+    "persistent": [
+      18.090599060058594,
+      17.87469482421875,
+      18.162860107421874,
+      18.109849548339845,
+      17.862451171875,
+      18.147532653808593
+    ],
+    "staged": [
+      16.146220397949218,
+      16.17836151123047,
+      16.407347106933592,
+      16.144793701171874,
+      16.157490539550782,
+      16.372940063476562
+    ]
+  },
+  "median_ms": {
+    "compiled_pytorch": 7.938764953613282,
+    "persistent": 18.10022430419922,
+    "staged": 16.167926025390628
+  },
+  "checkpoint_run": "attn-loop5-100mb-cautious-20261204T183636Z",
+  "method_sha256": "854284585ba60c614a8a3f04948c9eae93012083a17dfd2a05039bb736aade85"
+}

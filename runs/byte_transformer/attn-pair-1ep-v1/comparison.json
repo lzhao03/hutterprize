@@ -1,0 +1,57 @@
+{
+  "arms": {
+    "fla-kda": {
+      "bpb": 1.8770861095910172,
+      "warm_full_ms": 13.962753854166602,
+      "short_batch_seconds": 2.851080429999996,
+      "peak_allocated_gib": 1.268357753753662,
+      "train_seconds": 35.198481297,
+      "worker_seconds": 164.81855956400003,
+      "params": 3489280,
+      "checkpoint_sha256": "7c54595c3b09b74af6660a13bf069babde37894290db6cde74c039269be10f61"
+    },
+    "loop-quadratic": {
+      "bpb": 1.9553709888620152,
+      "warm_full_ms": 11.51601894791665,
+      "short_batch_seconds": 0.14036602499999873,
+      "peak_allocated_gib": 1.3201689720153809,
+      "train_seconds": 29.94030531,
+      "worker_seconds": 38.72515794,
+      "params": 3225088,
+      "checkpoint_sha256": "9a340fbbaf79a5c74d31bd7e7f8562f387e6254ab74e38c8174ca9faae0f0ec9"
+    },
+    "portable": {
+      "bpb": 1.8819541086627543,
+      "warm_full_ms": 18.250509000000026,
+      "short_batch_seconds": 0.32792559899999674,
+      "peak_allocated_gib": 1.625108242034912,
+      "train_seconds": 85.021138087,
+      "worker_seconds": 101.254030644,
+      "params": 3489280,
+      "checkpoint_sha256": "52745fc1d4194bb74037b41cf565e6f78f1895d37e458d92c9a96459a70bd486"
+    }
+  },
+  "plain_epoch_one_bpb": 1.944929,
+  "plain_run": "rope4-l40s-exp-lr-10mb-40epochs-20261203T210347Z",
+  "kernel_full_update_speedup": 1.3070852061575176,
+  "kernel_step_time_reduction_pct": 23.49389348994825,
+  "fla_bpb_change": -0.0048679990717370725,
+  "loop_bpb_change": 0.010441988862015306,
+  "matched_fields": [
+    "gpu",
+    "torch",
+    "offset",
+    "raw_bytes",
+    "sha256",
+    "epochs",
+    "steps",
+    "batch",
+    "seed",
+    "lr_schedule_horizon",
+    "first_lr",
+    "last_lr",
+    "optimizer",
+    "eval_precision"
+  ],
+  "scope": "One epoch, 611 updates on final raw 10 MB; training-block cross entropy. Warm full update excludes first use of six-row tail; no sustained multi-epoch timing or archive test."
+}

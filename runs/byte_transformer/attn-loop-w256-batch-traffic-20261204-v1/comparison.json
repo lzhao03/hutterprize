@@ -1,0 +1,77 @@
+{
+  "width": 256,
+  "heads": 4,
+  "context": 1024,
+  "training": [
+    {
+      "batch": 8,
+      "warm_step_ms": 7.833938199218792,
+      "MB_per_second": 1.0457064878067222,
+      "estimated_mfu_pct": 11.019175223036653,
+      "peak_allocated_gib": 0.741034984588623
+    },
+    {
+      "batch": 16,
+      "warm_step_ms": 9.711953242187432,
+      "MB_per_second": 1.6869932949048896,
+      "estimated_mfu_pct": 17.776761388976652,
+      "peak_allocated_gib": 1.265418529510498
+    },
+    {
+      "batch": 32,
+      "warm_step_ms": 19.37501221874993,
+      "MB_per_second": 1.6912505463242584,
+      "estimated_mfu_pct": 17.82162235130743,
+      "peak_allocated_gib": 2.322608470916748
+    },
+    {
+      "batch": 64,
+      "warm_step_ms": 44.730795500000475,
+      "MB_per_second": 1.465120377749582,
+      "estimated_mfu_pct": 15.4387663780549,
+      "peak_allocated_gib": 4.436988353729248
+    }
+  ],
+  "peak_throughput_batch": 32,
+  "batch64_over_batch16_throughput": 0.8684802614062456,
+  "up_projection": [
+    {
+      "batch": 16,
+      "bf16_weight_MiB": 0.5,
+      "bf16_input_MiB": 8.0,
+      "bf16_output_MiB": 32.0,
+      "idealized_flops_per_logical_byte": 202.2716049382716,
+      "measured_up_projection_tflops": 135.5221359985931,
+      "measured_down_projection_tflops": 120.53680319723912
+    },
+    {
+      "batch": 32,
+      "bf16_weight_MiB": 0.5,
+      "bf16_input_MiB": 16.0,
+      "bf16_output_MiB": 64.0,
+      "idealized_flops_per_logical_byte": 203.527950310559,
+      "measured_up_projection_tflops": 133.88302711052825,
+      "measured_down_projection_tflops": 123.96003082405025
+    },
+    {
+      "batch": 64,
+      "bf16_weight_MiB": 0.5,
+      "bf16_input_MiB": 32.0,
+      "bf16_output_MiB": 128.0,
+      "idealized_flops_per_logical_byte": 204.1619937694704,
+      "measured_up_projection_tflops": 133.65284348764317,
+      "measured_down_projection_tflops": 117.60589352819025
+    }
+  ],
+  "gelu_us": 103.96800190210342,
+  "copy_us": 106.08600080013275,
+  "l2_MiB": 96.0,
+  "rotating_MiB": 512.0,
+  "gelu_read_write_MiB": 64.0,
+  "logical_GB_per_s": {
+    "d2d_copy": 632.5892530008165,
+    "elementwise_negate": 655.5840635487597,
+    "exact_gelu_compiled": 645.4761346975765
+  },
+  "scope": "Measured steady-state kernel and fixed-byte training time. Read/write counts are logical tensor traffic. No DRAM hardware counters or convergence measurements."
+}

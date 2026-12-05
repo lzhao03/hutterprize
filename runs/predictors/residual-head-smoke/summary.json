@@ -1,0 +1,14 @@
+{
+  "variant": "residual",
+  "smoke_only": true,
+  "steps": 2,
+  "batch": 2,
+  "width_in_tokens": 48,
+  "transformed_tokens": 192,
+  "source_sha256": "1fa7b18a29bad99f46f6086b00553da65e6aeadda06f83860bb6142547057030",
+  "initial_sha256": "c266b6991e6f6a6a04b65bf486647975988cec7297683951f9d094962bfa1c12",
+  "head_parameters": 32768,
+  "checkpoint_bytes": 2653391,
+  "checkpoint_sha256": "896107b3c7a33f5f708b6e0092e1be74b46f8b2652b044e9590c59cd674a37ac",
+  "last_batch_nats": 3.7055046558380127
+}

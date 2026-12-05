@@ -1,0 +1,22 @@
+{
+  "format": "rope-int4-row-v1",
+  "checkpoint_sha256": "0763c89f91d5a40f43b4330f67e39b36423fbf0b8c6aaa725e2658326efcf362",
+  "packed_sha256": "15a237a45b399d155a51b2224fab816d0601a78588371f9065609172f83b485a",
+  "packed_filename": "int4.pt",
+  "packed_weight_bytes": 1718999,
+  "training_epochs": 5,
+  "offset": 900000000,
+  "input_bytes": 100000000,
+  "input_sha256": "e11a1da1dfae17d4567e35dfd3de0ff482e12a27be2d8b766b9a04326831ebc5",
+  "device": "NVIDIA L40S",
+  "forward_dtype": "float32",
+  "cdf_total": 65536,
+  "batch_rows": 32,
+  "quantized_information_bits": 164038181.79951632,
+  "quantized_payload_bpb": 1.6403818179951632,
+  "estimated_body_bytes": 20504772.72493954,
+  "estimated_body_plus_weights_bytes": 22223771.72493954,
+  "estimated_compression_ratio": 4.499686247576953,
+  "score_seconds": 78.59366610400002,
+  "scope": "Integer interval information plus packed weights. Arithmetic finalization, framing, and decoder are excluded."
+}

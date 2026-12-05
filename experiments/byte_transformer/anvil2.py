@@ -33,10 +33,12 @@ SOFTWARE.
 
 import math
 from collections import defaultdict
+from collections.abc import Callable
 
 import torch
 
 DECAY_REFERENCE_LR = 3e-4
+DirectionObserver = Callable[[torch.Tensor, torch.Tensor, torch.Tensor, float, float], None]
 
 MAPS = (
     (3.923798038567, -6.095026865488, 3.905234618423),
@@ -69,27 +71,43 @@ def _addmm_portable(input_tensor, mat1, mat2, *, beta, alpha):
 
 def spectral_equalized_update(g, lane):
     rows, cols = g.shape[-2:]
-    transposed = rows > cols
-    x = (g.mT if transposed else g).to(torch.bfloat16).contiguous()
-    A = x @ x.mT
-    d = (
-        A.diagonal(dim1=-2, dim2=-1)
-        .float()
-        .sum(-1, keepdim=True)
-        .unsqueeze(-1)
-        .sqrt()
-        * 1.05
-        + 1e-6
-    )
-    x = (x.float() / d).bfloat16()
-    A = (A.float() / d.square()).bfloat16()
-    for k, (a, b, c) in enumerate(MAPS):
-        if k:
-            A = x @ x.mT
-        B = _addmm_portable(A, A, A, beta=b, alpha=c)
-        x = _addmm_portable(x, B, x, beta=a, alpha=1.0)
-    if transposed:
-        x = x.mT
+    if min(rows, cols) == 1:
+        # A row or column has a single singular value, its Frobenius norm.
+        # BF16 rounding near 1/1.05 can push it outside the polynomial's
+        # stable interval. Evaluate the same polynomial on that scalar in FP32.
+        x = g.bfloat16().float()
+        norm = torch.linalg.vector_norm(x, dim=(-2, -1), keepdim=True)
+        denominator = norm * 1.05 + 1e-6
+        sigma = norm / denominator
+        scale = torch.ones_like(sigma)
+        for a, b, c in MAPS:
+            square = sigma.square()
+            factor = a + square * (b + c * square)
+            sigma = sigma * factor
+            scale = scale * factor
+        x = ((x / denominator) * scale).bfloat16()
+    else:
+        transposed = rows > cols
+        x = (g.mT if transposed else g).to(torch.bfloat16).contiguous()
+        A = x @ x.mT
+        d = (
+            A.diagonal(dim1=-2, dim2=-1)
+            .float()
+            .sum(-1, keepdim=True)
+            .unsqueeze(-1)
+            .sqrt()
+            * 1.05
+            + 1e-6
+        )
+        x = (x.float() / d).bfloat16()
+        A = (A.float() / d.square()).bfloat16()
+        for k, (a, b, c) in enumerate(MAPS):
+            if k:
+                A = x @ x.mT
+            B = _addmm_portable(A, A, A, beta=b, alpha=c)
+            x = _addmm_portable(x, B, x, beta=a, alpha=1.0)
+        if transposed:
+            x = x.mT
 
     red = -1 if rows >= cols else -2
     lp = x.float().square().mean(dim=red, keepdim=True)
@@ -115,7 +133,7 @@ class Anvil2(torch.optim.Optimizer):
     in the parameter group so it is included in the serializable optimizer state.
     """
 
-    def __init__(self, params, *, total_steps, lr=3e-4, weight_decay=0.01):
+    def __init__(self, params, *, total_steps, lr=3e-4, weight_decay=0.01, cautious_decay=False):
         if total_steps <= 0:
             raise ValueError("total_steps must be positive")
         if lr <= 0:
@@ -125,6 +143,7 @@ class Anvil2(torch.optim.Optimizer):
         defaults = {
             "lr": lr,
             "weight_decay": weight_decay,
+            "cautious_decay": cautious_decay,
             "total_steps": int(total_steps),
             "step": 0,
         }
@@ -157,6 +176,7 @@ class Anvil2(torch.optim.Optimizer):
         for group in self.param_groups:
             t = group["step"]
             lr = group["lr"]
+            observe = getattr(self, "_direction_observer", None)
             shrink = lr * group["weight_decay"] * (lr / DECAY_REFERENCE_LR)
             momentum, fast_beta, blend_weight = schedule(t, group["total_steps"])
             entries_by_shape = defaultdict(list)
@@ -168,8 +188,24 @@ class Anvil2(torch.optim.Optimizer):
                 state = self._initialize_state(parameter)
                 entries_by_shape[tuple(parameter.shape)].append((parameter, state))
 
+            adapter_step = getattr(self, "_adapter_step", None)
+            if adapter_step is not None and adapter_step.group_adapters and all(
+                len(entries_by_shape.get(shape, ())) == 1 for shape in adapter_step.shapes
+            ):
+                entries = [entries_by_shape[shape][0] for shape in adapter_step.shapes]
+                if all(p.device == entries[0][0].device for p, _ in entries):
+                    adapter_step.grouped(entries, fast_beta, momentum, blend_weight, lr, shrink,
+                                         group.get("cautious_decay", False), observe)
+                    for shape in adapter_step.shapes:
+                        del entries_by_shape[shape]
+
             for shape, entries in entries_by_shape.items():
                 rows, cols = shape
+                if adapter_step is not None and len(entries) == 1 and shape in adapter_step.shapes:
+                    parameter, state = entries[0]
+                    adapter_step(parameter, state, fast_beta, momentum, blend_weight, lr, shrink,
+                                 group.get("cautious_decay", False), observe)
+                    continue
                 grad = torch.stack(
                     [parameter.grad.detach().float() for parameter, _ in entries]
                 )
@@ -187,7 +223,15 @@ class Anvil2(torch.optim.Optimizer):
                 update = spectral_equalized_update(g, lane)
 
                 weights = torch.stack([parameter.detach() for parameter, _ in entries])
-                aligned = (slow * weights) >= 0
+                # The optimizer subtracts update. Match decay to that direction
+                # before either term changes the weights; leave zero updates alone.
+                if group.get("cautious_decay", False):
+                    aligned = (update * weights) > 0
+                else:
+                    aligned = (slow * weights) >= 0
+                if observe is not None:
+                    for index, (parameter, _) in enumerate(entries):
+                        observe(parameter, update[index], aligned[index], lr, shrink)
                 weights.addcmul_(
                     weights,
                     aligned.to(weights.dtype),

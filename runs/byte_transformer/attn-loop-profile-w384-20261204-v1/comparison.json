@@ -1,0 +1,76 @@
+{
+  "hardware": "NVIDIA L40S",
+  "dense_bf16_peak_tflops": 362.05,
+  "peak_source": "https://www.nvidia.com/en-us/data-center/l40s/#specifications",
+  "method": "Useful forward/backward matmul FLOPs include six block applications and causal attention; optimizer time is included in whole-step duration. Dense kernel throughput divides projected model matrix FLOPs by the time in GEMMs and associated split-K reductions.",
+  "widths": {
+    "256": {
+      "run": "attn-loop-profile-w256-20261204-v1",
+      "unprofiled_step_ms": 11.406013599999909,
+      "phase_mean_ms": {
+        "input_lr": 0.01765440000842015,
+        "forward_loss": 3.487383484840393,
+        "zero_grad": 0.0017055999953299761,
+        "backward": 5.087924242019653,
+        "clip": 0.04967359987397989,
+        "anvil": 2.8316938559214275
+      },
+      "model_flops_per_update": 625068736512,
+      "dense_projection_and_mlp_and_output_flops": 470298918912,
+      "causal_qk_and_av_flops": 154769817600,
+      "whole_step_mfu_percent": 15.136495664643569,
+      "ms_at_30_percent_mfu": 5.754902513575473,
+      "trace_span_ms": 20.257122070312516,
+      "trace_group_ms": {
+        "no recorded device activity": 10.939003580729183,
+        "dense GEMM": 2.8470426432291673,
+        "LayerNorm-family (incl fused neighbors)": 1.7570690104166669,
+        "FlashAttention (incl softmax and auxiliaries)": 1.5952789713541664,
+        "optimizer": 1.2142203776041678,
+        "GELU-family (incl fused neighbors)": 1.0279775390624997,
+        "other fused pointwise, layout and casts": 0.5307363281249996,
+        "other copies and indexing": 0.18057779947916666,
+        "loss/softmax": 0.056705078124999996,
+        "GEMM split-K reductions": 0.05626562499999999,
+        "clip": 0.04253841145833335,
+        "other kernels": 0.009706705729166666
+      },
+      "effective_model_gemm_tflops": 161.98724884245664,
+      "trace_interpretation": "Tracing inflated the device span from 11.41 to 20.26 ms. Use unprofiled wall and CUDA-event phase measurements for the baseline."
+    },
+    "384": {
+      "run": "attn-loop-profile-w384-20261204-v1",
+      "unprofiled_step_ms": 17.50261789999996,
+      "phase_mean_ms": {
+        "input_lr": 0.0016661333191829422,
+        "forward_loss": 5.494227250417073,
+        "zero_grad": 0.0014101333353513231,
+        "backward": 9.065531730651855,
+        "clip": 0.08117439821362496,
+        "anvil": 2.828274138768514
+      },
+      "model_flops_per_update": 1285495455744,
+      "dense_projection_and_mlp_and_output_flops": 1053340729344,
+      "causal_qk_and_av_flops": 232154726400,
+      "whole_step_mfu_percent": 20.28611962408673,
+      "ms_at_30_percent_mfu": 11.835340015136032,
+      "trace_span_ms": 17.474834635416666,
+      "trace_group_ms": {
+        "dense GEMM": 5.686131510416664,
+        "LayerNorm-family (incl fused neighbors)": 2.955518880208334,
+        "optimizer": 2.4698460286458346,
+        "FlashAttention (incl softmax and auxiliaries)": 2.254459960937501,
+        "GELU-family (incl fused neighbors)": 1.894072265625,
+        "other fused pointwise, layout and casts": 1.0417991536458329,
+        "no recorded device activity": 0.6792942708333335,
+        "other copies and indexing": 0.25671744791666673,
+        "GEMM split-K reductions": 0.0932080078125,
+        "clip": 0.07290722656250002,
+        "loss/softmax": 0.06077864583333333,
+        "other kernels": 0.010101236979166667
+      },
+      "effective_model_gemm_tflops": 182.2597073630227,
+      "trace_interpretation": "Traced device span and unprofiled median agree within 0.03 ms. Fused kernels are grouped by name and can contain neighboring operations."
+    }
+  }
+}

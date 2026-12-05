@@ -1,0 +1,115 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "config": {
+    "context": 2048,
+    "width": 256,
+    "heads": 4,
+    "layers": 4,
+    "kv_taps": 4,
+    "position_encoding": "rope"
+  },
+  "epochs": 40,
+  "batch": 16,
+  "steps": 10560,
+  "gate": {
+    "raw_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+    "stream_sha256": "0708546dd1ccd3068d026f948dd047af5fc60cd604d4098059f07884820a2221",
+    "raw_bytes": 10000000,
+    "tokens": 8649890,
+    "routes_sha256": "a09007736a7261446e09a4e00990f56541afe0d2345f2d8d9888e9b5009740df",
+    "hits": 2846562,
+    "misses": 352663,
+    "low": 5450665,
+    "threshold": 0.8,
+    "gate_bits": 1423389.7334416735,
+    "classical_ideal_bpb": 2.0461934671510904,
+    "gate_seconds": 670.7071147076786
+  },
+  "diagnostics": [
+    {
+      "epoch": 1,
+      "block_hybrid_bpb": 3.713001673825977
+    },
+    {
+      "epoch": 10,
+      "block_hybrid_bpb": 2.280310259151956
+    },
+    {
+      "epoch": 20,
+      "block_hybrid_bpb": 2.1861740375544345
+    },
+    {
+      "epoch": 40,
+      "block_hybrid_bpb": 2.1269192210287353
+    }
+  ],
+  "train_s_including_compile": 270.28815366499987,
+  "epoch_train_seconds": [
+    54.939725384,
+    5.550949965000001,
+    5.5520127870000096,
+    5.510883405000001,
+    5.462533468000004,
+    5.556197765000007,
+    5.743879282999998,
+    5.44644779299999,
+    5.5704120170000095,
+    5.510685467000002,
+    5.325042365999991,
+    5.554444241999988,
+    5.641566159000007,
+    5.583283859000005,
+    5.56553686700002,
+    5.529836130000007,
+    5.697329953000008,
+    5.637547291999994,
+    5.599935549999998,
+    5.373040168999978,
+    5.609079557999991,
+    5.5110999189999745,
+    5.582136208999998,
+    5.580539103000007,
+    5.602931033000004,
+    5.5088884519999795,
+    5.529471028999978,
+    5.330880325999999,
+    5.293870526999996,
+    5.352818827999982,
+    5.565943461000018,
+    5.436650084000007,
+    5.50032349899999,
+    5.512450205999983,
+    5.456339839999998,
+    5.454356678000011,
+    5.542108917999997,
+    5.452202632999956,
+    5.614943433999997,
+    5.499830007000014
+  ],
+  "rolling_panel": {
+    "estimated_body_bpb": 2.1045333093624654,
+    "sampling_se_bpb": 0.013284191239694319,
+    "strata_misses_then_low": [
+      {
+        "pool": 352663,
+        "samples": 1024,
+        "mean_bits": 3.393470161218812,
+        "sample_variance": 5.358509589656295,
+        "positions_sha256": "60620efaf733f9a830b5529ea703504e4f1cc2e4a4148df326ab4ce3e6a69ca7"
+      },
+      {
+        "pool": 5450665,
+        "samples": 7168,
+        "mean_bits": 3.380356707432409,
+        "sample_variance": 4.106476474743574,
+        "positions_sha256": "5f1003b449aa286aaff1b85cd151cf9057f31194eb0961d96966664c6f8571e2"
+      }
+    ],
+    "gate_bits": 1423389.7334416735
+  },
+  "checkpoint_sha256": "1ef4e97a8bd1da1129f7ce8ce80d121fec1eea4537efd8ff4b8c688f4e42d9e2",
+  "checkpoint_bytes": 13080200,
+  "gpu_task_elapsed_s": 322.55928154900005,
+  "notes": "In-sample costs per original byte. Panel uses sampled rolling neural integer CDFs and all classical gate bits; not an arithmetic file. Header and model are excluded."
+}

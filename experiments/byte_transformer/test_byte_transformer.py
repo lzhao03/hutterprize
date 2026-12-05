@@ -49,6 +49,22 @@ class TestByteTransformerModel(unittest.TestCase):
 
 
 class TestOptimizers(unittest.TestCase):
+    def test_cosine_lr_uses_the_full_schedule_horizon(self) -> None:
+        horizon = 30_520
+        rates = [train_module.update_lr("cosine", step, horizon) for step in (1, 6_104, horizon)]
+        self.assertEqual((rates[0], rates[-1]), (1e-3, 5e-5))
+        self.assertAlmostEqual(rates[1], 0.0009093060632952705, places=15)
+        self.assertEqual(train_module.update_lr("cosine", 1, 1), 1e-3)
+
+    def test_exponential_lr_uses_first_and_last_optimizer_updates(self):
+        rates = [train_module.update_lr("exp", step, 5) for step in range(1, 6)]
+        self.assertEqual((rates[0], rates[-1]), (1e-3, 5e-5))
+        np.testing.assert_allclose(rates, np.geomspace(1e-3, 5e-5, 5))
+        self.assertEqual(train_module.update_lr("exp", 1, 1), 1e-3)
+        self.assertEqual(train_module.update_lr("flat", 24440, 24440), 3e-4)
+        with self.assertRaises(ValueError):
+            train_module.update_lr("exp", 0, 5)
+
     def test_muon_only_groups_matrices_and_freezes_nonmatrices(self):
         torch.manual_seed(11)
         model = ByteTransformer(context=8, width=16, heads=4, layers=2)
@@ -110,6 +126,9 @@ class TestOptimizers(unittest.TestCase):
                 offset=990_000_000,
                 nbytes=67,
                 context=32,
+                layers=1,
+                compile_model=False,
+                defer_mixer=False,
                 batch_size=1,
                 optimizer="adamw",
                 epochs=1,

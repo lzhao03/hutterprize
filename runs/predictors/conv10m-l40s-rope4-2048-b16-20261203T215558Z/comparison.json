@@ -1,0 +1,19 @@
+{
+  "checkpoint_verified": true,
+  "dataset_and_gates_verified": true,
+  "panel_position_hashes_verified": true,
+  "local_cpu_full_vs_endpoint_spotchecks": 10,
+  "spotcheck_max_interval_delta_bits": 0.0,
+  "rolling_body_bpb": 2.1045333093624654,
+  "rolling_approx95pct_sampling_interval": [
+    2.0784962945326644,
+    2.1305703241922664
+  ],
+  "estimated_body_bytes": 2630666.636703082,
+  "estimated_body_plus_fp32_checkpoint_bytes": 15710866.636703081,
+  "rolling_minus_ideal_classical_bpb": 0.058339842211375004,
+  "warmed_median_epoch_s": 5.529836130000007,
+  "gpu_task_list_price_est_usd": 0.1840329724949665,
+  "gpu_and_local_prep_measured_seconds": 993.2663962566786,
+  "scope": "No full arithmetic file. Cost based on task seconds and requested resources; not a bill."
+}

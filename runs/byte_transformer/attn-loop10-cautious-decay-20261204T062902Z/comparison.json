@@ -1,0 +1,376 @@
+{
+  "standard_run": "attn-loop10-tensor-stats-20261204T054605Z",
+  "cautious_run": "attn-loop10-cautious-decay-20261204T062902Z",
+  "scope": "Matched 10-epoch L40S loop runs on the training slice, with per-update telemetry.",
+  "verified": {
+    "same_run_configuration": true,
+    "same_epoch_order": true,
+    "same_initial_frobenius_norms": true,
+    "same_per_step_learning_rates": true,
+    "standard_checkpoint_cautious_decay": false,
+    "cautious_checkpoint_cautious_decay": true,
+    "steps_per_arm": 6110
+  },
+  "checkpoint_sha256": {
+    "standard": "939efc13baa68d2b125c6de1c76503d85372582c9a0809958d088053be29afa0",
+    "cautious": "a29fa9244d25e7a8e171fcae188adbe0fd250bc2476ef09c6b55a4dd6f1b12fb"
+  },
+  "full_train_block_bpb": [
+    {
+      "epoch": 1,
+      "standard": 1.955990654225105,
+      "cautious": 1.95994879709963,
+      "delta": 0.003958142874525006
+    },
+    {
+      "epoch": 5,
+      "standard": 1.3186253841735036,
+      "cautious": 1.3213122963743877,
+      "delta": 0.0026869122008841284
+    },
+    {
+      "epoch": 10,
+      "standard": 1.1388659395296816,
+      "cautious": 1.1403637771549333,
+      "delta": 0.0014978376252516856
+    }
+  ],
+  "weight_frobenius_curve": [
+    {
+      "epochs_completed": 0,
+      "standard": {
+        "overall": 55.65192513269904,
+        "embedding": 5.113074779510498,
+        "block_1": 27.70642531497195,
+        "block_2": 27.70719737604004,
+        "block_3": 27.710060233783242,
+        "block_4": 27.709402897677506
+      },
+      "cautious": {
+        "overall": 55.65192513269904,
+        "embedding": 5.113074779510498,
+        "block_1": 27.70642531497195,
+        "block_2": 27.70719737604004,
+        "block_3": 27.710060233783242,
+        "block_4": 27.709402897677506
+      }
+    },
+    {
+      "epochs_completed": 1,
+      "standard": {
+        "overall": 65.25947667572262,
+        "embedding": 10.305830955505371,
+        "block_1": 28.71037158228269,
+        "block_2": 32.95239693135315,
+        "block_3": 33.138085557950966,
+        "block_4": 33.827659244255365
+      },
+      "cautious": {
+        "overall": 65.196415194524,
+        "embedding": 10.308497428894043,
+        "block_1": 28.66643798831698,
+        "block_2": 32.918145797495356,
+        "block_3": 33.11348971779902,
+        "block_4": 33.7999296449161
+      }
+    },
+    {
+      "epochs_completed": 2,
+      "standard": {
+        "overall": 74.84334600184344,
+        "embedding": 14.688746452331543,
+        "block_1": 30.590095542455497,
+        "block_2": 38.10398948485284,
+        "block_3": 38.3215229080268,
+        "block_4": 39.109590773389826
+      },
+      "cautious": {
+        "overall": 74.71357643652686,
+        "embedding": 14.662564277648926,
+        "block_1": 30.490375783471336,
+        "block_2": 37.993022534825315,
+        "block_3": 38.32063342035503,
+        "block_4": 39.05795681105562
+      }
+    },
+    {
+      "epochs_completed": 3,
+      "standard": {
+        "overall": 82.28671577750546,
+        "embedding": 18.379924774169922,
+        "block_1": 32.50170629160306,
+        "block_2": 41.659079217837736,
+        "block_3": 42.071497926462484,
+        "block_4": 43.26004193044401
+      },
+      "cautious": {
+        "overall": 82.10552698410196,
+        "embedding": 18.37366485595703,
+        "block_1": 32.3377510217196,
+        "block_2": 41.547962227200074,
+        "block_3": 42.01934268525997,
+        "block_4": 43.19881404646639
+      }
+    },
+    {
+      "epochs_completed": 4,
+      "standard": {
+        "overall": 88.33669456605196,
+        "embedding": 21.541841506958008,
+        "block_1": 34.26624627383238,
+        "block_2": 44.38451095359543,
+        "block_3": 45.0304022288588,
+        "block_4": 46.555591502670005
+      },
+      "cautious": {
+        "overall": 88.1158347296554,
+        "embedding": 21.486093521118164,
+        "block_1": 34.09252264227993,
+        "block_2": 44.28587120142326,
+        "block_3": 44.95581223037635,
+        "block_4": 46.45626517305748
+      }
+    },
+    {
+      "epochs_completed": 5,
+      "standard": {
+        "overall": 93.39600800821357,
+        "embedding": 24.322887420654297,
+        "block_1": 35.937067414040676,
+        "block_2": 46.59023165431858,
+        "block_3": 47.39164426504206,
+        "block_4": 49.22520709274673
+      },
+      "cautious": {
+        "overall": 93.1382348279759,
+        "embedding": 24.182140350341797,
+        "block_1": 35.70852794788045,
+        "block_2": 46.4978361480953,
+        "block_3": 47.33220893659485,
+        "block_4": 49.11689258768723
+      }
+    },
+    {
+      "epochs_completed": 6,
+      "standard": {
+        "overall": 97.60859681995368,
+        "embedding": 26.54775047302246,
+        "block_1": 37.436185865362575,
+        "block_2": 48.397435655762905,
+        "block_3": 49.32655158278472,
+        "block_4": 51.43701621141727
+      },
+      "cautious": {
+        "overall": 97.33444854840265,
+        "embedding": 26.44477081298828,
+        "block_1": 37.19315984136911,
+        "block_2": 48.31422304873929,
+        "block_3": 49.25978983306752,
+        "block_4": 51.28885637917091
+      }
+    },
+    {
+      "epochs_completed": 7,
+      "standard": {
+        "overall": 101.21207295767186,
+        "embedding": 28.52712059020996,
+        "block_1": 38.8123771347276,
+        "block_2": 49.914386699136585,
+        "block_3": 50.911376978167326,
+        "block_4": 53.294203990756614
+      },
+      "cautious": {
+        "overall": 100.8995034974943,
+        "embedding": 28.299564361572266,
+        "block_1": 38.54943488022951,
+        "block_2": 49.83186449783706,
+        "block_3": 50.8479966617238,
+        "block_4": 53.15121870248666
+      }
+    },
+    {
+      "epochs_completed": 8,
+      "standard": {
+        "overall": 104.26447411802329,
+        "embedding": 30.09962272644043,
+        "block_1": 40.057871579948454,
+        "block_2": 51.19525629445383,
+        "block_3": 52.2522583850974,
+        "block_4": 54.85624327203295
+      },
+      "cautious": {
+        "overall": 103.91292914388528,
+        "embedding": 29.84726905822754,
+        "block_1": 39.766421752448046,
+        "block_2": 51.10781900532568,
+        "block_3": 52.17331624991736,
+        "block_4": 54.6955663837509
+      }
+    },
+    {
+      "epochs_completed": 9,
+      "standard": {
+        "overall": 106.93879704845645,
+        "embedding": 31.586732864379883,
+        "block_1": 41.191716719113955,
+        "block_2": 52.28936036154724,
+        "block_3": 53.36686348424038,
+        "block_4": 56.2070081901913
+      },
+      "cautious": {
+        "overall": 106.56866215529809,
+        "embedding": 31.335134506225586,
+        "block_1": 40.87724445634141,
+        "block_2": 52.19907083183871,
+        "block_3": 53.296442754412396,
+        "block_4": 56.02487107278022
+      }
+    },
+    {
+      "epochs_completed": 10,
+      "standard": {
+        "overall": 109.21639079813302,
+        "embedding": 32.798242665817426,
+        "block_1": 42.18981004981187,
+        "block_2": 53.21928220694305,
+        "block_3": 54.3144097994596,
+        "block_4": 57.35998705090147
+      },
+      "cautious": {
+        "overall": 108.88670601813564,
+        "embedding": 32.669574630078856,
+        "block_1": 41.886008705979044,
+        "block_2": 53.12753192558578,
+        "block_3": 54.244589373627804,
+        "block_4": 57.18011709357216
+      }
+    }
+  ],
+  "final_weight_frobenius_delta_percent": {
+    "overall": -0.3018638297677678,
+    "embedding": -0.3923016152102221,
+    "block_1": -0.7200822745448199,
+    "block_2": -0.17240044877061544,
+    "block_3": -0.12854862289691793,
+    "block_4": -0.3135808890083913
+  },
+  "telemetry": {
+    "standard": {
+      "clipped_updates": 902,
+      "clipped_by_epoch": [
+        600,
+        278,
+        14,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "clip_rate": 0.14762684124386252,
+      "median_preclip_gradient_norm": 0.7435348629951477,
+      "bytes": 85379607
+    },
+    "cautious": {
+      "clipped_updates": 941,
+      "clipped_by_epoch": [
+        605,
+        311,
+        11,
+        3,
+        4,
+        0,
+        2,
+        1,
+        2,
+        2
+      ],
+      "clip_rate": 0.1540098199672668,
+      "median_preclip_gradient_norm": 0.7505896687507629,
+      "bytes": 85380042
+    }
+  },
+  "applied_update_squared_norm_accounting": {
+    "standard": {
+      "overall": {
+        "squared_norm_growth": 8831.083247994975,
+        "summed_squared_update_norm": 367.6183662567607,
+        "twice_total_applied_radial_dot": 8463.464881738215
+      },
+      "embedding": {
+        "squared_norm_growth": 1049.5811882649803,
+        "summed_squared_update_norm": 4.797766440792065,
+        "twice_total_applied_radial_dot": 1044.7834218241883
+      },
+      "block_1": {
+        "squared_norm_growth": 1012.3340683050882,
+        "summed_squared_update_norm": 79.25025864425298,
+        "twice_total_applied_radial_dot": 933.0838096608352
+      },
+      "block_2": {
+        "squared_norm_growth": 2064.603212187405,
+        "summed_squared_update_norm": 97.05262438137117,
+        "twice_total_applied_radial_dot": 1967.550587806034
+      },
+      "block_3": {
+        "squared_norm_growth": 2182.2076737037373,
+        "summed_squared_update_norm": 97.3504689287819,
+        "twice_total_applied_radial_dot": 2084.8572047749553
+      },
+      "block_4": {
+        "squared_norm_growth": 2522.357105533766,
+        "summed_squared_update_norm": 89.16724786156321,
+        "twice_total_applied_radial_dot": 2433.189857672203
+      }
+    },
+    "cautious": {
+      "overall": {
+        "squared_norm_growth": 8759.177976504358,
+        "summed_squared_update_norm": 368.1187772976141,
+        "twice_total_applied_radial_dot": 8391.059199206744
+      },
+      "embedding": {
+        "squared_norm_growth": 1041.1575728094256,
+        "summed_squared_update_norm": 4.805630464062645,
+        "twice_total_applied_radial_dot": 1036.3519423453629
+      },
+      "block_1": {
+        "squared_norm_growth": 986.7917215832339,
+        "summed_squared_update_norm": 79.25042533652356,
+        "twice_total_applied_radial_dot": 907.5412962467103
+      },
+      "block_2": {
+        "squared_norm_growth": 2054.845862069296,
+        "summed_squared_update_norm": 97.21090105869848,
+        "twice_total_applied_radial_dot": 1957.6349610105974
+      },
+      "block_3": {
+        "squared_norm_growth": 2174.628038153599,
+        "summed_squared_update_norm": 97.51515713365934,
+        "twice_total_applied_radial_dot": 2077.11288101994
+      },
+      "block_4": {
+        "squared_norm_growth": 2501.7547818888042,
+        "summed_squared_update_norm": 89.3366633046707,
+        "twice_total_applied_radial_dot": 2412.4181185841335
+      }
+    }
+  },
+  "timing": {
+    "standard": {
+      "train_seconds": 111.78183822199999,
+      "total_worker_seconds": 136.171444256,
+      "full_eval_seconds": 23.435961460999998,
+      "warm_full_step_ms": 14.859428802083277
+    },
+    "cautious": {
+      "train_seconds": 115.43554821299999,
+      "total_worker_seconds": 139.68945443,
+      "full_eval_seconds": 23.303603736000014,
+      "warm_full_step_ms": 15.079845958333374
+    }
+  },
+  "modal_app": "ap-87g260auxiMTftd7BDh3Gm"
+}

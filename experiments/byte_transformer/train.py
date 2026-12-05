@@ -1,7 +1,6 @@
 import argparse
 import csv
 import hashlib
-import json
 import math
 from pathlib import Path
 from time import perf_counter
@@ -20,9 +19,9 @@ from experiments.precision import train_autocast
 
 from experiments.hnet.memorize import build_xy, epoch_batches, synchronize_if_needed
 from experiments.hnet.tracking import local_trackio
-from experiments.predictors.compare import score
 
 from .anvil2 import Anvil2
+from .finalize_mixer import finalize, publish_json
 from .model import ByteTransformer
 from .optimizers import (
     make_optimizer,
@@ -76,7 +75,13 @@ def parse_args():
     parser.add_argument("--context", type=int, default=1024)
     parser.add_argument("--layers", type=int, default=6)
     parser.add_argument("--compile-model", action="store_true")
+    parser.add_argument("--defer-mixer", action="store_true",
+                        help="write training.json and the exports for a separate CPU mixer")
     parser.add_argument("--batch-size", type=int, default=1)
+    parser.add_argument("--lr-schedule", choices=("flat", "exp", "cosine"), default="flat",
+                        help="flat uses 3e-4, exp and cosine decay from 1e-3 to 5e-5")
+    parser.add_argument("--cautious-decay", action="store_true",
+                        help="ANVIL only: gate decay by the final update rather than the slow gradient")
     parser.add_argument(
         "--optimizer", choices=("adamw", "muon-only", "anvil2-only"), default="adamw"
     )
@@ -89,6 +94,8 @@ def parse_args():
         "--trackio", action=argparse.BooleanOptionalAction, default=True
     )
     args = parser.parse_args()
+    if args.cautious_decay and args.optimizer != "anvil2-only":
+        parser.error("--cautious-decay requires --optimizer anvil2-only")
     if args.offset < 0:
         parser.error("--offset must be nonnegative")
     for name in ("nbytes", "context", "layers", "batch_size", "epochs", "eval_every"):
@@ -105,6 +112,34 @@ def parse_args():
 
 def diagnostic_step(step, steps, eval_every):
     return step == 0 or step == 1 or step % eval_every == 0 or step == steps
+
+
+def update_lr(schedule: str, step: int, total_steps: int) -> float:
+    """Base LR for a one-based optimizer update, not a diagnostic or epoch."""
+    if not 1 <= step <= total_steps:
+        raise ValueError("optimizer step outside training run")
+    if schedule == "flat":
+        return 3e-4
+    if schedule not in ("exp", "cosine"):
+        raise ValueError(f"unknown LR schedule: {schedule}")
+    if step == 1:
+        return 1e-3
+    if step == total_steps:
+        return 5e-5
+    progress = (step - 1) / (total_steps - 1)
+    if schedule == "cosine":
+        return 5e-5 + (1e-3 - 5e-5) * (1 + math.cos(math.pi * progress)) / 2
+    return 1e-3 * (5e-5 / 1e-3) ** progress
+
+
+def lr_metadata(optimizer, schedule, steps, *, cautious_decay=False):
+    start = update_lr(schedule, 1, steps)
+    end = update_lr(schedule, steps, steps)
+    details = optimizer_details(optimizer, cautious_decay=cautious_decay)
+    if schedule != "flat":
+        details.pop("flat_lr", None)
+    return dict(nominal_lr=start, lr_schedule=dict(name=schedule, first_update_lr=start,
+                last_update_lr=end, updates=steps), optimizer_details=details)
 
 
 def trackio_metrics(scope, bpb, accuracy, elapsed, evaluated_bytes):
@@ -172,7 +207,9 @@ def run(args, log_diagnostic):
         initial_row_count + args.batch_size - 1
     ) // args.batch_size
     initial_total_steps = args.epochs * initial_steps_per_epoch
-    opt = make_optimizer(model, args.optimizer, total_steps=initial_total_steps)
+    cautious_decay = getattr(args, "cautious_decay", False)
+    opt = make_optimizer(model, args.optimizer, total_steps=initial_total_steps, cautious_decay=cautious_decay)
+    schedule = getattr(args, "lr_schedule", "flat")
     train_forward = torch.compile(model, fullgraph=True, dynamic=False) if args.compile_model else model
     parameter_count = sum(parameter.numel() for parameter in model.parameters())
     group_counts = optimizer_group_counts(model, args.optimizer)
@@ -288,6 +325,7 @@ def run(args, log_diagnostic):
                 f"{accuracy:.6f}",
                 scope,
                 evaluated_bytes,
+                opt.param_groups[0]["lr"] if step else "",
             ]
         )
         csv_file.flush()
@@ -318,6 +356,7 @@ def run(args, log_diagnostic):
                 "top1_accuracy",
                 "scope",
                 "evaluated_bytes",
+                "update_lr",
             ]
         )
         write_diagnostic(csv_file, writer, 0, 0.0)
@@ -346,6 +385,10 @@ def run(args, log_diagnostic):
             opt.zero_grad(set_to_none=True)
             ce.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1)
+            if schedule != "flat":
+                lr = update_lr(schedule, step, total_steps)
+                for group in opt.param_groups:
+                    group["lr"] = lr
             opt.step()
 
             is_epoch_boundary = step % steps_per_epoch == 0
@@ -397,59 +440,6 @@ def run(args, log_diagnostic):
 
     (args.output_dir / "original.bin").write_bytes(data)
 
-    mixture_start = perf_counter()
-    mixture = score(data, final_probabilities)
-    mixture_elapsed = perf_counter() - mixture_start
-    standalone_difference = abs(
-        mixture["overall"]["models"]["hnet"]["bits_per_byte"] - diagnostics_rows[-1][2]
-    )
-    if standalone_difference >= 1e-4:
-        raise RuntimeError(
-            f"standalone mixture/diagnostic mismatch: {standalone_difference}"
-        )
-
-    input_metadata = {
-        "offset": args.offset,
-        "bytes": len(data),
-        "end": args.offset + len(data),
-        "sha256": original_sha256,
-    }
-    historical_comparison = None
-    historical_path = Path("runs/hnet/predict-10mb-ctx1024-2epochs/mixer.json")
-    if historical_path.exists():
-        historical = json.loads(historical_path.read_text())
-        if historical.get("input", {}).get("sha256") == original_sha256:
-            for name in ("ppm", "ppm_copy"):
-                if not math.isclose(
-                    mixture["overall"]["models"][name]["bits"],
-                    historical["results"]["overall"]["models"][name]["bits"],
-                    rel_tol=1e-11,
-                ):
-                    raise RuntimeError(f"historical {name} bit total mismatch")
-            historical_comparison = {
-                "path": str(historical_path),
-                "input_sha256_match": True,
-                "ppm_bits_match": True,
-                "ppm_copy_bits_match": True,
-            }
-        else:
-            historical_comparison = {"input_sha256_match": False}
-
-    mixer_output = {
-        "input": input_metadata,
-        "variant": args.variant,
-        "kv_taps": 4 if args.variant == "inkling-kv" else 0,
-        "label_mapping": {
-            "hnet": "neural expert (ByteTransformer; not an HNet)",
-            "variant": args.variant,
-        },
-        "block_protocol": "zero BOS per row; padding excluded",
-        "results": mixture,
-        "historical_comparison": historical_comparison,
-    }
-    with (args.output_dir / "mixer.json").open("x") as mixer_file:
-        mixer_file.write(json.dumps(mixer_output, indent=2) + "\n")
-
     effective_targets = args.epochs * len(data)
     summary = {
         "workflow": "prediction",
@@ -471,32 +461,35 @@ def run(args, log_diagnostic):
         "optimizer": args.optimizer,
         "train_precision": args.precision,
         "eval_precision": "fp32",
-        "nominal_lr": 3e-4,
+        **lr_metadata(args.optimizer, schedule, total_steps, cautious_decay=cautious_decay),
         "adjust_lr_fn": "match_rms_adamw" if args.optimizer == "muon-only" else None,
-        "optimizer_details": optimizer_details(args.optimizer),
         **group_counts,
         "device": str(device),
         "feature_cache": str(feature_cache_path) if feature_cache_path else None,
         "feature_cache_status": feature_status,
         "feature_elapsed_s": feature_elapsed,
         "train_elapsed_s": train_elapsed,
-        "mixture_elapsed_s": mixture_elapsed,
-        "overall_elapsed_s": perf_counter() - overall_start,
+        "probability_values_sha256": hashlib.sha256(final_probabilities).hexdigest(),
         "effective_targets": effective_targets,
         "targets_per_s": effective_targets / train_elapsed,
         "estimated_bits_per_byte": diagnostics_rows[-1][2],
         "top1_accuracy": diagnostics_rows[-1][3],
         "probabilities": str(probabilities_path),
     }
-    (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    summary["training_stage_elapsed_s"] = perf_counter() - overall_start
+    publish_json(args.output_dir / "training.json", summary)
 
     print(f"estimated in-sample bits/byte: {summary['estimated_bits_per_byte']:.6f}")
     print(f"top1 accuracy: {summary['top1_accuracy']:.6f}")
     print(f"training elapsed: {train_elapsed:.6f}s")
     print(f"feature elapsed: {feature_elapsed:.6f}s")
-    print(f"mixture elapsed: {mixture_elapsed:.6f}s")
-    print(f"overall elapsed: {summary['overall_elapsed_s']:.6f}s")
     print(f"throughput: {summary['targets_per_s']:.2f} targets/s")
+    if args.defer_mixer:
+        print("Training export complete; mixer deferred.")
+    else:
+        completed = finalize(args.output_dir, execution="inline")
+        print(f"mixture elapsed: {completed['mixture_elapsed_s']:.6f}s")
+        print(f"overall elapsed: {completed['overall_elapsed_s']:.6f}s")
 
 
 def tracking_name(args):
@@ -535,12 +528,13 @@ def main():
         "mixer": "gdn2" if args.variant == "rope-gdn2" else "attention",
         "context": args.context,
         "batch_size": args.batch_size,
-        "lr": 3e-4,
+        "lr": update_lr(args.lr_schedule, 1, args.epochs * steps_per_epoch),
+        **lr_metadata(args.optimizer, args.lr_schedule, args.epochs * steps_per_epoch,
+                      cautious_decay=args.cautious_decay),
         "optimizer": args.optimizer,
         "train_precision": args.precision,
         "eval_precision": "fp32",
         "adjust_lr_fn": "match_rms_adamw" if args.optimizer == "muon-only" else None,
-        "optimizer_details": optimizer_details(args.optimizer),
         **group_counts,
         "offset": args.offset,
         "bytes": args.nbytes,

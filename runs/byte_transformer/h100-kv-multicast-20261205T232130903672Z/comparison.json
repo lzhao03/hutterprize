@@ -1,0 +1,273 @@
+{
+  "gpu_at_start": "NVIDIA H100 80GB HBM3, 620.70.06, 81559 MiB, 345 MHz, 2619 MHz, 72.48 W",
+  "returncode": 0,
+  "stdout": "RESULT {\"device\":\"NVIDIA H100 80GB HBM3\",\"sm_count\":132,\"batch\":16,\"sequence\":1024,\"heads\":4,\"head_dim\":64,\"cluster_blocks\":2,\"windows_per_mode\":24,\"replays_per_window\":6,\"six_distinct_inputs\":true,\"all_dk_dv_bitwise_equal_to_cp_async\":true,\"cpu_reference\":[{\"sequence\":80,\"dk_relative_l2\":0,\"dv_relative_l2\":3.6519867e-05},{\"sequence\":144,\"dk_relative_l2\":0,\"dv_relative_l2\":2.980686e-05}],\"one_visit\":{\"independent_tma\":{\"mean_ms\":0.113387778,\"median_ms\":0.113386666,\"samples_ms\":[0.113669336,0.113365332,0.113221337,0.113317331,0.113317331,0.113317331,0.113391995,0.113317331,0.113482664,0.11346667,0.113797337,0.113381336,0.112880001,0.113173336,0.113418669,0.113477329,0.113136003,0.113231997,0.113429338,0.113567998,0.113472005,0.113567998,0.113322665,0.113584002]},\"multicast_tma\":{\"mean_ms\":0.145404666,\"median_ms\":0.145458668,\"samples_ms\":[0.145520002,0.145232002,0.145583997,0.145509332,0.145338664,0.145535996,0.145936002,0.145349334,0.145482669,0.145514667,0.145503998,0.14533333,0.144821336,0.145167996,0.145141333,0.145482669,0.144981335,0.14576,0.144784003,0.145914664,0.145386666,0.145205329,0.145434668,0.145791998]},\"cp_async\":{\"mean_ms\":0.103658444,\"median_ms\":0.103586669,\"samples_ms\":[0.103536,0.103781333,0.104298671,0.103328,0.10417067,0.104261329,0.103061338,0.103637338,0.103909334,0.104288002,0.103487998,0.102991998,0.10346667,0.10389333,0.103514671,0.103130668,0.104314665,0.103311996,0.10261333,0.103050669,0.104160001,0.103519996,0.104181329,0.10389333]}},\"six_visits\":{\"independent_tma\":{\"mean_ms\":0.67771756,\"median_ms\":0.676010648,\"samples_ms\":[0.689695994,0.684911966,0.686607997,0.685125351,0.67548267,0.675589323,0.675535997,0.676352024,0.676442703,0.675973336,0.675322692,0.677450657,0.674389362,0.675978661,0.675391992,0.675477346,0.677178701,0.675952037,0.676426649,0.676069339,0.675786654,0.676602681,0.675434669,0.676042636]},\"multicast_tma\":{\"mean_ms\":0.868096434,\"median_ms\":0.866514643,\"samples_ms\":[0.880901337,0.877397299,0.878874699,0.879727999,0.864784002,0.864949306,0.864549319,0.863685369,0.863583962,0.865631978,0.865578651,0.867535988,0.86809063,0.867050648,0.866607984,0.866906643,0.867338657,0.866421302,0.867370685,0.865477324,0.867242654,0.864549319,0.86587731,0.86418136]},\"cp_async\":{\"mean_ms\":0.611026002,\"median_ms\":0.61049068,\"samples_ms\":[0.616805315,0.619066676,0.61722668,0.617898663,0.610197345,0.608586669,0.610464017,0.608064016,0.611786683,0.610517343,0.605487982,0.609135985,0.613151987,0.61112535,0.609114647,0.611407995,0.608223995,0.606074651,0.610218684,0.61254398,0.611792008,0.610954682,0.60715735,0.607621352]}}}\n",
+  "stderr": "Checking B2 T80 cp.async reference\nChecking B2 T80 independent_tma\nChecking B2 T80 multicast_tma\nChecking B2 T144 cp.async reference\nChecking B2 T144 independent_tma\nChecking B2 T144 multicast_tma\nChecking B16 T1024 cp.async reference\nChecking B16 T1024 independent_tma\nChecking B16 T1024 multicast_tma\nTiming one visit, then six distinct visits\n",
+  "benchmark": {
+    "device": "NVIDIA H100 80GB HBM3",
+    "sm_count": 132,
+    "batch": 16,
+    "sequence": 1024,
+    "heads": 4,
+    "head_dim": 64,
+    "cluster_blocks": 2,
+    "windows_per_mode": 24,
+    "replays_per_window": 6,
+    "six_distinct_inputs": true,
+    "all_dk_dv_bitwise_equal_to_cp_async": true,
+    "cpu_reference": [
+      {
+        "sequence": 80,
+        "dk_relative_l2": 0,
+        "dv_relative_l2": 3.6519867e-05
+      },
+      {
+        "sequence": 144,
+        "dk_relative_l2": 0,
+        "dv_relative_l2": 2.980686e-05
+      }
+    ],
+    "one_visit": {
+      "independent_tma": {
+        "mean_ms": 0.113387778,
+        "median_ms": 0.113386666,
+        "samples_ms": [
+          0.113669336,
+          0.113365332,
+          0.113221337,
+          0.113317331,
+          0.113317331,
+          0.113317331,
+          0.113391995,
+          0.113317331,
+          0.113482664,
+          0.11346667,
+          0.113797337,
+          0.113381336,
+          0.112880001,
+          0.113173336,
+          0.113418669,
+          0.113477329,
+          0.113136003,
+          0.113231997,
+          0.113429338,
+          0.113567998,
+          0.113472005,
+          0.113567998,
+          0.113322665,
+          0.113584002
+        ]
+      },
+      "multicast_tma": {
+        "mean_ms": 0.145404666,
+        "median_ms": 0.145458668,
+        "samples_ms": [
+          0.145520002,
+          0.145232002,
+          0.145583997,
+          0.145509332,
+          0.145338664,
+          0.145535996,
+          0.145936002,
+          0.145349334,
+          0.145482669,
+          0.145514667,
+          0.145503998,
+          0.14533333,
+          0.144821336,
+          0.145167996,
+          0.145141333,
+          0.145482669,
+          0.144981335,
+          0.14576,
+          0.144784003,
+          0.145914664,
+          0.145386666,
+          0.145205329,
+          0.145434668,
+          0.145791998
+        ]
+      },
+      "cp_async": {
+        "mean_ms": 0.103658444,
+        "median_ms": 0.103586669,
+        "samples_ms": [
+          0.103536,
+          0.103781333,
+          0.104298671,
+          0.103328,
+          0.10417067,
+          0.104261329,
+          0.103061338,
+          0.103637338,
+          0.103909334,
+          0.104288002,
+          0.103487998,
+          0.102991998,
+          0.10346667,
+          0.10389333,
+          0.103514671,
+          0.103130668,
+          0.104314665,
+          0.103311996,
+          0.10261333,
+          0.103050669,
+          0.104160001,
+          0.103519996,
+          0.104181329,
+          0.10389333
+        ]
+      }
+    },
+    "six_visits": {
+      "independent_tma": {
+        "mean_ms": 0.67771756,
+        "median_ms": 0.676010648,
+        "samples_ms": [
+          0.689695994,
+          0.684911966,
+          0.686607997,
+          0.685125351,
+          0.67548267,
+          0.675589323,
+          0.675535997,
+          0.676352024,
+          0.676442703,
+          0.675973336,
+          0.675322692,
+          0.677450657,
+          0.674389362,
+          0.675978661,
+          0.675391992,
+          0.675477346,
+          0.677178701,
+          0.675952037,
+          0.676426649,
+          0.676069339,
+          0.675786654,
+          0.676602681,
+          0.675434669,
+          0.676042636
+        ]
+      },
+      "multicast_tma": {
+        "mean_ms": 0.868096434,
+        "median_ms": 0.866514643,
+        "samples_ms": [
+          0.880901337,
+          0.877397299,
+          0.878874699,
+          0.879727999,
+          0.864784002,
+          0.864949306,
+          0.864549319,
+          0.863685369,
+          0.863583962,
+          0.865631978,
+          0.865578651,
+          0.867535988,
+          0.86809063,
+          0.867050648,
+          0.866607984,
+          0.866906643,
+          0.867338657,
+          0.866421302,
+          0.867370685,
+          0.865477324,
+          0.867242654,
+          0.864549319,
+          0.86587731,
+          0.86418136
+        ]
+      },
+      "cp_async": {
+        "mean_ms": 0.611026002,
+        "median_ms": 0.61049068,
+        "samples_ms": [
+          0.616805315,
+          0.619066676,
+          0.61722668,
+          0.617898663,
+          0.610197345,
+          0.608586669,
+          0.610464017,
+          0.608064016,
+          0.611786683,
+          0.610517343,
+          0.605487982,
+          0.609135985,
+          0.613151987,
+          0.61112535,
+          0.609114647,
+          0.611407995,
+          0.608223995,
+          0.606074651,
+          0.610218684,
+          0.61254398,
+          0.611792008,
+          0.610954682,
+          0.60715735,
+          0.607621352
+        ]
+      }
+    }
+  },
+  "gpu_at_end": "NVIDIA H100 80GB HBM3, 620.70.06, 81559 MiB, 1980 MHz, 2619 MHz, 283.52 W",
+  "gpu_function_seconds": 1.1484562740000002,
+  "cpu_build": {
+    "binary_sha256": "07a1269a72b079b74144b80453b982911e324f4b426cf045c09435ad35db0c65",
+    "compiler": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jan_15_19:20:09_PST_2025\nCuda compilation tools, release 12.8, V12.8.61\nBuild cuda_12.8.r12.8/compiler.35404655_0",
+    "compile_command": [
+      "nvcc",
+      "-O3",
+      "--std=c++17",
+      "-arch=sm_90a",
+      "--expt-relaxed-constexpr",
+      "-lineinfo",
+      "--keep",
+      "-Xptxas=-v",
+      "h100_kv_multicast_probe.cu",
+      "h100_kv_multicast_bench.cu",
+      "-o",
+      "probe",
+      "-L/usr/local/cuda/lib64/stubs",
+      "-lcuda"
+    ],
+    "ptx_tma_operations": {
+      "_ZN59_GLOBAL__N__a36d7511_26_h100_kv_multicast_probe_cu_8063cb6613hopper_kv_tmaILb1EEEvNS_11KvArgumentsE14CUtensorMap_stS2_": {
+        "3d.shared::cluster.global.mbarrier::complete_tx::bytes.multicast::cluster": 2,
+        "4d.shared::cluster.global.mbarrier::complete_tx::bytes.multicast::cluster": 2,
+        "3d.shared::cluster.global.mbarrier::complete_tx::bytes": 2,
+        "4d.shared::cluster.global.mbarrier::complete_tx::bytes": 2
+      },
+      "_ZN59_GLOBAL__N__a36d7511_26_h100_kv_multicast_probe_cu_8063cb6613hopper_kv_tmaILb0EEEvNS_11KvArgumentsE14CUtensorMap_stS2_": {
+        "3d.shared::cluster.global.mbarrier::complete_tx::bytes": 2,
+        "4d.shared::cluster.global.mbarrier::complete_tx::bytes": 2
+      }
+    },
+    "compile_log": "ptxas info    : 3 bytes gmem\nptxas info    : Compiling entry function '_ZN59_GLOBAL__N__a36d7511_26_h100_kv_multicast_probe_cu_8063cb6613hopper_kv_tmaILb0EEEvNS_11KvArgumentsE14CUtensorMap_stS2_' for 'sm_90a'\nptxas info    : Function properties for _ZN59_GLOBAL__N__a36d7511_26_h100_kv_multicast_probe_cu_8063cb6613hopper_kv_tmaILb0EEEvNS_11KvArgumentsE14CUtensorMap_stS2_\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 234 registers, used 1 barriers\nptxas info    : Compile time = 190.047 ms\nptxas info    : Compiling entry function '_ZN59_GLOBAL__N__a36d7511_26_h100_kv_multicast_probe_cu_8063cb6613hopper_kv_tmaILb1EEEvNS_11KvArgumentsE14CUtensorMap_stS2_' for 'sm_90a'\nptxas info    : Function properties for _ZN59_GLOBAL__N__a36d7511_26_h100_kv_multicast_probe_cu_8063cb6613hopper_kv_tmaILb1EEEvNS_11KvArgumentsE14CUtensorMap_stS2_\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 236 registers, used 16 barriers\nptxas info    : Compile time = 178.341 ms\nptxas info    : Compiling entry function '_ZN59_GLOBAL__N__a36d7511_26_h100_kv_multicast_probe_cu_8063cb6616hopper_kv_legacyENS_11KvArgumentsE' for 'sm_90a'\nptxas info    : Function properties for _ZN59_GLOBAL__N__a36d7511_26_h100_kv_multicast_probe_cu_8063cb6616hopper_kv_legacyENS_11KvArgumentsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 255 registers, used 1 barriers\nptxas info    : Compile time = 183.080 ms\nptxas info    : 3 bytes gmem\nptxas info    : Compiling entry function '_ZN55_GLOBAL__N__3bdcc3cf_26_h100_kv_multicast_bench_cu_main12compare_bitsEPK13__nv_bfloat16S2_S2_S2_iPj' for 'sm_90a'\nptxas info    : Function properties for _ZN55_GLOBAL__N__3bdcc3cf_26_h100_kv_multicast_bench_cu_main12compare_bitsEPK13__nv_bfloat16S2_S2_S2_iPj\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 14 registers, used 0 barriers\nptxas info    : Compile time = 5.549 ms\nptxas info    : Compiling entry function '_ZN55_GLOBAL__N__3bdcc3cf_26_h100_kv_multicast_bench_cu_main9row_deltaEPK13__nv_bfloat16S2_Pfii' for 'sm_90a'\nptxas info    : Function properties for _ZN55_GLOBAL__N__3bdcc3cf_26_h100_kv_multicast_bench_cu_main9row_deltaEPK13__nv_bfloat16S2_Pfii\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 29 registers, used 0 barriers\nptxas info    : Compile time = 9.690 ms\nptxas info    : Compiling entry function '_ZN55_GLOBAL__N__3bdcc3cf_26_h100_kv_multicast_bench_cu_main17attention_forwardEPK13__nv_bfloat16S2_S2_PS0_Pfii' for 'sm_90a'\nptxas info    : Function properties for _ZN55_GLOBAL__N__3bdcc3cf_26_h100_kv_multicast_bench_cu_main17attention_forwardEPK13__nv_bfloat16S2_S2_PS0_Pfii\n    32 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 162 registers, used 1 barriers, 32 bytes cumulative stack size\nptxas info    : Compile time = 137.676 ms\nptxas info    : Compiling entry function '_ZN55_GLOBAL__N__3bdcc3cf_26_h100_kv_multicast_bench_cu_main11init_inputsEP13__nv_bfloat16S1_S1_S1_ij' for 'sm_90a'\nptxas info    : Function properties for _ZN55_GLOBAL__N__3bdcc3cf_26_h100_kv_multicast_bench_cu_main11init_inputsEP13__nv_bfloat16S1_S1_S1_ij\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 20 registers, used 0 barriers\nptxas info    : Compile time = 4.046 ms\n",
+    "cuda_sources_sha256": {
+      "h100_kv_multicast_probe.cu": "d0e45bd474cd7d412387566f3422b949650e255b9055732200f497e4423d594a",
+      "h100_kv_multicast_bench.cu": "088c75cbfd51d712506926489338910faab119e701dbe297daaf5a34688e9e8a",
+      "h100_kv_multicast_probe.cuh": "c374745d63006574059637c3640bc5a82c58ce95e8d1f170184943ec2c132280",
+      "common.cuh": "47543845bb45141d85c635f78b673bcb54f763d09e294e538e91cc91f81bb0f2",
+      "flash_attn_stages.cuh": "3ad53c6a997301b4a3a687abbed8e397f3c134f3a2440d2851818ae79c06df3f",
+      "megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f"
+    },
+    "cpu_function_seconds": 17.417331687,
+    "manifest": {
+      "sources": {
+        "h100_kv_multicast_probe.cu": "d0e45bd474cd7d412387566f3422b949650e255b9055732200f497e4423d594a",
+        "h100_kv_multicast_bench.cu": "088c75cbfd51d712506926489338910faab119e701dbe297daaf5a34688e9e8a",
+        "h100_kv_multicast_probe.cuh": "c374745d63006574059637c3640bc5a82c58ce95e8d1f170184943ec2c132280",
+        "common.cuh": "47543845bb45141d85c635f78b673bcb54f763d09e294e538e91cc91f81bb0f2",
+        "flash_attn_stages.cuh": "3ad53c6a997301b4a3a687abbed8e397f3c134f3a2440d2851818ae79c06df3f",
+        "megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f"
+      },
+      "runner_sha256": "32de36302101056cdcf64b26b7bfaf90f0eaff35f0f900365da45cc9bc0e2fb0",
+      "image": "nvidia/cuda:12.8.0-devel-ubuntu22.04"
+    }
+  },
+  "used_local_cache": false,
+  "local_wall_seconds": 25.693081125151366
+}

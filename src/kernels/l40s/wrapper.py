@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -23,8 +24,19 @@ CUDA_SOURCES = (
 CUDA_HEADERS = (
     CSRC_DIR / "megakernel_types.h",
     CSRC_DIR / "common.cuh",
+    CSRC_DIR / "cutlass_queue_dx.cuh",
+    CSRC_DIR / "cutlass_wide_dw.cuh",
+    CSRC_DIR / "cutlass_wide_dz.cuh",
+    CSRC_DIR / "fused_gelu_dw.cuh",
+    CSRC_DIR / "fused_dx_norm.cuh",
+    CSRC_DIR / "byte_qkv.cuh",
     CSRC_DIR / "gemm_stages.cuh",
     CSRC_DIR / "mlp_stages.cuh",
+    CSRC_DIR / "chained_mlp_stages.cuh",
+    CSRC_DIR / "mlp_grad_stages.cuh",
+    CSRC_DIR / "mlp_owner_stages.cuh",
+    CSRC_DIR / "mlp_ready_dw_stages.cuh",
+    CSRC_DIR / "stagger_stages.cuh",
     CSRC_DIR / "flash_attn_stages.cuh",
 )
 
@@ -145,6 +157,13 @@ def load_extension(verbose: bool = False, build_directory: str | None = None) ->
     """JIT-compile and load the SM89 L40S persistent megakernel PyTorch extension."""
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required to compile and run the L40S megakernel")
+    return _build_sm89_extension(verbose, build_directory)
+
+
+def _build_sm89_extension(
+    verbose: bool = False, build_directory: str | None = None, *, cutlass_include: Path | None = None
+) -> Any:
+    """Build for the L40S using nvcc, including on a host without a GPU."""
     missing = [str(p) for p in (*CUDA_SOURCES, *CUDA_HEADERS) if not p.is_file()]
     if missing:
         raise FileNotFoundError(f"Missing megakernel source files: {missing}")
@@ -160,10 +179,19 @@ def load_extension(verbose: bool = False, build_directory: str | None = None) ->
         "-Xptxas=-v",
     ]
     extra_cflags = ["-O3", "-std=c++20"]
+    include_paths = [str(CSRC_DIR)]
+    if cutlass_include is None and (configured := os.environ.get("HUTTER_CUTLASS_INCLUDE")):
+        cutlass_include = Path(configured)
+    if cutlass_include is not None:
+        if not (cutlass_include / "cutlass" / "cutlass.h").is_file():
+            raise FileNotFoundError(f"Missing CUTLASS headers in {cutlass_include}")
+        include_paths.append(str(cutlass_include.resolve()))
+        extra_cuda_cflags.append("-DHUTTER_L40S_CUTLASS=1")
+        extra_cflags.append("-DHUTTER_L40S_CUTLASS=1")
     return load(
         name="hutter_l40s_megakernel",
         sources=[str(p) for p in CUDA_SOURCES],
-        extra_include_paths=[str(CSRC_DIR)],
+        extra_include_paths=include_paths,
         extra_cflags=extra_cflags,
         extra_cuda_cflags=extra_cuda_cflags,
         build_directory=build_directory,
@@ -234,22 +262,80 @@ def megakernel_loss_and_grads(
     accumulate_grads: bool = False,
     execution: str = "persistent",
 ) -> tuple[Tensor, Tensor | None]:
-    """Run forward + CE loss + backward in a single persistent megakernel launch and populate `p.grad`.
+    """Run forward + CE loss + backward with the selected megakernel execution mode and populate `p.grad`.
 
     Avoids autograd graph overhead and grad_loss rescaling kernels during the hot training loop.
     """
     emb_w, norm_w, norm_b, block_weights_2d, block_params_1d, trainable_2d = extract_model_tensors(model)
     w_size = choose_wave_size(x.size(0), wave_size)
     seq_len = x.size(1)
-    if execution not in ("persistent", "staged", "staged_owner"):
-        raise ValueError(f"execution must be 'persistent', 'staged' or 'staged_owner', got {execution!r}")
+    execution_methods = {
+        "persistent": "forward_backward",
+        "staged": "forward_backward_staged",
+        "staged_owner": "forward_backward_staged_owner",
+        "staged_combined": "forward_backward_staged_combined",
+        "persistent_combined": "forward_backward_persistent_combined",
+        "staged_split": "forward_backward_staged_split",
+        "persistent_split": "forward_backward_persistent_split",
+        "staged_paired": "forward_backward_staged_paired",
+        "staged_paired_ring2": "forward_backward_staged_paired_ring2",
+        "staged_paired_ring2_lnqkv": "forward_backward_staged_paired_ring2_lnqkv",
+        "staged_paired_ring2_lnqkv_reuse": "forward_backward_staged_paired_ring2_lnqkv_reuse",
+        "staged_loop_stagger_separate": "forward_backward_staged_loop_stagger_separate",
+        "staged_loop_stagger_shared": "forward_backward_staged_loop_stagger_shared",
+        "staged_loop_same_visit_shared": "forward_backward_staged_loop_same_visit_shared",
+        "staged_loop_all_visits_shared": "forward_backward_staged_loop_all_visits_shared",
+        "staged_loop_all_visits_dx64": "forward_backward_staged_loop_all_visits_dx64",
+        "staged_loop_all_visits_dx128": "forward_backward_staged_loop_all_visits_dx128",
+        "staged_loop_wide_qkv": "forward_backward_staged_loop_wide_qkv",
+        "staged_loop_wide_forward": "forward_backward_staged_loop_wide_forward",
+        "staged_loop_wide_dw": "forward_backward_staged_loop_wide_dw",
+        "staged_loop_wide_qkv_forward": "forward_backward_staged_loop_wide_qkv_forward",
+        "staged_loop_wide_all": "forward_backward_staged_loop_wide_all",
+        "staged_loop_wide_qkv_out": "forward_backward_staged_loop_wide_qkv_out",
+        "staged_loop_wide_qkv_dw_dz": "forward_backward_staged_loop_wide_qkv_dw_dz",
+        "staged_loop_wide_qkv_out_dw_dz": "forward_backward_staged_loop_wide_qkv_out_dw_dz",
+        "staged_loop_onchip_mlp32": "forward_backward_staged_loop_onchip_mlp32",
+        "staged_loop_onchip_mlp64": "forward_backward_staged_loop_onchip_mlp64",
+        "staged_loop_onchip_mlp128": "forward_backward_staged_loop_onchip_mlp128",
+        "staged_loop_onchip_mlp128_full_sectors": "forward_backward_staged_loop_onchip_mlp128_full_sectors",
+        "staged_loop_dense_full_sectors": "forward_backward_staged_loop_dense_full_sectors",
+        "staged_loop_attention_full_sectors": "forward_backward_staged_loop_attention_full_sectors",
+        "staged_loop_packed_norm_rope": "forward_backward_staged_loop_packed_norm_rope",
+        "staged_loop_fused_dx_norm": "forward_backward_staged_loop_fused_dx_norm",
+        "staged_loop_byte_qkv": "forward_backward_staged_loop_byte_qkv",
+        "staged_loop_byte_qkv_one_launch": "forward_backward_staged_loop_byte_qkv_one_launch",
+        "staged_loop_ln2_mlp": "forward_backward_staged_loop_ln2_mlp",
+        "staged_loop_gelu_dw": "forward_backward_staged_loop_gelu_dw",
+        "staged_loop_kv_prefetch": "forward_backward_staged_loop_kv_prefetch",
+        "staged_loop_all_visits_queue64": "forward_backward_staged_loop_all_visits_queue64",
+        "staged_loop_all_visits_queue64_cutlass": "forward_backward_staged_loop_all_visits_queue64_cutlass",
+        "staged_paired_panel_dx": "forward_backward_staged_paired_panel_dx",
+        "staged_paired_dw_ready": "forward_backward_staged_paired_dw_ready",
+        "staged_paired_dw_late": "forward_backward_staged_paired_dw_late",
+        "staged_paired_panel_split": "forward_backward_staged_paired_panel_split",
+        "staged_paired_ready64": "forward_backward_staged_paired_ready64",
+        "staged_paired_late64": "forward_backward_staged_paired_late64",
+        "staged_paired_queue64": "forward_backward_staged_paired_queue64",
+        "staged_paired_queue64_late": "forward_backward_staged_paired_queue64_late",
+        "staged_paired_ring3": "forward_backward_staged_paired_ring3",
+        "staged_paired_ring4": "forward_backward_staged_paired_ring4",
+        "staged_paired_warp2": "forward_backward_staged_paired_warp2",
+        "staged_paired_warp3": "forward_backward_staged_paired_warp3",
+        "staged_paired_park2": "forward_backward_staged_paired_park2",
+        "staged_paired_warp2_occ2": "forward_backward_staged_paired_warp2_occ2",
+        "staged_paired_warp2_three": "forward_backward_staged_paired_warp2_three",
+        "staged_paired_park2_three": "forward_backward_staged_paired_park2_three",
+        "persistent_paired": "forward_backward_persistent_paired",
+        "staged_retiled": "forward_backward_staged_retiled",
+        "persistent_retiled": "forward_backward_persistent_retiled",
+    }
+    method_name = execution_methods.get(execution)
+    if method_name is None:
+        valid = "', '".join(execution_methods)
+        raise ValueError(f"execution must be one of '{valid}', got {execution!r}")
     ext = load_extension()
-    if execution == "staged_owner":
-        forward_backward = ext.forward_backward_staged_owner
-    elif execution == "staged":
-        forward_backward = ext.forward_backward_staged
-    else:
-        forward_backward = ext.forward_backward
+    forward_backward = getattr(ext, method_name)
     loss, logits_opt, grads = forward_backward(
         x.contiguous(),
         y.contiguous(),

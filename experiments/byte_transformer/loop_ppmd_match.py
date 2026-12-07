@@ -76,20 +76,35 @@ def feature_effects(model: ByteTransformer, data: Split) -> dict[str, float]:
 
 
 def train(out: Path, corpus: Path, train_dir: Path, hold_dir: Path, epochs: int, smoke: bool,
-          parent: Path | None, prefetch: int = 0, fuse_adapter_updates: bool = False) -> dict:
+          parent: Path | None, prefetch: int = 0, fuse_adapter_updates: bool = False,
+          ffn_width: int | None = None, pilot_1mb: bool = False, layers: int = 4,
+          loop_middle_pairs: bool = False) -> dict:
     if epochs < 1:
         raise ValueError("epochs must be positive")
     if prefetch < 0:
         raise ValueError("prefetch must be nonnegative")
+    if pilot_1mb and smoke:
+        raise ValueError("Choose one slice size")
     device = torch.device("cuda")
     ntrain, nhold = (SMOKE_BYTES, SMOKE_BYTES) if smoke else (LARGE_N, N)
+    if pilot_1mb:
+        ntrain = nhold = 1_000_000
     train_offset = PRECEDING_OFFSET + N
     training = load_split(corpus, train_dir, train_offset, ntrain, device)
     heldout = load_split(corpus, hold_dir, PRECEDING_OFFSET, nhold, device)
     x, y, features, train_sha = training
+    if pilot_1mb:
+        # Touch the compact 1 MB slice before timing shuffled accesses to the mounted cache.
+        for split in (features, heldout[2]):
+            split.prior = split.prior.copy()
+            split.match = split.match.copy()
 
     torch.manual_seed(42)
-    config = dict(BASE_CONFIG, ppmd_match=True)
+    config = dict(BASE_CONFIG, ppmd_match=True, layers=layers)
+    if loop_middle_pairs:
+        config["loop_middle_pairs"] = True
+    if ffn_width is not None:
+        config["ffn_width"] = ffn_width
     model = ByteTransformer(**config).to(device)
     parent_sha = None
     warm_start_max_diff = None
@@ -98,9 +113,10 @@ def train(out: Path, corpus: Path, train_dir: Path, hold_dir: Path, epochs: int,
     if parent is not None:
         path = parent / "trained.pt"
         checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-        if dict(checkpoint["config"]) != BASE_CONFIG:
-            raise ValueError("Warm start requires the original width-256 byte-only loop architecture")
-        baseline = ByteTransformer(**BASE_CONFIG).to(device).eval()
+        parent_config = {key: value for key, value in config.items() if key != "ppmd_match"}
+        if dict(checkpoint["config"]) != parent_config:
+            raise ValueError("Warm start requires the matching byte-only loop architecture")
+        baseline = ByteTransformer(**parent_config).to(device).eval()
         baseline.load_state_dict(checkpoint["model"], strict=True)
         model.load_state_dict({**model.state_dict(), **baseline.state_dict()}, strict=True)
         model.eval()
@@ -132,11 +148,48 @@ def train(out: Path, corpus: Path, train_dir: Path, hold_dir: Path, epochs: int,
 
         enable_fused_adapter_anvil(optimizer, group_adapters=True)
     forward = model if smoke else torch.compile(model, fullgraph=True, dynamic=False)
+
+    def update(idx: torch.Tensor, kwargs: dict[str, torch.Tensor], lr: float) -> torch.Tensor:
+        for group in optimizer.param_groups:
+            group["lr"] = lr
+        optimizer.zero_grad(set_to_none=True)
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            logits = (forward if len(idx) == BATCH else model)(x[idx], **kwargs)
+            loss = F.cross_entropy(logits.float().flatten(0, 1), y[idx].flatten())
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        optimizer.step()
+        return loss.detach()
+
+    warmup_seconds = 0.0
+    timed = pilot_1mb or ffn_width is not None or layers != BASE_CONFIG["layers"]
+    if timed:
+        print("Warming compiled training and ANVIL paths before timing", flush=True)
+        start = clock()
+        cold = {key: value.detach().clone() for key, value in model.state_dict().items()}
+        ids = np.arange(BATCH)
+        warm_kwargs = features.batch(ids, CONTEXT, device)
+        warm_ids = torch.as_tensor(ids, device=device)
+        for t in (0, 1, 514, 515):
+            optimizer.param_groups[0]["step"] = t
+            warm_loss = update(warm_ids, warm_kwargs, warm_lr or update_lr("exp", t + 1, horizon))
+        if not torch.isfinite(warm_loss).item():
+            raise FloatingPointError("Nonfinite warmup loss")
+        model.load_state_dict(cold, strict=True)
+        optimizer.zero_grad(set_to_none=True)
+        for state in optimizer.state.values():
+            for buf in state.values():
+                buf.zero_()
+        optimizer.param_groups[0]["step"] = 0
+        del cold, warm_kwargs
+        warmup_seconds = clock() - start
+        torch.cuda.reset_peak_memory_stats()
     rng = np.random.default_rng(42)
     history = []
     step = 0
     result = dict(config=config, parameters=sum(p.numel() for p in model.parameters()),
                   gpu=torch.cuda.get_device_name(), seed=42, batch=BATCH, epochs=epochs,
+                  layer_visits=model.loop_order,
                   train_bytes=ntrain, train_offset=train_offset, heldout_bytes=nhold, heldout_offset=PRECEDING_OFFSET,
                   optimizer="anvil2-only", cautious_decay=True, lr_schedule="constant" if warm_lr is not None else "exp",
                   initial_lr=warm_lr if warm_lr is not None else update_lr("exp", 1, horizon),
@@ -144,6 +197,7 @@ def train(out: Path, corpus: Path, train_dir: Path, hold_dir: Path, epochs: int,
                   anvil_schedule_horizon=horizon,
                   train_precision="bf16", eval_precision="fp32", full_batches_compiled=not smoke,
                   train_prefetch_depth=prefetch, fuse_adapter_updates=fuse_adapter_updates,
+                  warmup_seconds=warmup_seconds,
                   parent=parent.name if parent else None, parent_sha256=parent_sha,
                   warm_start_max_logit_change=warm_start_max_diff, initial_heldout_bpb=initial_heldout_bpb,
                   train_sha256=train_sha, heldout_sha256=heldout[3], epoch_curve=history)
@@ -158,19 +212,17 @@ def train(out: Path, corpus: Path, train_dir: Path, hold_dir: Path, epochs: int,
         start = clock()
         loader = (PrefetchedLoopBatches(features, order, BATCH, CONTEXT, device, depth=prefetch)
                   if prefetch else nullcontext(streamed_batches(features, order, device)))
+        full_batches = rows // BATCH
+        steady_start = steady_end = None
         with loader as batches:
-            for idx, kwargs in batches:
+            for batch_num, (idx, kwargs) in enumerate(batches, 1):
                 step += 1
                 lr = warm_lr if warm_lr is not None else update_lr("exp", step, horizon)
-                for group in optimizer.param_groups:
-                    group["lr"] = lr
-                optimizer.zero_grad(set_to_none=True)
-                with torch.autocast("cuda", dtype=torch.bfloat16):
-                    logits = (forward if len(idx) == BATCH else model)(x[idx], **kwargs)
-                    loss = F.cross_entropy(logits.float().flatten(0, 1), y[idx].flatten())
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                optimizer.step()
+                loss = update(idx, kwargs, lr)
+                if timed and batch_num == 8:
+                    steady_start = clock()
+                if timed and batch_num == full_batches:
+                    steady_end = clock()
                 if not smoke and (step == 1 or step % 1000 == 0):
                     batch_bpb = loss.detach().item() / math.log(2)
                     if not math.isfinite(batch_bpb):
@@ -178,9 +230,18 @@ def train(out: Path, corpus: Path, train_dir: Path, hold_dir: Path, epochs: int,
                     print(f"Update {step}, current batch {batch_bpb:.4f} bpb", flush=True)
         elapsed = clock() - start
         print(f"Epoch {epoch} trained in {elapsed:.1f}s, scoring the frozen checkpoint", flush=True)
+        timing = {}
+        if steady_start is not None and steady_end is not None and full_batches > 8:
+            steady_seconds = (steady_end - steady_start) / (full_batches - 8)
+            timing = dict(steady_full_step_ms=1000 * steady_seconds, steady_steps=full_batches - 8,
+                          peak_training_allocated_bytes=torch.cuda.max_memory_allocated())
+            if pilot_1mb:
+                timing["estimated_100mb_train_seconds"] = steady_seconds * math.ceil(LARGE_N / (CONTEXT * BATCH))
+            print(json.dumps(timing), flush=True)
         start = clock()
         row = dict(epoch=epoch, step=step, last_lr=lr, train_seconds=elapsed, train_bpb=score(model, training, ntrain),
-                   heldout_bpb=score(model, heldout, nhold), order_sha256=hashlib.sha256(order.astype("<i8")).hexdigest())
+                   heldout_bpb=score(model, heldout, nhold), order_sha256=hashlib.sha256(order.astype("<i8")).hexdigest(),
+                   **timing)
         if not all(math.isfinite(row[key]) for key in ("train_bpb", "heldout_bpb")):
             raise FloatingPointError("Nonfinite checkpoint score")
         row["eval_seconds"] = clock() - start

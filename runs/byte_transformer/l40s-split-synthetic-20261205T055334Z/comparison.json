@@ -1,0 +1,386 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "checkpoint": "synthetic-seed42.pt",
+  "checkpoint_sha256": "721efd052bd1e85f7e3c35285013f0548e75cc7341d50bd9982add487f1e0cae",
+  "cuda_sources_sha256": {
+    "binding.cpp": "ba533f3328a734f20bb2f16316d4cc9b5876c3a77829143883ce4906fa363ef5",
+    "megakernel.cu": "c82afddfa7d3fef4b602f082391184674360957d08c1e533f31397acfed99784",
+    "megakernel_types.h": "53030856100e69b4fb731166deff10c861169337ac1af6acc18be393ba695b33",
+    "common.cuh": "4bb877f17063a8f0dccac0e5fc6b8c88b02fa63f6e12039ae4655823245401f2",
+    "gemm_stages.cuh": "95ccf1a6f61ea232ef18f97f09a589dc7bd5a8954fde2c077e78f832c16315b4",
+    "mlp_stages.cuh": "734630710c94c2bc8f275b46e9935bbeb0fb2e5b5ef115d6fa9393b1775242be",
+    "flash_attn_stages.cuh": "6000ac7b389fda429fbefdd7e45a1236e1c9d2c043e69b35ef2789134ce991aa"
+  },
+  "shape": [
+    16,
+    1024
+  ],
+  "wave_size": 16,
+  "seed": 2520,
+  "scope": "Graph replay, synthetic bytes, forward + mean CE + matrix gradients; no optimizer",
+  "parity": {
+    "staged_combined_vs_eager": {
+      "passed": true,
+      "loss_abs_diff": 1.4781951904296875e-05,
+      "logits_relative_l2": 0.004581658958210271,
+      "grads_relative_l2": {
+        "emb.weight": 0.002857600317267501,
+        "blocks.0.qkv.weight": 0.003511832993568739,
+        "blocks.0.out.weight": 0.002880624065085472,
+        "blocks.0.ff.0.weight": 0.002646720701692871,
+        "blocks.0.ff.2.weight": 0.0025480424937701037,
+        "blocks.1.qkv.weight": 0.0030548246231217446,
+        "blocks.1.out.weight": 0.00294326407433418,
+        "blocks.1.ff.0.weight": 0.0032539566505835798,
+        "blocks.1.ff.2.weight": 0.003089998984558222,
+        "blocks.2.qkv.weight": 0.002840123570788029,
+        "blocks.2.out.weight": 0.0028161181551699626,
+        "blocks.2.ff.0.weight": 0.003463831266859342,
+        "blocks.2.ff.2.weight": 0.0032180673030452974,
+        "blocks.3.qkv.weight": 0.0022661479340886177,
+        "blocks.3.out.weight": 0.0020977727220701198,
+        "blocks.3.ff.0.weight": 0.003237056143044885,
+        "blocks.3.ff.2.weight": 0.003039798674174913
+      }
+    },
+    "persistent_combined_vs_eager": {
+      "passed": true,
+      "loss_abs_diff": 1.430511474609375e-05,
+      "logits_relative_l2": 0.004581658958210271,
+      "grads_relative_l2": {
+        "emb.weight": 0.0028576011554004082,
+        "blocks.0.qkv.weight": 0.0035118326099371506,
+        "blocks.0.out.weight": 0.0028806234626920914,
+        "blocks.0.ff.0.weight": 0.002646720701692871,
+        "blocks.0.ff.2.weight": 0.0025480420869744475,
+        "blocks.1.qkv.weight": 0.00305482485084957,
+        "blocks.1.out.weight": 0.0029432645096063525,
+        "blocks.1.ff.0.weight": 0.0032539566505835798,
+        "blocks.1.ff.2.weight": 0.003089999316975523,
+        "blocks.2.qkv.weight": 0.002840122458117478,
+        "blocks.2.out.weight": 0.0028161181551699626,
+        "blocks.2.ff.0.weight": 0.003463831266859342,
+        "blocks.2.ff.2.weight": 0.0032180673030452974,
+        "blocks.3.qkv.weight": 0.002266147761002703,
+        "blocks.3.out.weight": 0.002097771532750899,
+        "blocks.3.ff.0.weight": 0.003237055889585213,
+        "blocks.3.ff.2.weight": 0.003039799431058949
+      }
+    },
+    "staged_split_vs_eager": {
+      "passed": true,
+      "loss_abs_diff": 1.1920928955078125e-05,
+      "logits_relative_l2": 0.004581658958210271,
+      "grads_relative_l2": {
+        "emb.weight": 0.002857600736333955,
+        "blocks.0.qkv.weight": 0.0035118326099371506,
+        "blocks.0.out.weight": 0.0028806237638887818,
+        "blocks.0.ff.0.weight": 0.002646720278236631,
+        "blocks.0.ff.2.weight": 0.0025480420869744475,
+        "blocks.1.qkv.weight": 0.0030548246231217446,
+        "blocks.1.out.weight": 0.00294326407433418,
+        "blocks.1.ff.0.weight": 0.0032539566505835798,
+        "blocks.1.ff.2.weight": 0.003089998984558222,
+        "blocks.2.qkv.weight": 0.0028401232926203914,
+        "blocks.2.out.weight": 0.002816117870107062,
+        "blocks.2.ff.0.weight": 0.0034638315065020236,
+        "blocks.2.ff.2.weight": 0.0032180673030452974,
+        "blocks.3.qkv.weight": 0.002266147761002703,
+        "blocks.3.out.weight": 0.0020977722123618823,
+        "blocks.3.ff.0.weight": 0.0032370566499642286,
+        "blocks.3.ff.2.weight": 0.003039798926469592
+      }
+    },
+    "persistent_split_vs_eager": {
+      "passed": true,
+      "loss_abs_diff": 1.239776611328125e-05,
+      "logits_relative_l2": 0.004581658958210271,
+      "grads_relative_l2": {
+        "emb.weight": 0.0028576001077342743,
+        "blocks.0.qkv.weight": 0.0035118326099371506,
+        "blocks.0.out.weight": 0.00288062286029871,
+        "blocks.0.ff.0.weight": 0.0026467198547803915,
+        "blocks.0.ff.2.weight": 0.0025480426971679314,
+        "blocks.1.qkv.weight": 0.0030548246231217446,
+        "blocks.1.out.weight": 0.0029432645096063525,
+        "blocks.1.ff.0.weight": 0.003253955987352556,
+        "blocks.1.ff.2.weight": 0.003089998984558222,
+        "blocks.2.qkv.weight": 0.002840122458117478,
+        "blocks.2.out.weight": 0.002816118440232864,
+        "blocks.2.ff.0.weight": 0.003463831266859342,
+        "blocks.2.ff.2.weight": 0.0032180673030452974,
+        "blocks.3.qkv.weight": 0.002266147761002703,
+        "blocks.3.out.weight": 0.0020977713628481534,
+        "blocks.3.ff.0.weight": 0.003237056396504557,
+        "blocks.3.ff.2.weight": 0.003039799431058949
+      }
+    },
+    "persistent_combined_vs_staged_combined": {
+      "passed": true,
+      "loss_abs_diff": 4.76837158203125e-07,
+      "logits_relative_l2": 0.0,
+      "grads_relative_l2": {
+        "emb.weight": 7.90312477520037e-08,
+        "blocks.0.qkv.weight": 5.966711254684666e-08,
+        "blocks.0.out.weight": 8.853913164730793e-08,
+        "blocks.0.ff.0.weight": 6.2476573964088e-08,
+        "blocks.0.ff.2.weight": 6.278016545665635e-08,
+        "blocks.1.qkv.weight": 6.395459101783006e-08,
+        "blocks.1.out.weight": 9.337655482483245e-08,
+        "blocks.1.ff.0.weight": 6.90437315524583e-08,
+        "blocks.1.ff.2.weight": 6.900872997692159e-08,
+        "blocks.2.qkv.weight": 6.623509704151972e-08,
+        "blocks.2.out.weight": 9.428643319552217e-08,
+        "blocks.2.ff.0.weight": 7.119930709556276e-08,
+        "blocks.2.ff.2.weight": 7.047363538356008e-08,
+        "blocks.3.qkv.weight": 5.736195701015135e-08,
+        "blocks.3.out.weight": 8.609589471507728e-08,
+        "blocks.3.ff.0.weight": 6.288622658627045e-08,
+        "blocks.3.ff.2.weight": 6.26359705879044e-08
+      }
+    },
+    "persistent_split_vs_staged_split": {
+      "passed": true,
+      "loss_abs_diff": 4.76837158203125e-07,
+      "logits_relative_l2": 0.0,
+      "grads_relative_l2": {
+        "emb.weight": 7.704348880927851e-08,
+        "blocks.0.qkv.weight": 5.537885311784616e-08,
+        "blocks.0.out.weight": 8.56182386362409e-08,
+        "blocks.0.ff.0.weight": 6.422716945171108e-08,
+        "blocks.0.ff.2.weight": 6.304818669371318e-08,
+        "blocks.1.qkv.weight": 6.409942406907176e-08,
+        "blocks.1.out.weight": 9.139347783160701e-08,
+        "blocks.1.ff.0.weight": 6.893312158329365e-08,
+        "blocks.1.ff.2.weight": 6.868705725961952e-08,
+        "blocks.2.qkv.weight": 6.537203022964981e-08,
+        "blocks.2.out.weight": 9.482527783394282e-08,
+        "blocks.2.ff.0.weight": 7.046788058439096e-08,
+        "blocks.2.ff.2.weight": 6.923207671818215e-08,
+        "blocks.3.qkv.weight": 5.7512940571147786e-08,
+        "blocks.3.out.weight": 8.523116615912289e-08,
+        "blocks.3.ff.0.weight": 6.12218051977846e-08,
+        "blocks.3.ff.2.weight": 6.159177898579514e-08
+      }
+    },
+    "staged_split_vs_staged_combined": {
+      "passed": true,
+      "loss_abs_diff": 2.86102294921875e-06,
+      "logits_relative_l2": 0.0,
+      "grads_relative_l2": {
+        "emb.weight": 7.472906747474837e-08,
+        "blocks.0.qkv.weight": 5.961880554187475e-08,
+        "blocks.0.out.weight": 7.878646053583212e-08,
+        "blocks.0.ff.0.weight": 6.589246868377933e-08,
+        "blocks.0.ff.2.weight": 6.400839079023528e-08,
+        "blocks.1.qkv.weight": 6.185654785984666e-08,
+        "blocks.1.out.weight": 8.37627421878133e-08,
+        "blocks.1.ff.0.weight": 7.004201966971306e-08,
+        "blocks.1.ff.2.weight": 6.9203096102838e-08,
+        "blocks.2.qkv.weight": 6.281033181238693e-08,
+        "blocks.2.out.weight": 8.736124177958338e-08,
+        "blocks.2.ff.0.weight": 7.119529148370419e-08,
+        "blocks.2.ff.2.weight": 7.070403953838386e-08,
+        "blocks.3.qkv.weight": 5.73550737107574e-08,
+        "blocks.3.out.weight": 7.809926333863217e-08,
+        "blocks.3.ff.0.weight": 6.357570684241023e-08,
+        "blocks.3.ff.2.weight": 6.272210980259516e-08
+      }
+    },
+    "all_padding_replay_after_valid_batch": {
+      "passed": true,
+      "by_arm": {
+        "staged_combined": true,
+        "persistent_combined": true,
+        "staged_split": true,
+        "persistent_split": true
+      }
+    }
+  },
+  "replays_per_window": 5,
+  "window_ms_per_step": {
+    "compiled_pytorch": [
+      8.230290985107422,
+      8.194866943359376,
+      8.218624114990234,
+      8.207769775390625,
+      8.211865234375,
+      8.264704132080078,
+      8.2229248046875,
+      8.231321716308594,
+      8.198758697509765,
+      8.217600250244141
+    ],
+    "staged_combined": [
+      13.901414489746093,
+      13.716889953613281,
+      13.99603271484375,
+      13.972889709472657,
+      13.957530212402343,
+      14.006265258789062,
+      13.758464050292968,
+      13.939712524414062,
+      13.96876220703125,
+      13.973709106445312
+    ],
+    "persistent_combined": [
+      15.204966735839843,
+      15.22872314453125,
+      15.497625732421875,
+      15.200889587402344,
+      15.202099609375,
+      15.247769165039063,
+      15.215411376953124,
+      15.485746765136719,
+      15.242221069335937,
+      15.201484680175781
+    ],
+    "staged_split": [
+      12.020531463623048,
+      12.002880096435547,
+      12.063129425048828,
+      12.130099487304687,
+      12.030150604248046,
+      12.059648132324218,
+      12.044902038574218,
+      12.025856018066406,
+      12.12740478515625,
+      12.076850891113281
+    ],
+    "persistent_split": [
+      14.30302734375,
+      14.204518127441407,
+      14.266983032226562,
+      14.226400756835938,
+      13.944429016113281,
+      14.285209655761719,
+      14.272511291503907,
+      14.317330932617187,
+      14.248716735839844,
+      14.014054870605468
+    ]
+  },
+  "median_ms": {
+    "compiled_pytorch": 8.218112182617187,
+    "staged_combined": 13.963146209716797,
+    "persistent_combined": 15.222067260742186,
+    "staged_split": 12.052275085449217,
+    "persistent_split": 14.257849884033202
+  },
+  "method_sha256": "6e664d744a34f83538a4f066e306c51599b2ad74e0e5372a879c4724e67bfd30",
+  "arms": [
+    "compiled_pytorch",
+    "staged_combined",
+    "persistent_combined",
+    "staged_split",
+    "persistent_split"
+  ],
+  "two_wave_2x80_vs_eager": {
+    "staged_combined": {
+      "passed": true,
+      "loss_abs_diff": 1.7642974853515625e-05,
+      "logits_relative_l2": 0.002428909461234045,
+      "grads_relative_l2": {
+        "emb.weight": 0.004026457593695067,
+        "blocks.0.qkv.weight": 0.0049637346641445475,
+        "blocks.0.out.weight": 0.004026461617777725,
+        "blocks.0.ff.0.weight": 0.003822091117746433,
+        "blocks.0.ff.2.weight": 0.003653449087174801,
+        "blocks.1.qkv.weight": 0.003914172333915011,
+        "blocks.1.out.weight": 0.0036242673917471708,
+        "blocks.1.ff.0.weight": 0.003662997419088492,
+        "blocks.1.ff.2.weight": 0.0033921563579904224,
+        "blocks.2.qkv.weight": 0.0033804415280393736,
+        "blocks.2.out.weight": 0.0030981073692396073,
+        "blocks.2.ff.0.weight": 0.0034042729543409416,
+        "blocks.2.ff.2.weight": 0.0031936307824423815,
+        "blocks.3.qkv.weight": 0.002259037617387634,
+        "blocks.3.out.weight": 0.002107187935190975,
+        "blocks.3.ff.0.weight": 0.0030681302063537462,
+        "blocks.3.ff.2.weight": 0.0029493507366560394
+      }
+    },
+    "persistent_combined": {
+      "passed": true,
+      "loss_abs_diff": 1.7642974853515625e-05,
+      "logits_relative_l2": 0.002428909461234045,
+      "grads_relative_l2": {
+        "emb.weight": 0.004026457593695067,
+        "blocks.0.qkv.weight": 0.0049637346641445475,
+        "blocks.0.out.weight": 0.004026461617777725,
+        "blocks.0.ff.0.weight": 0.003822091117746433,
+        "blocks.0.ff.2.weight": 0.003653449087174801,
+        "blocks.1.qkv.weight": 0.003914172333915011,
+        "blocks.1.out.weight": 0.0036242673917471708,
+        "blocks.1.ff.0.weight": 0.003662997419088492,
+        "blocks.1.ff.2.weight": 0.0033921565827606834,
+        "blocks.2.qkv.weight": 0.0033804415280393736,
+        "blocks.2.out.weight": 0.0030981073692396073,
+        "blocks.2.ff.0.weight": 0.0034042729543409416,
+        "blocks.2.ff.2.weight": 0.0031936305085935772,
+        "blocks.3.qkv.weight": 0.002259037617387634,
+        "blocks.3.out.weight": 0.002107187935190975,
+        "blocks.3.ff.0.weight": 0.0030681302063537462,
+        "blocks.3.ff.2.weight": 0.0029493510694011005
+      }
+    },
+    "staged_split": {
+      "passed": true,
+      "loss_abs_diff": 1.7642974853515625e-05,
+      "logits_relative_l2": 0.002428909461234045,
+      "grads_relative_l2": {
+        "emb.weight": 0.004026457593695067,
+        "blocks.0.qkv.weight": 0.0049637346641445475,
+        "blocks.0.out.weight": 0.004026461617777725,
+        "blocks.0.ff.0.weight": 0.003822091117746433,
+        "blocks.0.ff.2.weight": 0.003653449392442353,
+        "blocks.1.qkv.weight": 0.003914172333915011,
+        "blocks.1.out.weight": 0.0036242673917471708,
+        "blocks.1.ff.0.weight": 0.003662997642523915,
+        "blocks.1.ff.2.weight": 0.0033921565827606834,
+        "blocks.2.qkv.weight": 0.0033804415280393736,
+        "blocks.2.out.weight": 0.0030981073692396073,
+        "blocks.2.ff.0.weight": 0.0034042732297516463,
+        "blocks.2.ff.2.weight": 0.003193629960895968,
+        "blocks.3.qkv.weight": 0.002259037617387634,
+        "blocks.3.out.weight": 0.002107187935190975,
+        "blocks.3.ff.0.weight": 0.003068129873538178,
+        "blocks.3.ff.2.weight": 0.0029493507366560394
+      }
+    },
+    "persistent_split": {
+      "passed": true,
+      "loss_abs_diff": 1.7642974853515625e-05,
+      "logits_relative_l2": 0.002428909461234045,
+      "grads_relative_l2": {
+        "emb.weight": 0.004026457593695067,
+        "blocks.0.qkv.weight": 0.0049637346641445475,
+        "blocks.0.out.weight": 0.004026461617777725,
+        "blocks.0.ff.0.weight": 0.0038220914225948117,
+        "blocks.0.ff.2.weight": 0.003653449392442353,
+        "blocks.1.qkv.weight": 0.003914172333915011,
+        "blocks.1.out.weight": 0.0036242673917471708,
+        "blocks.1.ff.0.weight": 0.003662997642523915,
+        "blocks.1.ff.2.weight": 0.0033921568075309444,
+        "blocks.2.qkv.weight": 0.0033804415280393736,
+        "blocks.2.out.weight": 0.0030981073692396073,
+        "blocks.2.ff.0.weight": 0.0034042732297516463,
+        "blocks.2.ff.2.weight": 0.003193629960895968,
+        "blocks.3.qkv.weight": 0.002259037617387634,
+        "blocks.3.out.weight": 0.002107187935190975,
+        "blocks.3.ff.0.weight": 0.0030681302063537462,
+        "blocks.3.ff.2.weight": 0.0029493507366560394
+      }
+    }
+  },
+  "bf16_reduced_precision_reduction": false,
+  "tf32": false,
+  "workspace_bytes_by_mode": {
+    "staged_combined": 613941504,
+    "persistent_combined": 613941504,
+    "staged_split": 815268096,
+    "persistent_split": 815268096
+  },
+  "weight_initialization": "Fresh PyTorch CPU model initialized on remote with torch.manual_seed(42)"
+}

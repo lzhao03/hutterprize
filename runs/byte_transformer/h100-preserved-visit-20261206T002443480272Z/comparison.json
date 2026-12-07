@@ -1,0 +1,1026 @@
+{
+  "gpu_at_start": "NVIDIA H100 80GB HBM3, GPU-bbca114b-ae77-7708-7246-4d575c66977c, 345 MHz, 2619 MHz",
+  "timing_process": {
+    "status": 0,
+    "log": "RESULT {\"gpu\":\"NVIDIA H100 80GB HBM3\",\"batch\":16,\"sequence\":1024,\"width\":256,\"mlp_width\":1024,\"inputs\":4,\"ordering_permutations\":24,\"arms\":{\"production\":{\"graph_nodes\":4,\"timing\":{\"mean_ms\":0.364533997,\"median_ms\":0.36333999,\"samples_ms\":[0.368368,0.366751999,0.36878401,0.367168009,0.368095994,0.368999988,0.367671996,0.36591199,0.363543987,0.362248003,0.362991989,0.363079995,0.363103986,0.363559991,0.362728,0.362215996,0.362863988,0.362991989,0.363135993,0.361528009,0.361952007,0.364055991,0.364064008,0.363000005]}},\"preserve_attn\":{\"graph_nodes\":3,\"timing\":{\"mean_ms\":0.359828666,\"median_ms\":0.358180001,\"samples_ms\":[0.362791985,0.362136006,0.363319993,0.362688005,0.362040013,0.363303989,0.362791985,0.362367988,0.364223987,0.358119994,0.357656002,0.357663989,0.358240008,0.358671993,0.357832015,0.357656002,0.358072013,0.358007997,0.357935995,0.357560009,0.358103991,0.358096004,0.358776003,0.357832015]},\"tensors\":{\"q\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"k\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"v\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"attn\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"mid\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"output\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0,\"update_relative_l2\":0},\"ln1\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"ln2\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"pre\":{\"elements\":67108864,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"mean1\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"rstd1\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"mean2\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"rstd2\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"lse\":{\"elements\":262144,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0}},\"all_tensors_bitwise_equal\":true,\"outputs_pass\":true},\"grouped_cache\":{\"graph_nodes\":6,\"timing\":{\"mean_ms\":0.435337665,\"median_ms\":0.433807999,\"samples_ms\":[0.439559996,0.439312011,0.439608008,0.437671989,0.440120012,0.439040005,0.440200001,0.438151985,0.439552009,0.434215993,0.432319999,0.433959991,0.432767987,0.433207989,0.432080001,0.432927996,0.433703989,0.431856006,0.432224005,0.432375997,0.433295995,0.433912009,0.433144003,0.432895988]},\"tensors\":{\"q\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"k\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"v\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"attn\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"mid\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"output\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0,\"update_relative_l2\":0},\"ln1\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"ln2\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"pre\":{\"elements\":67108864,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"mean1\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"rstd1\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"mean2\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"rstd2\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"lse\":{\"elements\":262144,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0}},\"all_tensors_bitwise_equal\":true,\"outputs_pass\":true},\"preserve_mlp\":{\"graph_nodes\":3,\"timing\":{\"mean_ms\":0.364476667,\"median_ms\":0.362859994,\"samples_ms\":[0.367392004,0.369383991,0.367848009,0.367704004,0.368360013,0.369320005,0.368456006,0.367504001,0.361456007,0.362399995,0.362783998,0.362944007,0.362879992,0.363256007,0.362783998,0.362839997,0.361552,0.362304002,0.362751991,0.362176001,0.361936003,0.362399995,0.364455998,0.362551987]},\"tensors\":{\"q\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"k\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"v\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"attn\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"mid\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"output\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0,\"update_relative_l2\":0},\"ln1\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"ln2\":{\"elements\":16777216,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"pre\":{\"elements\":67108864,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"mean1\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"rstd1\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"mean2\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"rstd2\":{\"elements\":65536,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0},\"lse\":{\"elements\":262144,\"bitwise_different\":0,\"nonfinite\":0,\"relative_l2\":0,\"max_abs\":0}},\"all_tensors_bitwise_equal\":true,\"outputs_pass\":true}},\"outputs_pass\":true}\n",
+    "command": [
+      "/tmp/tmpzzkb37xb/visit"
+    ]
+  },
+  "benchmark": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "batch": 16,
+    "sequence": 1024,
+    "width": 256,
+    "mlp_width": 1024,
+    "inputs": 4,
+    "ordering_permutations": 24,
+    "arms": {
+      "production": {
+        "graph_nodes": 4,
+        "timing": {
+          "mean_ms": 0.364533997,
+          "median_ms": 0.36333999,
+          "samples_ms": [
+            0.368368,
+            0.366751999,
+            0.36878401,
+            0.367168009,
+            0.368095994,
+            0.368999988,
+            0.367671996,
+            0.36591199,
+            0.363543987,
+            0.362248003,
+            0.362991989,
+            0.363079995,
+            0.363103986,
+            0.363559991,
+            0.362728,
+            0.362215996,
+            0.362863988,
+            0.362991989,
+            0.363135993,
+            0.361528009,
+            0.361952007,
+            0.364055991,
+            0.364064008,
+            0.363000005
+          ]
+        }
+      },
+      "preserve_attn": {
+        "graph_nodes": 3,
+        "timing": {
+          "mean_ms": 0.359828666,
+          "median_ms": 0.358180001,
+          "samples_ms": [
+            0.362791985,
+            0.362136006,
+            0.363319993,
+            0.362688005,
+            0.362040013,
+            0.363303989,
+            0.362791985,
+            0.362367988,
+            0.364223987,
+            0.358119994,
+            0.357656002,
+            0.357663989,
+            0.358240008,
+            0.358671993,
+            0.357832015,
+            0.357656002,
+            0.358072013,
+            0.358007997,
+            0.357935995,
+            0.357560009,
+            0.358103991,
+            0.358096004,
+            0.358776003,
+            0.357832015
+          ]
+        },
+        "tensors": {
+          "q": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "k": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "v": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "attn": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "mid": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "output": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0,
+            "update_relative_l2": 0
+          },
+          "ln1": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "ln2": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "pre": {
+            "elements": 67108864,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "mean1": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "rstd1": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "mean2": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "rstd2": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "lse": {
+            "elements": 262144,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          }
+        },
+        "all_tensors_bitwise_equal": true,
+        "outputs_pass": true
+      },
+      "grouped_cache": {
+        "graph_nodes": 6,
+        "timing": {
+          "mean_ms": 0.435337665,
+          "median_ms": 0.433807999,
+          "samples_ms": [
+            0.439559996,
+            0.439312011,
+            0.439608008,
+            0.437671989,
+            0.440120012,
+            0.439040005,
+            0.440200001,
+            0.438151985,
+            0.439552009,
+            0.434215993,
+            0.432319999,
+            0.433959991,
+            0.432767987,
+            0.433207989,
+            0.432080001,
+            0.432927996,
+            0.433703989,
+            0.431856006,
+            0.432224005,
+            0.432375997,
+            0.433295995,
+            0.433912009,
+            0.433144003,
+            0.432895988
+          ]
+        },
+        "tensors": {
+          "q": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "k": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "v": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "attn": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "mid": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "output": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0,
+            "update_relative_l2": 0
+          },
+          "ln1": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "ln2": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "pre": {
+            "elements": 67108864,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "mean1": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "rstd1": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "mean2": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "rstd2": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "lse": {
+            "elements": 262144,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          }
+        },
+        "all_tensors_bitwise_equal": true,
+        "outputs_pass": true
+      },
+      "preserve_mlp": {
+        "graph_nodes": 3,
+        "timing": {
+          "mean_ms": 0.364476667,
+          "median_ms": 0.362859994,
+          "samples_ms": [
+            0.367392004,
+            0.369383991,
+            0.367848009,
+            0.367704004,
+            0.368360013,
+            0.369320005,
+            0.368456006,
+            0.367504001,
+            0.361456007,
+            0.362399995,
+            0.362783998,
+            0.362944007,
+            0.362879992,
+            0.363256007,
+            0.362783998,
+            0.362839997,
+            0.361552,
+            0.362304002,
+            0.362751991,
+            0.362176001,
+            0.361936003,
+            0.362399995,
+            0.364455998,
+            0.362551987
+          ]
+        },
+        "tensors": {
+          "q": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "k": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "v": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "attn": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "mid": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "output": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0,
+            "update_relative_l2": 0
+          },
+          "ln1": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "ln2": {
+            "elements": 16777216,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "pre": {
+            "elements": 67108864,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "mean1": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "rstd1": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "mean2": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "rstd2": {
+            "elements": 65536,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          },
+          "lse": {
+            "elements": 262144,
+            "bitwise_different": 0,
+            "nonfinite": 0,
+            "relative_l2": 0,
+            "max_abs": 0
+          }
+        },
+        "all_tensors_bitwise_equal": true,
+        "outputs_pass": true
+      }
+    },
+    "outputs_pass": true
+  },
+  "visit_traffic": {
+    "production": {
+      "status": 0,
+      "log": "",
+      "command": [
+        "/opt/nvidia/nsight-compute/2025.2.1/ncu",
+        "--replay-mode",
+        "app-range",
+        "--cache-control",
+        "none",
+        "--clock-control",
+        "none",
+        "--page",
+        "raw",
+        "--csv",
+        "--print-units",
+        "base",
+        "--metrics",
+        "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum",
+        "--log-file",
+        "/tmp/tmpzzkb37xb/production-False.csv",
+        "/tmp/tmpzzkb37xb/visit",
+        "--profile",
+        "production"
+      ],
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 42 (/tmp/tmpzzkb37xb/visit)\n==PROF== Disconnected from process 42\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.sum\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__cluster_dim_x\",\"launch__cluster_dim_y\",\"launch__cluster_dim_z\",\"launch__cluster_max_active\",\"launch__cluster_max_potential_size\",\"launch__cluster_scheduling_policy\",\"launch__cluster_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__registers_per_thread\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"smsp__maximum_warps_avg_per_active_cycle\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"cluster\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\"\n\"0\",\"42\",\"visit\",\"127.0.0.1\",\"range\",\"1\",\"n/a\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"1400812.80\",\"1416448\",\"1384960\",\"56032512\",\"3064697.60\",\"3079168\",\"3050752\",\"122587904\",\"1105568\",\"1\",\"256\",\"1\",\"1\",\"256\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"0\",\"264\",\"1\",\"1\",\"264\",\"\",\"252\",\"135168\",\"99328\",\"1024\",\"98304\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"9513754.40\",\"10017728\",\"8967680\",\"761100352\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\"\n",
+      "rows": [
+        {
+          "name": "range",
+          "id": 0,
+          "metrics": {
+            "dram__bytes_read.sum": 56032512.0,
+            "dram__bytes_write.sum": 122587904.0,
+            "lts__t_bytes.sum": 761100352.0
+          }
+        }
+      ],
+      "totals": {
+        "dram__bytes_read.sum": 56032512.0,
+        "dram__bytes_write.sum": 122587904.0,
+        "lts__t_bytes.sum": 761100352.0
+      }
+    },
+    "preserve_attn": {
+      "status": 0,
+      "log": "",
+      "command": [
+        "/opt/nvidia/nsight-compute/2025.2.1/ncu",
+        "--replay-mode",
+        "app-range",
+        "--cache-control",
+        "none",
+        "--clock-control",
+        "none",
+        "--page",
+        "raw",
+        "--csv",
+        "--print-units",
+        "base",
+        "--metrics",
+        "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum",
+        "--log-file",
+        "/tmp/tmpzzkb37xb/preserve_attn-False.csv",
+        "/tmp/tmpzzkb37xb/visit",
+        "--profile",
+        "preserve_attn"
+      ],
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 61 (/tmp/tmpzzkb37xb/visit)\n==PROF== Disconnected from process 61\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.sum\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__cluster_dim_x\",\"launch__cluster_dim_y\",\"launch__cluster_dim_z\",\"launch__cluster_max_active\",\"launch__cluster_max_potential_size\",\"launch__cluster_scheduling_policy\",\"launch__cluster_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__registers_per_thread\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"smsp__maximum_warps_avg_per_active_cycle\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"cluster\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\"\n\"0\",\"61\",\"visit\",\"127.0.0.1\",\"range\",\"1\",\"n/a\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"1832371.20\",\"1873408\",\"1797632\",\"73294848\",\"3062918.40\",\"3082240\",\"3028224\",\"122516736\",\"947232\",\"1\",\"256\",\"1\",\"1\",\"256\",\"4\",\"1\",\"1\",\"92\",\"8\",\"PolicySpread\",\"4\",\"1\",\"0\",\"CachePreferNone\",\"0\",\"1024\",\"1\",\"1\",\"1024\",\"\",\"252\",\"167936\",\"99328\",\"1024\",\"98304\",\"0\",\"132\",\"1024\",\"13\",\"131072\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"10429382.80\",\"11168960\",\"9825984\",\"834350624\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\"\n",
+      "rows": [
+        {
+          "name": "range",
+          "id": 0,
+          "metrics": {
+            "dram__bytes_read.sum": 73294848.0,
+            "dram__bytes_write.sum": 122516736.0,
+            "lts__t_bytes.sum": 834350624.0
+          }
+        }
+      ],
+      "totals": {
+        "dram__bytes_read.sum": 73294848.0,
+        "dram__bytes_write.sum": 122516736.0,
+        "lts__t_bytes.sum": 834350624.0
+      }
+    },
+    "grouped_cache": {
+      "status": 0,
+      "log": "",
+      "command": [
+        "/opt/nvidia/nsight-compute/2025.2.1/ncu",
+        "--replay-mode",
+        "app-range",
+        "--cache-control",
+        "none",
+        "--clock-control",
+        "none",
+        "--page",
+        "raw",
+        "--csv",
+        "--print-units",
+        "base",
+        "--metrics",
+        "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum",
+        "--log-file",
+        "/tmp/tmpzzkb37xb/grouped_cache-False.csv",
+        "/tmp/tmpzzkb37xb/visit",
+        "--profile",
+        "grouped_cache"
+      ],
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 80 (/tmp/tmpzzkb37xb/visit)\n==PROF== Disconnected from process 80\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.sum\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__cluster_dim_x\",\"launch__cluster_dim_y\",\"launch__cluster_dim_z\",\"launch__cluster_max_active\",\"launch__cluster_max_potential_size\",\"launch__cluster_scheduling_policy\",\"launch__cluster_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__registers_per_thread\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"smsp__maximum_warps_avg_per_active_cycle\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"cluster\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\"\n\"0\",\"80\",\"visit\",\"127.0.0.1\",\"range\",\"1\",\"n/a\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"1403552\",\"1417984\",\"1392640\",\"56142080\",\"3028652.80\",\"3039744\",\"3015424\",\"121146112\",\"1132256\",\"1\",\"256\",\"1\",\"1\",\"256\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"0\",\"264\",\"1\",\"1\",\"264\",\"\",\"252\",\"135168\",\"99328\",\"1024\",\"98304\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"9299859.60\",\"9658336\",\"8904192\",\"743988768\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\"\n",
+      "rows": [
+        {
+          "name": "range",
+          "id": 0,
+          "metrics": {
+            "dram__bytes_read.sum": 56142080.0,
+            "dram__bytes_write.sum": 121146112.0,
+            "lts__t_bytes.sum": 743988768.0
+          }
+        }
+      ],
+      "totals": {
+        "dram__bytes_read.sum": 56142080.0,
+        "dram__bytes_write.sum": 121146112.0,
+        "lts__t_bytes.sum": 743988768.0
+      }
+    },
+    "preserve_mlp": {
+      "status": 0,
+      "log": "",
+      "command": [
+        "/opt/nvidia/nsight-compute/2025.2.1/ncu",
+        "--replay-mode",
+        "app-range",
+        "--cache-control",
+        "none",
+        "--clock-control",
+        "none",
+        "--page",
+        "raw",
+        "--csv",
+        "--print-units",
+        "base",
+        "--metrics",
+        "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum",
+        "--log-file",
+        "/tmp/tmpzzkb37xb/preserve_mlp-False.csv",
+        "/tmp/tmpzzkb37xb/visit",
+        "--profile",
+        "preserve_mlp"
+      ],
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 99 (/tmp/tmpzzkb37xb/visit)\n==PROF== Disconnected from process 99\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.sum\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__cluster_dim_x\",\"launch__cluster_dim_y\",\"launch__cluster_dim_z\",\"launch__cluster_max_active\",\"launch__cluster_max_potential_size\",\"launch__cluster_scheduling_policy\",\"launch__cluster_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__registers_per_thread\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"smsp__maximum_warps_avg_per_active_cycle\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"cluster\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\"\n\"0\",\"99\",\"visit\",\"127.0.0.1\",\"range\",\"1\",\"n/a\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"958508.80\",\"969216\",\"945408\",\"38340352\",\"2981798.40\",\"2989568\",\"2977280\",\"119271936\",\"1121216\",\"1\",\"256\",\"1\",\"1\",\"256\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"0\",\"264\",\"1\",\"1\",\"264\",\"\",\"252\",\"233472\",\"230400\",\"1024\",\"229376\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"8629121.60\",\"9169024\",\"8073728\",\"690329728\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\"\n",
+      "rows": [
+        {
+          "name": "range",
+          "id": 0,
+          "metrics": {
+            "dram__bytes_read.sum": 38340352.0,
+            "dram__bytes_write.sum": 119271936.0,
+            "lts__t_bytes.sum": 690329728.0
+          }
+        }
+      ],
+      "totals": {
+        "dram__bytes_read.sum": 38340352.0,
+        "dram__bytes_write.sum": 119271936.0,
+        "lts__t_bytes.sum": 690329728.0
+      }
+    }
+  },
+  "stage_profile": {
+    "production": {
+      "status": 0,
+      "log": "",
+      "command": [
+        "/opt/nvidia/nsight-compute/2025.2.1/ncu",
+        "--replay-mode",
+        "application",
+        "--profile-from-start",
+        "off",
+        "--graph-profiling",
+        "node",
+        "--kernel-name-base",
+        "demangled",
+        "--cache-control",
+        "none",
+        "--clock-control",
+        "none",
+        "--page",
+        "raw",
+        "--csv",
+        "--print-units",
+        "base",
+        "--metrics",
+        "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum,gpu__time_duration.sum",
+        "--log-file",
+        "/tmp/tmpzzkb37xb/production-True.csv",
+        "/tmp/tmpzzkb37xb/visit",
+        "--profile",
+        "production"
+      ],
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 118 (/tmp/tmpzzkb37xb/visit)\n==PROF== Disconnected from process 118\n==PROF== Creating report from application replay data: 0%......100%\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Block Size\",\"Grid Size\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.avg\",\"gpu__time_duration.max\",\"gpu__time_duration.min\",\"gpu__time_duration.sum\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__cluster_dim_x\",\"launch__cluster_dim_y\",\"launch__cluster_dim_z\",\"launch__cluster_max_active\",\"launch__cluster_max_potential_size\",\"launch__cluster_scheduling_policy\",\"launch__cluster_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__occupancy_cluster_gpu_pct\",\"launch__occupancy_cluster_pct\",\"launch__occupancy_limit_barriers\",\"launch__occupancy_limit_blocks\",\"launch__occupancy_limit_registers\",\"launch__occupancy_limit_shared_mem\",\"launch__occupancy_limit_warps\",\"launch__occupancy_per_barrier_count\",\"launch__occupancy_per_block_size\",\"launch__occupancy_per_cluster_size\",\"launch__occupancy_per_register_count\",\"launch__occupancy_per_shared_mem_size\",\"launch__registers_per_thread\",\"launch__registers_per_thread_allocated\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_allocated\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"launch__waves_per_multiprocessor\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"sm__maximum_warps_avg_per_active_cycle\",\"sm__maximum_warps_per_active_cycle_pct\",\"smsp__maximum_warps_avg_per_active_cycle\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"ns\",\"ns\",\"ns\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"cluster\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"%\",\"%\",\"block\",\"block\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"\",\"register/thread\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\",\"%\",\"warp\"\n\"0\",\"118\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_qkv(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(264, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"437625.60\",\"439808\",\"433664\",\"17505024\",\"753075.20\",\"762880\",\"742400\",\"30123008\",\"83136\",\"83136\",\"83136\",\"83136\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"264\",\"1\",\"1\",\"264\",\"\",\"0\",\"0\",\"32\",\"32\",\"2\",\"2\",\"16\",\"392\",\"94\",\"0\",\"2056\",\"776\",\"252\",\"256\",\"135168\",\"50176\",\"50176\",\"1024\",\"49152\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1957839.60\",\"2141856\",\"1687680\",\"156627168\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n\"1\",\"118\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_attention(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(264, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"64595.20\",\"76288\",\"55552\",\"2583808\",\"276659.20\",\"287744\",\"264704\",\"11066368\",\"85856\",\"85856\",\"85856\",\"85856\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"264\",\"1\",\"1\",\"264\",\"\",\"0\",\"0\",\"32\",\"32\",\"3\",\"3\",\"16\",\"480\",\"221\",\"0\",\"2732\",\"1132\",\"166\",\"168\",\"135168\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.67\",\"4110206.80\",\"4373152\",\"3837088\",\"328816544\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"12\",\"18.75\",\"3\"\n\"2\",\"118\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_out(H100Visit)\",\"1\",\"13\",\"(128, 1, 1)\",\"(256, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"428358.40\",\"432384\",\"424448\",\"17134336\",\"504134.40\",\"516352\",\"491264\",\"20165376\",\"36480\",\"36480\",\"36480\",\"36480\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"256\",\"1\",\"1\",\"256\",\"\",\"0\",\"0\",\"32\",\"32\",\"2\",\"2\",\"16\",\"392\",\"94\",\"0\",\"2056\",\"776\",\"242\",\"248\",\"135168\",\"50176\",\"50176\",\"1024\",\"49152\",\"0\",\"132\",\"1024\",\"13\",\"32768\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.97\",\"975639.20\",\"1047936\",\"894336\",\"78051136\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n\"3\",\"118\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_mlp(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(256, 1, 1)\",\"(128, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"474726.40\",\"481280\",\"468736\",\"18989056\",\"1469632\",\"1476352\",\"1461760\",\"58785280\",\"166976\",\"166976\",\"166976\",\"166976\",\"1\",\"256\",\"1\",\"1\",\"256\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"128\",\"1\",\"1\",\"128\",\"\",\"0\",\"0\",\"32\",\"32\",\"1\",\"1\",\"8\",\"520\",\"73\",\"0\",\"2056\",\"3640\",\"235\",\"240\",\"102400\",\"99328\",\"99328\",\"1024\",\"98304\",\"0\",\"132\",\"1024\",\"13\",\"32768\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.97\",\"2569777.20\",\"2676032\",\"2430016\",\"205582176\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n",
+      "rows": [
+        {
+          "name": "<unnamed>::reference_qkv(H100Visit, H100VisitTape)",
+          "id": 0,
+          "metrics": {
+            "dram__bytes_read.sum": 17505024.0,
+            "dram__bytes_write.sum": 30123008.0,
+            "lts__t_bytes.sum": 156627168.0,
+            "gpu__time_duration.sum": 83136.0
+          },
+          "stage": "qkv"
+        },
+        {
+          "name": "<unnamed>::reference_attention(H100Visit, H100VisitTape)",
+          "id": 1,
+          "metrics": {
+            "dram__bytes_read.sum": 2583808.0,
+            "dram__bytes_write.sum": 11066368.0,
+            "lts__t_bytes.sum": 328816544.0,
+            "gpu__time_duration.sum": 85856.0
+          },
+          "stage": "attention"
+        },
+        {
+          "name": "<unnamed>::reference_out(H100Visit)",
+          "id": 2,
+          "metrics": {
+            "dram__bytes_read.sum": 17134336.0,
+            "dram__bytes_write.sum": 20165376.0,
+            "lts__t_bytes.sum": 78051136.0,
+            "gpu__time_duration.sum": 36480.0
+          },
+          "stage": "output"
+        },
+        {
+          "name": "<unnamed>::reference_mlp(H100Visit, H100VisitTape)",
+          "id": 3,
+          "metrics": {
+            "dram__bytes_read.sum": 18989056.0,
+            "dram__bytes_write.sum": 58785280.0,
+            "lts__t_bytes.sum": 205582176.0,
+            "gpu__time_duration.sum": 166976.0
+          },
+          "stage": "mlp"
+        }
+      ],
+      "totals": {
+        "dram__bytes_read.sum": 56212224.0,
+        "dram__bytes_write.sum": 120140032.0,
+        "lts__t_bytes.sum": 769077024.0,
+        "gpu__time_duration.sum": 372448.0
+      }
+    },
+    "preserve_attn": {
+      "status": 0,
+      "log": "",
+      "command": [
+        "/opt/nvidia/nsight-compute/2025.2.1/ncu",
+        "--replay-mode",
+        "application",
+        "--profile-from-start",
+        "off",
+        "--graph-profiling",
+        "node",
+        "--kernel-name-base",
+        "demangled",
+        "--cache-control",
+        "none",
+        "--clock-control",
+        "none",
+        "--page",
+        "raw",
+        "--csv",
+        "--print-units",
+        "base",
+        "--metrics",
+        "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum,gpu__time_duration.sum",
+        "--log-file",
+        "/tmp/tmpzzkb37xb/preserve_attn-True.csv",
+        "/tmp/tmpzzkb37xb/visit",
+        "--profile",
+        "preserve_attn"
+      ],
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 140 (/tmp/tmpzzkb37xb/visit)\n==PROF== Disconnected from process 140\n==PROF== Creating report from application replay data: 0%.....100%\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Block Size\",\"Grid Size\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.avg\",\"gpu__time_duration.max\",\"gpu__time_duration.min\",\"gpu__time_duration.sum\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__cluster_dim_x\",\"launch__cluster_dim_y\",\"launch__cluster_dim_z\",\"launch__cluster_max_active\",\"launch__cluster_max_potential_size\",\"launch__cluster_scheduling_policy\",\"launch__cluster_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__occupancy_cluster_gpu_pct\",\"launch__occupancy_cluster_pct\",\"launch__occupancy_limit_barriers\",\"launch__occupancy_limit_blocks\",\"launch__occupancy_limit_registers\",\"launch__occupancy_limit_shared_mem\",\"launch__occupancy_limit_warps\",\"launch__occupancy_per_barrier_count\",\"launch__occupancy_per_block_size\",\"launch__occupancy_per_cluster_size\",\"launch__occupancy_per_register_count\",\"launch__occupancy_per_shared_mem_size\",\"launch__registers_per_thread\",\"launch__registers_per_thread_allocated\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_allocated\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"launch__waves_per_multiprocessor\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"sm__maximum_warps_avg_per_active_cycle\",\"sm__maximum_warps_per_active_cycle_pct\",\"smsp__maximum_warps_avg_per_active_cycle\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"ns\",\"ns\",\"ns\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"cluster\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"%\",\"%\",\"block\",\"block\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"\",\"register/thread\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\",\"%\",\"warp\"\n\"0\",\"140\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_qkv(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(264, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"437612.80\",\"439808\",\"433664\",\"17504512\",\"745804.80\",\"750080\",\"738816\",\"29832192\",\"82944\",\"82944\",\"82944\",\"82944\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"264\",\"1\",\"1\",\"264\",\"\",\"0\",\"0\",\"32\",\"32\",\"2\",\"2\",\"16\",\"392\",\"94\",\"0\",\"2056\",\"776\",\"252\",\"256\",\"135168\",\"50176\",\"50176\",\"1024\",\"49152\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1947970.80\",\"2125248\",\"1700384\",\"155837664\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n\"1\",\"140\",\"visit\",\"127.0.0.1\",\"<unnamed>::preserved_attention_out(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(1024, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"747769.60\",\"781568\",\"712704\",\"29910784\",\"920019.20\",\"951808\",\"887040\",\"36800768\",\"117984\",\"117984\",\"117984\",\"117984\",\"1\",\"128\",\"1\",\"1\",\"128\",\"4\",\"1\",\"1\",\"92\",\"8\",\"PolicySpread\",\"4\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"1024\",\"1\",\"1\",\"1024\",\"\",\"1.63\",\"8.71\",\"32\",\"32\",\"3\",\"3\",\"16\",\"480\",\"221\",\"1033\",\"2732\",\"1164\",\"167\",\"168\",\"167936\",\"50176\",\"50176\",\"1024\",\"49152\",\"0\",\"132\",\"1024\",\"13\",\"131072\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.93\",\"5562011.20\",\"6126080\",\"5009600\",\"444960896\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"12\",\"18.75\",\"3\"\n\"2\",\"140\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_mlp(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(256, 1, 1)\",\"(128, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"654137.60\",\"665856\",\"643584\",\"26165504\",\"1405510.40\",\"1426944\",\"1387008\",\"56220416\",\"167104\",\"167104\",\"167104\",\"167104\",\"1\",\"256\",\"1\",\"1\",\"256\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"128\",\"1\",\"1\",\"128\",\"\",\"0\",\"0\",\"32\",\"32\",\"1\",\"1\",\"8\",\"520\",\"73\",\"0\",\"2056\",\"3640\",\"235\",\"240\",\"102400\",\"99328\",\"99328\",\"1024\",\"98304\",\"0\",\"132\",\"1024\",\"13\",\"32768\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.97\",\"2908745.20\",\"3058688\",\"2723840\",\"232699616\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n",
+      "rows": [
+        {
+          "name": "<unnamed>::reference_qkv(H100Visit, H100VisitTape)",
+          "id": 0,
+          "metrics": {
+            "dram__bytes_read.sum": 17504512.0,
+            "dram__bytes_write.sum": 29832192.0,
+            "lts__t_bytes.sum": 155837664.0,
+            "gpu__time_duration.sum": 82944.0
+          },
+          "stage": "qkv"
+        },
+        {
+          "name": "<unnamed>::preserved_attention_out(H100Visit, H100VisitTape)",
+          "id": 1,
+          "metrics": {
+            "dram__bytes_read.sum": 29910784.0,
+            "dram__bytes_write.sum": 36800768.0,
+            "lts__t_bytes.sum": 444960896.0,
+            "gpu__time_duration.sum": 117984.0
+          },
+          "stage": "attention + output"
+        },
+        {
+          "name": "<unnamed>::reference_mlp(H100Visit, H100VisitTape)",
+          "id": 2,
+          "metrics": {
+            "dram__bytes_read.sum": 26165504.0,
+            "dram__bytes_write.sum": 56220416.0,
+            "lts__t_bytes.sum": 232699616.0,
+            "gpu__time_duration.sum": 167104.0
+          },
+          "stage": "mlp"
+        }
+      ],
+      "totals": {
+        "dram__bytes_read.sum": 73580800.0,
+        "dram__bytes_write.sum": 122853376.0,
+        "lts__t_bytes.sum": 833498176.0,
+        "gpu__time_duration.sum": 368032.0
+      }
+    },
+    "grouped_cache": {
+      "status": 0,
+      "log": "",
+      "command": [
+        "/opt/nvidia/nsight-compute/2025.2.1/ncu",
+        "--replay-mode",
+        "application",
+        "--profile-from-start",
+        "off",
+        "--graph-profiling",
+        "node",
+        "--kernel-name-base",
+        "demangled",
+        "--cache-control",
+        "none",
+        "--clock-control",
+        "none",
+        "--page",
+        "raw",
+        "--csv",
+        "--print-units",
+        "base",
+        "--metrics",
+        "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum,gpu__time_duration.sum",
+        "--log-file",
+        "/tmp/tmpzzkb37xb/grouped_cache-True.csv",
+        "/tmp/tmpzzkb37xb/visit",
+        "--profile",
+        "grouped_cache"
+      ],
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 161 (/tmp/tmpzzkb37xb/visit)\n==PROF== Disconnected from process 161\n==PROF== Creating report from application replay data: 0%........100%\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Block Size\",\"Grid Size\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.avg\",\"gpu__time_duration.max\",\"gpu__time_duration.min\",\"gpu__time_duration.sum\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__cluster_dim_x\",\"launch__cluster_dim_y\",\"launch__cluster_dim_z\",\"launch__cluster_max_active\",\"launch__cluster_max_potential_size\",\"launch__cluster_scheduling_policy\",\"launch__cluster_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__occupancy_cluster_gpu_pct\",\"launch__occupancy_cluster_pct\",\"launch__occupancy_limit_barriers\",\"launch__occupancy_limit_blocks\",\"launch__occupancy_limit_registers\",\"launch__occupancy_limit_shared_mem\",\"launch__occupancy_limit_warps\",\"launch__occupancy_per_barrier_count\",\"launch__occupancy_per_block_size\",\"launch__occupancy_per_cluster_size\",\"launch__occupancy_per_register_count\",\"launch__occupancy_per_shared_mem_size\",\"launch__registers_per_thread\",\"launch__registers_per_thread_allocated\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_allocated\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"launch__waves_per_multiprocessor\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"sm__maximum_warps_avg_per_active_cycle\",\"sm__maximum_warps_per_active_cycle_pct\",\"smsp__maximum_warps_avg_per_active_cycle\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"ns\",\"ns\",\"ns\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"cluster\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"%\",\"%\",\"block\",\"block\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"\",\"register/thread\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\",\"%\",\"warp\"\n\"0\",\"161\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_qkv(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(264, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"227974.40\",\"230912\",\"224768\",\"9118976\",\"366809.60\",\"375040\",\"356608\",\"14672384\",\"77536\",\"77536\",\"77536\",\"77536\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"264\",\"1\",\"1\",\"264\",\"\",\"0\",\"0\",\"32\",\"32\",\"2\",\"2\",\"16\",\"392\",\"94\",\"0\",\"2056\",\"776\",\"252\",\"256\",\"135168\",\"50176\",\"50176\",\"1024\",\"49152\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"806282\",\"916544\",\"701472\",\"64502560\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n\"1\",\"161\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_attention(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(264, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"985.60\",\"2048\",\"512\",\"39424\",\"129529.60\",\"141568\",\"121600\",\"5181184\",\"46208\",\"46208\",\"46208\",\"46208\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"264\",\"1\",\"1\",\"264\",\"\",\"0\",\"0\",\"32\",\"32\",\"3\",\"3\",\"16\",\"480\",\"221\",\"0\",\"2732\",\"1132\",\"166\",\"168\",\"135168\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.67\",\"2070002.40\",\"2223904\",\"1911552\",\"165600192\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"12\",\"18.75\",\"3\"\n\"2\",\"161\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_qkv(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(264, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"219718.40\",\"223232\",\"216320\",\"8788736\",\"408403.20\",\"420096\",\"398336\",\"16336128\",\"75552\",\"75552\",\"75552\",\"75552\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"264\",\"1\",\"1\",\"264\",\"\",\"0\",\"0\",\"32\",\"32\",\"2\",\"2\",\"16\",\"392\",\"94\",\"0\",\"2056\",\"776\",\"252\",\"256\",\"135168\",\"50176\",\"50176\",\"1024\",\"49152\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"845856.40\",\"948512\",\"717600\",\"67668512\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n\"3\",\"161\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_attention(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(264, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"230.40\",\"768\",\"0\",\"9216\",\"146419.20\",\"153600\",\"136448\",\"5856768\",\"45504\",\"45504\",\"45504\",\"45504\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"264\",\"1\",\"1\",\"264\",\"\",\"0\",\"0\",\"32\",\"32\",\"3\",\"3\",\"16\",\"480\",\"221\",\"0\",\"2732\",\"1132\",\"166\",\"168\",\"135168\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.67\",\"2067029.20\",\"2220800\",\"1908576\",\"165362336\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"12\",\"18.75\",\"3\"\n\"4\",\"161\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_out(H100Visit)\",\"1\",\"13\",\"(128, 1, 1)\",\"(256, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"483500.80\",\"495872\",\"470016\",\"19340032\",\"514643.20\",\"535296\",\"494848\",\"20585728\",\"36576\",\"36576\",\"36576\",\"36576\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"256\",\"1\",\"1\",\"256\",\"\",\"0\",\"0\",\"32\",\"32\",\"2\",\"2\",\"16\",\"392\",\"94\",\"0\",\"2056\",\"776\",\"242\",\"248\",\"135168\",\"50176\",\"50176\",\"1024\",\"49152\",\"0\",\"132\",\"1024\",\"13\",\"32768\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.97\",\"970719.60\",\"1061696\",\"880576\",\"77657568\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n\"5\",\"161\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_mlp(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(256, 1, 1)\",\"(128, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"477926.40\",\"484608\",\"471040\",\"19117056\",\"1460428.80\",\"1470208\",\"1451776\",\"58417152\",\"167200\",\"167200\",\"167200\",\"167200\",\"1\",\"256\",\"1\",\"1\",\"256\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"128\",\"1\",\"1\",\"128\",\"\",\"0\",\"0\",\"32\",\"32\",\"1\",\"1\",\"8\",\"520\",\"73\",\"0\",\"2056\",\"3640\",\"235\",\"240\",\"102400\",\"99328\",\"99328\",\"1024\",\"98304\",\"0\",\"132\",\"1024\",\"13\",\"32768\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.97\",\"2599441.60\",\"2724928\",\"2460064\",\"207955328\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n",
+      "rows": [
+        {
+          "name": "<unnamed>::reference_qkv(H100Visit, H100VisitTape)",
+          "id": 0,
+          "metrics": {
+            "dram__bytes_read.sum": 9118976.0,
+            "dram__bytes_write.sum": 14672384.0,
+            "lts__t_bytes.sum": 64502560.0,
+            "gpu__time_duration.sum": 77536.0
+          },
+          "stage": "qkv group 0"
+        },
+        {
+          "name": "<unnamed>::reference_attention(H100Visit, H100VisitTape)",
+          "id": 1,
+          "metrics": {
+            "dram__bytes_read.sum": 39424.0,
+            "dram__bytes_write.sum": 5181184.0,
+            "lts__t_bytes.sum": 165600192.0,
+            "gpu__time_duration.sum": 46208.0
+          },
+          "stage": "attention group 0"
+        },
+        {
+          "name": "<unnamed>::reference_qkv(H100Visit, H100VisitTape)",
+          "id": 2,
+          "metrics": {
+            "dram__bytes_read.sum": 8788736.0,
+            "dram__bytes_write.sum": 16336128.0,
+            "lts__t_bytes.sum": 67668512.0,
+            "gpu__time_duration.sum": 75552.0
+          },
+          "stage": "qkv group 1"
+        },
+        {
+          "name": "<unnamed>::reference_attention(H100Visit, H100VisitTape)",
+          "id": 3,
+          "metrics": {
+            "dram__bytes_read.sum": 9216.0,
+            "dram__bytes_write.sum": 5856768.0,
+            "lts__t_bytes.sum": 165362336.0,
+            "gpu__time_duration.sum": 45504.0
+          },
+          "stage": "attention group 1"
+        },
+        {
+          "name": "<unnamed>::reference_out(H100Visit)",
+          "id": 4,
+          "metrics": {
+            "dram__bytes_read.sum": 19340032.0,
+            "dram__bytes_write.sum": 20585728.0,
+            "lts__t_bytes.sum": 77657568.0,
+            "gpu__time_duration.sum": 36576.0
+          },
+          "stage": "output"
+        },
+        {
+          "name": "<unnamed>::reference_mlp(H100Visit, H100VisitTape)",
+          "id": 5,
+          "metrics": {
+            "dram__bytes_read.sum": 19117056.0,
+            "dram__bytes_write.sum": 58417152.0,
+            "lts__t_bytes.sum": 207955328.0,
+            "gpu__time_duration.sum": 167200.0
+          },
+          "stage": "mlp"
+        }
+      ],
+      "totals": {
+        "dram__bytes_read.sum": 56413440.0,
+        "dram__bytes_write.sum": 121049344.0,
+        "lts__t_bytes.sum": 748746496.0,
+        "gpu__time_duration.sum": 448576.0
+      }
+    },
+    "preserve_mlp": {
+      "status": 0,
+      "log": "",
+      "command": [
+        "/opt/nvidia/nsight-compute/2025.2.1/ncu",
+        "--replay-mode",
+        "application",
+        "--profile-from-start",
+        "off",
+        "--graph-profiling",
+        "node",
+        "--kernel-name-base",
+        "demangled",
+        "--cache-control",
+        "none",
+        "--clock-control",
+        "none",
+        "--page",
+        "raw",
+        "--csv",
+        "--print-units",
+        "base",
+        "--metrics",
+        "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_bytes.sum,gpu__time_duration.sum",
+        "--log-file",
+        "/tmp/tmpzzkb37xb/preserve_mlp-True.csv",
+        "/tmp/tmpzzkb37xb/visit",
+        "--profile",
+        "preserve_mlp"
+      ],
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 185 (/tmp/tmpzzkb37xb/visit)\n==PROF== Disconnected from process 185\n==PROF== Creating report from application replay data: 0%.....100%\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Block Size\",\"Grid Size\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.avg\",\"gpu__time_duration.max\",\"gpu__time_duration.min\",\"gpu__time_duration.sum\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__cluster_dim_x\",\"launch__cluster_dim_y\",\"launch__cluster_dim_z\",\"launch__cluster_max_active\",\"launch__cluster_max_potential_size\",\"launch__cluster_scheduling_policy\",\"launch__cluster_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__occupancy_cluster_gpu_pct\",\"launch__occupancy_cluster_pct\",\"launch__occupancy_limit_barriers\",\"launch__occupancy_limit_blocks\",\"launch__occupancy_limit_registers\",\"launch__occupancy_limit_shared_mem\",\"launch__occupancy_limit_warps\",\"launch__occupancy_per_barrier_count\",\"launch__occupancy_per_block_size\",\"launch__occupancy_per_cluster_size\",\"launch__occupancy_per_register_count\",\"launch__occupancy_per_shared_mem_size\",\"launch__registers_per_thread\",\"launch__registers_per_thread_allocated\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_allocated\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"launch__waves_per_multiprocessor\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"sm__maximum_warps_avg_per_active_cycle\",\"sm__maximum_warps_per_active_cycle_pct\",\"smsp__maximum_warps_avg_per_active_cycle\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"ns\",\"ns\",\"ns\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"cluster\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"%\",\"%\",\"block\",\"block\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"\",\"register/thread\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\",\"%\",\"warp\"\n\"0\",\"185\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_qkv(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(264, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"437696\",\"440064\",\"433920\",\"17507840\",\"846201.60\",\"852736\",\"843520\",\"33848064\",\"83104\",\"83104\",\"83104\",\"83104\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"264\",\"1\",\"1\",\"264\",\"\",\"0\",\"0\",\"32\",\"32\",\"2\",\"2\",\"16\",\"392\",\"94\",\"0\",\"2056\",\"776\",\"252\",\"256\",\"135168\",\"50176\",\"50176\",\"1024\",\"49152\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1946090.80\",\"2159744\",\"1663968\",\"155687264\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n\"1\",\"185\",\"visit\",\"127.0.0.1\",\"<unnamed>::reference_attention(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(128, 1, 1)\",\"(264, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"63155.20\",\"74240\",\"53760\",\"2526208\",\"275161.60\",\"290560\",\"263168\",\"11006464\",\"87648\",\"87648\",\"87648\",\"87648\",\"1\",\"128\",\"1\",\"1\",\"128\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"264\",\"1\",\"1\",\"264\",\"\",\"0\",\"0\",\"32\",\"32\",\"3\",\"3\",\"16\",\"480\",\"221\",\"0\",\"2732\",\"1132\",\"166\",\"168\",\"135168\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"132\",\"1024\",\"13\",\"33792\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.67\",\"4109575.60\",\"4373504\",\"3837280\",\"328766048\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"12\",\"18.75\",\"3\"\n\"2\",\"185\",\"visit\",\"127.0.0.1\",\"<unnamed>::preserved_out_mlp(H100Visit, H100VisitTape)\",\"1\",\"13\",\"(256, 1, 1)\",\"(128, 1, 1)\",\"0\",\"9.0\",\"0\",\"0\",\"384\",\"3\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"384\",\"1980000\",\"1\",\"9\",\"0\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA H100 80GB HBM3\",\"1\",\"1\",\"5120\",\"10\",\"1\",\"1\",\"5120\",\"1\",\"1\",\"1\",\"100\",\"1\",\"590352606\",\"9008\",\"32000\",\"16\",\"4\",\"4\",\"32000\",\"16\",\"161\",\"381751518\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"384\",\"0\",\"1\",\"0\",\"52428800\",\"80\",\"32\",\"66\",\"1\",\"1\",\"134217728\",\"1024\",\"1024\",\"64\",\"32\",\"1980000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"2619000\",\"32768000\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"232448\",\"233472\",\"1024\",\"2048\",\"64\",\"16\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"4\",\"2619000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"132\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"179\",\"0\",\"0\",\"1\",\"0\",\"1024\",\"9\",\"2\",\"1\",\"1\",\"512\",\"0\",\"1\",\"512\",\"32\",\"65536\",\"85031190528\",\"1\",\"1\",\"1\",\"32\",\"456403.20\",\"461568\",\"451584\",\"18256128\",\"1857900.80\",\"1867264\",\"1843712\",\"74316032\",\"201632\",\"201632\",\"201632\",\"201632\",\"1\",\"256\",\"1\",\"1\",\"256\",\"0\",\"0\",\"0\",\"0\",\"8\",\"PolicySpread\",\"0\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"128\",\"1\",\"1\",\"128\",\"\",\"0\",\"0\",\"32\",\"32\",\"1\",\"1\",\"8\",\"520\",\"73\",\"0\",\"2056\",\"3640\",\"242\",\"248\",\"233472\",\"230400\",\"230400\",\"1024\",\"229376\",\"0\",\"132\",\"1024\",\"13\",\"32768\",\"66\",\"all\",\"0\",\"0\",\"0\",\"0\",\"0.97\",\"2543880\",\"2629600\",\"2469248\",\"203510400\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"18\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"8\",\"12.50\",\"2\"\n",
+      "rows": [
+        {
+          "name": "<unnamed>::reference_qkv(H100Visit, H100VisitTape)",
+          "id": 0,
+          "metrics": {
+            "dram__bytes_read.sum": 17507840.0,
+            "dram__bytes_write.sum": 33848064.0,
+            "lts__t_bytes.sum": 155687264.0,
+            "gpu__time_duration.sum": 83104.0
+          },
+          "stage": "qkv"
+        },
+        {
+          "name": "<unnamed>::reference_attention(H100Visit, H100VisitTape)",
+          "id": 1,
+          "metrics": {
+            "dram__bytes_read.sum": 2526208.0,
+            "dram__bytes_write.sum": 11006464.0,
+            "lts__t_bytes.sum": 328766048.0,
+            "gpu__time_duration.sum": 87648.0
+          },
+          "stage": "attention"
+        },
+        {
+          "name": "<unnamed>::preserved_out_mlp(H100Visit, H100VisitTape)",
+          "id": 2,
+          "metrics": {
+            "dram__bytes_read.sum": 18256128.0,
+            "dram__bytes_write.sum": 74316032.0,
+            "lts__t_bytes.sum": 203510400.0,
+            "gpu__time_duration.sum": 201632.0
+          },
+          "stage": "output + mlp"
+        }
+      ],
+      "totals": {
+        "dram__bytes_read.sum": 38290176.0,
+        "dram__bytes_write.sum": 119170560.0,
+        "lts__t_bytes.sum": 687963712.0,
+        "gpu__time_duration.sum": 372384.0
+      }
+    }
+  },
+  "gpu_at_end": "NVIDIA H100 80GB HBM3, GPU-bbca114b-ae77-7708-7246-4d575c66977c, 1980 MHz, 2619 MHz",
+  "gpu_function_seconds": 19.193044026,
+  "cpu_build": {
+    "binary_sha256": "9c0ddaa00dd0fc5026367da42771cadb5fe71c18d9c02dab0bdc08d054001fc8",
+    "compiler_log": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function '_ZN8preserve7compareIfEEvPKT_S3_iPKfPNS_5StatsE' for 'sm_90a'\nptxas info    : Function properties for _ZN8preserve7compareIfEEvPKT_S3_iPKfPNS_5StatsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 30 registers, used 0 barriers\nptxas info    : Compile time = 10.490 ms\nptxas info    : Compiling entry function '_ZN8preserve7compareI13__nv_bfloat16EEvPKT_S4_iPKfPNS_5StatsE' for 'sm_90a'\nptxas info    : Function properties for _ZN8preserve7compareI13__nv_bfloat16EEvPKT_S4_iPKfPNS_5StatsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 30 registers, used 0 barriers\nptxas info    : Compile time = 9.484 ms\nptxas info    : 10 bytes gmem\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__448cdb18_23_h100_visit_reference_cu_23af371d13reference_mlpE9H100Visit13H100VisitTape' for 'sm_90a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__448cdb18_23_h100_visit_reference_cu_23af371d13reference_mlpE9H100Visit13H100VisitTape\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 235 registers, used 1 barriers\nptxas info    : Compile time = 203.747 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__448cdb18_23_h100_visit_reference_cu_23af371d13reference_outE9H100Visit' for 'sm_90a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__448cdb18_23_h100_visit_reference_cu_23af371d13reference_outE9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 242 registers, used 1 barriers\nptxas info    : Compile time = 210.386 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__448cdb18_23_h100_visit_reference_cu_23af371d19reference_attentionE9H100Visit13H100VisitTape' for 'sm_90a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__448cdb18_23_h100_visit_reference_cu_23af371d19reference_attentionE9H100Visit13H100VisitTape\n    32 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 166 registers, used 1 barriers, 32 bytes cumulative stack size\nptxas info    : Compile time = 104.115 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__448cdb18_23_h100_visit_reference_cu_23af371d13reference_qkvE9H100Visit13H100VisitTape' for 'sm_90a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__448cdb18_23_h100_visit_reference_cu_23af371d13reference_qkvE9H100Visit13H100VisitTape\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 252 registers, used 1 barriers\nptxas info    : Compile time = 229.795 ms\nptxas info    : 3 bytes gmem\nptxas info    : Compiling entry function '_ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a19visit_hopper_nativeE9H100Visit19H100VisitWeightMaps' for 'sm_90a'\nptxas info    : Function properties for _ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a19visit_hopper_nativeE9H100Visit19H100VisitWeightMaps\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 107 registers, used 1 barriers\nptxas info    : Compile time = 246.750 ms\nptxas info    : Compiling entry function '_ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a11visit_fusedE9H100Visit' for 'sm_90a'\nptxas info    : Function properties for _ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a11visit_fusedE9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 56 registers, used 1 barriers\nptxas info    : Compile time = 130.952 ms\nptxas info    : Compiling entry function '_ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a9visit_mlpE9H100Visit' for 'sm_90a'\nptxas info    : Function properties for _ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a9visit_mlpE9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 48 registers, used 1 barriers\nptxas info    : Compile time = 22.804 ms\nptxas info    : Compiling entry function '_ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a12visit_outputE9H100Visit' for 'sm_90a'\nptxas info    : Function properties for _ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a12visit_outputE9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 38 registers, used 1 barriers\nptxas info    : Compile time = 8.716 ms\nptxas info    : Compiling entry function '_ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a15visit_attentionE9H100Visit' for 'sm_90a'\nptxas info    : Function properties for _ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a15visit_attentionE9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 56 registers, used 1 barriers\nptxas info    : Compile time = 51.852 ms\nptxas info    : Compiling entry function '_ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a9visit_qkvE9H100Visit' for 'sm_90a'\nptxas info    : Function properties for _ZN54_GLOBAL__N__d98eb2a4_21_h100_visit_kernels_cu_0b095a9a9visit_qkvE9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 40 registers, used 1 barriers\nptxas info    : Compile time = 28.624 ms\nptxas info    : 0 bytes gmem\nptxas info    : 3 bytes gmem\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__17e99c76_23_h100_visit_preserved_cu_ff19f07c23preserved_attention_outE9H100Visit13H100VisitTape' for 'sm_90a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__17e99c76_23_h100_visit_preserved_cu_ff19f07c23preserved_attention_outE9H100Visit13H100VisitTape\n    32 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 167 registers, used 1 barriers, 32 bytes cumulative stack size\nptxas info    : Compile time = 179.501 ms\nptxas info    : 10 bytes gmem\nptxas info    : Compiling entry function '_ZN54_GLOBAL__N__4a38da4d_21_h100_visit_out_mlp_cu_822ec4bc17preserved_out_mlpE9H100Visit13H100VisitTape' for 'sm_90a'\nptxas info    : Function properties for _ZN54_GLOBAL__N__4a38da4d_21_h100_visit_out_mlp_cu_822ec4bc17preserved_out_mlpE9H100Visit13H100VisitTape\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 242 registers, used 1 barriers\nptxas info    : Compile time = 700.599 ms\n",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jan_15_19:20:09_PST_2025\nCuda compilation tools, release 12.8, V12.8.61\nBuild cuda_12.8.r12.8/compiler.35404655_0",
+    "command": [
+      "nvcc",
+      "-O3",
+      "--std=c++17",
+      "-arch=sm_90a",
+      "--expt-relaxed-constexpr",
+      "--extended-lambda",
+      "-lineinfo",
+      "-Xptxas=-v",
+      "-DHUTTER_L40S_CUTLASS",
+      "-I/tmp/tmpvvun6uav/cutlass-ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e/include",
+      "h100_visit_preserve_bench.cu",
+      "h100_visit_reference.cu",
+      "h100_visit_kernels.cu",
+      "h100_visit_cache.cu",
+      "h100_visit_preserved.cu",
+      "h100_visit_out_mlp.cu",
+      "-L/usr/local/cuda/lib64/stubs",
+      "-lcuda",
+      "-o",
+      "visit"
+    ],
+    "cutlass_commit": "ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e",
+    "cutlass_sha256": "36429479df2ab1cd1c7981c2d34e786106326ccfefc8846f902f76151a65e112",
+    "sources": {
+      "h100_visit_preserve_bench.cu": "e580822be3600563e3954fe4298c2dba248156ff0f5564a59fcb278894003fef",
+      "h100_visit_reference.cu": "1988e2c1a932f9630001ff8c95f5329376099b96d94978a8b6c79f2d80601ed2",
+      "h100_visit_kernels.cu": "0234b287ef43df16fa947e174344e7c2192d3419ae1c998a95702caf3e8602bd",
+      "h100_visit_cache.cu": "0ee0fa15d4b4b1930efc0311f655277856a14ca4b6ab449626278610bb512f4d",
+      "h100_visit_preserved.cu": "0430a292d3953acb401847b0b60a59cdb22d0fe14e47b4a72458220aad101af1",
+      "h100_visit_out_mlp.cu": "8c4b7924193d86b8b277df3ab98d270d6c9e684af63931e8d92e5c8b8ad4aab8",
+      "h100_visit_bench.cu": "1144eacb904a941634bf7b9f2ad3065501652652f51baf933aa6296a440117aa",
+      "h100_visit_reference.cuh": "2ce9a7b27ba92a13572afd8286aff7ab74a66fc42340e1e6be126ff87c7e3dd3",
+      "h100_visit_kernels.cuh": "7ff7ac18c7842bb33d4f5268edef0fa9d9c46ab3dda2994da0a362e6cbb61caf",
+      "h100_visit_wgmma.cuh": "fe738bf0d9b05c858c51d736b8a08adc2ba850d083c27c527e8a0896bd8ab61d",
+      "h100_visit_cache.cuh": "67fe597338ae467769cf6488b8691c328e678a3c2ed97800c2d1936f93404525",
+      "h100_visit_preserved.cuh": "d1c6fb197904b9f1cba2b82a1a25ad39cec249852827bf898707b06e0f4e516f",
+      "h100_visit_out_mlp.cuh": "7379b5748ae583d5ad42be113f9ef5d6d8e7c0e524ba9f1becc560ee25b156f1",
+      "gemm_stages.cuh": "39909114b9e1d274bdbfbfd7ab66557bf6e1207926b62fac8c8976365773e043",
+      "flash_attn_stages.cuh": "c416f4d2627871eb9e75120d2e2f61578da481200fa7d559aedc70aebf926a59",
+      "stagger_stages.cuh": "f75e4a0e34c181696576f094efa7a8273fade520dc486babde0cc0d287960cde",
+      "chained_mlp_stages.cuh": "ca5e99ef75b890080cf4d464e9941d86ca5b7862d6259a718c617aa6dc53b5d2",
+      "common.cuh": "47543845bb45141d85c635f78b673bcb54f763d09e294e538e91cc91f81bb0f2",
+      "megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f"
+    },
+    "cpu_function_seconds": 51.392471517000004
+  },
+  "used_local_cache": true,
+  "local_wall_seconds": 24.620312083978206
+}

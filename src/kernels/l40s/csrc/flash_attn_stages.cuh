@@ -1,8 +1,62 @@
 #pragma once
 
+#include <type_traits>
 #include "common.cuh"
 
 namespace hutter_l40s {
+
+template <bool FullSectors, class Pack>
+__device__ __forceinline__ void store_attention_fragment(
+    __nv_bfloat16* row, int nt, int t_in_g, Pack pack
+) {
+    const int col = nt * 8 + 2 * t_in_g;
+    const uint32_t low = pack(nt, col);
+    if constexpr (FullSectors) {
+        store_mma_bf16_sector(row + nt * 8, t_in_g, low, pack(nt + 1, col + 8));
+    } else {
+        stcg_u32(row + col, low);
+    }
+}
+
+__device__ __forceinline__ uint32_t pack_attention_rope_grad(
+    float even, float odd, const float* rope_cos, const float* rope_sin, int trig
+) {
+    const float cs = round_bf16_to_f32(__ldg(rope_cos + trig));
+    const float sn = round_bf16_to_f32(__ldg(rope_sin + trig));
+    return inv_rope_pair(round_bf16_to_f32(even * SM_SCALE), round_bf16_to_f32(odd * SM_SCALE), cs, sn);
+}
+
+template <bool FullSectors, bool FullSectorRope>
+__device__ __forceinline__ void store_inverse_rope_fragment(
+    __nv_bfloat16* row, int nt, int t_in_g, int reg, const float (&acc)[8][4],
+    const float* cos_row, const float* sin_row
+) {
+    if constexpr (FullSectorRope) {
+        static_assert(FullSectors);
+        const auto scaled_pair = [&](int n) {
+            return pack_bf16x2(acc[n][reg] * SM_SCALE, acc[n][reg + 1] * SM_SCALE);
+        };
+        store_mma_rope_sector<true>(row + nt * 8, t_in_g, scaled_pair(nt), scaled_pair(nt + 1),
+                                    cos_row + nt * 4, sin_row + nt * 4);
+    } else {
+        store_attention_fragment<FullSectors>(row, nt, t_in_g, [&](int n, int col) {
+            return pack_attention_rope_grad(acc[n][reg], acc[n][reg + 1], cos_row, sin_row, col / 2);
+        });
+    }
+}
+
+// Each round covers one grid's worth of tiles. Mirroring the block offsets in
+// alternate rounds pairs longer causal sweeps with shorter ones on each CTA.
+template <bool Serpentine>
+__device__ __forceinline__ void advance_attention_tile(int& tile_id, int& block_offset) {
+    const int grid_size = static_cast<int>(gridDim.x);
+    tile_id += grid_size;
+    if constexpr (Serpentine) {
+        const int mirrored = grid_size - 1 - block_offset;
+        tile_id += mirrored - block_offset;
+        block_offset = mirrored;
+    }
+}
 
 // -----------------------------------------------------------------------------
 // SM89 FlashAttention-2 Forward (causal, Dh=64, Br=64, Bc=64, 4 warps)
@@ -13,10 +67,11 @@ namespace hutter_l40s {
 // Double-buffered K/V tiles in SMEM = 40 KiB <= 48 KiB.
 // -----------------------------------------------------------------------------
 
+template <bool Serpentine = false, bool FullSectors = false, bool MirrorHead = false>
 __device__ void stage_flash_attn_fwd(
     const __nv_bfloat16* Q, const __nv_bfloat16* K, const __nv_bfloat16* V,
     __nv_bfloat16* attn_O, float* attn_LSE,
-    int W, int T, uint8_t* smem
+    int W, int T, uint8_t* smem, __nv_bfloat16* mirrored_head = nullptr
 ) {
     const int num_q_blocks = (T + 63) >> 6;
     const int bh_total = W * HEADS;
@@ -36,7 +91,8 @@ __device__ void stage_flash_attn_fwd(
     const int g_id = lane >> 2;
     const int t_in_g = lane & 3;
 
-    for (int tile_id = blockIdx.x; tile_id < total_tiles; tile_id += gridDim.x) {
+    for (int tile_id = blockIdx.x, offset = tile_id; tile_id < total_tiles;
+         advance_attention_tile<Serpentine>(tile_id, offset)) {
         __syncthreads();
 
         // Schedule largest q_block (heaviest causal triangle) first.
@@ -246,20 +302,24 @@ __device__ void stage_flash_attn_fwd(
         float inv_l0 = (l_i0 > 0.0f) ? (1.0f / l_i0) : 0.0f;
         float inv_l1 = (l_i1 > 0.0f) ? (1.0f / l_i1) : 0.0f;
 
+        auto output_pair = [&](int n, int col, int row, int frag, float inv) {
+            const uint32_t bits = pack_bf16x2(o_acc[n][frag] * inv, o_acc[n][frag + 1] * inv);
+            if constexpr (MirrorHead) {
+                *reinterpret_cast<uint32_t*>(mirrored_head + swizzle_64(row - q_base, col)) = bits;
+            }
+            return bits;
+        };
         #pragma unroll
-        for (int nt = 0; nt < 8; ++nt) {
-            int d0 = nt * 8 + 2 * t_in_g;
+        for (int nt = 0; nt < 8; nt += FullSectors ? 2 : 1) {
             if (gr0 < T) {
-                stcg_u32(
-                    &attn_O[(bw * T + gr0) * WIDTH + head * HEAD_DIM + d0],
-                    pack_bf16x2(o_acc[nt][0] * inv_l0, o_acc[nt][1] * inv_l0)
-                );
+                store_attention_fragment<FullSectors>(
+                    attn_O + (bw * T + gr0) * WIDTH + head * HEAD_DIM, nt, t_in_g,
+                    [&](int n, int col) { return output_pair(n, col, gr0, 0, inv_l0); });
             }
             if (gr1 < T) {
-                stcg_u32(
-                    &attn_O[(bw * T + gr1) * WIDTH + head * HEAD_DIM + d0],
-                    pack_bf16x2(o_acc[nt][2] * inv_l1, o_acc[nt][3] * inv_l1)
-                );
+                store_attention_fragment<FullSectors>(
+                    attn_O + (bw * T + gr1) * WIDTH + head * HEAD_DIM, nt, t_in_g,
+                    [&](int n, int col) { return output_pair(n, col, gr1, 2, inv_l1); });
             }
         }
         if (t_in_g == 0) {
@@ -282,14 +342,43 @@ __device__ void stage_flash_attn_fwd(
 // FP32 dQ_fp32). SMEM = 40.5 KiB <= 48 KiB.
 // -----------------------------------------------------------------------------
 
-template <bool DirectKV, bool AtomicQ = true>
+template <bool LoadQ, bool LoadDO>
+__device__ __forceinline__ void load_attention_bwd_query_tile(
+    const __nv_bfloat16* q, const __nv_bfloat16* dO, int base, int T,
+    __nv_bfloat16* q_tile, __nv_bfloat16* do_tile
+) {
+    #pragma unroll
+    for (int i = 0; i < 4; ++i) {
+        const int chunk = threadIdx.x + i * BLOCK_THREADS;
+        const int r = chunk >> 3;
+        const int c = (chunk & 7) << 3;
+        const int row = base + r;
+        const bool valid = row < T;
+        const int offset = swizzle_64(r, c);
+        if constexpr (LoadQ) {
+            const auto* src = valid ? q + row * HEAD_DIM + c : q;
+            cp_async_cg_16_z(q_tile + offset, src, valid);
+        }
+        if constexpr (LoadDO) {
+            const auto* src = valid ? dO + row * WIDTH + c : dO;
+            cp_async_cg_16_z(do_tile + offset, src, valid);
+        }
+    }
+}
+
+template <bool DirectKV, bool AtomicQ = true, bool Serpentine = false, bool FullSectors = false,
+          bool FullSectorRope = false, bool Prefetch = false, class QueryTransfer = std::nullptr_t>
 __device__ void stage_flash_attn_bwd(
     const __nv_bfloat16* Q, const __nv_bfloat16* K, const __nv_bfloat16* V,
     const __nv_bfloat16* dO, const float* attn_LSE, const float* attn_D,
     float* dQ_fp32, __nv_bfloat16* dK, __nv_bfloat16* dV,
     int W, int T, uint8_t* smem,
-    __nv_bfloat16* dqkv, const float* rope_cos, const float* rope_sin
+    __nv_bfloat16* dqkv, const float* rope_cos, const float* rope_sin,
+    QueryTransfer transfer = nullptr
 ) {
+    constexpr bool external_transfer = !std::is_same_v<QueryTransfer, std::nullptr_t>;
+    static_assert(!external_transfer || (!AtomicQ && !Prefetch && !Serpentine));
+    static_assert(!Prefetch || !AtomicQ, "Prefetch reuses the atomic dQ path's dS tile");
     const int num_blocks = (T + 63) >> 6;
     const int bh_total = W * HEADS;
     const int total_tiles = bh_total * num_blocks;
@@ -308,7 +397,10 @@ __device__ void stage_flash_attn_bwd(
     const int g_id = lane >> 2;
     const int t_in_g = lane & 3;
 
-    for (int tile_id = blockIdx.x; tile_id < total_tiles; tile_id += gridDim.x) {
+    int first_tile = blockIdx.x;
+    if constexpr (external_transfer) first_tile = transfer.first_tile(bh_total, num_blocks);
+    for (int tile_id = first_tile, offset = blockIdx.x; tile_id < total_tiles;
+         advance_attention_tile<Serpentine>(tile_id, offset)) {
         __syncthreads();
 
         // Forward kv_block order: kv_block=0 sweeps all Q blocks (heaviest first).
@@ -327,6 +419,7 @@ __device__ void stage_flash_attn_bwd(
         }
         const float* LSE_bh = attn_LSE + bh * T;
         const float* D_bh = attn_D + bh * T;
+        const __nv_bfloat16* dO_bh = dO + bw * T * WIDTH + head * HEAD_DIM;
 
         // Load K[k_base..+63] and V[k_base..+63] ONCE for this tile.
         #pragma unroll
@@ -341,9 +434,15 @@ __device__ void stage_flash_attn_bwd(
             cp_async_cg_16_z(&s_K[swizzle_64(r, c)], pk, valid);
             cp_async_cg_16_z(&s_V[swizzle_64(r, c)], pv, valid);
         }
-        cp_async_commit();
-        cp_async_wait_all();
-        __syncthreads();
+        if constexpr (Prefetch) {
+            // Bootstrap the first Q/dO alongside K/V. The loop's acquire waits for both.
+            load_attention_bwd_query_tile<true, true>(Q_bh, dO_bh, k_base, T, s_Q, s_dO);
+            cp_async_commit();
+        } else {
+            cp_async_commit();
+            cp_async_wait_all();
+            __syncthreads();
+        }
 
         float dK_acc[8][4];
         float dV_acc[8][4];
@@ -362,27 +461,43 @@ __device__ void stage_flash_attn_bwd(
         for (int q_block = kv_block; q_block < num_blocks; ++q_block) {
             int q_base = q_block * 64;
 
-            // Load Q[q_base..+63], dO[bw, q_base..+63, head], LSE, D.
-            #pragma unroll
-            for (int i = 0; i < 4; ++i) {
-                int chunk = tid + i * BLOCK_THREADS;
-                int r = chunk >> 3;
-                int c = (chunk & 7) << 3;
-                int gq = q_base + r;
-                bool valid = gq < T;
-                const __nv_bfloat16* pq = valid ? &Q_bh[gq * HEAD_DIM + c] : Q_bh;
-                const __nv_bfloat16* pdo = valid ? &dO[(bw * T + gq) * WIDTH + head * HEAD_DIM + c] : dO;
-                cp_async_cg_16_z(&s_Q[swizzle_64(r, c)], pq, valid);
-                cp_async_cg_16_z(&s_dO[swizzle_64(r, c)], pdo, valid);
+            const bool alternate = Prefetch && ((q_block - kv_block) & 1);
+            auto* q_tile = alternate ? s_dST : s_Q;
+            if constexpr (external_transfer) {
+                transfer.load(bw, head, kv_block, q_block, num_blocks, s_Q, s_dO);
+            } else if constexpr (!Prefetch) {
+                #pragma unroll
+                for (int i = 0; i < 4; ++i) {
+                    int chunk = tid + i * BLOCK_THREADS;
+                    int r = chunk >> 3;
+                    int c = (chunk & 7) << 3;
+                    int gq = q_base + r;
+                    bool valid = gq < T;
+                    const __nv_bfloat16* pq = valid ? &Q_bh[gq * HEAD_DIM + c] : Q_bh;
+                    const __nv_bfloat16* pdo = valid ? &dO[(bw * T + gq) * WIDTH + head * HEAD_DIM + c] : dO;
+                    cp_async_cg_16_z(&s_Q[swizzle_64(r, c)], pq, valid);
+                    cp_async_cg_16_z(&s_dO[swizzle_64(r, c)], pdo, valid);
+                }
             }
             if (tid < 64) {
                 int gq = q_base + tid;
                 s_LSE[tid] = (gq < T) ? ldcg_f32(&LSE_bh[gq]) : 0.0f;
                 s_D[tid] = (gq < T) ? ldcg_f32(&D_bh[gq]) : 0.0f;
             }
-            cp_async_commit();
-            cp_async_wait_all();
+            if constexpr (!external_transfer) {
+                if constexpr (!Prefetch) cp_async_commit();
+                cp_async_wait_all();
+            }
             __syncthreads();
+            if constexpr (Prefetch) {
+                // All warps finished the previous dK before this acquire. Its Q bank
+                // is free while this tile computes scores, dV, dP and dK.
+                if (q_block + 1 < num_blocks) {
+                    auto* next_q = alternate ? s_Q : s_dST;
+                    load_attention_bwd_query_tile<true, false>(Q_bh, dO_bh, q_base + 64, T, next_q, nullptr);
+                    cp_async_commit();
+                }
+            }
 
             // 1. S^T[16_k, 64_q] = K_warp[16, 64] @ s_Q[64, 64]^T
             float p_t[8][4];
@@ -404,7 +519,7 @@ __device__ void stage_flash_attn_bwd(
                     uint32_t b0, b1;
                     int sr_b = nt * 8 + (lane & 7);
                     int sc_b = ks * 16 + (((lane >> 3) & 1) << 3);
-                    ldmatrix_x2(b0, b1, &s_Q[swizzle_64(sr_b, sc_b)]);
+                    ldmatrix_x2(b0, b1, &q_tile[swizzle_64(sr_b, sc_b)]);
                     mma_m16n8k16_bf16(
                         p_t[nt][0], p_t[nt][1], p_t[nt][2], p_t[nt][3],
                         a0, a1, a2, a3, b0, b1
@@ -503,7 +618,17 @@ __device__ void stage_flash_attn_bwd(
                 }
             }
 
-            // 5. dK_acc[16_k, 64_d] += dS^T[16_k, 64_q] @ s_Q[64_q, 64_d] (scale applied in epilogue).
+            if constexpr (Prefetch) {
+                // dP and dS were the last readers of dO and the shared row statistics.
+                // Start the next dO copy here so it overlaps the current dK matmul.
+                if (q_block + 1 < num_blocks) {
+                    __syncthreads();
+                    load_attention_bwd_query_tile<false, true>(Q_bh, dO_bh, q_base + 64, T, nullptr, s_dO);
+                    cp_async_commit();
+                }
+            }
+
+            // 5. dK_acc[16_k, 64_d] += dS^T[16_k, 64_q] @ Q[64_q, 64_d] (scale applied in epilogue).
             #pragma unroll
             for (int ks = 0; ks < 4; ++ks) {
                 int n_lo = 2 * ks;
@@ -515,7 +640,7 @@ __device__ void stage_flash_attn_bwd(
                 #pragma unroll
                 for (int nt = 0; nt < 8; ++nt) {
                     uint32_t b0, b1;
-                    ldmatrix_x2_trans(b0, b1, &s_Q[swizzle_64(ks * 16 + (lane & 15), nt * 8)]);
+                    ldmatrix_x2_trans(b0, b1, &q_tile[swizzle_64(ks * 16 + (lane & 15), nt * 8)]);
                     mma_m16n8k16_bf16(
                         dK_acc[nt][0], dK_acc[nt][1], dK_acc[nt][2], dK_acc[nt][3],
                         a0, a1, a2, a3, b0, b1
@@ -568,41 +693,36 @@ __device__ void stage_flash_attn_bwd(
                 }
             }
 
-            __syncthreads();  // Ready to overwrite s_Q, s_dO, s_dST on next q_block.
+            if constexpr (!Prefetch) __syncthreads();  // Retire shared tiles before the next iteration.
         }
 
         // 7. Store final dK/dV either directly into packed dQKV or legacy temporary buffers.
-        auto store_kv_pair = [&](int t, int d0, float ke, float ko, float ve, float vo) {
-            const uint32_t vv = pack_bf16x2(ve, vo);
+        auto store_kv = [&](int t, int nt, int reg) {
+            __nv_bfloat16* k_row;
+            __nv_bfloat16* v_row;
             if constexpr (DirectKV) {
-                const int trig = t * (HEAD_DIM / 2) + d0 / 2;
-                const float cs = round_bf16_to_f32(__ldg(rope_cos + trig));
-                const float sn = round_bf16_to_f32(__ldg(rope_sin + trig));
-                const int base = (bw * T + t) * QKV_DIM + head * HEAD_DIM + d0;
-                stcg_u32(
-                    dqkv + base + WIDTH,
-                    inv_rope_pair(
-                        round_bf16_to_f32(ke * SM_SCALE),
-                        round_bf16_to_f32(ko * SM_SCALE),
-                        cs, sn
-                    )
-                );
-                stcg_u32(dqkv + base + 2 * WIDTH, vv);
+                k_row = dqkv + (bw * T + t) * QKV_DIM + WIDTH + head * HEAD_DIM;
+                v_row = k_row + WIDTH;
             } else {
-                const int idx = (bh * T + t) * HEAD_DIM + d0;
-                stcg_u32(dK + idx, pack_bf16x2(ke * SM_SCALE, ko * SM_SCALE));
-                stcg_u32(dV + idx, vv);
+                k_row = dK + (bh * T + t) * HEAD_DIM;
+                v_row = dV + (bh * T + t) * HEAD_DIM;
             }
+            if constexpr (DirectKV) {
+                store_inverse_rope_fragment<FullSectors, FullSectorRope>(
+                    k_row, nt, t_in_g, reg, dK_acc, rope_cos + t * (HEAD_DIM / 2), rope_sin + t * (HEAD_DIM / 2));
+            } else {
+                store_attention_fragment<FullSectors>(k_row, nt, t_in_g, [&](int n, int) {
+                    return pack_bf16x2(dK_acc[n][reg] * SM_SCALE, dK_acc[n][reg + 1] * SM_SCALE);
+                });
+            }
+            store_attention_fragment<FullSectors>(v_row, nt, t_in_g, [&](int n, int) {
+                return pack_bf16x2(dV_acc[n][reg], dV_acc[n][reg + 1]);
+            });
         };
         #pragma unroll
-        for (int nt = 0; nt < 8; ++nt) {
-            int d0 = nt * 8 + 2 * t_in_g;
-            if (gk0 < T) {
-                store_kv_pair(gk0, d0, dK_acc[nt][0], dK_acc[nt][1], dV_acc[nt][0], dV_acc[nt][1]);
-            }
-            if (gk1 < T) {
-                store_kv_pair(gk1, d0, dK_acc[nt][2], dK_acc[nt][3], dV_acc[nt][2], dV_acc[nt][3]);
-            }
+        for (int nt = 0; nt < 8; nt += FullSectors ? 2 : 1) {
+            if (gk0 < T) store_kv(gk0, nt, 0);
+            if (gk1 < T) store_kv(gk1, nt, 2);
         }
     }
 }
@@ -613,6 +733,7 @@ __device__ void stage_flash_attn_bwd(
 // full causal prefix and writes inverse-RoPE BF16 dQ directly into packed dQKV.
 // -----------------------------------------------------------------------------
 
+template <bool Serpentine = false, bool FullSectors = false, bool FullSectorRope = false>
 __device__ void stage_flash_attn_bwd_query_owner(
     const __nv_bfloat16* Q, const __nv_bfloat16* K, const __nv_bfloat16* V,
     const __nv_bfloat16* dO, const float* attn_LSE, const float* attn_D,
@@ -638,7 +759,8 @@ __device__ void stage_flash_attn_bwd_query_owner(
     const int g_id = lane >> 2;
     const int t_in_g = lane & 3;
 
-    for (int tile_id = blockIdx.x; tile_id < total_tiles; tile_id += gridDim.x) {
+    for (int tile_id = blockIdx.x, offset = tile_id; tile_id < total_tiles;
+         advance_attention_tile<Serpentine>(tile_id, offset)) {
         __syncthreads();
 
         // Heaviest causal query blocks first.
@@ -803,35 +925,15 @@ __device__ void stage_flash_attn_bwd_query_owner(
             __syncthreads();
         }
 
+        auto store_q = [&](int t, int nt, int reg) {
+            store_inverse_rope_fragment<FullSectors, FullSectorRope>(
+                dqkv + (bw * T + t) * QKV_DIM + head * HEAD_DIM, nt, t_in_g, reg, dx,
+                rope_cos + t * (HEAD_DIM / 2), rope_sin + t * (HEAD_DIM / 2));
+        };
         #pragma unroll
-        for (int nt = 0; nt < 8; ++nt) {
-            const int d0 = nt * 8 + 2 * t_in_g;
-            if (gr0 < T) {
-                const int trig = gr0 * (HEAD_DIM / 2) + d0 / 2;
-                const float cs = round_bf16_to_f32(__ldg(rope_cos + trig));
-                const float sn = round_bf16_to_f32(__ldg(rope_sin + trig));
-                stcg_u32(
-                    dqkv + (bw * T + gr0) * QKV_DIM + head * HEAD_DIM + d0,
-                    inv_rope_pair(
-                        round_bf16_to_f32(dx[nt][0] * SM_SCALE),
-                        round_bf16_to_f32(dx[nt][1] * SM_SCALE),
-                        cs, sn
-                    )
-                );
-            }
-            if (gr1 < T) {
-                const int trig = gr1 * (HEAD_DIM / 2) + d0 / 2;
-                const float cs = round_bf16_to_f32(__ldg(rope_cos + trig));
-                const float sn = round_bf16_to_f32(__ldg(rope_sin + trig));
-                stcg_u32(
-                    dqkv + (bw * T + gr1) * QKV_DIM + head * HEAD_DIM + d0,
-                    inv_rope_pair(
-                        round_bf16_to_f32(dx[nt][2] * SM_SCALE),
-                        round_bf16_to_f32(dx[nt][3] * SM_SCALE),
-                        cs, sn
-                    )
-                );
-            }
+        for (int nt = 0; nt < 8; nt += FullSectors ? 2 : 1) {
+            if (gr0 < T) store_q(gr0, nt, 0);
+            if (gr1 < T) store_q(gr1, nt, 2);
         }
     }
 }

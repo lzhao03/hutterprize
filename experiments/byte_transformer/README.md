@@ -22,6 +22,11 @@ modal run scripts/modal_experiments.py::loop_ppmd_match --run-name loop-ppmd-mat
 
 Use `--smoke --epochs 1` for 131,073 bytes per split. Training and evaluation reuse the prepared Modal feature cache. Arithmetic decoding would require the decoder to reproduce the same PPMd and match state from previously decoded bytes.
 
+For the parameter-count comparison with cmix-neif-2.0, use `--ffn-width 3912 --epochs 1 --prefetch 4 --fuse-adapter-updates`. The loop retains four stored blocks and residual width 256. The full model has 9,286,944 parameters including the feature adapters. Add `--pilot-1mb` to time one epoch on the first 1,000,000 bytes of the usual training slice. The pilot and full run start independently. Both time training after compilation and optimizer warmup, with weights and optimizer state restored before the first measured update.
+
+Use `--layers 6 --ffn-width 1024` to keep the original MLP width and repeat the four middle blocks. The model has six stored blocks and visits them in the order `1, 2, 3, 4, 5, 2, 3, 4, 5, 6` on each forward pass.
+Add `--loop-middle-pairs` to repeat each adjacent pair before moving to the next one, giving `1, 2, 3, 2, 3, 4, 5, 4, 5, 6` with the same weights and ten visits.
+
 Use `--prefetch 4` to stage up to four batches of compact PPMd and match inputs ahead of training. At batch 16 and context 1,024, the four slots hold 26.1 MiB in GPU memory and 26.1 MiB in pinned host memory. The default depth of zero loads each batch on demand. Evaluation uses the sequential loader.
 
 Add `--fuse-adapter-updates` to the Modal training command to update the PPMd gate and both match embeddings together. A Triton kernel updates the momentum buffers of all three matrices, a CUDA graph replays their individual ANVIL spectral operations, and a second Triton kernel applies cautious decay and updates the weights.

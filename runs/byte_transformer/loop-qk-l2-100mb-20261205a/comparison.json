@@ -1,0 +1,336 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "raw_bytes": 100000000,
+  "raw_sha256": "e11a1da1dfae17d4567e35dfd3de0ff482e12a27be2d8b766b9a04326831ebc5",
+  "batch": 16,
+  "context": 1024,
+  "rounded_up_windows": 97657,
+  "epoch_steps": 6104,
+  "optimizer_schedule_horizon": 30520,
+  "seed": 42,
+  "order_sha256": "7f1956126d65333e34a25611ceb51dea5f4deaaf9967f7305a5373ce576f5083",
+  "stage_seconds": 21.158241638,
+  "warmup_seconds": 98.740560234,
+  "rounds": [
+    {
+      "first_step": 1,
+      "last_step": 1017,
+      "windows": 16272,
+      "seconds": {
+        "fused_prefetch4": 15.696096976999996,
+        "inkling_clip": 17.412840708000004,
+        "unit": 15.206826365000012
+      },
+      "order": [
+        "fused_prefetch4",
+        "inkling_clip",
+        "unit"
+      ]
+    },
+    {
+      "first_step": 1018,
+      "last_step": 2034,
+      "windows": 16272,
+      "seconds": {
+        "fused_prefetch4": 14.629109080000006,
+        "unit": 17.222491031000004,
+        "inkling_clip": 17.333336823999986
+      },
+      "order": [
+        "fused_prefetch4",
+        "unit",
+        "inkling_clip"
+      ]
+    },
+    {
+      "first_step": 2035,
+      "last_step": 3052,
+      "windows": 16288,
+      "seconds": {
+        "inkling_clip": 17.44078738099998,
+        "fused_prefetch4": 15.249319945999986,
+        "unit": 18.016457935000005
+      },
+      "order": [
+        "inkling_clip",
+        "fused_prefetch4",
+        "unit"
+      ]
+    },
+    {
+      "first_step": 3053,
+      "last_step": 4069,
+      "windows": 16272,
+      "seconds": {
+        "inkling_clip": 19.54976940199998,
+        "unit": 15.309589106000033,
+        "fused_prefetch4": 14.28928543699999
+      },
+      "order": [
+        "inkling_clip",
+        "unit",
+        "fused_prefetch4"
+      ]
+    },
+    {
+      "first_step": 4070,
+      "last_step": 5086,
+      "windows": 16272,
+      "seconds": {
+        "unit": 14.983881956000005,
+        "fused_prefetch4": 14.510938400000043,
+        "inkling_clip": 18.068570087000012
+      },
+      "order": [
+        "unit",
+        "fused_prefetch4",
+        "inkling_clip"
+      ]
+    },
+    {
+      "first_step": 5087,
+      "last_step": 6104,
+      "windows": 16281,
+      "seconds": {
+        "unit": 16.73045835199997,
+        "inkling_clip": 17.499834874999976,
+        "fused_prefetch4": 14.547588993999966
+      },
+      "order": [
+        "unit",
+        "inkling_clip",
+        "fused_prefetch4"
+      ]
+    }
+  ],
+  "train_seconds": {
+    "fused_prefetch4": 88.92233883399999,
+    "inkling_clip": 107.30513927699994,
+    "unit": 97.46970474500003
+  },
+  "step_ms": {
+    "fused_prefetch4": 14.567879887614676,
+    "inkling_clip": 17.579478911697237,
+    "unit": 15.968169191513766
+  },
+  "parameters": {
+    "fused_prefetch4": 3360768,
+    "inkling_clip": 3361792,
+    "unit": 3360768
+  },
+  "configs": {
+    "fused_prefetch4": {
+      "context": 1024,
+      "width": 256,
+      "heads": 4,
+      "layers": 4,
+      "position_encoding": "rope",
+      "mixer": "attention",
+      "loop_middle": true,
+      "ppmd_match": true
+    },
+    "inkling_clip": {
+      "context": 1024,
+      "width": 256,
+      "heads": 4,
+      "layers": 4,
+      "position_encoding": "rope",
+      "mixer": "attention",
+      "loop_middle": true,
+      "ppmd_match": true,
+      "qk_l2_mode": "inkling_clip"
+    },
+    "unit": {
+      "context": 1024,
+      "width": 256,
+      "heads": 4,
+      "layers": 4,
+      "position_encoding": "rope",
+      "mixer": "attention",
+      "loop_middle": true,
+      "ppmd_match": true,
+      "qk_l2_mode": "unit"
+    }
+  },
+  "qk_l2_time_overhead_pct": {
+    "inkling_clip": 20.672871051352935,
+    "unit": 9.612169476284516
+  },
+  "note": "One full epoch per arm from identical cold shared weights. Six alternating blocks carry forward all optimizer/model state. Training time for each hybrid includes six queue fills and drains. It excludes compilation, warmup, staging, scoring and checkpoint writes.",
+  "heldout_bytes": 10000000,
+  "heldout_sha256": "01a34332af39608174cd4b3c83e8e5dec6f7f0a887a1690d2181ad605efffe5e",
+  "eval_precision": "fp32",
+  "scores": {
+    "fused_prefetch4": {
+      "train_bpb": 1.1391748102672146,
+      "heldout_bpb": 1.2288292800916143,
+      "score_seconds": 83.72701981400002
+    },
+    "inkling_clip": {
+      "train_bpb": 1.1386889481260851,
+      "heldout_bpb": 1.2277376863831797,
+      "score_seconds": 87.8222698620001
+    },
+    "unit": {
+      "train_bpb": 1.1353430779393845,
+      "heldout_bpb": 1.221656187228102,
+      "score_seconds": 86.78678711300006
+    }
+  },
+  "clip_activity": {
+    "fused_prefetch4": {
+      "windows": 256,
+      "bytes": 262144,
+      "eval_dtype": "float32",
+      "cap": 16.0,
+      "head_vectors": 6291456,
+      "query_fraction": 1.9073486328125e-06,
+      "key_fraction": 0.0008897781372070312,
+      "visits": [
+        {
+          "visit": 0,
+          "block": 0,
+          "query_over_cap": 0,
+          "key_over_cap": 5089,
+          "head_vectors": 1048576,
+          "query_fraction": 0.0,
+          "key_fraction": 0.004853248596191406
+        },
+        {
+          "visit": 1,
+          "block": 1,
+          "query_over_cap": 0,
+          "key_over_cap": 21,
+          "head_vectors": 1048576,
+          "query_fraction": 0.0,
+          "key_fraction": 2.002716064453125e-05
+        },
+        {
+          "visit": 2,
+          "block": 2,
+          "query_over_cap": 1,
+          "key_over_cap": 93,
+          "head_vectors": 1048576,
+          "query_fraction": 9.5367431640625e-07,
+          "key_fraction": 8.869171142578125e-05
+        },
+        {
+          "visit": 3,
+          "block": 1,
+          "query_over_cap": 0,
+          "key_over_cap": 359,
+          "head_vectors": 1048576,
+          "query_fraction": 0.0,
+          "key_fraction": 0.00034236907958984375
+        },
+        {
+          "visit": 4,
+          "block": 2,
+          "query_over_cap": 9,
+          "key_over_cap": 4,
+          "head_vectors": 1048576,
+          "query_fraction": 8.58306884765625e-06,
+          "key_fraction": 3.814697265625e-06
+        },
+        {
+          "visit": 5,
+          "block": 3,
+          "query_over_cap": 2,
+          "key_over_cap": 32,
+          "head_vectors": 1048576,
+          "query_fraction": 1.9073486328125e-06,
+          "key_fraction": 3.0517578125e-05
+        }
+      ],
+      "gains": {}
+    },
+    "inkling_clip": {
+      "windows": 256,
+      "bytes": 262144,
+      "eval_dtype": "float32",
+      "cap": 16.0,
+      "head_vectors": 6291456,
+      "query_fraction": 0.0011175473531087239,
+      "key_fraction": 0.0010390281677246094,
+      "visits": [
+        {
+          "visit": 0,
+          "block": 0,
+          "query_over_cap": 0,
+          "key_over_cap": 6230,
+          "head_vectors": 1048576,
+          "query_fraction": 0.0,
+          "key_fraction": 0.0059413909912109375
+        },
+        {
+          "visit": 1,
+          "block": 1,
+          "query_over_cap": 1520,
+          "key_over_cap": 4,
+          "head_vectors": 1048576,
+          "query_fraction": 0.0014495849609375,
+          "key_fraction": 3.814697265625e-06
+        },
+        {
+          "visit": 2,
+          "block": 2,
+          "query_over_cap": 0,
+          "key_over_cap": 13,
+          "head_vectors": 1048576,
+          "query_fraction": 0.0,
+          "key_fraction": 1.239776611328125e-05
+        },
+        {
+          "visit": 3,
+          "block": 1,
+          "query_over_cap": 5499,
+          "key_over_cap": 281,
+          "head_vectors": 1048576,
+          "query_fraction": 0.005244255065917969,
+          "key_fraction": 0.00026798248291015625
+        },
+        {
+          "visit": 4,
+          "block": 2,
+          "query_over_cap": 7,
+          "key_over_cap": 0,
+          "head_vectors": 1048576,
+          "query_fraction": 6.67572021484375e-06,
+          "key_fraction": 0.0
+        },
+        {
+          "visit": 5,
+          "block": 3,
+          "query_over_cap": 5,
+          "key_over_cap": 9,
+          "head_vectors": 1048576,
+          "query_fraction": 4.76837158203125e-06,
+          "key_fraction": 8.58306884765625e-06
+        }
+      ],
+      "gains": {
+        "0": {
+          "rms": 0.9698576331138611,
+          "minimum": 0.8127268552780151,
+          "maximum": 1.1587352752685547
+        },
+        "1": {
+          "rms": 0.9692064523696899,
+          "minimum": 0.7182731628417969,
+          "maximum": 1.3457348346710205
+        },
+        "2": {
+          "rms": 0.9831357002258301,
+          "minimum": 0.7168092727661133,
+          "maximum": 1.2908570766448975
+        },
+        "3": {
+          "rms": 0.9885514378547668,
+          "minimum": 0.8210828900337219,
+          "maximum": 1.2009166479110718
+        }
+      }
+    }
+  }
+}

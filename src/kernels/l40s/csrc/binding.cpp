@@ -8,6 +8,8 @@
 
 #include "megakernel_types.h"
 
+using hutter_l40s::Schedule;
+
 namespace {
 
 void check_tensor(
@@ -32,9 +34,8 @@ void check_tensor(
     }
 }
 
-template <bool Staged, bool OwnerDx = false>
-std::tuple<torch::Tensor, c10::optional<torch::Tensor>, std::vector<torch::Tensor>>
-megakernel_forward_backward_impl(
+template <bool Staged, Schedule S = Schedule::Original>
+auto megakernel_forward_backward_impl(
     const torch::Tensor& x,
     const torch::Tensor& y,
     const torch::Tensor& rope_cos,
@@ -66,6 +67,9 @@ megakernel_forward_backward_impl(
     TORCH_CHECK(B <= INT_MAX / (T * QKV_DIM), "batch too large for 32-bit indexing");
     TORCH_CHECK(wave_size > 0 && wave_size <= B && (B % wave_size) == 0,
                 "wave_size must divide batch_size B");
+    if constexpr (hutter_l40s::loop_group_schedule(S)) {
+        TORCH_CHECK(wave_size % 2 == 0, "loop group schedules require an even wave_size");
+    }
 
     check_tensor(rope_cos, "rope_cos", torch::kFloat32, {T, HEAD_DIM / 2}, device);
     check_tensor(rope_sin, "rope_sin", torch::kFloat32, {T, HEAD_DIM / 2}, device);
@@ -99,6 +103,7 @@ megakernel_forward_backward_impl(
     grads.reserve(1 + PHYS_BLOCKS * 4);
     grads.push_back(torch::empty({VOCAB, WIDTH}, f32_opts));
 
+    Schedule schedule = S;
     MegakernelArgs args{};
     args.batch_size = static_cast<int>(B);
     args.seq_len = static_cast<int>(T);
@@ -156,6 +161,13 @@ megakernel_forward_backward_impl(
         args.blocks[b].n2_b = n2_b.data_ptr<float>();
         args.blocks[b].up_b = up_b.data_ptr<float>();
         args.blocks[b].dn_b = dn_b.data_ptr<float>();
+        if constexpr (full_sector_mlp(S) && !fused_ln2_mlp_schedule(S)) {
+            // A contiguous FP32 view can start one float past an aligned allocation.
+            if ((reinterpret_cast<uintptr_t>(args.blocks[b].up_b) |
+                 reinterpret_cast<uintptr_t>(args.blocks[b].dn_b)) % 8 != 0) {
+                schedule = Schedule::LoopOnchipMlp128;
+            }
+        }
 
         args.blocks[b].qkv_w = qkv_w.data_ptr<float>();
         args.blocks[b].out_w = out_w.data_ptr<float>();
@@ -175,15 +187,28 @@ megakernel_forward_backward_impl(
 
     cudaStream_t stream = c10::cuda::getCurrentCUDAStream(device.index()).stream();
     auto workspace = torch::empty(
-        {static_cast<int64_t>(workspace_size_bytes(static_cast<int>(wave_size), static_cast<int>(T), OwnerDx))},
+        {static_cast<int64_t>(workspace_size_bytes(static_cast<int>(wave_size), static_cast<int>(T), schedule))},
         x.options().dtype(torch::kUInt8)
     );
-    launch_looped_rope_megakernel(args, workspace.data_ptr<uint8_t>(), stream, Staged, OwnerDx);
+    torch::Tensor slab_trace;
+    constexpr bool traced = S == Schedule::PairedReady64Trace || queue64_traced(S) || dual_dw_traced(S);
+    if constexpr (traced) {
+        constexpr int rows_per_group = dual_dw_traced(S) ? 32 : 64;
+        const int64_t groups = (wave_size * T + rows_per_group - 1) / rows_per_group;
+        constexpr int fields = dual_dw_traced(S) ? 2 : queue64_traced(S) ? 15 : 3;
+        slab_trace = torch::zeros({B / wave_size, int64_t(NUM_APPS), fields * groups + 1}, x.options());
+        args.slab_trace = reinterpret_cast<unsigned long long*>(slab_trace.data_ptr<int64_t>());
+    }
+    launch_looped_rope_megakernel(args, workspace.data_ptr<uint8_t>(), stream, Staged, schedule);
 
-    return std::make_tuple(std::move(loss_out), std::move(logits_opt), std::move(grads));
+    if constexpr (traced) {
+        return std::make_tuple(std::move(loss_out), std::move(logits_opt), std::move(grads), std::move(slab_trace));
+    } else {
+        return std::make_tuple(std::move(loss_out), std::move(logits_opt), std::move(grads));
+    }
 }
 
-template <bool OwnerDx = false>
+template <Schedule S = Schedule::Original>
 int64_t get_workspace_bytes_impl(int64_t wave_size, int64_t seq_len) {
     TORCH_CHECK(wave_size > 0, "wave_size must be positive");
     TORCH_CHECK(seq_len > 0 && seq_len <= hutter_l40s::MAX_CONTEXT, "seq_len must be in [1, 1024]");
@@ -192,14 +217,14 @@ int64_t get_workspace_bytes_impl(int64_t wave_size, int64_t seq_len) {
         wave_size <= INT_MAX / (seq_len * hutter_l40s::QKV_DIM),
         "wave_size too large for 32-bit megakernel indexing"
     );
-    if constexpr (OwnerDx) {
+    if constexpr (S >= Schedule::OwnerDx) {
         TORCH_CHECK(
             wave_size <= INT_MAX / (seq_len * hutter_l40s::MLP_DIM),
             "wave_size too large for 32-bit owner-dX indexing"
         );
     }
     return static_cast<int64_t>(
-        hutter_l40s::workspace_size_bytes(static_cast<int>(wave_size), static_cast<int>(seq_len), OwnerDx)
+        hutter_l40s::workspace_size_bytes(static_cast<int>(wave_size), static_cast<int>(seq_len), S)
     );
 }
 
@@ -418,18 +443,134 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     );
     m.def(
         "forward_backward_staged_owner",
-        &megakernel_forward_backward_impl<true, true>,
+        &megakernel_forward_backward_impl<true, Schedule::OwnerDx>,
         "L40S staged owner-dX megakernel for the 3.23M looped RoPE byte Transformer"
     );
     m.def(
+        "forward_backward_staged_combined",
+        &megakernel_forward_backward_impl<true, Schedule::Combined>,
+        "L40S staged combined owner-dX/query-owner megakernel for the 3.23M looped RoPE byte Transformer"
+    );
+    m.def(
+        "forward_backward_persistent_combined",
+        &megakernel_forward_backward_impl<false, Schedule::Combined>,
+        "L40S persistent combined owner-dX/query-owner megakernel for the 3.23M looped RoPE byte Transformer"
+    );
+    m.def(
+        "forward_backward_staged_split", &megakernel_forward_backward_impl<true, Schedule::Split>,
+        "Staged split MLP and balanced attention"
+    );
+    m.def(
+        "forward_backward_persistent_split", &megakernel_forward_backward_impl<false, Schedule::Split>,
+        "Persistent split MLP and balanced attention"
+    );
+    m.def("forward_backward_staged_paired", &megakernel_forward_backward_impl<true, Schedule::Paired>);
+    m.def("forward_backward_staged_paired_ring2", &megakernel_forward_backward_impl<true, Schedule::PairedRing2>);
+    m.def("forward_backward_staged_paired_ring2_lnqkv", &megakernel_forward_backward_impl<true, Schedule::PairedRing2LnQkv>);
+    m.def("forward_backward_staged_paired_ring2_lnqkv_reuse", &megakernel_forward_backward_impl<true, Schedule::PairedRing2LnQkvReuse>);
+    m.def("forward_backward_staged_loop_stagger_separate", &megakernel_forward_backward_impl<true, Schedule::LoopStaggerSeparate>);
+    m.def("forward_backward_staged_loop_stagger_shared", &megakernel_forward_backward_impl<true, Schedule::LoopStaggerShared>);
+    m.def("forward_backward_staged_loop_same_visit_shared", &megakernel_forward_backward_impl<true, Schedule::LoopSameVisitShared>);
+    m.def("forward_backward_staged_loop_all_visits_shared", &megakernel_forward_backward_impl<true, Schedule::LoopAllVisitsShared>);
+    m.def("forward_backward_staged_loop_all_visits_dx64", &megakernel_forward_backward_impl<true, Schedule::LoopDx64>);
+    m.def("forward_backward_staged_loop_all_visits_dx128", &megakernel_forward_backward_impl<true, Schedule::LoopDx128>);
+    m.def("forward_backward_staged_loop_wide_qkv", &megakernel_forward_backward_impl<true, Schedule::LoopWideQkv>);
+    m.def("forward_backward_staged_loop_wide_forward", &megakernel_forward_backward_impl<true, Schedule::LoopWideForward>);
+    m.def("forward_backward_staged_loop_wide_dw", &megakernel_forward_backward_impl<true, Schedule::LoopWideDw>);
+    m.def("forward_backward_staged_loop_wide_qkv_forward", &megakernel_forward_backward_impl<true, Schedule::LoopWideQkvForward>);
+    m.def("forward_backward_staged_loop_wide_all", &megakernel_forward_backward_impl<true, Schedule::LoopWideAll>);
+    m.def("forward_backward_staged_loop_wide_qkv_out", &megakernel_forward_backward_impl<true, Schedule::LoopWideQkvOut>);
+    m.def("forward_backward_staged_loop_wide_qkv_dw_dz", &megakernel_forward_backward_impl<true, Schedule::LoopWideQkvDwDz>);
+    m.def("forward_backward_staged_loop_wide_qkv_out_dw_dz", &megakernel_forward_backward_impl<true, Schedule::LoopWideQkvOutDwDz>);
+    m.def("forward_backward_staged_loop_onchip_mlp32", &megakernel_forward_backward_impl<true, Schedule::LoopOnchipMlp32>);
+    m.def("forward_backward_staged_loop_onchip_mlp64", &megakernel_forward_backward_impl<true, Schedule::LoopOnchipMlp64>);
+    m.def("forward_backward_staged_loop_onchip_mlp128", &megakernel_forward_backward_impl<true, Schedule::LoopOnchipMlp128>);
+    m.def("forward_backward_staged_loop_onchip_mlp128_full_sectors",
+          &megakernel_forward_backward_impl<true, Schedule::LoopOnchipMlp128FullSectors>);
+    m.def("forward_backward_staged_loop_dense_full_sectors",
+          &megakernel_forward_backward_impl<true, Schedule::LoopDenseFullSectors>);
+    m.def("forward_backward_staged_loop_attention_full_sectors",
+          &megakernel_forward_backward_impl<true, Schedule::LoopAttentionFullSectors>);
+    m.def("forward_backward_staged_loop_packed_norm_rope",
+          &megakernel_forward_backward_impl<true, Schedule::LoopPackedNormRope>);
+    m.def("forward_backward_staged_loop_fused_dx_norm",
+          &megakernel_forward_backward_impl<true, Schedule::LoopFusedDxNorm>);
+    m.def("forward_backward_staged_loop_byte_qkv",
+          &megakernel_forward_backward_impl<true, Schedule::LoopByteQkv>);
+    m.def("forward_backward_staged_loop_byte_qkv_one_launch",
+          &megakernel_forward_backward_impl<true, Schedule::LoopByteQkvOneLaunch>);
+    m.def("forward_backward_staged_loop_ln2_mlp",
+          &megakernel_forward_backward_impl<true, Schedule::LoopLn2Mlp>);
+    m.def("forward_backward_staged_loop_gelu_dw",
+          &megakernel_forward_backward_impl<true, Schedule::LoopGeluDw>);
+    m.def("forward_backward_staged_loop_kv_prefetch",
+          &megakernel_forward_backward_impl<true, Schedule::LoopKvPrefetch>);
+    m.def("standalone_dx_resources", &hutter_l40s::standalone_dx_resources);
+    m.def("forward_backward_staged_loop_all_visits_queue64", &megakernel_forward_backward_impl<true, Schedule::LoopQueue64>);
+    m.def("forward_backward_staged_loop_all_visits_queue64_trace", &megakernel_forward_backward_impl<true, Schedule::LoopQueue64Trace>);
+    m.def("forward_backward_staged_loop_all_visits_queue64_cutlass", &megakernel_forward_backward_impl<true, Schedule::LoopQueue64Cutlass>);
+    m.def("forward_backward_staged_loop_all_visits_queue64_cutlass_trace", &megakernel_forward_backward_impl<true, Schedule::LoopQueue64CutlassTrace>);
+    m.def("forward_backward_staged_paired_panel_dx", &megakernel_forward_backward_impl<true, Schedule::PairedPanelDx>);
+    m.def("forward_backward_staged_paired_panel_split", &megakernel_forward_backward_impl<true, Schedule::PairedPanelSplit>);
+    m.def("forward_backward_staged_paired_dw_ready", &megakernel_forward_backward_impl<true, Schedule::PairedDwReady>);
+    m.def("forward_backward_staged_paired_dw_late", &megakernel_forward_backward_impl<true, Schedule::PairedDwLate>);
+    m.def("forward_backward_staged_paired_dw_ready_trace", &megakernel_forward_backward_impl<true, Schedule::PairedDwReadyTrace>);
+    m.def("forward_backward_staged_paired_dw_late_trace", &megakernel_forward_backward_impl<true, Schedule::PairedDwLateTrace>);
+    m.def("forward_backward_staged_paired_dw_force_trace", &megakernel_forward_backward_impl<true, Schedule::PairedDwForceTrace>);
+    m.def("loop_projection_resources", &hutter_l40s::loop_projection_resources);
+    m.def("ready_dw_launch_resources", &hutter_l40s::ready_dw_launch_resources);
+    m.def("panel_dx_launch_resources", &hutter_l40s::panel_dx_launch_resources,
+          "Maximum blocks/SM, registers/thread, shared bytes/block and grid blocks for the panel dX kernel.");
+    m.def("ln1_qkv_launch_resources", &hutter_l40s::ln1_qkv_launch_resources,
+          "Maximum blocks/SM, registers/thread, dynamic shared bytes/block and grid blocks for each LN1/QKV stage.");
+    m.def("forward_backward_staged_paired_ready64", &megakernel_forward_backward_impl<true, Schedule::PairedReady64>);
+    m.def("forward_backward_staged_paired_late64", &megakernel_forward_backward_impl<true, Schedule::PairedLate64>);
+    m.def("forward_backward_staged_paired_ready64_trace", &megakernel_forward_backward_impl<true, Schedule::PairedReady64Trace>,
+          "Return normal outputs plus (ready ns, dX done ns) pairs, one owner block ID per group, then last producer finish ns.");
+    m.def("forward_backward_staged_paired_queue64", &megakernel_forward_backward_impl<true, Schedule::PairedQueue64>);
+    m.def("forward_backward_staged_paired_queue64_late", &megakernel_forward_backward_impl<true, Schedule::PairedQueue64Late>);
+    m.def("forward_backward_staged_paired_queue64_trace", &megakernel_forward_backward_impl<true, Schedule::PairedQueue64Trace>,
+          "Return outputs and ready/owner/quadrant timestamps, publisher and consumer SM IDs and last producer finish.");
+    m.def("queue64_launch_resources", &hutter_l40s::queue64_launch_resources,
+          "Per-mode maximum blocks/SM, registers/thread, dynamic shared bytes/block, grid, producer and consumer blocks.");
+    m.def("forward_backward_staged_paired_ring3", &megakernel_forward_backward_impl<true, Schedule::PairedRing3>);
+    m.def("forward_backward_staged_paired_ring4", &megakernel_forward_backward_impl<true, Schedule::PairedRing4>);
+    m.def("forward_backward_staged_paired_warp2", &megakernel_forward_backward_impl<true, Schedule::PairedWarp2>);
+    m.def("forward_backward_staged_paired_warp3", &megakernel_forward_backward_impl<true, Schedule::PairedWarp3>);
+    m.def("forward_backward_staged_paired_park2", &megakernel_forward_backward_impl<true, Schedule::PairedPark2>);
+    m.def("forward_backward_staged_paired_warp2_occ2", &megakernel_forward_backward_impl<true, Schedule::PairedWarp2Occ>);
+    m.def("forward_backward_staged_paired_warp2_three", &megakernel_forward_backward_impl<true, Schedule::PairedWarp2Three>);
+    m.def("forward_backward_staged_paired_park2_three", &megakernel_forward_backward_impl<true, Schedule::PairedPark2Three>);
+    m.def("mlp_bwd_launch_resources", &hutter_l40s::mlp_bwd_launch_resources,
+          "Maximum resident blocks per SM, registers per thread, dynamic shared bytes per block and grid blocks. "
+          "Warp modes: none, loader, parked, loader_occ2, three_loader, three_parked.",
+          pybind11::arg("slots"), pybind11::arg("fifth_warp") = "none");
+    m.def("forward_backward_persistent_paired", &megakernel_forward_backward_impl<false, Schedule::Paired>);
+    m.def("workspace_bytes_paired", &get_workspace_bytes_impl<Schedule::Paired>);
+    m.def("workspace_bytes_ready64", &get_workspace_bytes_impl<Schedule::PairedReady64>);
+    m.def("workspace_bytes_queue64", &get_workspace_bytes_impl<Schedule::PairedQueue64>);
+    m.def("forward_backward_staged_retiled", &megakernel_forward_backward_impl<true, Schedule::Retiled>);
+    m.def("forward_backward_persistent_retiled", &megakernel_forward_backward_impl<false, Schedule::Retiled>);
+    m.def("workspace_bytes_ready_dw", &get_workspace_bytes_impl<Schedule::PairedDwReady>);
+    m.def("workspace_bytes_retiled", &get_workspace_bytes_impl<Schedule::Retiled>);
+    m.def(
+        "workspace_bytes_split", &get_workspace_bytes_impl<Schedule::Split>,
+        "Compute split MLP workspace bytes for (wave_size, seq_len)"
+    );
+    m.def(
         "workspace_bytes",
-        &get_workspace_bytes_impl<false>,
+        &get_workspace_bytes_impl<Schedule::Original>,
         "Compute device workspace bytes required for (wave_size, seq_len)"
     );
     m.def(
         "workspace_bytes_owner",
-        &get_workspace_bytes_impl<true>,
+        &get_workspace_bytes_impl<Schedule::OwnerDx>,
         "Compute owner-dX device workspace bytes required for (wave_size, seq_len)"
+    );
+    m.def(
+        "workspace_bytes_combined",
+        &get_workspace_bytes_impl<Schedule::Combined>,
+        "Compute combined owner-dX/query-owner device workspace bytes required for (wave_size, seq_len)"
     );
     m.def(
         "mlp_backward_parts",

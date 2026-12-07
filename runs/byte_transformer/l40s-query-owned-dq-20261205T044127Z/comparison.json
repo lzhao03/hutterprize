@@ -1,0 +1,124 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "shape": [
+    16,
+    4,
+    1024,
+    64
+  ],
+  "scope": "Single block application, graph replay: causal attention backward, inverse RoPE, packed dQKV. Synthetic Q/K/V; same precomputed softmax statistics. No optimizer. Both arms pack K/V directly; atomic arm reuses already-zero scratch.",
+  "sha256": {
+    "binding.cpp": "3fa2421b036ecdb8bc1114cd07b2e9354a9f139784b74cdcf882a9fca36a5f6e",
+    "megakernel.cu": "cc23e771f333cdf33fd471826b7b67764697eb2a959f135c2825e8930ee559f8",
+    "megakernel_types.h": "b5210cbbd41345667bb24365c554b8294accab218ea77584d7c99500f3411d9f",
+    "common.cuh": "4bb877f17063a8f0dccac0e5fc6b8c88b02fa63f6e12039ae4655823245401f2",
+    "gemm_stages.cuh": "717fc84c462aa3f3361e7fb47a12878250e58cfcafe10296940a2c6428c45ebf",
+    "mlp_stages.cuh": "eb91594ca349f9b9b969dde3a92d226c11cbcb1f30af30d2461635dde3346341",
+    "flash_attn_stages.cuh": "98a6ddaa0529e10a2014b97bb9cccbc05a1ea34c7bcfc755dd4182de7c2d06ee",
+    "compare_attn_io.py": "0baac80cbfb464f17c8e7c15d72fe0d1007eeb9f4bc8fc111f1ed0f070cd3d3e"
+  },
+  "checks": {
+    "partial_tile_2x80": {
+      "packed_kv_bitwise_equal": true,
+      "owner_repeat_bitwise_equal": true,
+      "atomic_scratch_restored": true,
+      "owner_vs_atomic": {
+        "q": 0.0,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "atomic_repeat": {
+        "q": 0.0,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "owner_vs_torch_flash": {
+        "q": 0.0,
+        "k": 0.0,
+        "v": 2.1745299600184325e-05
+      },
+      "passed": true
+    },
+    "single_tile_1x16": {
+      "packed_kv_bitwise_equal": true,
+      "owner_repeat_bitwise_equal": true,
+      "atomic_scratch_restored": true,
+      "owner_vs_atomic": {
+        "q": 0.0,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "atomic_repeat": {
+        "q": 0.0,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "owner_vs_torch_flash": {
+        "q": 0.0,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "passed": true
+    },
+    "16x1024": {
+      "packed_kv_bitwise_equal": true,
+      "owner_repeat_bitwise_equal": true,
+      "atomic_scratch_restored": true,
+      "owner_vs_atomic": {
+        "q": 4.7604051533765936e-05,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "atomic_repeat": {
+        "q": 4.949263411670039e-06,
+        "k": 0.0,
+        "v": 0.0
+      },
+      "owner_vs_torch_flash": {
+        "q": 9.34509840191926e-05,
+        "k": 0.00016286017318121839,
+        "v": 0.0001575750581958527
+      },
+      "passed": true
+    }
+  },
+  "timing": {
+    "window_ms_per_call": {
+      "direct": [
+        0.3048959970474243,
+        0.30429865916570026,
+        0.3028480013211568,
+        0.3035306731859843
+      ],
+      "query_owner": [
+        0.2642746567726135,
+        0.2649493416150411,
+        0.2649493416150411,
+        0.2642773389816284
+      ]
+    },
+    "median_ms": {
+      "direct": 0.3039146661758423,
+      "query_owner": 0.2646133402983347
+    },
+    "calls_per_window": 12
+  },
+  "dram_bytes_per_replay": {
+    "direct": {
+      "read": 307200,
+      "write": 13445120
+    },
+    "query_owner": {
+      "read": 0,
+      "write": 32896
+    }
+  },
+  "scratch_bytes_per_arm": {
+    "direct": 16777216,
+    "query_owner": 0
+  },
+  "modal_app_id": "ap-7spyHRudmmWUzpnG8xHmxz",
+  "local_launch_to_completion_seconds": 41.39,
+  "counter_scope": "One warm isolated replay per arm, cache control none; excludes downstream consumers and later dirty-cache writebacks."
+}

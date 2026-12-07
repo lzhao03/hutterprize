@@ -1,6 +1,7 @@
 #pragma once
 
 #include "common.cuh"
+#include <type_traits>
 
 namespace hutter_l40s {
 
@@ -19,6 +20,7 @@ __device__ __forceinline__ void cast_and_zero_matrix(
     }
 }
 
+template <bool OverwriteNormGrad = false>
 __device__ void stage_preamble(const MegakernelArgs& args, int Mw) {
     const int gtid = blockIdx.x * BLOCK_THREADS + threadIdx.x;
     const int gstride = gridDim.x * BLOCK_THREADS;
@@ -47,9 +49,11 @@ __device__ void stage_preamble(const MegakernelArgs& args, int Mw) {
 
     // 2. Zero atomic accumulation scratch buffers (invariant maintained by consumers).
     const int scratch_elems = Mw * WIDTH;
-    for (int i = gtid; i < scratch_elems; i += gstride) {
-        stcg_f32(&args.d_h_norm[i], 0.0f);
-        stcg_f32(&args.dQ_fp32[i], 0.0f);
+    if (!OverwriteNormGrad || args.dQ_fp32 != nullptr) {
+        for (int i = gtid; i < scratch_elems; i += gstride) {
+            if constexpr (!OverwriteNormGrad) stcg_f32(&args.d_h_norm[i], 0.0f);
+            if (args.dQ_fp32 != nullptr) stcg_f32(&args.dQ_fp32[i], 0.0f);
+        }
     }
 
     // 3. Count valid targets y != -100 across the entire [B, T] batch.
@@ -80,6 +84,7 @@ __device__ void stage_preamble(const MegakernelArgs& args, int Mw) {
 // Embedding forward: x[wave_tok_offset..+Mw] -> FP32 x_in[0] [Mw, 256]
 // -----------------------------------------------------------------------------
 
+template <bool FullSectors = false>
 __device__ void stage_embed_fwd(const MegakernelArgs& args, int wave_tok_offset, int Mw) {
     const int warp_id = threadIdx.x >> 5;
     const int lane = threadIdx.x & 31;
@@ -88,11 +93,21 @@ __device__ void stage_embed_fwd(const MegakernelArgs& args, int wave_tok_offset,
 
     for (int r = global_warp; r < Mw; r += total_warps) {
         int64_t tok = ldcg_i64(&args.x[wave_tok_offset + r]);
-        const float* src = args.emb_w + tok * WIDTH + lane * 8;
-        float* dst = args.x_in[0] + r * WIDTH + lane * 8;
+        const float* src = args.emb_w + tok * WIDTH;
+        float* dst = args.x_in[0] + r * WIDTH;
+        if constexpr (FullSectors) {
+            if (reinterpret_cast<uintptr_t>(src) % alignof(uint4) == 0) {
+                #pragma unroll
+                for (int col = lane * 4; col < WIDTH; col += 32 * 4) {
+                    stcg_u4(dst + col, ldcg_u4(src + col));
+                }
+                continue;
+            }
+        }
         #pragma unroll
         for (int j = 0; j < 8; ++j) {
-            stcg_f32(&dst[j], ldcg_f32(&src[j]));
+            const int col = FullSectors ? 32 * j + lane : lane * 8 + j;
+            stcg_f32(dst + col, ldcg_f32(src + col));
         }
     }
 }
@@ -101,7 +116,7 @@ __device__ void stage_embed_fwd(const MegakernelArgs& args, int wave_tok_offset,
 // Embedding backward: conflict-free byte-bucket scan accumulating dh -> d_emb_w
 // -----------------------------------------------------------------------------
 
-__device__ void stage_embed_bwd(
+static __device__ void stage_embed_bwd(
     const MegakernelArgs& args, int wave_tok_offset, int Mw, uint8_t* smem
 ) {
     uint8_t* s_toks = smem + 16;  // 4096 bytes for token chunk
@@ -150,139 +165,378 @@ __device__ void stage_embed_bwd(
 // LayerNorm forward: FP32 x [Mw, 256] -> BF16 y [Mw, 256] + FP32 mean/rstd
 // -----------------------------------------------------------------------------
 
-__device__ void stage_layernorm_fwd(
+// The warp owns a full row, eight naturally aligned consecutive floats per lane.
+__device__ __forceinline__ void load_ln_f32x8(const float* src, float (&v)[8]) {
+    #pragma unroll
+    for (int j = 0; j < 8; j += 4) {
+        const uint4 u = ldcg_u4(src + j);
+        v[j] = __uint_as_float(u.x);
+        v[j + 1] = __uint_as_float(u.y);
+        v[j + 2] = __uint_as_float(u.z);
+        v[j + 3] = __uint_as_float(u.w);
+    }
+}
+
+// Two neighboring lanes cooperate on two complete 32-byte sectors, then swap
+// the four middle words so each lane owns its original eight consecutive floats.
+struct LnSectorPair { uint4 lo, hi; };
+
+template <bool ReadOnly>
+__device__ __forceinline__ LnSectorPair load_ln_sector_pair(const float* row, int lane) {
+    const float* first = row + (lane & ~1) * 8 + (lane & 1) * 4;
+    const uint4 lo = ReadOnly ? __ldg(reinterpret_cast<const uint4*>(first)) : ldcg_u4(first);
+    const uint4 hi = ReadOnly ? __ldg(reinterpret_cast<const uint4*>(first + 8)) : ldcg_u4(first + 8);
+    return {lo, hi};
+}
+
+__device__ __forceinline__ void unpack_ln_sector_pair(LnSectorPair pair, int lane, float (&v)[8]) {
+    const bool odd = (lane & 1) != 0;
+    const uint4 lo = pair.lo, hi = pair.hi;
+    const uint32_t low[4] = {lo.x, lo.y, lo.z, lo.w};
+    const uint32_t high[4] = {hi.x, hi.y, hi.z, hi.w};
+    #pragma unroll
+    for (int j = 0; j < 4; ++j) {
+        const uint32_t peer = __shfl_xor_sync(0xffffffffu, odd ? low[j] : high[j], 1);
+        v[j] = __uint_as_float(odd ? peer : low[j]);
+        v[4 + j] = __uint_as_float(odd ? high[j] : peer);
+    }
+}
+
+template <bool ReadOnly>
+__device__ __forceinline__ void load_ln_full_sectors(const float* row, int lane, float (&v)[8]) {
+    if constexpr (ReadOnly) {
+        // Gamma and beta may be contiguous slices with a non-vector-aligned base.
+        if (reinterpret_cast<uintptr_t>(row) % alignof(uint4) != 0) {
+            #pragma unroll
+            for (int j = 0; j < 8; ++j) v[j] = __ldg(row + lane * 8 + j);
+            return;
+        }
+    }
+    unpack_ln_sector_pair(load_ln_sector_pair<ReadOnly>(row, lane), lane, v);
+}
+
+// Inverse lane exchange of load_ln_full_sectors for the FP32 residual gradient.
+__device__ __forceinline__ void store_ln_full_sectors(float* row, int lane, const float (&v)[8]) {
+    const bool odd = lane & 1;
+    float* first = row + (lane & ~1) * 8 + (lane & 1) * 4;
+    uint32_t lo[4], hi[4];
+    #pragma unroll
+    for (int j = 0; j < 4; ++j) {
+        const uint32_t a = __float_as_uint(v[j]), b = __float_as_uint(v[j + 4]);
+        const uint32_t peer = __shfl_xor_sync(0xffffffffu, odd ? a : b, 1);
+        lo[j] = odd ? peer : a;
+        hi[j] = odd ? b : peer;
+    }
+    stcg_u4(first, make_uint4(lo[0], lo[1], lo[2], lo[3]));
+    stcg_u4(first + 8, make_uint4(hi[0], hi[1], hi[2], hi[3]));
+}
+
+// An MMA warp accesses eight residual rows at once. Offset the groups of eight
+// adjacent FP32 channels across shared-memory banks while preserving vector alignment.
+__device__ __forceinline__ int shared_residual_index(int row, int col) {
+    return row * WIDTH + (col ^ ((row & 3) * 8));
+}
+
+template <bool TileLocal = false, bool FullSectors = false, bool PackStats = false, bool ReadOnlyInput = false,
+          int TileRows = 64, int TileWarps = WARPS_PER_BLOCK, bool SharedResidual = false, bool PanelMajor = false,
+          bool PrefetchRow = false, int PanelRows = TileRows, bool InterleaveRowHalves = false>
+__device__ __forceinline__ void stage_layernorm_fwd(
     const float* x, const float* gamma, const float* beta,
     __nv_bfloat16* y_bf16, float* mean_out, float* rstd_out,
-    int Mw, bool save_stats
+    int Mw, bool save_stats, int first_row = 0, __nv_bfloat16* shared_rows = nullptr
 ) {
     const int warp_id = threadIdx.x >> 5;
     const int lane = threadIdx.x & 31;
     const int total_warps = gridDim.x * WARPS_PER_BLOCK;
     const int global_warp = blockIdx.x * WARPS_PER_BLOCK + warp_id;
+    static_assert(!PanelMajor || (TileLocal && WIDTH % 64 == 0 && PanelRows >= TileRows));
+    static_assert(!InterleaveRowHalves || (PanelMajor && TileRows == 128 && PanelRows == 128));
+    const auto shared_index = [lane](int row) {
+        const int col = lane * 8;
+        // Each TMEM warp band then contains 16 rows from each logical 64-token half.
+        if constexpr (InterleaveRowHalves) row = (row & 15) + ((row & 48) << 1) + ((row & 64) >> 2);
+        // A K-major MMA descriptor reads consecutive [TileRows, 64] panels.
+        if constexpr (PanelMajor) return (col / 64) * PanelRows * 64 + swizzle_64(row, col % 64);
+        return swizzle_256(row, col);
+    };
 
     float g[8], b[8];
-    #pragma unroll
-    for (int j = 0; j < 8; ++j) {
-        g[j] = __ldg(&gamma[lane * 8 + j]);
-        b[j] = __ldg(&beta[lane * 8 + j]);
+    if constexpr (FullSectors) {
+        load_ln_full_sectors<true>(gamma, lane, g);
+        load_ln_full_sectors<true>(beta, lane, b);
+    } else {
+        #pragma unroll
+        for (int j = 0; j < 8; ++j) {
+            g[j] = __ldg(&gamma[lane * 8 + j]);
+            b[j] = __ldg(&beta[lane * 8 + j]);
+        }
     }
 
-    for (int r = global_warp; r < Mw; r += total_warps) {
-        const float* x_row = x + r * WIDTH + lane * 8;
-        float v[8];
-        float s = 0.0f;
-        #pragma unroll
-        for (int j = 0; j < 8; ++j) {
-            v[j] = ldcg_f32(&x_row[j]);
-            s += v[j];
-        }
-        float mean = warp_sum(s) * (1.0f / static_cast<float>(WIDTH));
-        float sq = 0.0f;
-        #pragma unroll
-        for (int j = 0; j < 8; ++j) {
-            float d = v[j] - mean;
-            sq += d * d;
-        }
-        float rstd = rsqrtf(warp_sum(sq) * (1.0f / static_cast<float>(WIDTH)) + LN_EPS);
-        if (save_stats && lane == 0) {
-            stcg_f32(&mean_out[r], mean);
-            stcg_f32(&rstd_out[r], rstd);
-        }
+    // Eight successive rows per warp let lanes 0..7 publish two complete
+    // sectors of statistics. Each row retains its original arithmetic order.
+    constexpr int rows_per_group = PackStats ? 8 : 1;
+    const int first = TileLocal ? first_row + warp_id * rows_per_group : global_warp * rows_per_group;
+    const int end = TileLocal ? first_row + TileRows : Mw;
+    const int stride = (TileLocal ? TileWarps : total_warps) * rows_per_group;
+    static_assert(!PrefetchRow || (TileLocal && FullSectors && PackStats && !ReadOnlyInput && !SharedResidual));
+    LnSectorPair prefetched;
+    if constexpr (PrefetchRow) {
+        if (first < end && first < Mw) prefetched = load_ln_sector_pair<false>(x + first * WIDTH, lane);
+    }
+    for (int group = first; group < end; group += stride) {
+        float saved_mean = 0.f, saved_rstd = 0.f;
+        #pragma unroll 1
+        for (int offset = 0; offset < rows_per_group; ++offset) {
+            const int r = group + offset;
+            if constexpr (TileLocal) {
+                if (r >= Mw) {
+                    *reinterpret_cast<uint4*>(&shared_rows[shared_index(r - first_row)]) = make_uint4(0, 0, 0, 0);
+                    continue;
+                }
+            }
+            const int input_row = SharedResidual ? r - first_row : r;
+            const float* x_row = x + input_row * WIDTH + lane * 8;
+            float v[8];
+            if constexpr (PrefetchRow) {
+                const LnSectorPair current = prefetched;
+                // Cross the gap between this warp's two groups of eight rows.
+                // Leave the next input in load registers until its own lane exchange.
+                const int next = offset + 1 < rows_per_group ? r + 1 : group + stride;
+                if (next < end && next < Mw) prefetched = load_ln_sector_pair<false>(x + next * WIDTH, lane);
+                unpack_ln_sector_pair(current, lane, v);
+            } else if constexpr (SharedResidual) {
+                static_assert(FullSectors && TileLocal);
+                const auto* src = reinterpret_cast<const float4*>(x + shared_residual_index(input_row, lane * 8));
+                const float4 lo = src[0], hi = src[1];
+                v[0] = lo.x; v[1] = lo.y; v[2] = lo.z; v[3] = lo.w;
+                v[4] = hi.x; v[5] = hi.y; v[6] = hi.z; v[7] = hi.w;
+            } else if constexpr (FullSectors) load_ln_full_sectors<ReadOnlyInput>(x + r * WIDTH, lane, v);
+            else if constexpr (TileLocal) load_ln_f32x8(x_row, v);
+            float s = 0.0f;
+            #pragma unroll
+            for (int j = 0; j < 8; ++j) {
+                if constexpr (!TileLocal && !FullSectors) v[j] = ldcg_f32(&x_row[j]);
+                s += v[j];
+            }
+            float mean = warp_sum(s) * (1.0f / static_cast<float>(WIDTH));
+            float sq = 0.0f;
+            #pragma unroll
+            for (int j = 0; j < 8; ++j) {
+                float d = v[j] - mean;
+                sq += d * d;
+            }
+            float rstd = rsqrtf(warp_sum(sq) * (1.0f / static_cast<float>(WIDTH)) + LN_EPS);
+            if (save_stats) {
+                if constexpr (PackStats) {
+                    if (lane == offset) {
+                        saved_mean = mean;
+                        saved_rstd = rstd;
+                    }
+                } else if (lane == 0) {
+                    stcg_f32(&mean_out[r], mean);
+                    stcg_f32(&rstd_out[r], rstd);
+                }
+            }
 
-        uint4 packed;
-        packed.x = pack_bf16x2((v[0] - mean) * rstd * g[0] + b[0], (v[1] - mean) * rstd * g[1] + b[1]);
-        packed.y = pack_bf16x2((v[2] - mean) * rstd * g[2] + b[2], (v[3] - mean) * rstd * g[3] + b[3]);
-        packed.z = pack_bf16x2((v[4] - mean) * rstd * g[4] + b[4], (v[5] - mean) * rstd * g[5] + b[5]);
-        packed.w = pack_bf16x2((v[6] - mean) * rstd * g[6] + b[6], (v[7] - mean) * rstd * g[7] + b[7]);
-        stcg_u4(&y_bf16[r * WIDTH + lane * 8], packed);
+            uint4 packed;
+            packed.x = pack_bf16x2((v[0] - mean) * rstd * g[0] + b[0], (v[1] - mean) * rstd * g[1] + b[1]);
+            packed.y = pack_bf16x2((v[2] - mean) * rstd * g[2] + b[2], (v[3] - mean) * rstd * g[3] + b[3]);
+            packed.z = pack_bf16x2((v[4] - mean) * rstd * g[4] + b[4], (v[5] - mean) * rstd * g[5] + b[5]);
+            packed.w = pack_bf16x2((v[6] - mean) * rstd * g[6] + b[6], (v[7] - mean) * rstd * g[7] + b[7]);
+            if constexpr (TileLocal) {
+                *reinterpret_cast<uint4*>(&shared_rows[shared_index(r - first_row)]) = packed;
+                if (!save_stats) continue;  // Only the first output tile saves global inputs for backward.
+            }
+            stcg_u4(&y_bf16[r * WIDTH + lane * 8], packed);
+        }
+        if constexpr (PackStats) {
+            if (save_stats && lane < 8 && group + lane < Mw) {
+                stcg_f32(mean_out + group + lane, saved_mean);
+                stcg_f32(rstd_out + group + lane, saved_rstd);
+            }
+        }
     }
 }
 
 // -----------------------------------------------------------------------------
 // Fused LayerNorm backward + residual add + optional BF16 cast of dh,
-// zeroing d_h_norm in-place as it is consumed.
+// zeroing FP32 accumulation scratch as it is consumed. BF16 scratch is written
+// in full by the next GEMM and is read only here.
 // -----------------------------------------------------------------------------
 
+template <bool FullSectors = false, bool SharedDX = false, bool ByteInput = false, typename Grad>
 __device__ void stage_layernorm_bwd_res(
-    float* dh_io, __nv_bfloat16* dY_bf16_out, float* d_h_norm,
+    float* dh_io, __nv_bfloat16* dY_bf16_out, Grad* d_h_norm,
     const float* x_saved, const float* mean_saved, const float* rstd_saved,
-    const float* gamma, int Mw, bool add_residual, bool write_dy_bf16
+    const float* gamma, int Mw, bool add_residual, bool write_dy_bf16, int first_row = 0,
+    const int64_t* tokens = nullptr
 ) {
+    constexpr bool packed_grad = std::is_same_v<std::remove_const_t<Grad>, __nv_bfloat16>;
+    static_assert(packed_grad || std::is_same_v<Grad, float>);
+    static_assert(!SharedDX || (FullSectors && packed_grad));
+    static_assert(!ByteInput || SharedDX);
     const int warp_id = threadIdx.x >> 5;
     const int lane = threadIdx.x & 31;
-    const int total_warps = gridDim.x * WARPS_PER_BLOCK;
-    const int global_warp = blockIdx.x * WARPS_PER_BLOCK + warp_id;
+    const int total_warps = SharedDX ? blockDim.x >> 5 : gridDim.x * WARPS_PER_BLOCK;
+    const int owning_warp = SharedDX ? warp_id : blockIdx.x * WARPS_PER_BLOCK + warp_id;
 
     float g[8];
-    #pragma unroll
-    for (int j = 0; j < 8; ++j) {
-        g[j] = __ldg(&gamma[lane * 8 + j]);
+    if constexpr (FullSectors) {
+        load_ln_full_sectors<true>(gamma, lane, g);
+    } else {
+        #pragma unroll
+        for (int j = 0; j < 8; ++j) g[j] = __ldg(&gamma[lane * 8 + j]);
     }
 
-    for (int r = global_warp; r < Mw; r += total_warps) {
-        float mean = ldcg_f32(&mean_saved[r]);
-        float rstd = ldcg_f32(&rstd_saved[r]);
-        const float* x_row = x_saved + r * WIDTH + lane * 8;
-        float* dy_row = d_h_norm + r * WIDTH + lane * 8;
-        float* dh_row = dh_io + r * WIDTH + lane * 8;
-
-        float xhat[8], dg[8];
-        float sg = 0.0f;
-        float sgx = 0.0f;
-        #pragma unroll
-        for (int j = 0; j < 8; ++j) {
-            float xv = ldcg_f32(&x_row[j]);
-            float dyv = round_bf16_to_f32(ldcg_f32(&dy_row[j]));
-            stcg_f32(&dy_row[j], 0.0f);  // Restore zero-invariant for next MLP bwd.
-            xhat[j] = (xv - mean) * rstd;
-            dg[j] = dyv * g[j];
-            sg += dg[j];
-            sgx += dg[j] * xhat[j];
-        }
-        float mean_g = warp_sum(sg) * (1.0f / static_cast<float>(WIDTH));
-        float mean_gx = warp_sum(sgx) * (1.0f / static_cast<float>(WIDTH));
-
-        float out[8];
-        #pragma unroll
-        for (int j = 0; j < 8; ++j) {
-            float dx = rstd * (dg[j] - mean_g - xhat[j] * mean_gx);
-            if (add_residual) {
-                dx += ldcg_f32(&dh_row[j]);
+    constexpr int rows_per_group = FullSectors ? 8 : 1;
+    const int stride = total_warps * rows_per_group;
+    for (int group = owning_warp * rows_per_group; group < Mw; group += stride) {
+        float saved_mean = 0.f, saved_rstd = 0.f;
+        int saved_byte = 0;
+        if constexpr (FullSectors) {
+            if (lane < 8) {
+                saved_mean = ldcg_f32(mean_saved + first_row + group + lane);
+                saved_rstd = ldcg_f32(rstd_saved + first_row + group + lane);
+                if constexpr (ByteInput) saved_byte = static_cast<int>(ldcg_i64(tokens + first_row + group + lane));
             }
-            out[j] = dx;
-            stcg_f32(&dh_row[j], dx);
         }
-        if (write_dy_bf16) {
-            uint4 packed;
-            packed.x = pack_bf16x2(out[0], out[1]);
-            packed.y = pack_bf16x2(out[2], out[3]);
-            packed.z = pack_bf16x2(out[4], out[5]);
-            packed.w = pack_bf16x2(out[6], out[7]);
-            stcg_u4(&dY_bf16_out[r * WIDTH + lane * 8], packed);
+        #pragma unroll 1
+        for (int offset = 0; offset < rows_per_group; ++offset) {
+            const int r = first_row + group + offset;
+            float mean, rstd;
+            if constexpr (FullSectors) {
+                mean = __shfl_sync(0xffffffffu, saved_mean, offset);
+                rstd = __shfl_sync(0xffffffffu, saved_rstd, offset);
+            } else {
+                mean = ldcg_f32(&mean_saved[r]);
+                rstd = ldcg_f32(&rstd_saved[r]);
+            }
+            const int x_index = ByteInput ? __shfl_sync(0xffffffffu, saved_byte, offset) : r;
+            const float* x_base = x_saved + x_index * WIDTH;
+            const float* x_row = x_base + lane * 8;
+            // The fused GEMM rounds to BF16 in a swizzled shared tile. All
+            // other arguments use global row coordinates in both schedules.
+            const int dy_index = SharedDX ? swizzle_256(group + offset, lane * 8) : r * WIDTH + lane * 8;
+            Grad* dy_row = d_h_norm + dy_index;
+            float* dh_row = dh_io + r * WIDTH + lane * 8;
+
+            float xhat[8], dg[8];
+            float values[8], gradient[8], residual[8];
+            if constexpr (packed_grad) {
+                if constexpr (FullSectors) load_ln_full_sectors<ByteInput>(x_base, lane, values);
+                else load_ln_f32x8(x_row, values);
+                const uint4 u = SharedDX ? *reinterpret_cast<const uint4*>(dy_row) : ldcg_u4(dy_row);
+                const uint32_t pair[4] = {u.x, u.y, u.z, u.w};
+                #pragma unroll
+                for (int j = 0; j < 4; ++j) {
+                    gradient[2 * j] = bf16_to_f32(u16_to_bf16(static_cast<uint16_t>(pair[j])));
+                    gradient[2 * j + 1] = bf16_to_f32(u16_to_bf16(static_cast<uint16_t>(pair[j] >> 16)));
+                }
+            }
+            float sg = 0.0f;
+            float sgx = 0.0f;
+            #pragma unroll
+            for (int j = 0; j < 8; ++j) {
+                float xv, dyv;
+                if constexpr (packed_grad) {
+                    xv = values[j];
+                    dyv = gradient[j];
+                } else {
+                    xv = ldcg_f32(&x_row[j]);
+                    dyv = round_bf16_to_f32(ldcg_f32(&dy_row[j]));
+                    stcg_f32(&dy_row[j], 0.0f);
+                }
+                xhat[j] = (xv - mean) * rstd;
+                dg[j] = dyv * g[j];
+                sg += dg[j];
+                sgx += dg[j] * xhat[j];
+            }
+            float mean_g = warp_sum(sg) * (1.0f / static_cast<float>(WIDTH));
+            float mean_gx = warp_sum(sgx) * (1.0f / static_cast<float>(WIDTH));
+
+            float out[8];
+            if constexpr (packed_grad) {
+                if (add_residual) {
+                    if constexpr (FullSectors) load_ln_full_sectors<false>(dh_io + r * WIDTH, lane, residual);
+                    else load_ln_f32x8(dh_row, residual);
+                }
+            }
+            #pragma unroll
+            for (int j = 0; j < 8; ++j) {
+                float dx = rstd * (dg[j] - mean_g - xhat[j] * mean_gx);
+                if (add_residual) {
+                    if constexpr (packed_grad) dx += residual[j];
+                    else dx += ldcg_f32(&dh_row[j]);
+                }
+                out[j] = dx;
+                if constexpr (!packed_grad) stcg_f32(&dh_row[j], dx);
+            }
+            if constexpr (packed_grad && FullSectors) {
+                store_ln_full_sectors(dh_io + r * WIDTH, lane, out);
+            } else if constexpr (packed_grad) {
+                #pragma unroll
+                for (int j = 0; j < 8; j += 4) {
+                    stcg_u4(dh_row + j, make_uint4(__float_as_uint(out[j]), __float_as_uint(out[j + 1]),
+                                                  __float_as_uint(out[j + 2]), __float_as_uint(out[j + 3])));
+                }
+            }
+            if (write_dy_bf16) {
+                uint4 packed;
+                packed.x = pack_bf16x2(out[0], out[1]);
+                packed.y = pack_bf16x2(out[2], out[3]);
+                packed.z = pack_bf16x2(out[4], out[5]);
+                packed.w = pack_bf16x2(out[6], out[7]);
+                stcg_u4(&dY_bf16_out[r * WIDTH + lane * 8], packed);
+            }
         }
     }
 }
 
+template <bool AddResidual, bool ByteInput = false>
+__device__ __forceinline__ void stage_shared_dx_norm(
+    float* dh, __nv_bfloat16* dy_out, const __nv_bfloat16* tile_dx,
+    const float* x_saved, const float* mean_saved, const float* rstd_saved,
+    const float* gamma, int first_row, int valid_rows, bool write_dy, const int64_t* tokens = nullptr
+) {
+    // The caller has synchronized its GEMM epilogue, and each tile contains
+    // whole groups of eight rows (supported sequence lengths are multiples of 16).
+    stage_layernorm_bwd_res<true, true, ByteInput>(dh, dy_out, tile_dx, x_saved, mean_saved, rstd_saved,
+                                                  gamma, valid_rows, AddResidual, write_dy, first_row, tokens);
+}
+
 // -----------------------------------------------------------------------------
 // Fused QKV GEMM + bias + in-register RoPE -> [W, H, T, 64] Q, K, V
-// Tile: BM=64, BN=64 (1 exact head!), BK=32, double-buffered SMEM = 16 KiB.
+// Tile: 64 tokens x (1 or 2 heads), BK=32, double-buffered SMEM = 16 or 24 KiB.
 // -----------------------------------------------------------------------------
 
+template <bool TwoHeads = false, bool FuseLn = false, bool ReuseLn = false, bool FullSectorLn = false,
+          bool FullSectorRope = false, bool ByteTable = false>
 __device__ void stage_qkv_rope_fwd(
     const __nv_bfloat16* h_norm, const __nv_bfloat16* W_qkv, const float* b_qkv,
     const float* rope_cos, const float* rope_sin,
     __nv_bfloat16* Q, __nv_bfloat16* K, __nv_bfloat16* V,
-    int W, int T, uint8_t* smem
+    int W, int T, uint8_t* smem, const float* x = nullptr,
+    const float* ln_weight = nullptr, const float* ln_bias = nullptr,
+    float* mean_out = nullptr, float* rstd_out = nullptr, __nv_bfloat16* saved_ln = nullptr
 ) {
+    static_assert(!FuseLn || TwoHeads);
+    static_assert(!ReuseLn || FuseLn);
+    static_assert(!ByteTable || (FuseLn && FullSectorLn && FullSectorRope));
     const int Mw = W * T;
     const int num_m_tiles = (Mw + 63) >> 6;
-    constexpr int num_n_tiles = QKV_DIM / 64;  // 12 (4 Q, 4 K, 4 V)
+    constexpr int heads_per_tile = TwoHeads ? 2 : 1;
+    constexpr int tile_cols = heads_per_tile * HEAD_DIM;
+    constexpr int warp_cols = tile_cols / 2;
+    constexpr int warp_n_fragments = warp_cols / 8;
+    static_assert(HEADS % heads_per_tile == 0);
+    constexpr int num_n_tiles = QKV_DIM / tile_cols;
     const int total_tiles = num_m_tiles * num_n_tiles;
 
-    __nv_bfloat16* s_A0 = reinterpret_cast<__nv_bfloat16*>(smem + 16);
+    // Fused layout: 32 KiB of normalized rows and two 8 KiB QKV weight panels.
+    __nv_bfloat16* s_A0 = reinterpret_cast<__nv_bfloat16*>(FuseLn ? smem : smem + 16);
     __nv_bfloat16* s_A1 = s_A0 + 64 * 32;
-    __nv_bfloat16* s_B0 = s_A1 + 64 * 32;
-    __nv_bfloat16* s_B1 = s_B0 + 64 * 32;
+    __nv_bfloat16* s_B0 = s_A0 + (FuseLn ? 64 * WIDTH : 2 * 64 * 32);
+    __nv_bfloat16* s_B1 = s_B0 + tile_cols * 32;
     __nv_bfloat16* s_A[2] = {s_A0, s_A1};
     __nv_bfloat16* s_B[2] = {s_B0, s_B1};
 
@@ -290,47 +544,57 @@ __device__ void stage_qkv_rope_fwd(
     const int warp_id = tid >> 5;
     const int lane = tid & 31;
     const int warp_m = warp_id >> 1;  // 0..1 (32 rows each)
-    const int warp_n = warp_id & 1;   // 0..1 (32 cols each)
+    const int warp_n = warp_id & 1;   // 0..1 (warp_cols columns each)
     const int g_id = lane >> 2;       // 0..7
     const int t_in_g = lane & 3;      // 0..3
 
-    for (int tile_id = blockIdx.x; tile_id < total_tiles; tile_id += gridDim.x) {
+    auto project_tile = [&](int m_tile, int n_tile) {
         __syncthreads();
 
-        int m_tile = tile_id / num_n_tiles;
-        int n_tile = tile_id - m_tile * num_n_tiles;
         int m_base = m_tile * 64;
-        int n_base = n_tile * 64;
+        int n_base = n_tile * tile_cols;
 
-        float acc[2][4][4];
+        float acc[2][warp_n_fragments][4];
         #pragma unroll
         for (int mt = 0; mt < 2; ++mt)
             #pragma unroll
-            for (int nt = 0; nt < 4; ++nt)
+            for (int nt = 0; nt < warp_n_fragments; ++nt)
                 #pragma unroll
                 for (int r = 0; r < 4; ++r)
                     acc[mt][nt][r] = 0.0f;
 
-        // Preload stage 0 (k_blk = 0): 64*32/8 = 256 16B chunks = 2 per thread for A and B.
+        // Load one input panel, shared by all output heads in this tile.
         auto load_stage = [&](int stage, int k_base) {
             #pragma unroll
             for (int i = 0; i < 2; ++i) {
                 int chunk = tid + i * BLOCK_THREADS;  // 0..255
                 int row = chunk >> 2;                 // 0..63
                 int col = (chunk & 3) << 3;           // 0, 8, 16, 24
-                int gm = m_base + row;
-                bool valid_m = gm < Mw;
-                const __nv_bfloat16* src_a = valid_m ? &h_norm[gm * WIDTH + k_base + col] : h_norm;
-                cp_async_cg_16_z(&s_A[stage][swizzle_32(row, col)], src_a, valid_m);
+                if constexpr (!FuseLn) {
+                    int gm = m_base + row;
+                    bool valid_m = gm < Mw;
+                    const __nv_bfloat16* src_a = valid_m ? &h_norm[gm * WIDTH + k_base + col] : h_norm;
+                    cp_async_cg_16_z(&s_A[stage][swizzle_32(row, col)], src_a, valid_m);
+                }
 
-                const __nv_bfloat16* src_b = &W_qkv[(n_base + row) * WIDTH + k_base + col];
-                cp_async_cg_16(&s_B[stage][swizzle_32(row, col)], src_b);
+                #pragma unroll
+                for (int h = 0; h < heads_per_tile; ++h) {
+                    int wr = row + h * HEAD_DIM;
+                    const __nv_bfloat16* src_b = &W_qkv[(n_base + wr) * WIDTH + k_base + col];
+                    cp_async_cg_16(&s_B[stage][swizzle_32(wr, col)], src_b);
+                }
             }
             cp_async_commit();
         };
 
         constexpr int K_STEPS = WIDTH / 32;  // 8
         load_stage(0, 0);
+        if constexpr (FuseLn) {
+            if (!ReuseLn || n_tile == 0) {
+                stage_layernorm_fwd<true, FullSectorLn, FullSectorRope, ByteTable>(x, ln_weight, ln_bias, saved_ln, mean_out, rstd_out,
+                                          Mw, n_tile == 0, m_base, s_A0);
+            }
+        }
 
         #pragma unroll
         for (int kb = 0; kb < K_STEPS; ++kb) {
@@ -353,13 +617,13 @@ __device__ void stage_qkv_rope_fwd(
                     int sc = ks * 16 + ((lane >> 4) << 3);
                     ldmatrix_x4(
                         a_frag[mt][0], a_frag[mt][1], a_frag[mt][2], a_frag[mt][3],
-                        &s_A[cur][swizzle_32(sr, sc)]
+                        FuseLn ? &s_A0[swizzle_256(sr, kb * 32 + sc)] : &s_A[cur][swizzle_32(sr, sc)]
                     );
                 }
                 #pragma unroll
-                for (int nt = 0; nt < 4; ++nt) {
+                for (int nt = 0; nt < warp_n_fragments; ++nt) {
                     uint32_t b0, b1;
-                    int sr = warp_n * 32 + nt * 8 + (lane & 7);
+                    int sr = warp_n * warp_cols + nt * 8 + (lane & 7);
                     int sc = ks * 16 + (((lane >> 3) & 1) << 3);
                     ldmatrix_x2(b0, b1, &s_B[cur][swizzle_32(sr, sc)]);
                     #pragma unroll
@@ -376,60 +640,77 @@ __device__ void stage_qkv_rope_fwd(
         }
 
         // Epilogue: add bias, round to BF16, apply in-register RoPE to Q and K, store [W, H, T, 64].
-        const int which = n_tile >> 2;  // 0=Q, 1=K, 2=V
-        const int head = n_tile & 3;
+        const int which = n_base / WIDTH;  // 0=Q, 1=K, 2=V
+        const int warp_first_col = n_base + warp_n * warp_cols;
+        const int head = (warp_first_col % WIDTH) / HEAD_DIM;
         __nv_bfloat16* dst_base = (which == 0) ? Q : ((which == 1) ? K : V);
 
         #pragma unroll
-        for (int nt = 0; nt < 4; ++nt) {
-            int d_even = warp_n * 32 + nt * 8 + 2 * t_in_g;
-            int c_even = n_base + d_even;
-            float b0 = round_bf16_to_f32(__ldg(&b_qkv[c_even]));
-            float b1 = round_bf16_to_f32(__ldg(&b_qkv[c_even + 1]));
-            int pair_idx = d_even >> 1;
+        for (int nt = 0; nt < warp_n_fragments; nt += FullSectorRope ? 2 : 1) {
+            const int first_col = warp_first_col + nt * 8;
+            const int first_dim = first_col % HEAD_DIM;
+            const int lane_col = first_col + 2 * t_in_g;
+            auto load_bias = [&](int c) {
+                float2 b;
+                if constexpr (FullSectorRope) b = load_readonly_f32_pair(b_qkv + c);
+                else b = make_float2(__ldg(b_qkv + c), __ldg(b_qkv + c + 1));
+                return make_float2(round_bf16_to_f32(b.x), round_bf16_to_f32(b.y));
+            };
+            const float2 bias = load_bias(lane_col);
+            float2 next_bias;
+            if constexpr (FullSectorRope) next_bias = load_bias(lane_col + 8);
 
             #pragma unroll
             for (int mt = 0; mt < 2; ++mt) {
-                int r0 = m_base + warp_m * 32 + mt * 16 + g_id;
-                int r1 = r0 + 8;
-
-                if (r0 < Mw) {
-                    float e = round_bf16_to_f32(acc[mt][nt][0] + b0);
-                    float o = round_bf16_to_f32(acc[mt][nt][1] + b1);
-                    int bw = r0 / T;
-                    int t0 = r0 - bw * T;
-                    if (which < 2) {
-                        float cs = round_bf16_to_f32(__ldg(&rope_cos[t0 * 32 + pair_idx]));
-                        float sn = round_bf16_to_f32(__ldg(&rope_sin[t0 * 32 + pair_idx]));
-                        float re = round_bf16_to_f32(e * cs) - round_bf16_to_f32(o * sn);
-                        float ro = round_bf16_to_f32(e * sn) + round_bf16_to_f32(o * cs);
-                        e = re;
-                        o = ro;
+                auto store_row = [&](int r, int reg) {
+                    if (r >= Mw) return;
+                    const int bw = r / T;
+                    const int t = r - bw * T;
+                    __nv_bfloat16* dst = ByteTable
+                        ? dst_base + r * QKV_DIM + head * HEAD_DIM + first_dim
+                        : dst_base + ((bw * HEADS + head) * T + t) * HEAD_DIM + first_dim;
+                    const int trig = t * (HEAD_DIM / 2) + first_dim / 2;
+                    const float even = acc[mt][nt][reg] + bias.x;
+                    const float odd = acc[mt][nt][reg + 1] + bias.y;
+                    if constexpr (FullSectorRope) {
+                        const uint32_t low = pack_bf16x2(even, odd);
+                        const uint32_t high = pack_bf16x2(acc[mt][nt + 1][reg] + next_bias.x,
+                                                         acc[mt][nt + 1][reg + 1] + next_bias.y);
+                        if constexpr (ByteTable) {
+                            store_mma_bf16_sector(dst, t_in_g, low, high);
+                        } else if (which < 2) {
+                            store_mma_rope_sector<false>(dst, t_in_g, low, high, rope_cos + trig, rope_sin + trig);
+                        } else {
+                            store_mma_bf16_sector(dst, t_in_g, low, high);
+                        }
+                    } else {
+                        float e = round_bf16_to_f32(even);
+                        float o = round_bf16_to_f32(odd);
+                        if (which < 2) {
+                            const float cs = round_bf16_to_f32(__ldg(rope_cos + trig + t_in_g));
+                            const float sn = round_bf16_to_f32(__ldg(rope_sin + trig + t_in_g));
+                            const float re = round_bf16_to_f32(e * cs) - round_bf16_to_f32(o * sn);
+                            o = round_bf16_to_f32(e * sn) + round_bf16_to_f32(o * cs);
+                            e = re;
+                        }
+                        stcg_u32(dst + 2 * t_in_g, pack_bf16x2(e, o));
                     }
-                    stcg_u32(
-                        &dst_base[((bw * HEADS + head) * T + t0) * HEAD_DIM + d_even],
-                        pack_bf16x2(e, o)
-                    );
-                }
-                if (r1 < Mw) {
-                    float e = round_bf16_to_f32(acc[mt][nt][2] + b0);
-                    float o = round_bf16_to_f32(acc[mt][nt][3] + b1);
-                    int bw = r1 / T;
-                    int t1 = r1 - bw * T;
-                    if (which < 2) {
-                        float cs = round_bf16_to_f32(__ldg(&rope_cos[t1 * 32 + pair_idx]));
-                        float sn = round_bf16_to_f32(__ldg(&rope_sin[t1 * 32 + pair_idx]));
-                        float re = round_bf16_to_f32(e * cs) - round_bf16_to_f32(o * sn);
-                        float ro = round_bf16_to_f32(e * sn) + round_bf16_to_f32(o * cs);
-                        e = re;
-                        o = ro;
-                    }
-                    stcg_u32(
-                        &dst_base[((bw * HEADS + head) * T + t1) * HEAD_DIM + d_even],
-                        pack_bf16x2(e, o)
-                    );
-                }
+                };
+                const int r0 = m_base + warp_m * 32 + mt * 16 + g_id;
+                store_row(r0, 0);
+                store_row(r0 + 8, 2);
             }
+        }
+    };
+
+    if constexpr (ReuseLn) {
+        for (int m = blockIdx.x; m < num_m_tiles; m += gridDim.x) {
+            #pragma unroll 1
+            for (int n = 0; n < num_n_tiles; ++n) project_tile(m, n);
+        }
+    } else {
+        for (int tile = blockIdx.x; tile < total_tiles; tile += gridDim.x) {
+            project_tile(tile / num_n_tiles, tile % num_n_tiles);
         }
     }
 }
@@ -438,7 +719,7 @@ __device__ void stage_qkv_rope_fwd(
 // Fused OutProj GEMM + bias + residual add: x_mid = x_in + BF16(O @ W_out^T + b_out)
 // -----------------------------------------------------------------------------
 
-__device__ void stage_out_proj_res_fwd(
+static __device__ void stage_out_proj_res_fwd(
     const __nv_bfloat16* attn_O, const __nv_bfloat16* W_out, const float* b_out,
     const float* x_in, float* x_mid, int Mw, uint8_t* smem
 ) {
@@ -572,6 +853,23 @@ __device__ void stage_out_proj_res_fwd(
 // dO [Mw, 256] = BF16(dY_bf16 [Mw, 256] @ W_out [256, 256])
 // -----------------------------------------------------------------------------
 
+// Invert the lane exchange used by store_mma_bf16_sector. Each group of four
+// lanes reads one aligned sector and recovers its two original MMA fragments.
+__device__ __forceinline__ void load_mma_bf16_sector(
+    const __nv_bfloat16* row16, int t_in_g, uint32_t& low, uint32_t& high
+) {
+    const bool odd = t_in_g & 1;
+    const int col = (t_in_g & 2) * 2 + (t_in_g & 1) * 8;
+    uint32_t first, second;
+    asm volatile("ld.global.cg.v2.u32 {%0, %1}, [%2];"
+                 : "=r"(first), "=r"(second) : "l"(row16 + col) : "memory");
+    const unsigned group = 0xfu << (threadIdx.x & 28);
+    const uint32_t peer = __shfl_xor_sync(group, odd ? first : second, 1, 4);
+    low = odd ? peer : first;
+    high = odd ? second : peer;
+}
+
+template <bool FullSectors = false>
 __device__ void stage_out_proj_bwd_d(
     const __nv_bfloat16* dY_bf16, const __nv_bfloat16* W_out, const __nv_bfloat16* attn_O,
     __nv_bfloat16* dO, float* attn_D, int W, int T, uint8_t* smem
@@ -689,25 +987,34 @@ __device__ void stage_out_proj_bwd_d(
             float sum0 = 0.0f;
             float sum1 = 0.0f;
 
+            auto finish_pair = [&](int row, int reg, int nt, float& sum) {
+                const int base = row * WIDTH + n_base + warp_n * 32 + nt * 8;
+                const float d0 = round_bf16_to_f32(acc[mt][nt][reg]);
+                const float d1 = round_bf16_to_f32(acc[mt][nt][reg + 1]);
+                if constexpr (FullSectors) {
+                    const float d2 = round_bf16_to_f32(acc[mt][nt + 1][reg]);
+                    const float d3 = round_bf16_to_f32(acc[mt][nt + 1][reg + 1]);
+                    uint32_t low, high;
+                    load_mma_bf16_sector(attn_O + base, t_in_g, low, high);
+                    store_mma_bf16_sector(dO + base, t_in_g, pack_bf16x2(d0, d1), pack_bf16x2(d2, d3));
+                    // Keep the original two FP32 products and addition per fragment,
+                    // and accumulate neighboring fragments in their original order.
+                    sum += d0 * bf16_to_f32(u16_to_bf16(static_cast<uint16_t>(low)))
+                         + d1 * bf16_to_f32(u16_to_bf16(static_cast<uint16_t>(low >> 16)));
+                    sum += d2 * bf16_to_f32(u16_to_bf16(static_cast<uint16_t>(high)))
+                         + d3 * bf16_to_f32(u16_to_bf16(static_cast<uint16_t>(high >> 16)));
+                } else {
+                    const int col = base + 2 * t_in_g;
+                    stcg_u32(dO + col, pack_bf16x2(d0, d1));
+                    const float o0 = ldcg_bf16_as_f32(attn_O + col);
+                    const float o1 = ldcg_bf16_as_f32(attn_O + col + 1);
+                    sum += d0 * o0 + d1 * o1;
+                }
+            };
             #pragma unroll
-            for (int nt = 0; nt < 4; ++nt) {
-                int c0 = n_base + warp_n * 32 + nt * 8 + 2 * t_in_g;
-                if (gr0 < Mw) {
-                    float d0 = round_bf16_to_f32(acc[mt][nt][0]);
-                    float d1 = round_bf16_to_f32(acc[mt][nt][1]);
-                    stcg_u32(&dO[gr0 * WIDTH + c0], pack_bf16x2(d0, d1));
-                    float o0 = ldcg_bf16_as_f32(&attn_O[gr0 * WIDTH + c0]);
-                    float o1 = ldcg_bf16_as_f32(&attn_O[gr0 * WIDTH + c0 + 1]);
-                    sum0 += d0 * o0 + d1 * o1;
-                }
-                if (gr1 < Mw) {
-                    float d2 = round_bf16_to_f32(acc[mt][nt][2]);
-                    float d3 = round_bf16_to_f32(acc[mt][nt][3]);
-                    stcg_u32(&dO[gr1 * WIDTH + c0], pack_bf16x2(d2, d3));
-                    float o2 = ldcg_bf16_as_f32(&attn_O[gr1 * WIDTH + c0]);
-                    float o3 = ldcg_bf16_as_f32(&attn_O[gr1 * WIDTH + c0 + 1]);
-                    sum1 += d2 * o2 + d3 * o3;
-                }
+            for (int nt = 0; nt < 4; nt += FullSectors ? 2 : 1) {
+                if (gr0 < Mw) finish_pair(gr0, 0, nt, sum0);
+                if (gr1 < Mw) finish_pair(gr1, 2, nt, sum1);
             }
             sum0 = subwarp4_sum(sum0);
             sum1 = subwarp4_sum(sum1);
@@ -776,22 +1083,31 @@ __device__ void stage_rope_bwd_pack(
 }
 
 // -----------------------------------------------------------------------------
-// General backward GEMM: C [M, 256] (FP32) = A [M, K] (BF16) @ W [K, 256] (BF16)
+// General backward GEMM: C [M, 256] = A [M, K] (BF16) @ W [K, 256] (BF16).
+// Accumulate in FP32, then store FP32 or round once for the BF16 LayerNorm input.
 // Used for d_h_norm = dQKV @ W_qkv (K=768) and d_h_norm = dLogits @ W_emb (K=256).
 // -----------------------------------------------------------------------------
 
-template <int K_DIM>
+template <int K_DIM, bool OneSlab = false, bool OneTile = false, bool FullSectorStore = false, typename Out>
 __device__ void stage_gemm_a_w_fp32(
-    const __nv_bfloat16* A, const __nv_bfloat16* W_mat, float* C,
-    int M, uint8_t* smem
+    const __nv_bfloat16* A, const __nv_bfloat16* W_mat, Out* C,
+    int M, uint8_t* smem, int work_id = 0
 ) {
+    static_assert(!(OneTile && OneSlab));
+    constexpr bool merge_panel_barriers = K_DIM == MLP_DIM && !OneSlab;
+    constexpr int K_STEPS = K_DIM / 32;
+    // The next output tile may prime slot 0 while other warps finish reading slot 1.
+    static_assert(!merge_panel_barriers || K_DIM % 64 == 0);
+    constexpr bool packed_grad = std::is_same_v<Out, __nv_bfloat16>;
+    constexpr bool pair_tiles = FullSectorStore && packed_grad;
+    static_assert(packed_grad || std::is_same_v<Out, float>);
     const int num_m_tiles = (M + 63) >> 6;
     constexpr int num_n_tiles = WIDTH / 64;  // 4
     const int total_tiles = num_m_tiles * num_n_tiles;
 
     __nv_bfloat16* s_A0 = reinterpret_cast<__nv_bfloat16*>(smem + 16);
     __nv_bfloat16* s_A1 = s_A0 + 64 * 32;
-    __nv_bfloat16* s_B0 = s_A1 + 64 * 32;
+    __nv_bfloat16* s_B0 = OneSlab ? s_A1 : s_A1 + 64 * 32;
     __nv_bfloat16* s_B1 = s_B0 + 32 * 64;
     __nv_bfloat16* s_A[2] = {s_A0, s_A1};
     __nv_bfloat16* s_B[2] = {s_B0, s_B1};
@@ -804,8 +1120,12 @@ __device__ void stage_gemm_a_w_fp32(
     const int g_id = lane >> 2;
     const int t_in_g = lane & 3;
 
-    for (int tile_id = blockIdx.x; tile_id < total_tiles; tile_id += gridDim.x) {
-        __syncthreads();
+    // A ready group owns 64 rows and computes its four output tiles on one CTA.
+    const int first_tile = OneSlab ? work_id * num_n_tiles : OneTile ? work_id : static_cast<int>(blockIdx.x);
+    const int end_tile = OneSlab ? first_tile + num_n_tiles : OneTile ? first_tile + 1 : total_tiles;
+    const int tile_stride = (OneSlab || OneTile) ? 1 : static_cast<int>(gridDim.x);
+    for (int tile_id = first_tile; tile_id < end_tile; tile_id += tile_stride) {
+        if constexpr (!merge_panel_barriers) __syncthreads();
 
         int m_tile = tile_id / num_n_tiles;
         int n_tile = tile_id - m_tile * num_n_tiles;
@@ -840,20 +1160,28 @@ __device__ void stage_gemm_a_w_fp32(
             cp_async_commit();
         };
 
-        constexpr int K_STEPS = K_DIM / 32;
-        load_stage(0, 0);
+        if constexpr (!OneSlab) load_stage(0, 0);
 
         #pragma unroll
         for (int kb = 0; kb < K_STEPS; ++kb) {
-            int cur = kb & 1;
-            int nxt = cur ^ 1;
-            if (kb + 1 < K_STEPS) {
-                load_stage(nxt, (kb + 1) * 32);
+            int cur = OneSlab ? 0 : kb & 1;
+            if constexpr (OneSlab) {
+                // Dedicated 8 KiB scratch leaves both live MLP producer slots intact.
+                load_stage(0, kb * 32);
+                cp_async_wait_all();
+            } else if constexpr (merge_panel_barriers) {
+                cp_async_wait_group<0>();
+            } else if (kb + 1 < K_STEPS) {
+                load_stage(cur ^ 1, (kb + 1) * 32);
                 cp_async_wait_group<1>();
             } else {
                 cp_async_wait_all();
             }
             __syncthreads();
+            if constexpr (merge_panel_barriers) {
+                // All current copies are visible and all warps have retired the opposite slot.
+                if (kb + 1 < K_STEPS) load_stage(cur ^ 1, (kb + 1) * 32);
+            }
 
             #pragma unroll
             for (int ks = 0; ks < 2; ++ks) {
@@ -883,27 +1211,52 @@ __device__ void stage_gemm_a_w_fp32(
                     }
                 }
             }
-            __syncthreads();
+            if constexpr (!merge_panel_barriers) __syncthreads();
         }
 
         #pragma unroll
-        for (int nt = 0; nt < 4; ++nt) {
-            int c0 = n_base + warp_n * 32 + nt * 8 + 2 * t_in_g;
+        for (int nt = 0; nt < 4; nt += pair_tiles ? 2 : 1) {
+            int tile_col = n_base + warp_n * 32 + nt * 8;
+            int c0 = tile_col + 2 * t_in_g;
             #pragma unroll
             for (int mt = 0; mt < 2; ++mt) {
                 int r0 = m_base + warp_m * 32 + mt * 16 + g_id;
                 int r1 = r0 + 8;
                 if (r0 < M) {
-                    stcg_f32(&C[r0 * WIDTH + c0], acc[mt][nt][0]);
-                    stcg_f32(&C[r0 * WIDTH + c0 + 1], acc[mt][nt][1]);
+                    if constexpr (pair_tiles) {
+                        store_mma_bf16_sector(&C[r0 * WIDTH + tile_col], t_in_g,
+                            pack_bf16x2(acc[mt][nt][0], acc[mt][nt][1]),
+                            pack_bf16x2(acc[mt][nt + 1][0], acc[mt][nt + 1][1]));
+                    } else if constexpr (packed_grad) {
+                        stcg_u32(&C[r0 * WIDTH + c0], pack_bf16x2(acc[mt][nt][0], acc[mt][nt][1]));
+                    } else {
+                        stcg_f32(&C[r0 * WIDTH + c0], acc[mt][nt][0]);
+                        stcg_f32(&C[r0 * WIDTH + c0 + 1], acc[mt][nt][1]);
+                    }
                 }
                 if (r1 < M) {
-                    stcg_f32(&C[r1 * WIDTH + c0], acc[mt][nt][2]);
-                    stcg_f32(&C[r1 * WIDTH + c0 + 1], acc[mt][nt][3]);
+                    if constexpr (pair_tiles) {
+                        store_mma_bf16_sector(&C[r1 * WIDTH + tile_col], t_in_g,
+                            pack_bf16x2(acc[mt][nt][2], acc[mt][nt][3]),
+                            pack_bf16x2(acc[mt][nt + 1][2], acc[mt][nt + 1][3]));
+                    } else if constexpr (packed_grad) {
+                        stcg_u32(&C[r1 * WIDTH + c0], pack_bf16x2(acc[mt][nt][2], acc[mt][nt][3]));
+                    } else {
+                        stcg_f32(&C[r1 * WIDTH + c0], acc[mt][nt][2]);
+                        stcg_f32(&C[r1 * WIDTH + c0 + 1], acc[mt][nt][3]);
+                    }
                 }
             }
         }
     }
+}
+
+__device__ inline void stage_slab_dx_delayed(
+    const __nv_bfloat16* dz, const __nv_bfloat16* w_up, __nv_bfloat16* dx, int rows, uint8_t* smem
+) {
+    const int groups = (rows + 63) / 64;
+    for (int group = blockIdx.x; group < groups; group += gridDim.x)
+        stage_gemm_a_w_fp32<MLP_DIM, true>(dz, w_up, dx, rows, smem, group);
 }
 
 // -----------------------------------------------------------------------------
@@ -913,7 +1266,7 @@ __device__ void stage_gemm_a_w_fp32(
 // Used for dW_emb (M_OUT=256), dW_out (M_OUT=256), dW_qkv (M_OUT=768).
 // -----------------------------------------------------------------------------
 
-template <int M_OUT>
+template <int M_OUT, bool FullSectors = false>
 __device__ void stage_gemm_at_b_accum(
     const __nv_bfloat16* A, const __nv_bfloat16* B, float* C,
     int K_total, int split_k, uint8_t* smem
@@ -1031,10 +1384,27 @@ __device__ void stage_gemm_at_b_accum(
             #pragma unroll
             for (int nt = 0; nt < 4; ++nt) {
                 int c0 = n_base + warp_n * 32 + nt * 8 + 2 * t_in_g;
-                atomicAdd(&C[r0 * WIDTH + c0], acc[mt][nt][0]);
-                atomicAdd(&C[r0 * WIDTH + c0 + 1], acc[mt][nt][1]);
-                atomicAdd(&C[r1 * WIDTH + c0], acc[mt][nt][2]);
-                atomicAdd(&C[r1 * WIDTH + c0 + 1], acc[mt][nt][3]);
+                if constexpr (FullSectors) {
+                    // Two four-lane MMA row groups share one 8-float row per
+                    // instruction. Exchange one value per lane for each row pair.
+                    const int odd_row = g_id & 1;
+                    const int col = c0 + odd_row;
+                    #pragma unroll
+                    for (int half = 0; half < 2; ++half) {
+                        const float even_col = acc[mt][nt][2 * half];
+                        const float odd_col = acc[mt][nt][2 * half + 1];
+                        const float exchanged = __shfl_xor_sync(
+                            0xffffffffu, odd_row ? even_col : odd_col, 4);
+                        const int first_row = r0 - odd_row + 8 * half;
+                        atomicAdd(&C[first_row * WIDTH + col], odd_row ? exchanged : even_col);
+                        atomicAdd(&C[(first_row + 1) * WIDTH + col], odd_row ? odd_col : exchanged);
+                    }
+                } else {
+                    atomicAdd(&C[r0 * WIDTH + c0], acc[mt][nt][0]);
+                    atomicAdd(&C[r0 * WIDTH + c0 + 1], acc[mt][nt][1]);
+                    atomicAdd(&C[r1 * WIDTH + c0], acc[mt][nt][2]);
+                    atomicAdd(&C[r1 * WIDTH + c0 + 1], acc[mt][nt][3]);
+                }
             }
         }
     }
@@ -1046,6 +1416,7 @@ __device__ void stage_gemm_at_b_accum(
 // SMEM = 8 KiB (s_h) + 16 KiB (s_W reused as FP32 s_logits) = 24 KiB.
 // -----------------------------------------------------------------------------
 
+template <bool FullSectorStore = false, bool FullSectorNorm = false>
 __device__ void stage_lm_head_ce_fwd(
     const MegakernelArgs& args, int wave_tok_offset, int Mw, float inv_valid, uint8_t* smem
 ) {
@@ -1063,10 +1434,15 @@ __device__ void stage_lm_head_ce_fwd(
     const int t_in_g = lane & 3;
 
     float ln_g[8], ln_b[8];
-    #pragma unroll
-    for (int j = 0; j < 8; ++j) {
-        ln_g[j] = __ldg(&args.norm_w[lane * 8 + j]);
-        ln_b[j] = __ldg(&args.norm_b[lane * 8 + j]);
+    if constexpr (FullSectorNorm) {
+        load_ln_full_sectors<true>(args.norm_w, lane, ln_g);
+        load_ln_full_sectors<true>(args.norm_b, lane, ln_b);
+    } else {
+        #pragma unroll
+        for (int j = 0; j < 8; ++j) {
+            ln_g[j] = __ldg(&args.norm_w[lane * 8 + j]);
+            ln_b[j] = __ldg(&args.norm_b[lane * 8 + j]);
+        }
     }
 
     for (int m_tile = blockIdx.x; m_tile < num_tiles; m_tile += gridDim.x) {
@@ -1082,10 +1458,11 @@ __device__ void stage_lm_head_ce_fwd(
             if (gr < Mw) {
                 const float* x_row = args.h_final + gr * WIDTH + lane * 8;
                 float v[8];
+                if constexpr (FullSectorNorm) load_ln_full_sectors<false>(args.h_final + gr * WIDTH, lane, v);
                 float s = 0.0f;
                 #pragma unroll
                 for (int j = 0; j < 8; ++j) {
-                    v[j] = ldcg_f32(&x_row[j]);
+                    if constexpr (!FullSectorNorm) v[j] = ldcg_f32(&x_row[j]);
                     s += v[j];
                 }
                 float mean = warp_sum(s) * (1.0f / static_cast<float>(WIDTH));
@@ -1097,8 +1474,14 @@ __device__ void stage_lm_head_ce_fwd(
                 }
                 float rstd = rsqrtf(warp_sum(sq) * (1.0f / static_cast<float>(WIDTH)) + LN_EPS);
                 if (lane == 0) {
-                    stcg_f32(&args.final_mean[gr], mean);
-                    stcg_f32(&args.final_rstd[gr], rstd);
+                    if constexpr (FullSectorNorm) {
+                        // Borrow loss scratch before the logits/softmax phase.
+                        s_loss[lr] = mean;
+                        s_loss[16 + lr] = rstd;
+                    } else {
+                        stcg_f32(&args.final_mean[gr], mean);
+                        stcg_f32(&args.final_rstd[gr], rstd);
+                    }
                 }
                 uint4 packed;
                 packed.x = pack_bf16x2((v[0] - mean) * rstd * ln_g[0] + ln_b[0], (v[1] - mean) * rstd * ln_g[1] + ln_b[1]);
@@ -1113,6 +1496,13 @@ __device__ void stage_lm_head_ce_fwd(
             }
         }
         __syncthreads();
+
+        if constexpr (FullSectorNorm) {
+            if (tid < 16 && m_base + tid < Mw) {
+                stcg_f32(args.final_mean + m_base + tid, s_loss[tid]);
+                stcg_f32(args.final_rstd + m_base + tid, s_loss[16 + tid]);
+            }
+        }
 
         // 2. Tied LM Head GEMM: logits [16, 256] = s_h [16, 256] @ emb_w_bf16 [256, 256]^T.
         float acc[8][4];
@@ -1174,7 +1564,7 @@ __device__ void stage_lm_head_ce_fwd(
             s_logits[lr0 * VOCAB + c0 + 1] = v1;
             s_logits[lr1 * VOCAB + c0] = v2;
             s_logits[lr1 * VOCAB + c0 + 1] = v3;
-            if (args.logits_out != nullptr) {
+            if (!FullSectorNorm && args.logits_out != nullptr) {
                 int gr0 = m_base + lr0;
                 int gr1 = m_base + lr1;
                 if (gr0 < Mw) {
@@ -1191,6 +1581,22 @@ __device__ void stage_lm_head_ce_fwd(
                 }
             }
         }
+        if constexpr (FullSectorNorm) {
+            if (args.logits_out != nullptr) {
+                #pragma unroll
+                for (int nt = 0; nt < 8; nt += 2) {
+                    #pragma unroll
+                    for (int half = 0; half < 2; ++half) {
+                        const int gr = m_base + g_id + 8 * half;
+                        if (gr < Mw) {
+                            store_mma_bf16_sector(args.logits_out + (wave_tok_offset + gr) * VOCAB + n_base + 8 * nt,
+                                t_in_g, pack_bf16x2(acc[nt][2 * half], acc[nt][2 * half + 1]),
+                                pack_bf16x2(acc[nt + 1][2 * half], acc[nt + 1][2 * half + 1]));
+                        }
+                    }
+                }
+            }
+        }
         __syncthreads();
 
         // 4. Exact FP32 Softmax + Cross-Entropy + dLogits (16 subwarps of 8 threads).
@@ -1198,6 +1604,9 @@ __device__ void stage_lm_head_ce_fwd(
         const int sl = tid & 7;         // 0..7
         const int gr = m_base + lr;
         const int v_base = sl * 32;
+        // Keep the softmax reduction order. Only redistribute its independent outputs.
+        const int out_base = FullSectorStore ? sl * 8 : v_base;
+        constexpr int out_stride = FullSectorStore ? 64 : 8;
 
         float row_loss = 0.0f;
         if (gr < Mw) {
@@ -1223,7 +1632,7 @@ __device__ void stage_lm_head_ce_fwd(
 
                 #pragma unroll
                 for (int q = 0; q < 4; ++q) {
-                    int vb = v_base + q * 8;
+                    int vb = out_base + q * out_stride;
                     float g_out[8];
                     #pragma unroll
                     for (int j = 0; j < 8; ++j) {
@@ -1243,7 +1652,7 @@ __device__ void stage_lm_head_ce_fwd(
                 uint4 zero = make_uint4(0u, 0u, 0u, 0u);
                 #pragma unroll
                 for (int q = 0; q < 4; ++q) {
-                    stcg_u4(&args.dLogits[gr * VOCAB + v_base + q * 8], zero);
+                    stcg_u4(&args.dLogits[gr * VOCAB + out_base + q * out_stride], zero);
                 }
             }
         }

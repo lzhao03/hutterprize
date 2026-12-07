@@ -1,0 +1,250 @@
+--- a/b200_qkv_resident.cu
++++ b/b200_qkv_resident.cu
+@@ -3,6 +3,7 @@
+ namespace {
+ constexpr int resident_parts = WIDTH / k_panel;
+ constexpr int resident_panels = panels / 2;
++enum QkvWork { StreamLnRows = 1, IndependentPanelWorkers = 2 };
+ namespace qi = b200_qkv_issue;
+ using IssueTick = unsigned long long;
+ struct IssueTrace {
+@@ -151,25 +152,53 @@
+ #ifdef HUTTER_B200_ATTENTION_HEADROOM
+ // Each CTA owns half the rows and needs both halves for its own channel panels.
+ // Send the four contiguous K-major slices to the same row offsets in its peer.
+-__device__ __forceinline__ void send_normalized_rows(ResidentShared& s, int split) {
+-    constexpr int half_rows = tile_rows / 2;
+-    constexpr unsigned slice_bytes = half_rows * k_panel * sizeof(Bf);
++template<int Rows = tile_rows / 2>
++__device__ __forceinline__ void send_normalized_rows(ResidentShared& s, int split, int first_row) {
++    constexpr unsigned slice_bytes = Rows * k_panel * sizeof(Bf);
+     const int peer = split ^ 1;
+     unsigned peer_bar;
+     asm("mapa.shared::cluster.u32 %0, %1, %2;" : "=r"(peer_bar) : "r"(smem_u32(&s.peer_rows_ready)), "r"(peer));
+     #pragma unroll
+     for (int part = 0; part < resident_parts; ++part) {
+-        const unsigned src = smem_u32(&s.x[part][split * half_rows][0]);
++        const unsigned src = smem_u32(&s.x[part][first_row][0]);
+         unsigned dst;
+         asm("mapa.shared::cluster.u32 %0, %1, %2;" : "=r"(dst) : "r"(src), "r"(peer));
+         asm volatile("cp.async.bulk.shared::cluster.shared::cta.mbarrier::complete_tx::bytes [%0], [%1], %2, [%3];"
+                      :: "r"(dst), "r"(src), "n"(slice_bytes), "r"(peer_bar) : "memory");
+     }
+ }
++#ifdef HUTTER_B200_OVERLAP_WORK
++template<bool PrefetchRow, int FixedSeq>
++__device__ __forceinline__ void stream_normalized_rows(const H100Visit& p, const H100VisitTape& tape,
++                                                       ResidentShared& s, int split, int first, RopeCache& rope) {
++    constexpr int workers = 8, group = tile_rows / 4, rows_per_warp = group / workers;
++    static_assert(group == 32 && rows_per_warp == 4);
++    const int begin = split * (tile_rows / 2);
++    auto cluster = cooperative_groups::this_cluster();
++    #pragma unroll
++    for (int batch = 0; batch < 2; ++batch) {
++        const int row = begin + batch * group;
++        if (threadIdx.x < workers * 32) {
++            stage_layernorm_fwd<true,true,true,false,group,workers,false,true,PrefetchRow,tile_rows,rows_per_warp>(
++                p.x, p.ln1_w, p.ln1_b, tape.ln1, tape.mean1, tape.rstd1, p.batch * p.seq, true,
++                first + row, &s.x[0][row][0]);
++            asm volatile("fence.proxy.async.shared::cta;" ::: "memory");
++        }
++        // First rendezvous also publishes both peers' initialized transaction barriers.
++        if (batch == 0) cluster.sync();
++        else __syncthreads();
++        if (threadIdx.x == workers * 32) send_normalized_rows<group>(s, split, row);
++    }
++    if (threadIdx.x < workers * 32) load_rope_cache<FixedSeq>(p, first, rope);
++    if (threadIdx.x == workers * 32) wait_bar(&s.peer_rows_ready, 0);
++    cluster.sync();
++    asm volatile("tcgen05.fence::after_thread_sync;" ::: "memory");
++}
++#endif
+ #endif
+ 
+ #ifdef HUTTER_B200_QKV_ISSUER
+-template<bool Early, bool Stamp, int FixedSeq>
++template<bool Early, bool Stamp, int FixedSeq, bool Independent = false>
+ __device__ __forceinline__ void dedicated_qkv(const H100Visit& p, ResidentShared& s, const CUtensorMap* map,
+                                               uint32_t tmem, int split, int first, int first_head_row,
+                                               const RopeCache& rope, IssueTick* sample) {
+@@ -195,11 +224,11 @@
+         if constexpr (Stamp) if (thread % 32 == 0) sample[8 + thread / 32] = ep_clock();
+         if constexpr (!Early)
+             asm volatile("tcgen05.fence::before_thread_sync; bar.arrive 2, 288;" ::: "memory");
+-        asm volatile("bar.sync 1, 256;" ::: "memory");
++        if constexpr (!Independent) asm volatile("bar.sync 1, 256;" ::: "memory");
+         wait_bar(&s.consumed[1][last_part], 0);
+         write_panel_coalesced<true,true,false,FixedSeq>(
+             p, qv_base + tile_cols, first, 2 + split, rope, nullptr, first_head_row);
+-        asm volatile("tcgen05.fence::before_thread_sync; bar.sync 1, 256;" ::: "memory");
++        if constexpr (!Independent) asm volatile("tcgen05.fence::before_thread_sync; bar.sync 1, 256;" ::: "memory");
+         wait_bar(&s.consumed[0][last_part], 1);
+         write_panel_coalesced<false,false,false,FixedSeq>(
+             p, qv_base, first, 4 + split, rope, nullptr, first_head_row);
+@@ -212,7 +241,8 @@
+ }
+ #endif
+ 
+-template <bool PrefetchRow, int FixedSeq = 0, bool SharedLn = false, int Probe = 0, int Issuer = 0, bool Stamp = false>
++template <bool PrefetchRow, int FixedSeq = 0, bool SharedLn = false, int Probe = 0, int Issuer = 0, bool Stamp = false,
++          int Work = 0>
+ __global__ __launch_bounds__((Probe == 1 || Issuer ? 288 : 256), 2) void b200_qkv_resident_projection(
+         H100Visit p, H100VisitTape tape, const __grid_constant__ CUtensorMap map, IssueTick* records) {
+     extern __shared__ __align__(128) uint8_t dynamic[];
+@@ -261,6 +291,12 @@
+     }
+     RopeCache rope;
+ #ifdef HUTTER_B200_ATTENTION_HEADROOM
++#ifdef HUTTER_B200_OVERLAP_WORK
++    if constexpr (Work & StreamLnRows) {
++        static_assert(SharedLn && Issuer == 2 && !Probe && !Stamp);
++        stream_normalized_rows<PrefetchRow,FixedSeq>(p, tape, s, split, first, rope);
++    } else
++#endif
+     if constexpr (SharedLn) {
+         constexpr int half_rows = tile_rows / 2;
+         static_assert(half_rows % 8 == 0);
+@@ -275,7 +311,7 @@
+         auto cluster = cooperative_groups::this_cluster();
+         cluster.sync();
+         if (threadIdx.x == 0) {
+-            send_normalized_rows(s, split);
++            send_normalized_rows(s, split, row_offset);
+             if constexpr (Probe) rec[qi::DsmIssued] = ep_clock();
+         }
+         if ((Probe != 1 && !Issuer) || threadIdx.x < 256) load_rope_cache<FixedSeq>(p, first, rope);
+@@ -317,7 +353,8 @@
+ #ifdef HUTTER_B200_QKV_ISSUER
+     if constexpr (Issuer) {
+         static_assert(SharedLn && FixedSeq && !Probe && (Issuer == 1 || Issuer == 2));
+-        dedicated_qkv<Issuer == 2,Stamp,FixedSeq>(p, s, &map, tmem, split, first, first_head_row, rope, rec);
++        dedicated_qkv<Issuer == 2,Stamp,FixedSeq,(Work & IndependentPanelWorkers) != 0>(
++            p, s, &map, tmem, split, first, first_head_row, rope, rec);
+         if constexpr (Stamp) {
+             if (!threadIdx.x) {
+                 rec[20] = ep_clock();
+@@ -370,16 +407,19 @@
+     }
+ }
+ 
+-template <bool PrefetchRow, int FixedSeq = 0, bool SharedLn = false, int Probe = 0, int Issuer = 0, bool Stamp = false>
++template <bool PrefetchRow, int FixedSeq = 0, bool SharedLn = false, int Probe = 0, int Issuer = 0, bool Stamp = false,
++          int Work = 0>
+ cudaError_t configure_resident_projection() {
+-    const auto rc = cudaFuncSetAttribute(b200_qkv_resident_projection<PrefetchRow, FixedSeq, SharedLn, Probe, Issuer, Stamp>,
++    auto kernel = b200_qkv_resident_projection<PrefetchRow, FixedSeq, SharedLn, Probe, Issuer, Stamp, Work>;
++    const auto rc = cudaFuncSetAttribute(kernel,
+                                          cudaFuncAttributeMaxDynamicSharedMemorySize, padded_smem);
+     if (rc != cudaSuccess) return rc;
+-    return cudaFuncSetAttribute(b200_qkv_resident_projection<PrefetchRow, FixedSeq, SharedLn, Probe, Issuer, Stamp>, cudaFuncAttributePreferredSharedMemoryCarveout,
++    return cudaFuncSetAttribute(kernel, cudaFuncAttributePreferredSharedMemoryCarveout,
+                                 cudaSharedmemCarveoutMaxShared);
+ }
+ 
+-template <bool PrefetchRow, int FixedSeq = 0, bool SharedLn = false, int Probe = 0, int Issuer = 0, bool Stamp = false>
++template <bool PrefetchRow, int FixedSeq = 0, bool SharedLn = false, int Probe = 0, int Issuer = 0, bool Stamp = false,
++          int Work = 0>
+ cudaError_t launch_resident_projection(const H100Visit& p, const H100VisitTape& tape,
+                                        bool allow_two, cudaStream_t stream, IssueTick* records = nullptr) {
+     if (p.batch <= 0 || p.seq <= 0 || !p.x || !p.qkv_w || !p.qkv_b || !p.ln1_w || !p.ln1_b ||
+@@ -405,10 +445,10 @@
+         config.stream = stream;
+         config.attrs = &attr;
+         config.numAttrs = 1;
+-        return cudaLaunchKernelEx(&config, b200_qkv_resident_projection<PrefetchRow, FixedSeq, SharedLn, Probe, Issuer, Stamp>, p, tape, map, records);
+-    }
+-#endif
+-    b200_qkv_resident_projection<PrefetchRow, FixedSeq, SharedLn, Probe, Issuer, Stamp><<<blocks, 256, allow_two ? compact_smem : padded_smem, stream>>>(p, tape, map, records);
++        return cudaLaunchKernelEx(&config, b200_qkv_resident_projection<PrefetchRow, FixedSeq, SharedLn, Probe, Issuer, Stamp, Work>, p, tape, map, records);
++    }
++#endif
++    b200_qkv_resident_projection<PrefetchRow, FixedSeq, SharedLn, Probe, Issuer, Stamp, Work><<<blocks, 256, allow_two ? compact_smem : padded_smem, stream>>>(p, tape, map, records);
+     return cudaGetLastError();
+ }
+ } // namespace
+@@ -479,6 +519,36 @@
+     return rc == cudaSuccess ? cudaOccupancyMaxActiveBlocksPerMultiprocessor(blocks_per_sm,kernel,
+                                       arm ? 288 : 256,compact_smem) : rc;
+ }
++#ifdef HUTTER_B200_OVERLAP_WORK
++cudaError_t configure_b200_qkv_overlap() {
++    auto rc = configure_resident_projection<true,1024,true,0,2>();
++    if (rc == cudaSuccess) rc = configure_resident_projection<true,1024,true,0,2,false,StreamLnRows>();
++    if (rc == cudaSuccess) rc = configure_resident_projection<true,1024,true,0,2,false,IndependentPanelWorkers>();
++    if (rc == cudaSuccess)
++        rc = configure_resident_projection<true,1024,true,0,2,false,StreamLnRows | IndependentPanelWorkers>();
++    return rc;
++}
++cudaError_t launch_b200_qkv_overlap(const H100Visit& p, const H100VisitTape& tape,
++                                   bool stream_ln, bool independent_workers, cudaStream_t stream) {
++    if (p.seq != 1024) return cudaErrorInvalidValue;
++    if (stream_ln && independent_workers)
++        return launch_resident_projection<true,1024,true,0,2,false,StreamLnRows | IndependentPanelWorkers>(p,tape,true,stream);
++    if (stream_ln) return launch_resident_projection<true,1024,true,0,2,false,StreamLnRows>(p,tape,true,stream);
++    if (independent_workers)
++        return launch_resident_projection<true,1024,true,0,2,false,IndependentPanelWorkers>(p,tape,true,stream);
++    return launch_b200_qkv_issuer(p, tape, true, stream);
++}
++cudaError_t b200_qkv_overlap_resources(bool stream_ln, bool independent_workers, cudaFuncAttributes* attr,
++                                       int* blocks_per_sm) {
++    auto kernel = b200_qkv_resident_projection<true,1024,true,0,2>;
++    if (stream_ln && independent_workers)
++        kernel = b200_qkv_resident_projection<true,1024,true,0,2,false,StreamLnRows | IndependentPanelWorkers>;
++    else if (stream_ln) kernel = b200_qkv_resident_projection<true,1024,true,0,2,false,StreamLnRows>;
++    else if (independent_workers) kernel = b200_qkv_resident_projection<true,1024,true,0,2,false,IndependentPanelWorkers>;
++    const auto rc = cudaFuncGetAttributes(attr,kernel);
++    return rc == cudaSuccess ? cudaOccupancyMaxActiveBlocksPerMultiprocessor(blocks_per_sm,kernel,288,compact_smem) : rc;
++}
++#endif
+ #endif
+ #ifdef HUTTER_B200_QKV_ISSUE_INTERVAL
+ cudaError_t configure_b200_qkv_issue_probe() {
+--- a/b200_qkv.cuh
++++ b/b200_qkv.cuh
+@@ -32,6 +32,13 @@
+ cudaError_t launch_b200_qkv_issuer_probe(const H100Visit&, const H100VisitTape&, bool early,
+                                          unsigned long long* records, cudaStream_t stream);
+ cudaError_t b200_qkv_issuer_resources(int arm, cudaFuncAttributes* attributes, int* blocks_per_sm);
++#ifdef HUTTER_B200_OVERLAP_WORK
++cudaError_t configure_b200_qkv_overlap();
++cudaError_t launch_b200_qkv_overlap(const H100Visit&, const H100VisitTape&, bool stream_ln, bool independent_workers,
++                                    cudaStream_t stream);
++cudaError_t b200_qkv_overlap_resources(bool stream_ln, bool independent_workers, cudaFuncAttributes* attributes,
++                                       int* blocks_per_sm);
++#endif
+ #endif
+ #endif
+ #endif
+--- a/gemm_stages.cuh
++++ b/gemm_stages.cuh
+@@ -239,7 +239,7 @@
+ 
+ template <bool TileLocal = false, bool FullSectors = false, bool PackStats = false, bool ReadOnlyInput = false,
+           int TileRows = 64, int TileWarps = WARPS_PER_BLOCK, bool SharedResidual = false, bool PanelMajor = false,
+-          bool PrefetchRow = false, int PanelRows = TileRows>
++          bool PrefetchRow = false, int PanelRows = TileRows, int PackedRows = 8>
+ __device__ __forceinline__ void stage_layernorm_fwd(
+     const float* x, const float* gamma, const float* beta,
+     __nv_bfloat16* y_bf16, float* mean_out, float* rstd_out,
+@@ -269,9 +269,9 @@
+         }
+     }
+ 
+-    // Eight successive rows per warp let lanes 0..7 publish two complete
+-    // sectors of statistics. Each row retains its original arithmetic order.
+-    constexpr int rows_per_group = PackStats ? 8 : 1;
++    // By default eight successive rows per warp produce full sectors of statistics.
++    static_assert(PackedRows >= 1 && PackedRows <= 32);
++    constexpr int rows_per_group = PackStats ? PackedRows : 1;
+     const int first = TileLocal ? first_row + warp_id * rows_per_group : global_warp * rows_per_group;
+     const int end = TileLocal ? first_row + TileRows : Mw;
+     const int stride = (TileLocal ? TileWarps : total_warps) * rows_per_group;
+@@ -347,7 +347,7 @@
+             stcg_u4(&y_bf16[r * WIDTH + lane * 8], packed);
+         }
+         if constexpr (PackStats) {
+-            if (save_stats && lane < 8 && group + lane < Mw) {
++            if (save_stats && lane < rows_per_group && group + lane < Mw) {
+                 stcg_f32(mean_out + group + lane, saved_mean);
+                 stcg_f32(rstd_out + group + lane, saved_rstd);
+             }

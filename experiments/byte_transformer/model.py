@@ -231,6 +231,7 @@ class ByteTransformer(nn.Module):
         self, context=1024, width=256, heads=4, layers=6, ppm_input=False, kv_taps=0, position_encoding="learned", mixer="attention",
         kda_bf16=False, kda_kernel="portable", loop_middle=False, ppmd_match: bool = False,
         block_attention_residuals: bool = False, attn_res_block_size: int = 2, qk_l2_mode: str = "none",
+        ffn_width: int | None = None, loop_middle_pairs: bool = False,
     ):
         super().__init__()
         self.context = context
@@ -259,8 +260,17 @@ class ByteTransformer(nn.Module):
             raise ValueError("kda_bf16 requires the qkda mixer")
         if kda_kernel not in ("fla", "portable") or (kda_kernel == "fla" and not kda_bf16):
             raise ValueError("FLA requires the BF16 KDA mixer")
-        if loop_middle and (layers != 4 or mixer != "attention" or position_encoding != "rope" or kv_taps or ppm_input):
-            raise ValueError("loop_middle requires four plain quadratic RoPE layers")
+        if loop_middle_pairs and not loop_middle:
+            raise ValueError("loop_middle_pairs requires a shared middle loop")
+        if loop_middle:
+            if layers < 3 or mixer != "attention" or position_encoding != "rope" or kv_taps or ppm_input:
+                raise ValueError("loop_middle requires at least three plain quadratic RoPE layers")
+            group_size = 2 if loop_middle_pairs else layers - 2
+            visits = [0]
+            for start in range(1, layers - 1, group_size):
+                group = tuple(range(start, min(start + group_size, layers - 1)))
+                visits.extend(group * 2)
+            self.loop_order = (*visits, layers - 1)
         if mixer == "qkda" and (layers != 4 or ppm_input or kv_taps or position_encoding != "rope"):
             raise ValueError("qkda requires four layers, RoPE, and no PPM or K/V taps")
         if mixer == "gdn2" and (
@@ -277,7 +287,7 @@ class ByteTransformer(nn.Module):
         nn.init.normal_(self.pos.weight, std=0.02)
         block_type = GDN2Block if mixer=="gdn2" else RotaryBlock if position_encoding == "rope" else LocalKVBlock if kv_taps else Block
         types = (RotaryBlock, KDABlock, RotaryBlock, KDABlock) if mixer == "qkda" else (block_type,) * layers
-        self.blocks = nn.Sequential(*(cls(width, heads) for cls in types))
+        self.blocks = nn.Sequential(*(cls(width, heads, ffn_width=ffn_width) for cls in types))
         self.norm = nn.LayerNorm(width)
         self.ppm_proj = nn.Linear(256, width, bias=False) if ppm_input else None
         if kv_taps:
@@ -329,7 +339,7 @@ class ByteTransformer(nn.Module):
 
     def _loop_attn_res(self, h: torch.Tensor) -> torch.Tensor:
         completed: tuple[torch.Tensor, ...] = ()
-        for visit, index in enumerate((0, 1, 2, 1, 2, 3)):
+        for visit, index in enumerate(self.loop_order):
             block = self.blocks[index]
             inputs = block.attn_res_qkv(completed, h) if visit else None
             update = block.attention(h, self.rope_cos, self.rope_sin, inputs)
@@ -375,7 +385,7 @@ class ByteTransformer(nn.Module):
         if self.block_attention_residuals:
             h = self._loop_attn_res(h)
         elif self.loop_middle:
-            for index in (0, 1, 2, 1, 2, 3):
+            for index in self.loop_order:
                 h = self.blocks[index](h, self.rope_cos, self.rope_sin)
         elif self.position_encoding == "rope":
             for block in self.blocks:

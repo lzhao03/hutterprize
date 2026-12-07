@@ -4,7 +4,7 @@ import torch.nn.functional as F
 
 
 class Block(nn.Module):
-    def __init__(self, width, heads):
+    def __init__(self, width: int, heads: int, ffn_width: int | None = None) -> None:
         super().__init__()
         if width <= 0 or heads <= 0:
             raise ValueError("width and heads must be positive")
@@ -12,14 +12,17 @@ class Block(nn.Module):
             raise ValueError("width must be divisible by heads")
         self.width = width
         self.heads = heads
+        hidden = 4 * width if ffn_width is None else ffn_width
+        if hidden <= 0:
+            raise ValueError("ffn_width must be positive")
         self.n1 = nn.LayerNorm(width)
         self.n2 = nn.LayerNorm(width)
         self.qkv = nn.Linear(width, 3 * width)
         self.out = nn.Linear(width, width)
         self.ff = nn.Sequential(
-            nn.Linear(width, 4 * width),
+            nn.Linear(width, hidden),
             nn.GELU(),
-            nn.Linear(4 * width, width),
+            nn.Linear(hidden, width),
         )
 
     def forward(self, x):

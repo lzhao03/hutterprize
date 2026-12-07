@@ -1,0 +1,1372 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.9.1+cu128",
+  "shape": [
+    16,
+    1024
+  ],
+  "arms": [
+    "staged_loop_ln2_mlp",
+    "staged_loop_kv_prefetch"
+  ],
+  "seeds": {
+    "model": 42,
+    "data": 2520
+  },
+  "wave_size": 16,
+  "optimizer": false,
+  "parity": {
+    "b16_t1024_w16": {
+      "staged_loop_ln2_mlp_vs_eager": {
+        "passed": true,
+        "loss_abs_diff": 1.621246337890625e-05,
+        "logits_relative_l2": 0.004581658958210271,
+        "grads_relative_l2": {
+          "emb.weight": 0.002855785223795812,
+          "blocks.0.qkv.weight": 0.0034969826594180775,
+          "blocks.0.out.weight": 0.0028638467267899847,
+          "blocks.0.ff.0.weight": 0.002644065909468359,
+          "blocks.0.ff.2.weight": 0.002538932122032931,
+          "blocks.1.qkv.weight": 0.003072094640330965,
+          "blocks.1.out.weight": 0.0029500087479825527,
+          "blocks.1.ff.0.weight": 0.0032758911908970963,
+          "blocks.1.ff.2.weight": 0.003106191687890024,
+          "blocks.2.qkv.weight": 0.00282911653196331,
+          "blocks.2.out.weight": 0.0028121032039022066,
+          "blocks.2.ff.0.weight": 0.00346086085468276,
+          "blocks.2.ff.2.weight": 0.00321969663414298,
+          "blocks.3.qkv.weight": 0.002266147761002703,
+          "blocks.3.out.weight": 0.0020977720424591364,
+          "blocks.3.ff.0.weight": 0.003237056396504557,
+          "blocks.3.ff.2.weight": 0.003039799431058949
+        }
+      },
+      "staged_loop_kv_prefetch_vs_eager": {
+        "passed": true,
+        "loss_abs_diff": 1.3828277587890625e-05,
+        "logits_relative_l2": 0.004581658958210271,
+        "grads_relative_l2": {
+          "emb.weight": 0.002855785642866492,
+          "blocks.0.qkv.weight": 0.0034969830430424315,
+          "blocks.0.out.weight": 0.002863847027978431,
+          "blocks.0.ff.0.weight": 0.002644065909468359,
+          "blocks.0.ff.2.weight": 0.002538932122032931,
+          "blocks.1.qkv.weight": 0.0030720953235108556,
+          "blocks.1.out.weight": 0.0029500089656200454,
+          "blocks.1.ff.0.weight": 0.0032758911908970963,
+          "blocks.1.ff.2.weight": 0.003106191687890024,
+          "blocks.2.qkv.weight": 0.002829117088306747,
+          "blocks.2.out.weight": 0.002812102633776488,
+          "blocks.2.ff.0.weight": 0.00346086085468276,
+          "blocks.2.ff.2.weight": 0.00321969663414298,
+          "blocks.3.qkv.weight": 0.0022661481071745327,
+          "blocks.3.out.weight": 0.002097770853139916,
+          "blocks.3.ff.0.weight": 0.003237056396504557,
+          "blocks.3.ff.2.weight": 0.003039799431058949
+        }
+      },
+      "staged_loop_kv_prefetch_vs_baseline": {
+        "passed": true,
+        "loss_abs_diff": 2.384185791015625e-06,
+        "logits_relative_l2": 0.0,
+        "grads_relative_l2": {
+          "emb.weight": 7.474029001992138e-08,
+          "blocks.0.qkv.weight": 5.619816966036475e-08,
+          "blocks.0.out.weight": 8.391424190975363e-08,
+          "blocks.0.ff.0.weight": 0.0,
+          "blocks.0.ff.2.weight": 0.0,
+          "blocks.1.qkv.weight": 6.213484524186986e-08,
+          "blocks.1.out.weight": 8.939450763725497e-08,
+          "blocks.1.ff.0.weight": 0.0,
+          "blocks.1.ff.2.weight": 0.0,
+          "blocks.2.qkv.weight": 6.126966280280417e-08,
+          "blocks.2.out.weight": 8.970287848691334e-08,
+          "blocks.2.ff.0.weight": 0.0,
+          "blocks.2.ff.2.weight": 0.0,
+          "blocks.3.qkv.weight": 4.9494794828542166e-08,
+          "blocks.3.out.weight": 8.111260669076853e-08,
+          "blocks.3.ff.0.weight": 0.0,
+          "blocks.3.ff.2.weight": 0.0
+        },
+        "bitwise_logits": true
+      }
+    },
+    "masked_b4_t80_w2_nonidentity_all_norms": {
+      "staged_loop_ln2_mlp_vs_eager": {
+        "passed": true,
+        "loss_abs_diff": 2.288818359375e-05,
+        "logits_relative_l2": 0.003016554720942118,
+        "grads_relative_l2": {
+          "emb.weight": 0.004227674330198191,
+          "blocks.0.qkv.weight": 0.00510315966979338,
+          "blocks.0.out.weight": 0.004330800934237987,
+          "blocks.0.ff.0.weight": 0.0042742971298129154,
+          "blocks.0.ff.2.weight": 0.003834160496359367,
+          "blocks.1.qkv.weight": 0.00402064827341694,
+          "blocks.1.out.weight": 0.0037214087293854555,
+          "blocks.1.ff.0.weight": 0.003972617132739559,
+          "blocks.1.ff.2.weight": 0.003788482043254856,
+          "blocks.2.qkv.weight": 0.0036334007398284144,
+          "blocks.2.out.weight": 0.0034012158704811823,
+          "blocks.2.ff.0.weight": 0.003850924170862394,
+          "blocks.2.ff.2.weight": 0.0037071097870972863,
+          "blocks.3.qkv.weight": 0.002786450358714634,
+          "blocks.3.out.weight": 0.002632481290972191,
+          "blocks.3.ff.0.weight": 0.0038869950185631955,
+          "blocks.3.ff.2.weight": 0.0036169228991238577
+        }
+      },
+      "staged_loop_kv_prefetch_vs_eager": {
+        "passed": true,
+        "loss_abs_diff": 2.288818359375e-05,
+        "logits_relative_l2": 0.003016554720942118,
+        "grads_relative_l2": {
+          "emb.weight": 0.004227674330198191,
+          "blocks.0.qkv.weight": 0.00510315966979338,
+          "blocks.0.out.weight": 0.004330800934237987,
+          "blocks.0.ff.0.weight": 0.0042742971298129154,
+          "blocks.0.ff.2.weight": 0.003834160496359367,
+          "blocks.1.qkv.weight": 0.00402064827341694,
+          "blocks.1.out.weight": 0.0037214087293854555,
+          "blocks.1.ff.0.weight": 0.003972617132739559,
+          "blocks.1.ff.2.weight": 0.003788482043254856,
+          "blocks.2.qkv.weight": 0.0036334007398284144,
+          "blocks.2.out.weight": 0.0034012158704811823,
+          "blocks.2.ff.0.weight": 0.003850924170862394,
+          "blocks.2.ff.2.weight": 0.0037071097870972863,
+          "blocks.3.qkv.weight": 0.002786450358714634,
+          "blocks.3.out.weight": 0.002632481290972191,
+          "blocks.3.ff.0.weight": 0.0038869950185631955,
+          "blocks.3.ff.2.weight": 0.0036169228991238577
+        }
+      },
+      "staged_loop_kv_prefetch_vs_baseline": {
+        "passed": true,
+        "loss_abs_diff": 0.0,
+        "logits_relative_l2": 0.0,
+        "grads_relative_l2": {
+          "emb.weight": 0.0,
+          "blocks.0.qkv.weight": 0.0,
+          "blocks.0.out.weight": 0.0,
+          "blocks.0.ff.0.weight": 0.0,
+          "blocks.0.ff.2.weight": 0.0,
+          "blocks.1.qkv.weight": 0.0,
+          "blocks.1.out.weight": 0.0,
+          "blocks.1.ff.0.weight": 0.0,
+          "blocks.1.ff.2.weight": 0.0,
+          "blocks.2.qkv.weight": 0.0,
+          "blocks.2.out.weight": 0.0,
+          "blocks.2.ff.0.weight": 0.0,
+          "blocks.2.ff.2.weight": 0.0,
+          "blocks.3.qkv.weight": 0.0,
+          "blocks.3.out.weight": 0.0,
+          "blocks.3.ff.0.weight": 0.0,
+          "blocks.3.ff.2.weight": 0.0
+        },
+        "bitwise_logits": true
+      },
+      "offset_rope_bias_and_norm_vs_baseline": {
+        "passed": true,
+        "loss_abs_diff": 0.0,
+        "logits_relative_l2": 0.0,
+        "grads_relative_l2": {
+          "emb.weight": 0.0,
+          "blocks.0.qkv.weight": 0.0,
+          "blocks.0.out.weight": 0.0,
+          "blocks.0.ff.0.weight": 0.0,
+          "blocks.0.ff.2.weight": 0.0,
+          "blocks.1.qkv.weight": 0.0,
+          "blocks.1.out.weight": 0.0,
+          "blocks.1.ff.0.weight": 0.0,
+          "blocks.1.ff.2.weight": 0.0,
+          "blocks.2.qkv.weight": 0.0,
+          "blocks.2.out.weight": 0.0,
+          "blocks.2.ff.0.weight": 0.0,
+          "blocks.2.ff.2.weight": 0.0,
+          "blocks.3.qkv.weight": 0.0,
+          "blocks.3.out.weight": 0.0,
+          "blocks.3.ff.0.weight": 0.0,
+          "blocks.3.ff.2.weight": 0.0
+        },
+        "bitwise_logits": true
+      }
+    },
+    "masked_b4_t144_w2_nonidentity_all_norms": {
+      "staged_loop_ln2_mlp_vs_eager": {
+        "passed": true,
+        "loss_abs_diff": 1.430511474609375e-06,
+        "logits_relative_l2": 0.0037724690747710185,
+        "grads_relative_l2": {
+          "emb.weight": 0.004193764163891773,
+          "blocks.0.qkv.weight": 0.0048585961311122155,
+          "blocks.0.out.weight": 0.004258670871713506,
+          "blocks.0.ff.0.weight": 0.004156659015338862,
+          "blocks.0.ff.2.weight": 0.004031438190941368,
+          "blocks.1.qkv.weight": 0.004192174576784832,
+          "blocks.1.out.weight": 0.004009798147334909,
+          "blocks.1.ff.0.weight": 0.004496932463507922,
+          "blocks.1.ff.2.weight": 0.004237277416804718,
+          "blocks.2.qkv.weight": 0.003860128430519393,
+          "blocks.2.out.weight": 0.003590919447937547,
+          "blocks.2.ff.0.weight": 0.004366124262471938,
+          "blocks.2.ff.2.weight": 0.004296143748074178,
+          "blocks.3.qkv.weight": 0.0029960896462911594,
+          "blocks.3.out.weight": 0.002767359503365155,
+          "blocks.3.ff.0.weight": 0.004611156375932002,
+          "blocks.3.ff.2.weight": 0.00422332264407641
+        }
+      },
+      "staged_loop_kv_prefetch_vs_eager": {
+        "passed": true,
+        "loss_abs_diff": 9.5367431640625e-07,
+        "logits_relative_l2": 0.0037724690747710185,
+        "grads_relative_l2": {
+          "emb.weight": 0.004193764163891773,
+          "blocks.0.qkv.weight": 0.0048585961311122155,
+          "blocks.0.out.weight": 0.004258670871713506,
+          "blocks.0.ff.0.weight": 0.004156659015338862,
+          "blocks.0.ff.2.weight": 0.004031438190941368,
+          "blocks.1.qkv.weight": 0.004192174576784832,
+          "blocks.1.out.weight": 0.004009798147334909,
+          "blocks.1.ff.0.weight": 0.004496932463507922,
+          "blocks.1.ff.2.weight": 0.004237277416804718,
+          "blocks.2.qkv.weight": 0.003860128430519393,
+          "blocks.2.out.weight": 0.003590919447937547,
+          "blocks.2.ff.0.weight": 0.004366124262471938,
+          "blocks.2.ff.2.weight": 0.004296143748074178,
+          "blocks.3.qkv.weight": 0.0029960896462911594,
+          "blocks.3.out.weight": 0.002767359503365155,
+          "blocks.3.ff.0.weight": 0.004611156375932002,
+          "blocks.3.ff.2.weight": 0.00422332264407641
+        }
+      },
+      "staged_loop_kv_prefetch_vs_baseline": {
+        "passed": true,
+        "loss_abs_diff": 4.76837158203125e-07,
+        "logits_relative_l2": 0.0,
+        "grads_relative_l2": {
+          "emb.weight": 0.0,
+          "blocks.0.qkv.weight": 0.0,
+          "blocks.0.out.weight": 0.0,
+          "blocks.0.ff.0.weight": 0.0,
+          "blocks.0.ff.2.weight": 0.0,
+          "blocks.1.qkv.weight": 0.0,
+          "blocks.1.out.weight": 0.0,
+          "blocks.1.ff.0.weight": 0.0,
+          "blocks.1.ff.2.weight": 0.0,
+          "blocks.2.qkv.weight": 0.0,
+          "blocks.2.out.weight": 0.0,
+          "blocks.2.ff.0.weight": 0.0,
+          "blocks.2.ff.2.weight": 0.0,
+          "blocks.3.qkv.weight": 0.0,
+          "blocks.3.out.weight": 0.0,
+          "blocks.3.ff.0.weight": 0.0,
+          "blocks.3.ff.2.weight": 0.0
+        },
+        "bitwise_logits": true
+      },
+      "offset_rope_bias_and_norm_vs_baseline": {
+        "passed": true,
+        "loss_abs_diff": 0.0,
+        "logits_relative_l2": 0.0,
+        "grads_relative_l2": {
+          "emb.weight": 0.0,
+          "blocks.0.qkv.weight": 0.0,
+          "blocks.0.out.weight": 0.0,
+          "blocks.0.ff.0.weight": 0.0,
+          "blocks.0.ff.2.weight": 0.0,
+          "blocks.1.qkv.weight": 0.0,
+          "blocks.1.out.weight": 0.0,
+          "blocks.1.ff.0.weight": 0.0,
+          "blocks.1.ff.2.weight": 0.0,
+          "blocks.2.qkv.weight": 0.0,
+          "blocks.2.out.weight": 0.0,
+          "blocks.2.ff.0.weight": 0.0,
+          "blocks.2.ff.2.weight": 0.0,
+          "blocks.3.qkv.weight": 0.0,
+          "blocks.3.out.weight": 0.0,
+          "blocks.3.ff.0.weight": 0.0,
+          "blocks.3.ff.2.weight": 0.0
+        },
+        "bitwise_logits": true
+      }
+    },
+    "masked_graph_after_valid": {
+      "staged_loop_ln2_mlp": {
+        "passed": true
+      },
+      "staged_loop_kv_prefetch": {
+        "passed": true
+      }
+    },
+    "changed_bytes_weights_targets_graph_after_masked": {
+      "staged_loop_kv_prefetch": {
+        "passed": true,
+        "loss_abs_diff": 9.5367431640625e-07,
+        "grads_relative_l2": {
+          "emb.weight": 7.539245672205652e-08,
+          "blocks.0.qkv.weight": 5.62627739952859e-08,
+          "blocks.0.out.weight": 8.70823555487732e-08,
+          "blocks.0.ff.0.weight": 0.0,
+          "blocks.0.ff.2.weight": 0.0,
+          "blocks.1.qkv.weight": 6.377887018516049e-08,
+          "blocks.1.out.weight": 9.31570340867438e-08,
+          "blocks.1.ff.0.weight": 0.0,
+          "blocks.1.ff.2.weight": 0.0,
+          "blocks.2.qkv.weight": 6.394857621216943e-08,
+          "blocks.2.out.weight": 9.509068377155927e-08,
+          "blocks.2.ff.0.weight": 0.0,
+          "blocks.2.ff.2.weight": 0.0,
+          "blocks.3.qkv.weight": 5.478739595332627e-08,
+          "blocks.3.out.weight": 8.568157738864102e-08,
+          "blocks.3.ff.0.weight": 0.0,
+          "blocks.3.ff.2.weight": 0.0
+        }
+      }
+    }
+  },
+  "durations_s": {
+    "model_setup": 0.23120604,
+    "direct_parity": 0.834186173,
+    "capture_replay_checks_and_warmup": 0.2720972210000001,
+    "timing_windows": 1.145598377999999,
+    "trace_and_parse": 0.10202855100000008
+  },
+  "cuda_sources_sha256": {
+    "binding.cpp": "2cdf56bc46c5e3361949e507ea19121c744522ba61d3b1095cef40996266c913",
+    "megakernel.cu": "aba7e97da72f04bfb8173a52513dfc6533e27e8c003318a233f97149e1e9a1ad",
+    "megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f",
+    "common.cuh": "47543845bb45141d85c635f78b673bcb54f763d09e294e538e91cc91f81bb0f2",
+    "cutlass_queue_dx.cuh": "4c3699bf1e9145dafbf13bf6e5c08a15aa06108ade4e089d11300879464aee2d",
+    "cutlass_wide_dw.cuh": "223035db73e7651bbb6832b73221b286b47d73a507df082b268c7851b10f25cc",
+    "cutlass_wide_dz.cuh": "a38ae1c241a3afe2dfbeca504b77b47968bfd4c6490a7f138d4ab41bc1b58709",
+    "fused_gelu_dw.cuh": "48a390df26cf04c716bc5f7c7cac6a9f9e135aedff96e434ba6d83b401a5046e",
+    "fused_dx_norm.cuh": "2fc423cf70c1d34f68d79833a05f24a3bfb09f8d2aeafa36c95628f128a3a508",
+    "byte_qkv.cuh": "f9e15cf93b0c63f86aa4f4e7376ece4cf52fb0350324b6c0076811d5e81066ae",
+    "gemm_stages.cuh": "e2bf8837146895ebb39c4e29d9acccaffe6fdd08dad9cf4592dab5914c42a006",
+    "mlp_stages.cuh": "1fdd7b3f866857e43fa9b203e6966c459d80ef82fcdd2dc0f037ce4a898860e3",
+    "chained_mlp_stages.cuh": "5e2117507dbf08eb7e8fd2843c48f4f301bb7d838dc0a413c3bf246cefa28615",
+    "mlp_grad_stages.cuh": "dc52d2db8256422cae524c7b7be576744eeb6400378d710b572fed1be3f95989",
+    "mlp_owner_stages.cuh": "22fb3fa07598602266d4b43a84b535942b8e501fc7fcdfc242b17d36921b4e16",
+    "mlp_ready_dw_stages.cuh": "e5837f74ca423905c939927f85651224f3fb4bf10b8debc93183636a46556f3a",
+    "stagger_stages.cuh": "15e7025a0b4f2baabe267e0cbadc0d1828a1c3fde476b49cba094107774864a9",
+    "flash_attn_stages.cuh": "93ff0e0b07aabadb314420c7c990cd5d19fd0cf70ed4b47b3161bfdaf4ffb5cc"
+  },
+  "wrapper_sha256": "5124a28a429e8f4dcac0eced1677319d835c54091cc76a615116f7153db7bcfe",
+  "measurement_sha256": "773f6ce5a947034b3b5b3f0754381c2f09d231ff9e553674e24a95a5e2cb79c1",
+  "notes": "The candidate prefetches the next query tile in the K/V-owner attention backward loop. Timing covers all six K/V kernels, the six Q kernels and the full step.",
+  "device_l2_bytes": 100663296,
+  "step": {
+    "summary": {
+      "staged_loop_ln2_mlp": {
+        "median_ms": 7.945898691813151,
+        "paired_delta_ms": 0.0,
+        "paired_pct_change": 0.0,
+        "paired_pct_q1": 0.0,
+        "paired_pct_q3": 0.0,
+        "faster_rounds": 0,
+        "rounds": 12,
+        "mean_ms": 7.947886678907606,
+        "mean_pct_change": 0.0
+      },
+      "staged_loop_kv_prefetch": {
+        "median_ms": 7.924053510030111,
+        "paired_delta_ms": -0.0184319814046221,
+        "paired_pct_change": -0.23191101152905125,
+        "paired_pct_q1": -0.32073424336120926,
+        "paired_pct_q3": 0.10534850724744083,
+        "faster_rounds": 9,
+        "rounds": 12,
+        "mean_ms": 7.945298671722412,
+        "mean_pct_change": -0.032562205398101174
+      }
+    },
+    "samples_ms": {
+      "staged_loop_ln2_mlp": [
+        7.8578236897786455,
+        7.927466710408528,
+        7.930880228678386,
+        7.94265619913737,
+        7.945557276407878,
+        7.946240107218425,
+        7.942826588948567,
+        7.952384312947591,
+        7.950677235921224,
+        8.007338841756185,
+        7.9651838938395185,
+        8.005605061848959
+      ],
+      "staged_loop_kv_prefetch": [
+        7.908351898193359,
+        7.913984298706055,
+        7.888383865356445,
+        7.917568206787109,
+        7.918912251790364,
+        7.922688166300456,
+        7.925418853759766,
+        7.932928085327148,
+        8.028671900431315,
+        8.050346374511719,
+        7.962111790974935,
+        7.974218368530273
+      ]
+    },
+    "replays_per_window": 6,
+    "orders": [
+      [
+        "staged_loop_ln2_mlp",
+        "staged_loop_kv_prefetch"
+      ],
+      [
+        "staged_loop_kv_prefetch",
+        "staged_loop_ln2_mlp"
+      ],
+      [
+        "staged_loop_ln2_mlp",
+        "staged_loop_kv_prefetch"
+      ],
+      [
+        "staged_loop_kv_prefetch",
+        "staged_loop_ln2_mlp"
+      ],
+      [
+        "staged_loop_ln2_mlp",
+        "staged_loop_kv_prefetch"
+      ],
+      [
+        "staged_loop_kv_prefetch",
+        "staged_loop_ln2_mlp"
+      ],
+      [
+        "staged_loop_ln2_mlp",
+        "staged_loop_kv_prefetch"
+      ],
+      [
+        "staged_loop_kv_prefetch",
+        "staged_loop_ln2_mlp"
+      ],
+      [
+        "staged_loop_ln2_mlp",
+        "staged_loop_kv_prefetch"
+      ],
+      [
+        "staged_loop_kv_prefetch",
+        "staged_loop_ln2_mlp"
+      ],
+      [
+        "staged_loop_ln2_mlp",
+        "staged_loop_kv_prefetch"
+      ],
+      [
+        "staged_loop_kv_prefetch",
+        "staged_loop_ln2_mlp"
+      ]
+    ],
+    "replays_total": 144
+  },
+  "gpu_at_timing_end": "NVIDIA L40S, 2115 MHz, 9001 MHz, 347.94 W",
+  "stage": {
+    "comparison": {
+      "kv_backward": {
+        "samples_ms": {
+          "staged_loop_ln2_mlp": [
+            0.854803,
+            0.8553479999999999,
+            0.850899,
+            0.8540019999999999
+          ],
+          "staged_loop_kv_prefetch": [
+            0.820562,
+            0.8272189999999999,
+            0.8107690000000001,
+            0.811312
+          ]
+        },
+        "summary": {
+          "staged_loop_ln2_mlp": {
+            "median_ms": 0.8544025,
+            "paired_delta_ms": 0.0,
+            "paired_pct_change": 0.0,
+            "paired_pct_q1": 0.0,
+            "paired_pct_q3": 0.0,
+            "faster_rounds": 0,
+            "rounds": 4,
+            "mean_ms": 0.8537629999999999,
+            "mean_pct_change": 0.0
+          },
+          "staged_loop_kv_prefetch": {
+            "median_ms": 0.815937,
+            "paired_delta_ms": -0.03718549999999993,
+            "paired_pct_change": -4.3609533421993145,
+            "paired_pct_q1": -4.786845639087519,
+            "paired_pct_q3": -3.8264394577944447,
+            "faster_rounds": 4,
+            "rounds": 4,
+            "mean_ms": 0.8174655,
+            "mean_pct_change": -4.251472598367457
+          }
+        }
+      },
+      "q_backward": {
+        "samples_ms": {
+          "staged_loop_ln2_mlp": [
+            0.6928139999999999,
+            0.690863,
+            0.697168,
+            0.715857
+          ],
+          "staged_loop_kv_prefetch": [
+            0.694382,
+            0.6931370000000001,
+            0.707217,
+            0.7023839999999999
+          ]
+        },
+        "summary": {
+          "staged_loop_ln2_mlp": {
+            "median_ms": 0.6949909999999999,
+            "paired_delta_ms": 0.0,
+            "paired_pct_change": 0.0,
+            "paired_pct_q1": 0.0,
+            "paired_pct_q3": 0.0,
+            "faster_rounds": 0,
+            "rounds": 4,
+            "mean_ms": 0.6991755,
+            "mean_pct_change": 0.0
+          },
+          "staged_loop_kv_prefetch": {
+            "median_ms": 0.698383,
+            "paired_delta_ms": 0.001921000000000117,
+            "paired_pct_change": 0.27773845400830277,
+            "paired_pct_q1": -0.30077742191586543,
+            "paired_pct_q3": 0.6072158859670385,
+            "faster_rounds": 1,
+            "rounds": 4,
+            "mean_ms": 0.69928,
+            "mean_pct_change": 0.01494617588861935
+          }
+        }
+      }
+    },
+    "launch_counts_per_replay": {
+      "staged_loop_ln2_mlp": [
+        {
+          "kernels": 90,
+          "memsets": 1,
+          "memcopies": 0
+        },
+        {
+          "kernels": 90,
+          "memsets": 1,
+          "memcopies": 0
+        },
+        {
+          "kernels": 90,
+          "memsets": 1,
+          "memcopies": 0
+        },
+        {
+          "kernels": 90,
+          "memsets": 1,
+          "memcopies": 0
+        }
+      ],
+      "staged_loop_kv_prefetch": [
+        {
+          "kernels": 90,
+          "memsets": 1,
+          "memcopies": 0
+        },
+        {
+          "kernels": 90,
+          "memsets": 1,
+          "memcopies": 0
+        },
+        {
+          "kernels": 90,
+          "memsets": 1,
+          "memcopies": 0
+        },
+        {
+          "kernels": 90,
+          "memsets": 1,
+          "memcopies": 0
+        }
+      ]
+    },
+    "trace_replays": 8,
+    "boundary": "Summed kernel durations of the selected stages. Kernel counts cover every kernel activity from Init through MeanLoss. GPU memory operations include the preceding clear.",
+    "launch_configs": {
+      "hutter_l40s::byte_qkv_build_gather(hutter_l40s::MegakernelArgs)": [
+        {
+          "grid": [
+            284,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "registers per thread": 252,
+          "shared memory": 49152
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)100, false>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "registers per thread": 250,
+          "shared memory": 49152
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)102, false>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            128,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers per thread": 238,
+          "shared memory": 98304
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)86, true>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            284,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "registers per thread": 252,
+          "shared memory": 49152
+        }
+      ],
+      "void hutter_l40s::loop_shared_projection<(hutter_l40s::Op)76, true>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "registers per thread": 252,
+          "shared memory": 49152
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)97, true>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers per thread": 128,
+          "shared memory": 40960
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)69, false>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "registers per thread": 226,
+          "shared memory": 49152
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)67, false>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "registers per thread": 236,
+          "shared memory": 49152
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)68, false>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            284,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "registers per thread": 39,
+          "shared memory": 44032
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)95, true>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers per thread": 128,
+          "shared memory": 40960
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)92, false>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            284,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "registers per thread": 238,
+          "shared memory": 44032
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)96, true>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers per thread": 128,
+          "shared memory": 40960
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)101, true>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "registers per thread": 128,
+          "shared memory": 40960
+        }
+      ],
+      "void hutter_l40s::staged_kernel<(hutter_l40s::Op)104, false>(hutter_l40s::MegakernelArgs, int, int)": [
+        {
+          "grid": [
+            284,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "registers per thread": 246,
+          "shared memory": 44032
+        }
+      ]
+    }
+  },
+  "loop_projection_resources": {
+    "attn_kv_control": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 238,
+      "shared_bytes_per_block": 44032,
+      "local_bytes_per_thread": 0
+    },
+    "attn_kv_prefetch": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 246,
+      "shared_bytes_per_block": 44032,
+      "local_bytes_per_thread": 0
+    },
+    "full_down": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 118,
+      "shared_bytes_per_block": 44032,
+      "local_bytes_per_thread": 24
+    },
+    "full_out": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 255,
+      "shared_bytes_per_block": 44032,
+      "local_bytes_per_thread": 24
+    },
+    "full_up": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 118,
+      "shared_bytes_per_block": 44032,
+      "local_bytes_per_thread": 24
+    },
+    "gelu_dw_fused": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 248,
+      "shared_bytes_per_block": 35856,
+      "local_bytes_per_thread": 24
+    },
+    "group_down": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 124,
+      "shared_bytes_per_block": 44032,
+      "local_bytes_per_thread": 24
+    },
+    "group_out": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 208,
+      "shared_bytes_per_block": 44032,
+      "local_bytes_per_thread": 24
+    },
+    "group_up": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 122,
+      "shared_bytes_per_block": 44032,
+      "local_bytes_per_thread": 24
+    },
+    "ln2_onchip128": {
+      "max_blocks_per_sm": 1,
+      "registers_per_thread": 238,
+      "shared_bytes_per_block": 98304,
+      "local_bytes_per_thread": 24
+    },
+    "onchip128": {
+      "max_blocks_per_sm": 1,
+      "registers_per_thread": 238,
+      "shared_bytes_per_block": 98304,
+      "local_bytes_per_thread": 24
+    },
+    "onchip128_full_sectors": {
+      "max_blocks_per_sm": 1,
+      "registers_per_thread": 238,
+      "shared_bytes_per_block": 98304,
+      "local_bytes_per_thread": 24
+    },
+    "onchip32": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 255,
+      "shared_bytes_per_block": 34816,
+      "local_bytes_per_thread": 24
+    },
+    "onchip64": {
+      "max_blocks_per_sm": 1,
+      "registers_per_thread": 238,
+      "shared_bytes_per_block": 65536,
+      "local_bytes_per_thread": 24
+    },
+    "shared_down": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 186,
+      "shared_bytes_per_block": 49152,
+      "local_bytes_per_thread": 24
+    },
+    "shared_out": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 190,
+      "shared_bytes_per_block": 49152,
+      "local_bytes_per_thread": 24
+    },
+    "shared_up": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 186,
+      "shared_bytes_per_block": 49152,
+      "local_bytes_per_thread": 24
+    },
+    "wide_down": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 248,
+      "shared_bytes_per_block": 49152,
+      "local_bytes_per_thread": 24
+    },
+    "wide_out": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 252,
+      "shared_bytes_per_block": 49152,
+      "local_bytes_per_thread": 24
+    },
+    "wide_up": {
+      "max_blocks_per_sm": 2,
+      "registers_per_thread": 250,
+      "shared_bytes_per_block": 49152,
+      "local_bytes_per_thread": 24
+    }
+  },
+  "counters": {
+    "arms": [
+      "staged_loop_ln2_mlp",
+      "staged_loop_kv_prefetch"
+    ],
+    "metrics": [
+      "gpu__time_duration.sum",
+      "dram__bytes_read.sum",
+      "dram__bytes_write.sum",
+      "lts__t_bytes.sum",
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+      "smsp__warps_eligible.avg.per_cycle_active",
+      "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio",
+      "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio",
+      "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio"
+    ],
+    "whole_step_metrics": [
+      "gpu__time_duration.sum",
+      "dram__bytes_read.sum",
+      "dram__bytes_write.sum",
+      "lts__t_bytes.sum"
+    ],
+    "stages": {
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 51 (/usr/local/bin/python3)\n==PROF== Disconnected from process 51\n==PROF== Connected to process 79 (/usr/local/bin/python3)\n==PROF== Disconnected from process 79\n==PROF== Connected to process 107 (/usr/local/bin/python3)\n==PROF== Disconnected from process 107\n==PROF== Connected to process 135 (/usr/local/bin/python3)\n==PROF== Disconnected from process 135\n==PROF== Creating report from application replay data: 0%..................100%\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Block Size\",\"Grid Size\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.avg\",\"gpu__time_duration.max\",\"gpu__time_duration.min\",\"gpu__time_duration.sum\",\"inst_executed\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__occupancy_limit_blocks\",\"launch__occupancy_limit_registers\",\"launch__occupancy_limit_shared_mem\",\"launch__occupancy_limit_warps\",\"launch__occupancy_per_block_size\",\"launch__occupancy_per_register_count\",\"launch__occupancy_per_shared_mem_size\",\"launch__registers_per_thread\",\"launch__registers_per_thread_allocated\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_allocated\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"launch__waves_per_multiprocessor\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"sm__maximum_warps_avg_per_active_cycle\",\"sm__maximum_warps_per_active_cycle_pct\",\"sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed\",\"sm__pipe_tensor_cycles_active.max.pct_of_peak_sustained_elapsed\",\"sm__pipe_tensor_cycles_active.min.pct_of_peak_sustained_elapsed\",\"sm__pipe_tensor_cycles_active.sum.pct_of_peak_sustained_elapsed\",\"smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio\",\"smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio\",\"smsp__average_warps_issue_stalled_wait_per_issue_active.ratio\",\"smsp__maximum_warps_avg_per_active_cycle\",\"smsp__warps_eligible.avg.per_cycle_active\",\"smsp__warps_eligible.max.per_cycle_active\",\"smsp__warps_eligible.min.per_cycle_active\",\"smsp__warps_eligible.sum.per_cycle_active\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"ns\",\"ns\",\"ns\",\"inst\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"block\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"register/thread\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\",\"%\",\"%\",\"%\",\"%\",\"%\",\"inst\",\"inst\",\"inst\",\"warp\",\"warp\",\"warp\",\"warp\",\"warp\"\n\"0\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<92, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2420501.33\",\"2423168\",\"2417152\",\"29046016\",\"1749301.33\",\"1760896\",\"1734784\",\"20991616\",\"146912\",\"146912\",\"146912\",\"146912\",\"40193552\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"238\",\"240\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7448979.33\",\"7519968\",\"7369152\",\"357551008\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"4\",\"0\",\"8\",\"16.67\",\"41.83\",\"42.99\",\"40.94\",\"41.83\",\"0.53\",\"2.74\",\"1.18\",\"2\",\"0.30\",\"0.32\",\"0.28\",\"169.05\"\n\"1\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<92, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2420512\",\"2423808\",\"2416768\",\"29046144\",\"1723232\",\"1736832\",\"1710592\",\"20678784\",\"148288\",\"148288\",\"148288\",\"148288\",\"40193552\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"238\",\"240\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7448802.67\",\"7542240\",\"7382976\",\"357542528\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"40.26\",\"41.38\",\"39.41\",\"40.26\",\"0.56\",\"2.67\",\"1.18\",\"2\",\"0.30\",\"0.32\",\"0.28\",\"168.48\"\n\"2\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<92, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2420000\",\"2423680\",\"2415872\",\"29040000\",\"1737834.67\",\"1750528\",\"1720576\",\"20854016\",\"143168\",\"143168\",\"143168\",\"143168\",\"40193552\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"238\",\"240\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7448899.33\",\"7573760\",\"7371936\",\"357547168\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"41.65\",\"42.81\",\"40.77\",\"41.65\",\"0.52\",\"2.60\",\"1.18\",\"2\",\"0.30\",\"0.32\",\"0.28\",\"168.58\"\n\"3\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<92, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2420458.67\",\"2422528\",\"2415872\",\"29045504\",\"1716330.67\",\"1732224\",\"1706112\",\"20595968\",\"143136\",\"143136\",\"143136\",\"143136\",\"40193552\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"238\",\"240\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7448957.33\",\"7571808\",\"7378624\",\"357549952\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"41.19\",\"42.34\",\"40.32\",\"41.19\",\"0.55\",\"2.75\",\"1.18\",\"2\",\"0.29\",\"0.31\",\"0.27\",\"166.74\"\n\"4\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<92, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2421109.33\",\"2423424\",\"2418944\",\"29053312\",\"1712106.67\",\"1726464\",\"1703552\",\"20545280\",\"146944\",\"146944\",\"146944\",\"146944\",\"40193552\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"238\",\"240\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7450835.33\",\"7561376\",\"7366752\",\"357640096\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"41.42\",\"42.57\",\"40.55\",\"41.42\",\"0.56\",\"2.75\",\"1.18\",\"2\",\"0.30\",\"0.32\",\"0.28\",\"167.62\"\n\"5\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<92, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2420106.67\",\"2423296\",\"2415872\",\"29041280\",\"1728928\",\"1741184\",\"1718912\",\"20747136\",\"142592\",\"142592\",\"142592\",\"142592\",\"40193552\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"238\",\"240\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7448854.67\",\"7569664\",\"7361984\",\"357545024\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"41.54\",\"42.70\",\"40.67\",\"41.54\",\"0.52\",\"2.60\",\"1.18\",\"2\",\"0.30\",\"0.32\",\"0.28\",\"167.76\"\n\"6\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<104, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2433941.33\",\"2441088\",\"2428288\",\"29207296\",\"1717088\",\"1733504\",\"1709184\",\"20605056\",\"143168\",\"143168\",\"143168\",\"143168\",\"44400144\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"246\",\"248\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7450050.67\",\"7545600\",\"7348864\",\"357602432\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"44.03\",\"45.25\",\"43.09\",\"44.03\",\"0.48\",\"1.40\",\"1.04\",\"2\",\"0.36\",\"0.38\",\"0.34\",\"204.77\"\n\"7\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<104, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2430741.33\",\"2438400\",\"2424832\",\"29168896\",\"1686432\",\"1694976\",\"1677312\",\"20237184\",\"140032\",\"140032\",\"140032\",\"140032\",\"44400144\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"246\",\"248\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7449606.67\",\"7565824\",\"7365888\",\"357581120\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"43.17\",\"44.37\",\"42.26\",\"43.17\",\"0.48\",\"1.49\",\"1.04\",\"2\",\"0.35\",\"0.37\",\"0.33\",\"200.63\"\n\"8\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<104, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2434144\",\"2440832\",\"2427136\",\"29209728\",\"1703776\",\"1716096\",\"1693440\",\"20445312\",\"146848\",\"146848\",\"146848\",\"146848\",\"44400144\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"246\",\"248\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7449558.67\",\"7538688\",\"7349376\",\"357578816\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"42.84\",\"44.04\",\"41.94\",\"42.84\",\"0.47\",\"1.52\",\"1.04\",\"2\",\"0.36\",\"0.38\",\"0.34\",\"202.38\"\n\"9\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<104, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2431946.67\",\"2436352\",\"2424320\",\"29183360\",\"1730048\",\"1738752\",\"1720448\",\"20760576\",\"146592\",\"146592\",\"146592\",\"146592\",\"44400144\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"246\",\"248\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7449608.67\",\"7523840\",\"7351552\",\"357581216\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"44.50\",\"45.74\",\"43.56\",\"44.50\",\"0.46\",\"1.38\",\"1.04\",\"2\",\"0.36\",\"0.39\",\"0.34\",\"206.72\"\n\"10\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<104, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2432224\",\"2436736\",\"2427008\",\"29186688\",\"1726400\",\"1737472\",\"1708288\",\"20716800\",\"148320\",\"148320\",\"148320\",\"148320\",\"44400144\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"246\",\"248\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7449575.33\",\"7551808\",\"7341312\",\"357579616\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"44.19\",\"45.42\",\"43.25\",\"44.19\",\"0.52\",\"1.48\",\"1.04\",\"2\",\"0.36\",\"0.38\",\"0.34\",\"204.68\"\n\"11\",\"51\",\"python3\",\"127.0.0.1\",\"void staged_kernel<104, 0>(MegakernelArgs, int, int)\",\"1\",\"7\",\"(128, 1, 1)\",\"(284, 1, 1)\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"2433706.67\",\"2440320\",\"2425088\",\"29204480\",\"1721984\",\"1733120\",\"1704960\",\"20663808\",\"149408\",\"149408\",\"149408\",\"149408\",\"44400144\",\"1\",\"128\",\"1\",\"1\",\"128\",\"1\",\"0\",\"CachePreferNone\",\"1\",\"284\",\"1\",\"1\",\"284\",\"\",\"24\",\"2\",\"2\",\"12\",\"94\",\"2056\",\"776\",\"246\",\"248\",\"102400\",\"45056\",\"45056\",\"1024\",\"44032\",\"0\",\"142\",\"1024\",\"7\",\"36352\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"1\",\"7449557.33\",\"7569408\",\"7300288\",\"357578752\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"4\",\"0\",\"8\",\"16.67\",\"43.45\",\"44.65\",\"42.53\",\"43.45\",\"0.52\",\"1.53\",\"1.04\",\"2\",\"0.36\",\"0.38\",\"0.34\",\"203.98\"\n",
+      "status": 0,
+      "child_log": "PROFILED_LOSS staged_loop_ln2_mlp 5.59085417\nPROFILED_LOSS staged_loop_kv_prefetch 5.59085608\nPROFILED_LOSS staged_loop_ln2_mlp 5.59085798\nPROFILED_LOSS staged_loop_kv_prefetch 5.59086037\nPROFILED_LOSS staged_loop_ln2_mlp 5.59085798\nPROFILED_LOSS staged_loop_kv_prefetch 5.59085989\nPROFILED_LOSS staged_loop_ln2_mlp 5.59085751\nPROFILED_LOSS staged_loop_kv_prefetch 5.59085941\n",
+      "rows": [
+        {
+          "id": 0,
+          "kernel": "void staged_kernel<92, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 146912.0,
+            "dram__bytes_read.sum": 29046016.0,
+            "dram__bytes_write.sum": 20991616.0,
+            "lts__t_bytes.sum": 357551008.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 41.83,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.3,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 2.74,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.53,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.18
+          },
+          "arm": "staged_loop_ln2_mlp",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPacked",
+          "visit": 1
+        },
+        {
+          "id": 1,
+          "kernel": "void staged_kernel<92, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 148288.0,
+            "dram__bytes_read.sum": 29046144.0,
+            "dram__bytes_write.sum": 20678784.0,
+            "lts__t_bytes.sum": 357542528.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 40.26,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.3,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 2.67,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.56,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.18
+          },
+          "arm": "staged_loop_ln2_mlp",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPacked",
+          "visit": 2
+        },
+        {
+          "id": 2,
+          "kernel": "void staged_kernel<92, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 143168.0,
+            "dram__bytes_read.sum": 29040000.0,
+            "dram__bytes_write.sum": 20854016.0,
+            "lts__t_bytes.sum": 357547168.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 41.65,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.3,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 2.6,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.52,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.18
+          },
+          "arm": "staged_loop_ln2_mlp",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPacked",
+          "visit": 3
+        },
+        {
+          "id": 3,
+          "kernel": "void staged_kernel<92, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 143136.0,
+            "dram__bytes_read.sum": 29045504.0,
+            "dram__bytes_write.sum": 20595968.0,
+            "lts__t_bytes.sum": 357549952.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 41.19,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.29,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 2.75,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.55,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.18
+          },
+          "arm": "staged_loop_ln2_mlp",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPacked",
+          "visit": 4
+        },
+        {
+          "id": 4,
+          "kernel": "void staged_kernel<92, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 146944.0,
+            "dram__bytes_read.sum": 29053312.0,
+            "dram__bytes_write.sum": 20545280.0,
+            "lts__t_bytes.sum": 357640096.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 41.42,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.3,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 2.75,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.56,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.18
+          },
+          "arm": "staged_loop_ln2_mlp",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPacked",
+          "visit": 5
+        },
+        {
+          "id": 5,
+          "kernel": "void staged_kernel<92, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 142592.0,
+            "dram__bytes_read.sum": 29041280.0,
+            "dram__bytes_write.sum": 20747136.0,
+            "lts__t_bytes.sum": 357545024.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 41.54,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.3,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 2.6,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.52,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.18
+          },
+          "arm": "staged_loop_ln2_mlp",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPacked",
+          "visit": 6
+        },
+        {
+          "id": 6,
+          "kernel": "void staged_kernel<104, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 143168.0,
+            "dram__bytes_read.sum": 29207296.0,
+            "dram__bytes_write.sum": 20605056.0,
+            "lts__t_bytes.sum": 357602432.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 44.03,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.36,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 1.4,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.48,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.04
+          },
+          "arm": "staged_loop_kv_prefetch",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPrefetch",
+          "visit": 1
+        },
+        {
+          "id": 7,
+          "kernel": "void staged_kernel<104, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 140032.0,
+            "dram__bytes_read.sum": 29168896.0,
+            "dram__bytes_write.sum": 20237184.0,
+            "lts__t_bytes.sum": 357581120.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 43.17,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.35,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 1.49,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.48,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.04
+          },
+          "arm": "staged_loop_kv_prefetch",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPrefetch",
+          "visit": 2
+        },
+        {
+          "id": 8,
+          "kernel": "void staged_kernel<104, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 146848.0,
+            "dram__bytes_read.sum": 29209728.0,
+            "dram__bytes_write.sum": 20445312.0,
+            "lts__t_bytes.sum": 357578816.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 42.84,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.36,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 1.52,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.47,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.04
+          },
+          "arm": "staged_loop_kv_prefetch",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPrefetch",
+          "visit": 3
+        },
+        {
+          "id": 9,
+          "kernel": "void staged_kernel<104, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 146592.0,
+            "dram__bytes_read.sum": 29183360.0,
+            "dram__bytes_write.sum": 20760576.0,
+            "lts__t_bytes.sum": 357581216.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 44.5,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.36,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 1.38,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.46,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.04
+          },
+          "arm": "staged_loop_kv_prefetch",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPrefetch",
+          "visit": 4
+        },
+        {
+          "id": 10,
+          "kernel": "void staged_kernel<104, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 148320.0,
+            "dram__bytes_read.sum": 29186688.0,
+            "dram__bytes_write.sum": 20716800.0,
+            "lts__t_bytes.sum": 357579616.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 44.19,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.36,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 1.48,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.52,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.04
+          },
+          "arm": "staged_loop_kv_prefetch",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPrefetch",
+          "visit": 5
+        },
+        {
+          "id": 11,
+          "kernel": "void staged_kernel<104, 0>(MegakernelArgs, int, int)",
+          "metrics": {
+            "gpu__time_duration.sum": 149408.0,
+            "dram__bytes_read.sum": 29204480.0,
+            "dram__bytes_write.sum": 20663808.0,
+            "lts__t_bytes.sum": 357578752.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 43.45,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.36,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 1.53,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.52,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.04
+          },
+          "arm": "staged_loop_kv_prefetch",
+          "stage": "kv_backward",
+          "op": "BalancedAttnBwdKVPrefetch",
+          "visit": 6
+        }
+      ],
+      "units": {
+        "gpu__time_duration.sum": "ns",
+        "dram__bytes_read.sum": "byte",
+        "dram__bytes_write.sum": "byte",
+        "lts__t_bytes.sum": "byte",
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "%",
+        "smsp__warps_eligible.avg.per_cycle_active": "warp",
+        "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "inst",
+        "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "inst",
+        "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": "inst"
+      },
+      "sums": {
+        "staged_loop_ln2_mlp": {
+          "kv_backward": {
+            "gpu__time_duration.sum": 871040.0,
+            "dram__bytes_read.sum": 174272256.0,
+            "dram__bytes_write.sum": 124412800.0,
+            "lts__t_bytes.sum": 2145375776.0
+          }
+        },
+        "staged_loop_kv_prefetch": {
+          "kv_backward": {
+            "gpu__time_duration.sum": 874368.0,
+            "dram__bytes_read.sum": 175160448.0,
+            "dram__bytes_write.sum": 123428736.0,
+            "lts__t_bytes.sum": 2145501952.0
+          }
+        }
+      },
+      "duration_weighted_means": {
+        "staged_loop_ln2_mlp": {
+          "kv_backward": {
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 41.31132329169728,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.2983567229977957,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 2.685483835415136,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.5401741366642175,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.18
+          }
+        },
+        "staged_loop_kv_prefetch": {
+          "kv_backward": {
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 43.69924242424243,
+            "smsp__warps_eligible.avg.per_cycle_active": 0.3583984775289123,
+            "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": 1.466998609281218,
+            "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": 0.4885876884789928,
+            "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": 1.04
+          }
+        }
+      }
+    },
+    "whole_step": {
+      "raw_csv": "==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.\n==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.\n==PROF== Connected to process 171 (/usr/local/bin/python3)\n==PROF== Disconnected from process 171\n\"ID\",\"Process ID\",\"Process Name\",\"Host Name\",\"Kernel Name\",\"Context\",\"Stream\",\"Device\",\"CC\",\"c2clink__enabled_mask\",\"c2clink__present\",\"device__attribute_architecture\",\"device__attribute_async_engine_count\",\"device__attribute_can_flush_remote_writes\",\"device__attribute_can_map_host_memory\",\"device__attribute_can_tex2d_gather\",\"device__attribute_can_use_64_bit_stream_mem_ops\",\"device__attribute_can_use_64_bit_stream_mem_ops_v1\",\"device__attribute_can_use_host_pointer_for_registered_mem\",\"device__attribute_can_use_stream_mem_ops_v1\",\"device__attribute_can_use_stream_wait_value_nor\",\"device__attribute_can_use_stream_wait_value_nor_v1\",\"device__attribute_chip\",\"device__attribute_clock_rate\",\"device__attribute_cluster_launch\",\"device__attribute_compute_capability_major\",\"device__attribute_compute_capability_minor\",\"device__attribute_compute_mode\",\"device__attribute_compute_preemption_supported\",\"device__attribute_concurrent_kernels\",\"device__attribute_concurrent_managed_access\",\"device__attribute_confidential_computing_mode\",\"device__attribute_cooperative_launch\",\"device__attribute_cooperative_multi_device_launch\",\"device__attribute_deferred_mapping_cuda_array_supported\",\"device__attribute_device_index\",\"device__attribute_direct_managed_mem_access_from_host\",\"device__attribute_display_name\",\"device__attribute_dma_buf_supported\",\"device__attribute_ecc_enabled\",\"device__attribute_fb_bus_width\",\"device__attribute_fbp_count\",\"device__attribute_generic_compression_supported\",\"device__attribute_global_l1_cache_supported\",\"device__attribute_global_memory_bus_width\",\"device__attribute_gpu_direct_rdma_flush_writes_options\",\"device__attribute_gpu_direct_rdma_supported\",\"device__attribute_gpu_direct_rdma_with_cuda_vmm_supported\",\"device__attribute_gpu_direct_rdma_writes_ordering\",\"device__attribute_gpu_overlap\",\"device__attribute_gpu_pci_device_id\",\"device__attribute_gpu_pci_ext_device_id\",\"device__attribute_gpu_pci_ext_downstream_link_rate\",\"device__attribute_gpu_pci_ext_downstream_link_width\",\"device__attribute_gpu_pci_ext_gen\",\"device__attribute_gpu_pci_ext_gpu_gen\",\"device__attribute_gpu_pci_ext_gpu_link_rate\",\"device__attribute_gpu_pci_ext_gpu_link_width\",\"device__attribute_gpu_pci_revision_id\",\"device__attribute_gpu_pci_sub_system_id\",\"device__attribute_handle_type_fabric_supported\",\"device__attribute_handle_type_posix_file_descriptor_supported\",\"device__attribute_handle_type_win32_handle_supported\",\"device__attribute_handle_type_win32_kmt_handle_supported\",\"device__attribute_host_native_atomic_supported\",\"device__attribute_host_numa_id\",\"device__attribute_host_register_supported\",\"device__attribute_implementation\",\"device__attribute_integrated\",\"device__attribute_ipc_event_supported\",\"device__attribute_kernel_exec_timeout\",\"device__attribute_l2_cache_size\",\"device__attribute_l2s_count\",\"device__attribute_limits_max_cta_per_sm\",\"device__attribute_limits_num_tpcs\",\"device__attribute_local_l1_cache_supported\",\"device__attribute_managed_memory\",\"device__attribute_max_access_policy_window_size\",\"device__attribute_max_block_dim_x\",\"device__attribute_max_block_dim_y\",\"device__attribute_max_block_dim_z\",\"device__attribute_max_blocks_per_multiprocessor\",\"device__attribute_max_gpu_frequency_khz\",\"device__attribute_max_grid_dim_x\",\"device__attribute_max_grid_dim_y\",\"device__attribute_max_grid_dim_z\",\"device__attribute_max_ipc_per_multiprocessor\",\"device__attribute_max_ipc_per_scheduler\",\"device__attribute_max_mem_frequency_khz\",\"device__attribute_max_persisting_l2_cache_size\",\"device__attribute_max_pitch\",\"device__attribute_max_registers_per_block\",\"device__attribute_max_registers_per_multiprocessor\",\"device__attribute_max_registers_per_thread\",\"device__attribute_max_shared_memory_per_block\",\"device__attribute_max_shared_memory_per_block_optin\",\"device__attribute_max_shared_memory_per_multiprocessor\",\"device__attribute_max_threads_per_block\",\"device__attribute_max_threads_per_multiprocessor\",\"device__attribute_max_warps_per_multiprocessor\",\"device__attribute_max_warps_per_scheduler\",\"device__attribute_maximum_surface1d_layered_layers\",\"device__attribute_maximum_surface1d_layered_width\",\"device__attribute_maximum_surface1d_width\",\"device__attribute_maximum_surface2d_height\",\"device__attribute_maximum_surface2d_layered_height\",\"device__attribute_maximum_surface2d_layered_layers\",\"device__attribute_maximum_surface2d_layered_width\",\"device__attribute_maximum_surface2d_width\",\"device__attribute_maximum_surface3d_depth\",\"device__attribute_maximum_surface3d_height\",\"device__attribute_maximum_surface3d_width\",\"device__attribute_maximum_surfacecubemap_layered_layers\",\"device__attribute_maximum_surfacecubemap_layered_width\",\"device__attribute_maximum_surfacecubemap_width\",\"device__attribute_maximum_texture1d_layered_layers\",\"device__attribute_maximum_texture1d_layered_width\",\"device__attribute_maximum_texture1d_linear_width\",\"device__attribute_maximum_texture1d_mipmapped_width\",\"device__attribute_maximum_texture1d_width\",\"device__attribute_maximum_texture2d_gather_height\",\"device__attribute_maximum_texture2d_gather_width\",\"device__attribute_maximum_texture2d_height\",\"device__attribute_maximum_texture2d_layered_height\",\"device__attribute_maximum_texture2d_layered_layers\",\"device__attribute_maximum_texture2d_layered_width\",\"device__attribute_maximum_texture2d_linear_height\",\"device__attribute_maximum_texture2d_linear_pitch\",\"device__attribute_maximum_texture2d_linear_width\",\"device__attribute_maximum_texture2d_mipmapped_height\",\"device__attribute_maximum_texture2d_mipmapped_width\",\"device__attribute_maximum_texture2d_width\",\"device__attribute_maximum_texture3d_depth\",\"device__attribute_maximum_texture3d_depth_alternate\",\"device__attribute_maximum_texture3d_height\",\"device__attribute_maximum_texture3d_height_alternate\",\"device__attribute_maximum_texture3d_width\",\"device__attribute_maximum_texture3d_width_alternate\",\"device__attribute_maximum_texturecubemap_layered_layers\",\"device__attribute_maximum_texturecubemap_layered_width\",\"device__attribute_maximum_texturecubemap_width\",\"device__attribute_mem_sync_domain_count\",\"device__attribute_memory_clock_rate\",\"device__attribute_memory_pools_supported\",\"device__attribute_mempool_supported_handle_types\",\"device__attribute_mps_enabled\",\"device__attribute_multi_gpu_board\",\"device__attribute_multi_gpu_board_group_id\",\"device__attribute_multicast_supported\",\"device__attribute_multiprocessor_count\",\"device__attribute_num_l2s_per_fbp\",\"device__attribute_num_schedulers_per_multiprocessor\",\"device__attribute_num_tex_per_multiprocessor\",\"device__attribute_numa_config\",\"device__attribute_pageable_memory_access\",\"device__attribute_pageable_memory_access_uses_host_page_tables\",\"device__attribute_pci_bus_id\",\"device__attribute_pci_device_id\",\"device__attribute_pci_domain_id\",\"device__attribute_ram_location\",\"device__attribute_ram_type\",\"device__attribute_reserved_shared_memory_per_block\",\"device__attribute_sass_level\",\"device__attribute_single_to_double_precision_perf_ratio\",\"device__attribute_sparse_cuda_array_supported\",\"device__attribute_stream_priorities_supported\",\"device__attribute_surface_alignment\",\"device__attribute_tcc_driver\",\"device__attribute_tensor_map_access_supported\",\"device__attribute_texture_alignment\",\"device__attribute_texture_pitch_alignment\",\"device__attribute_total_constant_memory\",\"device__attribute_total_memory\",\"device__attribute_unified_addressing\",\"device__attribute_unified_function_pointers\",\"device__attribute_virtual_address_management_supported\",\"device__attribute_warp_size\",\"dram__bytes_read.avg\",\"dram__bytes_read.max\",\"dram__bytes_read.min\",\"dram__bytes_read.sum\",\"dram__bytes_write.avg\",\"dram__bytes_write.max\",\"dram__bytes_write.min\",\"dram__bytes_write.sum\",\"gpu__time_duration.avg\",\"gpu__time_duration.max\",\"gpu__time_duration.min\",\"gpu__time_duration.sum\",\"launch__barrier_count\",\"launch__block_dim_x\",\"launch__block_dim_y\",\"launch__block_dim_z\",\"launch__block_size\",\"launch__context_id\",\"launch__device_id\",\"launch__func_cache_config\",\"launch__function_pcs\",\"launch__grid_dim_x\",\"launch__grid_dim_y\",\"launch__grid_dim_z\",\"launch__grid_size\",\"launch__kernel_name\",\"launch__registers_per_thread\",\"launch__shared_mem_config_size\",\"launch__shared_mem_per_block\",\"launch__shared_mem_per_block_driver\",\"launch__shared_mem_per_block_dynamic\",\"launch__shared_mem_per_block_static\",\"launch__sm_count\",\"launch__stack_size\",\"launch__stream_id\",\"launch__thread_count\",\"launch__tpc_count\",\"launch__tpc_enabled\",\"launch__uses_cdp\",\"launch__uses_green_context\",\"launch__uses_mps\",\"launch__uses_vgpu\",\"lts__t_bytes.avg\",\"lts__t_bytes.max\",\"lts__t_bytes.min\",\"lts__t_bytes.sum\",\"numa__cpu_affinity\",\"numa__dev_display_name_all\",\"numa__id_cpu\",\"numa__id_memory\",\"nvlink__bandwidth\",\"nvlink__count_logical\",\"nvlink__count_physical\",\"nvlink__destination_ports\",\"nvlink__dev0Id\",\"nvlink__dev0type\",\"nvlink__dev1Id\",\"nvlink__dev1type\",\"nvlink__dev_display_name_all\",\"nvlink__enabled_mask\",\"nvlink__is_direct_link\",\"nvlink__is_nvswitch_connected\",\"nvlink__max_count\",\"nvlink__peer_access\",\"nvlink__peer_atomic\",\"nvlink__source_ports\",\"nvlink__system_access\",\"nvlink__system_atomic\",\"profiler__perfworks_session_reuse\",\"profiler__replayer_passes\",\"profiler__replayer_passes_type_warmup\",\"smsp__maximum_warps_avg_per_active_cycle\"\n\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"byte\",\"ns\",\"ns\",\"ns\",\"ns\",\"\",\"block\",\"block\",\"block\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"register/thread\",\"byte\",\"byte/block\",\"byte/block\",\"byte/block\",\"byte/block\",\"SM\",\"\",\"\",\"thread\",\"\",\"\",\"\",\"\",\"\",\"\",\"byte\",\"byte\",\"byte\",\"byte\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"pass\",\"pass\",\"warp\"\n\"0\",\"171\",\"python3\",\"127.0.0.1\",\"range\",\"1\",\"n/a\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"91928042.67\",\"92121088\",\"91777792\",\"1103136512\",\"181714026.67\",\"182423936\",\"181053312\",\"2180568320\",\"8779232\",\"8779232\",\"8779232\",\"8779232\",\"1\",\"256\",\"1\",\"1\",\"256\",\"1\",\"0\",\"CachePreferNone\",\"0\",\"1024\",\"1\",\"1\",\"1024\",\"\",\"252\",\"99328\",\"99328\",\"1024\",\"98304\",\"0\",\"142\",\"1024\",\"7\",\"131072\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"404904326\",\"406617728\",\"403458336\",\"19435407648\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\"\n\"1\",\"171\",\"python3\",\"127.0.0.1\",\"range\",\"1\",\"n/a\",\"0\",\"8.9\",\"0\",\"0\",\"400\",\"2\",\"0\",\"1\",\"1\",\"1\",\"0\",\"1\",\"0\",\"1\",\"0\",\"402\",\"2520000\",\"0\",\"8\",\"9\",\"0\",\"1\",\"1\",\"1\",\"No-CC\",\"1\",\"1\",\"1\",\"0\",\"0\",\"NVIDIA L40S\",\"1\",\"1\",\"384\",\"6\",\"1\",\"1\",\"384\",\"1\",\"1\",\"1\",\"0\",\"1\",\"649662686\",\"9913\",\"16000\",\"8\",\"3\",\"3\",\"16000\",\"16\",\"161\",\"407965918\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"402\",\"0\",\"1\",\"0\",\"100663296\",\"48\",\"24\",\"71\",\"1\",\"1\",\"134213632\",\"1024\",\"1024\",\"64\",\"24\",\"2520000\",\"2147483647\",\"65535\",\"65535\",\"4\",\"1\",\"9001000\",\"69206016\",\"2147483647\",\"65536\",\"65536\",\"255\",\"49152\",\"101376\",\"102400\",\"1024\",\"1536\",\"48\",\"12\",\"2048\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"131072\",\"16384\",\"16384\",\"16384\",\"2046\",\"32768\",\"32768\",\"2048\",\"32768\",\"268435456\",\"32768\",\"131072\",\"32768\",\"32768\",\"65536\",\"32768\",\"2048\",\"32768\",\"65000\",\"2097120\",\"131072\",\"32768\",\"32768\",\"131072\",\"16384\",\"32768\",\"16384\",\"8192\",\"16384\",\"8192\",\"2046\",\"32768\",\"32768\",\"1\",\"9001000\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"142\",\"8\",\"4\",\"1\",\"0\",\"0\",\"0\",\"62\",\"0\",\"0\",\"1\",\"17\",\"1024\",\"8\",\"64\",\"1\",\"1\",\"512\",\"0\",\"0\",\"512\",\"32\",\"65536\",\"47719186432\",\"1\",\"0\",\"1\",\"32\",\"92041248\",\"92160000\",\"91899648\",\"1104494976\",\"181787925.33\",\"182447616\",\"181079552\",\"2181455104\",\"8632160\",\"8632160\",\"8632160\",\"8632160\",\"1\",\"256\",\"1\",\"1\",\"256\",\"1\",\"0\",\"CachePreferNone\",\"0\",\"1024\",\"1\",\"1\",\"1024\",\"\",\"252\",\"99328\",\"99328\",\"1024\",\"98304\",\"0\",\"142\",\"1024\",\"7\",\"131072\",\"71\",\"all\",\"0\",\"0\",\"0\",\"0\",\"404915077.33\",\"406782048\",\"403752736\",\"19435923712\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"1\"\n",
+      "status": 0,
+      "child_log": "PROFILED_LOSS staged_loop_ln2_mlp 5.59085608\nPROFILED_LOSS staged_loop_kv_prefetch 5.59085560\n",
+      "rows": [
+        {
+          "id": 0,
+          "kernel": "range",
+          "metrics": {
+            "gpu__time_duration.sum": 8779232.0,
+            "dram__bytes_read.sum": 1103136512.0,
+            "dram__bytes_write.sum": 2180568320.0,
+            "lts__t_bytes.sum": 19435407648.0
+          },
+          "arm": "staged_loop_ln2_mlp"
+        },
+        {
+          "id": 1,
+          "kernel": "range",
+          "metrics": {
+            "gpu__time_duration.sum": 8632160.0,
+            "dram__bytes_read.sum": 1104494976.0,
+            "dram__bytes_write.sum": 2181455104.0,
+            "lts__t_bytes.sum": 19435923712.0
+          },
+          "arm": "staged_loop_kv_prefetch"
+        }
+      ],
+      "units": {
+        "gpu__time_duration.sum": "ns",
+        "dram__bytes_read.sum": "byte",
+        "dram__bytes_write.sum": "byte",
+        "lts__t_bytes.sum": "byte"
+      }
+    },
+    "warmup_graph_replays_per_arm": 8,
+    "cache_control": "none",
+    "clock_control": "none",
+    "model_seed": 42,
+    "data_seed": 2520,
+    "stages_replay_mode": "application",
+    "whole_step_replay_mode": "app-range",
+    "source_sha256": "3753a209aa144b30b947781f324770ec9be80ef3613a185bbcc846b03f07a75c"
+  },
+  "gpu_function_seconds": 38.207589203000005,
+  "gpu_function_started_utc": "2026-12-05T22:46:09.961062+00:00",
+  "gpu_function_finished_utc": "2026-12-05T22:46:48.168693+00:00",
+  "binary_bytes": 12055176,
+  "cpu_build": {
+    "module": "hutter_l40s_megakernel",
+    "sha256": "32e5cd121cb71acb79a748cf27dd1bba6f36f8aaeb16e3e623b6400b2b777de3",
+    "sources_sha256": {
+      "binding.cpp": "2cdf56bc46c5e3361949e507ea19121c744522ba61d3b1095cef40996266c913",
+      "megakernel.cu": "aba7e97da72f04bfb8173a52513dfc6533e27e8c003318a233f97149e1e9a1ad",
+      "megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f",
+      "common.cuh": "47543845bb45141d85c635f78b673bcb54f763d09e294e538e91cc91f81bb0f2",
+      "cutlass_queue_dx.cuh": "4c3699bf1e9145dafbf13bf6e5c08a15aa06108ade4e089d11300879464aee2d",
+      "cutlass_wide_dw.cuh": "223035db73e7651bbb6832b73221b286b47d73a507df082b268c7851b10f25cc",
+      "cutlass_wide_dz.cuh": "a38ae1c241a3afe2dfbeca504b77b47968bfd4c6490a7f138d4ab41bc1b58709",
+      "fused_gelu_dw.cuh": "48a390df26cf04c716bc5f7c7cac6a9f9e135aedff96e434ba6d83b401a5046e",
+      "fused_dx_norm.cuh": "2fc423cf70c1d34f68d79833a05f24a3bfb09f8d2aeafa36c95628f128a3a508",
+      "byte_qkv.cuh": "f9e15cf93b0c63f86aa4f4e7376ece4cf52fb0350324b6c0076811d5e81066ae",
+      "gemm_stages.cuh": "e2bf8837146895ebb39c4e29d9acccaffe6fdd08dad9cf4592dab5914c42a006",
+      "mlp_stages.cuh": "1fdd7b3f866857e43fa9b203e6966c459d80ef82fcdd2dc0f037ce4a898860e3",
+      "chained_mlp_stages.cuh": "5e2117507dbf08eb7e8fd2843c48f4f301bb7d838dc0a413c3bf246cefa28615",
+      "mlp_grad_stages.cuh": "dc52d2db8256422cae524c7b7be576744eeb6400378d710b572fed1be3f95989",
+      "mlp_owner_stages.cuh": "22fb3fa07598602266d4b43a84b535942b8e501fc7fcdfc242b17d36921b4e16",
+      "mlp_ready_dw_stages.cuh": "e5837f74ca423905c939927f85651224f3fb4bf10b8debc93183636a46556f3a",
+      "stagger_stages.cuh": "15e7025a0b4f2baabe267e0cbadc0d1828a1c3fde476b49cba094107774864a9",
+      "flash_attn_stages.cuh": "93ff0e0b07aabadb314420c7c990cd5d19fd0cf70ed4b47b3161bfdaf4ffb5cc"
+    },
+    "build_seconds": 104.87674756599999,
+    "cutlass": {
+      "commit": "ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e",
+      "archive_sha256": "36429479df2ab1cd1c7981c2d34e786106326ccfefc8846f902f76151a65e112"
+    },
+    "cpu_function_seconds": 104.88690234100001,
+    "build_manifest": {
+      "src/kernels/l40s/csrc/binding.cpp": "2cdf56bc46c5e3361949e507ea19121c744522ba61d3b1095cef40996266c913",
+      "src/kernels/l40s/csrc/megakernel.cu": "aba7e97da72f04bfb8173a52513dfc6533e27e8c003318a233f97149e1e9a1ad",
+      "src/kernels/l40s/csrc/megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f",
+      "src/kernels/l40s/csrc/common.cuh": "47543845bb45141d85c635f78b673bcb54f763d09e294e538e91cc91f81bb0f2",
+      "src/kernels/l40s/csrc/flash_attn_stages.cuh": "93ff0e0b07aabadb314420c7c990cd5d19fd0cf70ed4b47b3161bfdaf4ffb5cc",
+      "src/kernels/l40s/csrc/gemm_stages.cuh": "e2bf8837146895ebb39c4e29d9acccaffe6fdd08dad9cf4592dab5914c42a006",
+      "src/kernels/l40s/csrc/mlp_stages.cuh": "1fdd7b3f866857e43fa9b203e6966c459d80ef82fcdd2dc0f037ce4a898860e3",
+      "src/kernels/l40s/csrc/mlp_grad_stages.cuh": "dc52d2db8256422cae524c7b7be576744eeb6400378d710b572fed1be3f95989",
+      "src/kernels/l40s/csrc/mlp_owner_stages.cuh": "22fb3fa07598602266d4b43a84b535942b8e501fc7fcdfc242b17d36921b4e16",
+      "src/kernels/l40s/csrc/mlp_ready_dw_stages.cuh": "e5837f74ca423905c939927f85651224f3fb4bf10b8debc93183636a46556f3a",
+      "src/kernels/l40s/csrc/stagger_stages.cuh": "15e7025a0b4f2baabe267e0cbadc0d1828a1c3fde476b49cba094107774864a9",
+      "src/kernels/l40s/csrc/cutlass_queue_dx.cuh": "4c3699bf1e9145dafbf13bf6e5c08a15aa06108ade4e089d11300879464aee2d",
+      "src/kernels/l40s/csrc/cutlass_wide_dw.cuh": "223035db73e7651bbb6832b73221b286b47d73a507df082b268c7851b10f25cc",
+      "src/kernels/l40s/csrc/cutlass_wide_dz.cuh": "a38ae1c241a3afe2dfbeca504b77b47968bfd4c6490a7f138d4ab41bc1b58709",
+      "src/kernels/l40s/csrc/chained_mlp_stages.cuh": "5e2117507dbf08eb7e8fd2843c48f4f301bb7d838dc0a413c3bf246cefa28615",
+      "src/kernels/l40s/csrc/fused_dx_norm.cuh": "2fc423cf70c1d34f68d79833a05f24a3bfb09f8d2aeafa36c95628f128a3a508",
+      "src/kernels/l40s/csrc/byte_qkv.cuh": "f9e15cf93b0c63f86aa4f4e7376ece4cf52fb0350324b6c0076811d5e81066ae",
+      "src/kernels/l40s/csrc/fused_gelu_dw.cuh": "48a390df26cf04c716bc5f7c7cac6a9f9e135aedff96e434ba6d83b401a5046e",
+      "feature:cutlass": "1",
+      "scripts/l40s_sm89_build.py": "54ec24926c28d3dbed2409dffefb530c3511ef57fbe469911ba904a58e991a9e",
+      "src/kernels/l40s/wrapper.py": "5124a28a429e8f4dcac0eced1677319d835c54091cc76a615116f7153db7bcfe",
+      "scripts/modal_l40s_megakernel.py": "41a8f50e51150551fcf6b9549e1952c900dcb33e9a1f7b5dbcfe6685f508e186"
+    },
+    "used_local_cache": false
+  },
+  "local_wall_seconds": {
+    "total_entrypoint": 154.30576650006697,
+    "cpu_call_or_cache": 112.60788129083812,
+    "gpu_call_including_startup_and_transfer": 41.69788520922884
+  },
+  "bounds": {
+    "cpu_compile_timeout_s": 300,
+    "gpu_timeout_s": 150,
+    "automatic_retries": 0,
+    "gpus": 1,
+    "cpu_build_cores": 4,
+    "cpu_build_memory_mib": 16384,
+    "gpu_cores": 4,
+    "gpu_memory_mib": 24576
+  }
+}

@@ -1,0 +1,2066 @@
+{
+  "gpu_at_start": "NVIDIA H100 80GB HBM3, GPU-d463dff1-c659-5fc7-eb19-872ff3b0d4d0, 345 MHz, 2619 MHz",
+  "gpu_at_end": "NVIDIA H100 80GB HBM3, GPU-d463dff1-c659-5fc7-eb19-872ff3b0d4d0, 1980 MHz, 2619 MHz",
+  "gpu_function_seconds": 18.84013106,
+  "shape": [
+    16,
+    1024,
+    256,
+    1024
+  ],
+  "inputs": 4,
+  "paired_windows": 32,
+  "validation_modes": [
+    "direct",
+    "cuda_graph"
+  ],
+  "variants": {
+    "0100": {
+      "config": "0100",
+      "reference": {
+        "mean_ms": 0.3639812507,
+        "median_ms": 0.363003999,
+        "samples_ms": [
+          0.3676719964,
+          0.3687439859,
+          0.3681919873,
+          0.3691680133,
+          0.3687919974,
+          0.3688000143,
+          0.3624159992,
+          0.3628720045,
+          0.3631440103,
+          0.3622480035,
+          0.3623679876,
+          0.3628799915,
+          0.3622080088,
+          0.3629280031,
+          0.3630079925,
+          0.3633359969,
+          0.3634639978,
+          0.3630000055,
+          0.363312006,
+          0.3627839983,
+          0.3623200059,
+          0.3633280098,
+          0.3628880084,
+          0.3633680046,
+          0.3637839854,
+          0.3644720018,
+          0.3624800146,
+          0.3624239862,
+          0.3618879914,
+          0.3629040122,
+          0.3635120094,
+          0.362695992
+        ]
+      },
+      "candidate": {
+        "mean_ms": 0.3285195027,
+        "median_ms": 0.3277560025,
+        "samples_ms": [
+          0.3325999975,
+          0.3331199884,
+          0.3328480124,
+          0.3319520056,
+          0.331791997,
+          0.3326080143,
+          0.3273440003,
+          0.3271279931,
+          0.32812801,
+          0.326880008,
+          0.3272080123,
+          0.3274559975,
+          0.3281120062,
+          0.3272719979,
+          0.3276799917,
+          0.327376008,
+          0.3276799917,
+          0.3277760148,
+          0.3273999989,
+          0.3277440071,
+          0.3281680048,
+          0.3279199898,
+          0.3276560009,
+          0.3272800148,
+          0.3279759884,
+          0.3276239932,
+          0.3278720081,
+          0.3268400133,
+          0.327767998,
+          0.3277040124,
+          0.3278799951,
+          0.3278320134
+        ]
+      },
+      "tensors": {
+        "q": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "k": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "v": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "attn": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mid": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "output": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "update_rel_l2": 0
+        },
+        "ln1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "ln2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "pre": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "lse": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        }
+      },
+      "resources": {
+        "attention": {
+          "registers": 121,
+          "local_bytes_per_thread": 0
+        }
+      },
+      "outputs_pass": true,
+      "paired_delta_us": [
+        -35.071998899999954,
+        -35.6239975,
+        -35.34397490000002,
+        -37.2160077,
+        -37.00000040000001,
+        -36.192,
+        -35.07199890000001,
+        -35.7440114,
+        -35.01600029999996,
+        -35.36799550000003,
+        -35.15997529999998,
+        -35.423994000000015,
+        -34.096002600000006,
+        -35.65600520000001,
+        -35.328000799999984,
+        -35.95998890000002,
+        -35.784006099999985,
+        -35.22399069999999,
+        -35.91200710000003,
+        -35.03999120000001,
+        -34.15200109999999,
+        -35.40802000000004,
+        -35.232007499999995,
+        -36.087989799999995,
+        -35.807997000000036,
+        -36.84800859999998,
+        -34.60800650000001,
+        -35.583972899999985,
+        -34.11999339999999,
+        -35.19999979999999,
+        -35.632014300000016,
+        -34.86397860000001
+      ],
+      "mean_delta_us": -35.461748028125,
+      "paired_wins": 32
+    },
+    "0200": {
+      "config": "0200",
+      "reference": {
+        "mean_ms": 0.3655769993,
+        "median_ms": 0.3645440042,
+        "samples_ms": [
+          0.3723360002,
+          0.3681359887,
+          0.3690319955,
+          0.3701040149,
+          0.3691360056,
+          0.369471997,
+          0.3688800037,
+          0.3652319908,
+          0.3633280098,
+          0.3644959927,
+          0.3634159863,
+          0.3640480042,
+          0.364951998,
+          0.3638879955,
+          0.3645839989,
+          0.3642959893,
+          0.3649359941,
+          0.3635520041,
+          0.3639200032,
+          0.3642399907,
+          0.365440011,
+          0.3642640114,
+          0.364823997,
+          0.3639200032,
+          0.3648000062,
+          0.3645040095,
+          0.3642399907,
+          0.3648479879,
+          0.3644559979,
+          0.3641839921,
+          0.3643760085,
+          0.3666239977
+        ]
+      },
+      "candidate": {
+        "mean_ms": 0.3359840009,
+        "median_ms": 0.3352240026,
+        "samples_ms": [
+          0.3425039947,
+          0.3386240005,
+          0.338928014,
+          0.3393599987,
+          0.3394399881,
+          0.3397519886,
+          0.3360640109,
+          0.3352240026,
+          0.3349680007,
+          0.3349519968,
+          0.3353280127,
+          0.3348799944,
+          0.3353120089,
+          0.3354479969,
+          0.3348720074,
+          0.3351440132,
+          0.3349440098,
+          0.3349120021,
+          0.3350479901,
+          0.3353120089,
+          0.3353999853,
+          0.3340879977,
+          0.3354879916,
+          0.3350960016,
+          0.3341439962,
+          0.3354879916,
+          0.3351759911,
+          0.3355120122,
+          0.3348399997,
+          0.3352240026,
+          0.3349440098,
+          0.3350720108
+        ]
+      },
+      "tensors": {
+        "q": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "k": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "v": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "attn": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mid": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "output": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "update_rel_l2": 0
+        },
+        "ln1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "ln2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "pre": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "lse": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        }
+      },
+      "resources": {
+        "attention": {
+          "registers": 179,
+          "local_bytes_per_thread": 0
+        }
+      },
+      "outputs_pass": true,
+      "paired_delta_us": [
+        -29.832005500000037,
+        -29.511988200000005,
+        -30.10398149999999,
+        -30.7440162,
+        -29.696017500000004,
+        -29.720008399999998,
+        -32.815992800000025,
+        -30.007988200000003,
+        -28.360009100000028,
+        -29.54399590000001,
+        -28.087973599999984,
+        -29.168009800000007,
+        -29.639989099999987,
+        -28.439998600000017,
+        -29.71199149999998,
+        -29.15197610000003,
+        -29.991984299999995,
+        -28.640002,
+        -28.872013099999982,
+        -28.9279818,
+        -30.04002570000003,
+        -30.176013700000006,
+        -29.336005400000033,
+        -28.82400159999998,
+        -30.656010000000013,
+        -29.016017900000023,
+        -29.063999600000002,
+        -29.335975700000017,
+        -29.615998199999993,
+        -28.959989500000006,
+        -29.431998700000015,
+        -31.551986899999996
+      ],
+      "mean_delta_us": -29.592998315625007,
+      "paired_wins": 32
+    },
+    "0300": {
+      "config": "0300",
+      "reference": {
+        "mean_ms": 0.3656262523,
+        "median_ms": 0.3664119989,
+        "samples_ms": [
+          0.3663919866,
+          0.3664320111,
+          0.3687280118,
+          0.3691439927,
+          0.3689680099,
+          0.368847996,
+          0.3691439927,
+          0.3683600128,
+          0.3691439927,
+          0.3665440083,
+          0.3665120006,
+          0.3667440116,
+          0.3661519885,
+          0.3664399981,
+          0.3670400083,
+          0.3657279909,
+          0.3651120067,
+          0.3666320145,
+          0.3664959967,
+          0.3668160141,
+          0.3652560115,
+          0.3662720025,
+          0.3663040102,
+          0.3648079932,
+          0.3635199964,
+          0.3606880009,
+          0.3618560135,
+          0.3615599871,
+          0.3609920144,
+          0.3611760139,
+          0.3612639904,
+          0.3609679937
+        ]
+      },
+      "candidate": {
+        "mean_ms": 0.3325400017,
+        "median_ms": 0.3331480026,
+        "samples_ms": [
+          0.3325360119,
+          0.3331359923,
+          0.3353359997,
+          0.3360080123,
+          0.335687995,
+          0.3351520002,
+          0.3357119858,
+          0.3359839916,
+          0.3351440132,
+          0.3334159851,
+          0.3326719999,
+          0.3334720135,
+          0.3331919909,
+          0.3326880038,
+          0.3329919875,
+          0.3334240019,
+          0.3335840106,
+          0.333160013,
+          0.3335520029,
+          0.3335680068,
+          0.3329600096,
+          0.3332639933,
+          0.3328320086,
+          0.3328959942,
+          0.3291760087,
+          0.3284240067,
+          0.3283120096,
+          0.3292880058,
+          0.3282800019,
+          0.3283120096,
+          0.3282240033,
+          0.3288959861
+        ]
+      },
+      "tensors": {
+        "q": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "k": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "v": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "attn": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mid": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "output": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "update_rel_l2": 0
+        },
+        "ln1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "ln2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "pre": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "lse": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        }
+      },
+      "resources": {
+        "attention": {
+          "registers": 149,
+          "local_bytes_per_thread": 0
+        }
+      },
+      "outputs_pass": true,
+      "paired_delta_us": [
+        -33.85597470000001,
+        -33.29601879999999,
+        -33.39201209999998,
+        -33.13598039999999,
+        -33.28001489999999,
+        -33.69599579999999,
+        -33.432006899999976,
+        -32.37602120000005,
+        -33.9999795,
+        -33.12802320000002,
+        -33.84000069999998,
+        -33.271998099999976,
+        -32.959997600000015,
+        -33.75199429999998,
+        -34.048020800000025,
+        -32.30398900000003,
+        -31.52799610000001,
+        -33.47200150000001,
+        -32.943993800000015,
+        -33.24800729999999,
+        -32.29600189999998,
+        -33.00800920000002,
+        -33.47200159999997,
+        -31.911999000000023,
+        -34.343987699999964,
+        -32.263994200000035,
+        -33.54400390000001,
+        -32.27198129999997,
+        -32.7120125,
+        -32.86400429999997,
+        -33.039987100000005,
+        -32.072007600000006
+      ],
+      "mean_delta_us": -33.08625053125,
+      "paired_wins": 32
+    }
+  },
+  "combinations": {
+    "previous_selection": {
+      "code": "1121",
+      "config": "1121",
+      "reference": {
+        "mean_ms": 0.3653937522,
+        "median_ms": 0.3649439961,
+        "samples_ms": [
+          0.3683280051,
+          0.3668799996,
+          0.3671120107,
+          0.3684799969,
+          0.3680480123,
+          0.3686000109,
+          0.3691520095,
+          0.3671840131,
+          0.3675119877,
+          0.3686560094,
+          0.3668560088,
+          0.3687840104,
+          0.3675920069,
+          0.3671280146,
+          0.3684160113,
+          0.3626399934,
+          0.3637759984,
+          0.3629359901,
+          0.3637839854,
+          0.3630880117,
+          0.3625040054,
+          0.3637360036,
+          0.3626399934,
+          0.3625040054,
+          0.3615919948,
+          0.3618879914,
+          0.3619599938,
+          0.3647840023,
+          0.3629519939,
+          0.3635680079,
+          0.3644160032,
+          0.3651039898
+        ]
+      },
+      "candidate": {
+        "mean_ms": 0.2496319995,
+        "median_ms": 0.2500080019,
+        "samples_ms": [
+          0.2511920035,
+          0.2514320016,
+          0.2515519857,
+          0.251639992,
+          0.2513679862,
+          0.2519119978,
+          0.251760006,
+          0.2516799867,
+          0.2512640059,
+          0.2520399988,
+          0.2515279949,
+          0.251760006,
+          0.2514880002,
+          0.2517119944,
+          0.2503120005,
+          0.2477200031,
+          0.2479519993,
+          0.247615993,
+          0.2471999973,
+          0.2475440055,
+          0.247480005,
+          0.2475840002,
+          0.2480159998,
+          0.2480880022,
+          0.2475920022,
+          0.2472400069,
+          0.2475920022,
+          0.2475440055,
+          0.2477039993,
+          0.2484160066,
+          0.2497040033,
+          0.2505919933
+        ]
+      },
+      "tensors": {
+        "q": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "k": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "v": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "attn": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mid": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "output": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "update_rel_l2": 0
+        },
+        "ln1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "ln2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "pre": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "lse": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        }
+      },
+      "resources": {
+        "qkv": {
+          "registers": 168,
+          "local_bytes_per_thread": 0
+        },
+        "attention": {
+          "registers": 121,
+          "local_bytes_per_thread": 0
+        },
+        "output": {
+          "registers": 184,
+          "local_bytes_per_thread": 0
+        },
+        "mlp": {
+          "registers": 196,
+          "local_bytes_per_thread": 0
+        }
+      },
+      "outputs_pass": true,
+      "paired_delta_us": [
+        -117.13600160000004,
+        -115.447998,
+        -115.56002500000001,
+        -116.84000490000001,
+        -116.6800261,
+        -116.68801309999999,
+        -117.39200350000002,
+        -115.50402639999996,
+        -116.2479818,
+        -116.61601059999998,
+        -115.32801390000003,
+        -117.0240044,
+        -116.10400669999999,
+        -115.41602019999996,
+        -118.1040108,
+        -114.91999030000002,
+        -115.82399910000002,
+        -115.3199971,
+        -116.58398810000001,
+        -115.5440062,
+        -115.02400039999999,
+        -116.15200340000004,
+        -114.62399360000003,
+        -114.4160032,
+        -113.99999259999998,
+        -114.64798449999999,
+        -114.3679916,
+        -117.23999680000003,
+        -115.24799459999998,
+        -115.1520013,
+        -114.7119999,
+        -114.5119965
+      ],
+      "mean_delta_us": -115.76175269375,
+      "paired_wins": 32
+    },
+    "lookahead": {
+      "code": "1321",
+      "config": "1321",
+      "reference": {
+        "mean_ms": 0.3670895025,
+        "median_ms": 0.3685359955,
+        "samples_ms": [
+          0.3690640032,
+          0.3691920042,
+          0.3686000109,
+          0.3690879941,
+          0.3688560128,
+          0.3684319854,
+          0.368584007,
+          0.3676480055,
+          0.3690479994,
+          0.3685519993,
+          0.3701680005,
+          0.3682399988,
+          0.3691680133,
+          0.3688560128,
+          0.3690319955,
+          0.3685759902,
+          0.3687919974,
+          0.3687520027,
+          0.3690879941,
+          0.3684720099,
+          0.3685199916,
+          0.3682320118,
+          0.3681679964,
+          0.3621200025,
+          0.3625360131,
+          0.3606080115,
+          0.362304002,
+          0.3623279929,
+          0.3630320132,
+          0.3636960089,
+          0.3649120033,
+          0.364199996
+        ]
+      },
+      "candidate": {
+        "mean_ms": 0.2532087513,
+        "median_ms": 0.2539520115,
+        "samples_ms": [
+          0.2544240057,
+          0.2540000081,
+          0.2544640005,
+          0.2549360096,
+          0.2545520067,
+          0.2538560033,
+          0.2538239956,
+          0.2544800043,
+          0.2549200058,
+          0.2544080019,
+          0.254023999,
+          0.2548399866,
+          0.2536959946,
+          0.2541759908,
+          0.2539040148,
+          0.25376001,
+          0.254776001,
+          0.2538479865,
+          0.2541280091,
+          0.2542479932,
+          0.2543439865,
+          0.2540639937,
+          0.2530719936,
+          0.2526000142,
+          0.2487359941,
+          0.2490639985,
+          0.2496560067,
+          0.2514159977,
+          0.2509920001,
+          0.2516080141,
+          0.2508240044,
+          0.2510400116
+        ]
+      },
+      "tensors": {
+        "q": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "k": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "v": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "attn": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mid": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "output": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "update_rel_l2": 0
+        },
+        "ln1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "ln2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "pre": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "lse": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        }
+      },
+      "resources": {
+        "qkv": {
+          "registers": 168,
+          "local_bytes_per_thread": 0
+        },
+        "attention": {
+          "registers": 149,
+          "local_bytes_per_thread": 0
+        },
+        "output": {
+          "registers": 184,
+          "local_bytes_per_thread": 0
+        },
+        "mlp": {
+          "registers": 196,
+          "local_bytes_per_thread": 0
+        }
+      },
+      "outputs_pass": true,
+      "paired_delta_us": [
+        -114.63999749999998,
+        -115.19199609999997,
+        -114.13601039999999,
+        -114.15198449999997,
+        -114.30400610000002,
+        -114.57598209999998,
+        -114.76001139999997,
+        -113.16800119999998,
+        -114.12799359999998,
+        -114.14399739999998,
+        -116.14400149999999,
+        -113.4000122,
+        -115.4720187,
+        -114.68002200000005,
+        -115.12798069999997,
+        -114.8159802,
+        -114.01599640000003,
+        -114.90401620000002,
+        -114.95998499999999,
+        -114.22401669999999,
+        -114.17600509999998,
+        -114.16801809999998,
+        -115.09600279999998,
+        -109.51998829999998,
+        -113.800019,
+        -111.54401299999999,
+        -112.64799530000002,
+        -110.9119952,
+        -112.0400131,
+        -112.08799479999998,
+        -114.08799889999999,
+        -113.15998440000003
+      ],
+      "mean_delta_us": -113.88075118437499,
+      "paired_wins": 32
+    },
+    "selected": {
+      "code": "1121",
+      "config": "1121",
+      "reference": {
+        "mean_ms": 0.3661294989,
+        "median_ms": 0.3669799864,
+        "samples_ms": [
+          0.3676959872,
+          0.3677839935,
+          0.3686720133,
+          0.3670159876,
+          0.3671759963,
+          0.3669439852,
+          0.3674879968,
+          0.3684720099,
+          0.3683519959,
+          0.368712008,
+          0.3688240051,
+          0.368095994,
+          0.3695200086,
+          0.3687359989,
+          0.3683759868,
+          0.3688879907,
+          0.370231986,
+          0.3646320105,
+          0.3650479913,
+          0.3664320111,
+          0.3655360043,
+          0.3649039865,
+          0.3645919859,
+          0.3620800078,
+          0.3617919981,
+          0.3631359935,
+          0.3638240099,
+          0.363191992,
+          0.3623439968,
+          0.3632720113,
+          0.3629040122,
+          0.3614720106
+        ]
+      },
+      "candidate": {
+        "mean_ms": 0.2498570015,
+        "median_ms": 0.2505200058,
+        "samples_ms": [
+          0.251504004,
+          0.2510960102,
+          0.2507439852,
+          0.2505120039,
+          0.2512240112,
+          0.2506639957,
+          0.2511680126,
+          0.251511991,
+          0.2516080141,
+          0.2505280077,
+          0.2511200011,
+          0.250488013,
+          0.2510240078,
+          0.250880003,
+          0.2506560087,
+          0.2509840131,
+          0.2538399994,
+          0.2525439858,
+          0.2492800057,
+          0.2500320077,
+          0.2499440014,
+          0.2496639937,
+          0.2492879927,
+          0.2493200004,
+          0.2476239949,
+          0.2471279949,
+          0.2464880049,
+          0.2461919934,
+          0.2472479939,
+          0.2462799996,
+          0.2474319935,
+          0.2474080026
+        ]
+      },
+      "tensors": {
+        "q": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "k": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "v": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "attn": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mid": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "output": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "update_rel_l2": 0
+        },
+        "ln1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "ln2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "pre": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd1": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "mean2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "rstd2": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        },
+        "lse": {
+          "rel_l2": 0,
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0
+        }
+      },
+      "resources": {
+        "qkv": {
+          "registers": 168,
+          "local_bytes_per_thread": 0
+        },
+        "attention": {
+          "registers": 121,
+          "local_bytes_per_thread": 0
+        },
+        "output": {
+          "registers": 184,
+          "local_bytes_per_thread": 0
+        },
+        "mlp": {
+          "registers": 196,
+          "local_bytes_per_thread": 0
+        }
+      },
+      "outputs_pass": true,
+      "paired_delta_us": [
+        -116.19198320000001,
+        -116.68798330000001,
+        -117.92802809999998,
+        -116.50398369999998,
+        -115.95198509999999,
+        -116.27998950000001,
+        -116.31998420000001,
+        -116.96001890000002,
+        -116.7439818,
+        -118.18400029999998,
+        -117.70400400000003,
+        -117.60798099999997,
+        -118.4960008,
+        -117.85599589999995,
+        -117.7199781,
+        -117.90397759999999,
+        -116.3919866,
+        -112.0880247,
+        -115.76798559999999,
+        -116.4000034,
+        -115.5920029,
+        -115.2399928,
+        -115.30399320000004,
+        -112.7600074,
+        -114.1680032,
+        -116.00799859999996,
+        -117.33600500000001,
+        -116.99999860000001,
+        -115.09600290000002,
+        -116.99201169999998,
+        -115.4720187,
+        -114.064008
+      ],
+      "mean_delta_us": -116.2724974625,
+      "paired_wins": 32
+    }
+  },
+  "profiles": {
+    "0000": {
+      "stages": {
+        "qkv": {
+          "kernel": "<unnamed>::reference_qkv(H100Visit, H100VisitTape)",
+          "metrics": {
+            "gpu__time_duration.sum": 82624.0,
+            "dram__bytes_read.sum": 17506816.0,
+            "dram__bytes_write.sum": 32113152.0,
+            "lts__t_bytes.sum": 157165408.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 11.53
+          }
+        },
+        "attention": {
+          "kernel": "<unnamed>::reference_attention(H100Visit, H100VisitTape)",
+          "metrics": {
+            "gpu__time_duration.sum": 86336.0,
+            "dram__bytes_read.sum": 2551296.0,
+            "dram__bytes_write.sum": 10859776.0,
+            "lts__t_bytes.sum": 329243744.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 1048576.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 33792.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 16.34
+          }
+        },
+        "output": {
+          "kernel": "<unnamed>::reference_out(H100Visit)",
+          "metrics": {
+            "gpu__time_duration.sum": 36288.0,
+            "dram__bytes_read.sum": 17086976.0,
+            "dram__bytes_write.sum": 20430336.0,
+            "lts__t_bytes.sum": 78191584.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 8.51
+          }
+        },
+        "mlp": {
+          "kernel": "<unnamed>::reference_mlp(H100Visit, H100VisitTape)",
+          "metrics": {
+            "gpu__time_duration.sum": 166944.0,
+            "dram__bytes_read.sum": 19514880.0,
+            "dram__bytes_write.sum": 58747648.0,
+            "lts__t_bytes.sum": 218666432.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 15.73
+          }
+        }
+      },
+      "units": {
+        "gpu__time_duration.sum": "ns",
+        "dram__bytes_read.sum": "byte",
+        "dram__bytes_write.sum": "byte",
+        "lts__t_bytes.sum": "byte",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": "sector",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": "sector",
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "%"
+      }
+    },
+    "0100": {
+      "stages": {
+        "qkv": {
+          "kernel": "<unnamed>::reference_qkv(H100Visit, H100VisitTape)",
+          "metrics": {
+            "gpu__time_duration.sum": 82144.0,
+            "dram__bytes_read.sum": 17516800.0,
+            "dram__bytes_write.sum": 30107648.0,
+            "lts__t_bytes.sum": 161720256.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 11.61
+          }
+        },
+        "attention": {
+          "kernel": "void <unnamed>::original_attn_wgmma<1>(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 50720.0,
+            "dram__bytes_read.sum": 2112000.0,
+            "dram__bytes_write.sum": 9410560.0,
+            "lts__t_bytes.sum": 170695168.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 18.58
+          }
+        },
+        "output": {
+          "kernel": "<unnamed>::reference_out(H100Visit)",
+          "metrics": {
+            "gpu__time_duration.sum": 36608.0,
+            "dram__bytes_read.sum": 17099264.0,
+            "dram__bytes_write.sum": 20597504.0,
+            "lts__t_bytes.sum": 77743744.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 8.44
+          }
+        },
+        "mlp": {
+          "kernel": "<unnamed>::reference_mlp(H100Visit, H100VisitTape)",
+          "metrics": {
+            "gpu__time_duration.sum": 167008.0,
+            "dram__bytes_read.sum": 19478784.0,
+            "dram__bytes_write.sum": 58759680.0,
+            "lts__t_bytes.sum": 212769760.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 15.69
+          }
+        }
+      },
+      "units": {
+        "gpu__time_duration.sum": "ns",
+        "dram__bytes_read.sum": "byte",
+        "dram__bytes_write.sum": "byte",
+        "lts__t_bytes.sum": "byte",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": "sector",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": "sector",
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "%"
+      }
+    },
+    "0200": {
+      "stages": {
+        "qkv": {
+          "kernel": "<unnamed>::reference_qkv(H100Visit, H100VisitTape)",
+          "metrics": {
+            "gpu__time_duration.sum": 83136.0,
+            "dram__bytes_read.sum": 17520384.0,
+            "dram__bytes_write.sum": 29930240.0,
+            "lts__t_bytes.sum": 160343168.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 11.45
+          }
+        },
+        "attention": {
+          "kernel": "void <unnamed>::original_attn_wgmma<2>(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 56448.0,
+            "dram__bytes_read.sum": 1955072.0,
+            "dram__bytes_write.sum": 9438464.0,
+            "lts__t_bytes.sum": 172621312.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 16.68
+          }
+        },
+        "output": {
+          "kernel": "<unnamed>::reference_out(H100Visit)",
+          "metrics": {
+            "gpu__time_duration.sum": 36064.0,
+            "dram__bytes_read.sum": 17203712.0,
+            "dram__bytes_write.sum": 20403968.0,
+            "lts__t_bytes.sum": 78502496.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 8.57
+          }
+        },
+        "mlp": {
+          "kernel": "<unnamed>::reference_mlp(H100Visit, H100VisitTape)",
+          "metrics": {
+            "gpu__time_duration.sum": 168928.0,
+            "dram__bytes_read.sum": 19532032.0,
+            "dram__bytes_write.sum": 58942720.0,
+            "lts__t_bytes.sum": 202825888.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 15.57
+          }
+        }
+      },
+      "units": {
+        "gpu__time_duration.sum": "ns",
+        "dram__bytes_read.sum": "byte",
+        "dram__bytes_write.sum": "byte",
+        "lts__t_bytes.sum": "byte",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": "sector",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": "sector",
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "%"
+      }
+    },
+    "0300": {
+      "stages": {
+        "qkv": {
+          "kernel": "<unnamed>::reference_qkv(H100Visit, H100VisitTape)",
+          "metrics": {
+            "gpu__time_duration.sum": 81920.0,
+            "dram__bytes_read.sum": 17516544.0,
+            "dram__bytes_write.sum": 29845248.0,
+            "lts__t_bytes.sum": 156221472.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 11.62
+          }
+        },
+        "attention": {
+          "kernel": "void <unnamed>::original_attn_wgmma<3>(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 53440.0,
+            "dram__bytes_read.sum": 2005504.0,
+            "dram__bytes_write.sum": 9450496.0,
+            "lts__t_bytes.sum": 171845056.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 17.64
+          }
+        },
+        "output": {
+          "kernel": "<unnamed>::reference_out(H100Visit)",
+          "metrics": {
+            "gpu__time_duration.sum": 36704.0,
+            "dram__bytes_read.sum": 17086464.0,
+            "dram__bytes_write.sum": 20638720.0,
+            "lts__t_bytes.sum": 78475680.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 8.42
+          }
+        },
+        "mlp": {
+          "kernel": "<unnamed>::reference_mlp(H100Visit, H100VisitTape)",
+          "metrics": {
+            "gpu__time_duration.sum": 167008.0,
+            "dram__bytes_read.sum": 19587840.0,
+            "dram__bytes_write.sum": 58852352.0,
+            "lts__t_bytes.sum": 214653856.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 15.7
+          }
+        }
+      },
+      "units": {
+        "gpu__time_duration.sum": "ns",
+        "dram__bytes_read.sum": "byte",
+        "dram__bytes_write.sum": "byte",
+        "lts__t_bytes.sum": "byte",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": "sector",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": "sector",
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "%"
+      }
+    },
+    "1121": {
+      "stages": {
+        "qkv": {
+          "kernel": "<unnamed>::original_qkv_wgmma(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 71264.0,
+            "dram__bytes_read.sum": 17501952.0,
+            "dram__bytes_write.sum": 29849600.0,
+            "lts__t_bytes.sum": 141023776.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 8.79
+          }
+        },
+        "attention": {
+          "kernel": "void <unnamed>::original_attn_wgmma<1>(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 51520.0,
+            "dram__bytes_read.sum": 2089472.0,
+            "dram__bytes_write.sum": 9445120.0,
+            "lts__t_bytes.sum": 171417152.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 18.27
+          }
+        },
+        "output": {
+          "kernel": "void <unnamed>::original_out_wgmma<1>(H100Visit, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 24288.0,
+            "dram__bytes_read.sum": 19116288.0,
+            "dram__bytes_write.sum": 19910912.0,
+            "lts__t_bytes.sum": 77172960.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 9.0
+          }
+        },
+        "mlp": {
+          "kernel": "void <unnamed>::original_async_mlp<1>(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 109952.0,
+            "dram__bytes_read.sum": 20374272.0,
+            "dram__bytes_write.sum": 59729408.0,
+            "lts__t_bytes.sum": 240550240.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 15.68
+          }
+        }
+      },
+      "units": {
+        "gpu__time_duration.sum": "ns",
+        "dram__bytes_read.sum": "byte",
+        "dram__bytes_write.sum": "byte",
+        "lts__t_bytes.sum": "byte",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": "sector",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": "sector",
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "%"
+      }
+    },
+    "1321": {
+      "stages": {
+        "qkv": {
+          "kernel": "<unnamed>::original_qkv_wgmma(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 71264.0,
+            "dram__bytes_read.sum": 17510144.0,
+            "dram__bytes_write.sum": 29885184.0,
+            "lts__t_bytes.sum": 139683616.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 8.79
+          }
+        },
+        "attention": {
+          "kernel": "void <unnamed>::original_attn_wgmma<3>(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 53344.0,
+            "dram__bytes_read.sum": 2046208.0,
+            "dram__bytes_write.sum": 9489408.0,
+            "lts__t_bytes.sum": 170988160.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 17.66
+          }
+        },
+        "output": {
+          "kernel": "void <unnamed>::original_out_wgmma<1>(H100Visit, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 24608.0,
+            "dram__bytes_read.sum": 19084288.0,
+            "dram__bytes_write.sum": 19958016.0,
+            "lts__t_bytes.sum": 75845696.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 8.88
+          }
+        },
+        "mlp": {
+          "kernel": "void <unnamed>::original_async_mlp<1>(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "metrics": {
+            "gpu__time_duration.sum": 109728.0,
+            "dram__bytes_read.sum": 20233728.0,
+            "dram__bytes_write.sum": 59732736.0,
+            "lts__t_bytes.sum": 236592928.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": 0.0,
+            "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": 0.0,
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 15.66
+          }
+        }
+      },
+      "units": {
+        "gpu__time_duration.sum": "ns",
+        "dram__bytes_read.sum": "byte",
+        "dram__bytes_write.sum": "byte",
+        "lts__t_bytes.sum": "byte",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": "sector",
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": "sector",
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "%"
+      }
+    }
+  },
+  "build": {
+    "binary_sha256": "c6cb8cdefdf31066aca3639e387e4b3895849e37241d82b615c5e274a5ec9a04",
+    "compiler_flags": [
+      "nvcc",
+      "-O3",
+      "--std=c++17",
+      "-arch=sm_90a",
+      "--expt-relaxed-constexpr",
+      "--extended-lambda",
+      "-lineinfo",
+      "-Xptxas=-v",
+      "-DHUTTER_L40S_CUTLASS",
+      "-I/tmp/tmp8jed1cf6/cutlass-ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e/include"
+    ],
+    "cutlass_commit": "ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e",
+    "machine_code": {
+      "void (anonymous namespace)::original_out_wgmma<true>(H100Visit, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 16,
+        "wait_depths": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "void (anonymous namespace)::original_out_wgmma<false>(H100Visit, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 16,
+        "wait_depths": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "(anonymous namespace)::original_qkv_wgmma(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 16,
+        "wait_depths": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "void (anonymous namespace)::original_attn_wgmma<3>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 12,
+        "wait_depths": [
+          0,
+          0,
+          0
+        ]
+      },
+      "void (anonymous namespace)::original_attn_wgmma<2>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 20,
+        "wait_depths": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "void (anonymous namespace)::original_attn_wgmma<1>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 16,
+        "wait_depths": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "void (anonymous namespace)::original_async_mlp<4>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 72,
+        "wait_depths": [
+          3,
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      "void (anonymous namespace)::original_async_mlp<3>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 90,
+        "wait_depths": [
+          2,
+          2,
+          2,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "void (anonymous namespace)::original_async_mlp<2>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 36,
+        "wait_depths": [
+          1,
+          1,
+          0
+        ]
+      },
+      "void (anonymous namespace)::original_async_mlp<1>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+        "hgmma_sites": 18,
+        "wait_depths": [
+          0,
+          0
+        ]
+      }
+    },
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jan_15_19:20:09_PST_2025\nCuda compilation tools, release 12.8, V12.8.61\nBuild cuda_12.8.r12.8/compiler.35404655_0",
+    "sources": {
+      "h100_original_async_bench.cu": "0525187b88019446c26fc72f4ca0d40ed212ffa0cebe94b9415f8bbce1cdd7a6",
+      "h100_visit_reference.cu": "1988e2c1a932f9630001ff8c95f5329376099b96d94978a8b6c79f2d80601ed2",
+      "h100_original_proj.cu": "1d38f839f26d1bf0c96ecfedb8cd14b2da8e9cccf0e37d9eacdced5e76e9e349",
+      "h100_original_attn.cu": "da859e4572bbc53b32bf7b8930e351da32713bc5361723500295c49b55dccaf9",
+      "h100_original_mlp.cu": "fa3773d0fe15fa4f27ab244b82e31a80cc7c65a4c26779fe0613011f9d2cdb6a",
+      "h100_visit_bench.cu": "b4438d0cb89c0550e04422c4bba978854853b192a96a78b60bdab157b9e24e9c",
+      "h100_visit_reference.cuh": "2ce9a7b27ba92a13572afd8286aff7ab74a66fc42340e1e6be126ff87c7e3dd3",
+      "h100_visit_compare.cuh": "f062b2e9cefc1f0f083d7f4f7de94a16132b5b5e8ba106e5ab3108585981157e",
+      "h100_visit_kernels.cuh": "7ff7ac18c7842bb33d4f5268edef0fa9d9c46ab3dda2994da0a362e6cbb61caf",
+      "h100_visit_wgmma.cuh": "fe738bf0d9b05c858c51d736b8a08adc2ba850d083c27c527e8a0896bd8ab61d",
+      "h100_original_async_visit.cuh": "5108d2fc1b1752700bc1bfb2c86135f870ef74df99777c3735cd92d6ed92da3e",
+      "h100_original_proj.cuh": "e9596eb7ff73a6d2811c7e56a1dc6084b2be0e56b6218f9ad61a78ad22d2b82a",
+      "h100_original_attn.cuh": "687484e981c99d2af79240fe55bded762af0d163ee94e213cd4c66b2bfa2e41e",
+      "h100_original_mlp.cuh": "16f181df9f37ff11b450526454c1df89c17e61c98f19ad624c8d4d7a73f34751",
+      "common.cuh": "47543845bb45141d85c635f78b673bcb54f763d09e294e538e91cc91f81bb0f2",
+      "chained_mlp_stages.cuh": "ca5e99ef75b890080cf4d464e9941d86ca5b7862d6259a718c617aa6dc53b5d2",
+      "stagger_stages.cuh": "24bf97f474ed16ba6647819860c26ce8a1f2da1bb94492ca0c0778e06d88b9fd",
+      "gemm_stages.cuh": "39909114b9e1d274bdbfbfd7ab66557bf6e1207926b62fac8c8976365773e043",
+      "flash_attn_stages.cuh": "c416f4d2627871eb9e75120d2e2f61578da481200fa7d559aedc70aebf926a59",
+      "megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f"
+    },
+    "resources": {
+      "h100_original_async_bench.cu": {
+        "void visit_check::compare<float>(float const*, float const*, int, float const*, visit_check::Stats*)": {
+          "registers": 30,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void visit_check::compare<__nv_bfloat16>(__nv_bfloat16 const*, __nv_bfloat16 const*, int, float const*, visit_check::Stats*)": {
+          "registers": 30,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      },
+      "h100_visit_reference.cu": {
+        "(anonymous namespace)::reference_mlp(H100Visit, H100VisitTape)": {
+          "registers": 235,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "(anonymous namespace)::reference_out(H100Visit)": {
+          "registers": 242,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "(anonymous namespace)::reference_attention(H100Visit, H100VisitTape)": {
+          "registers": 166,
+          "stack_bytes": 32,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "(anonymous namespace)::reference_qkv(H100Visit, H100VisitTape)": {
+          "registers": 252,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      },
+      "h100_original_proj.cu": {
+        "void (anonymous namespace)::original_out_wgmma<true>(H100Visit, (anonymous namespace)::Maps)": {
+          "registers": 184,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void (anonymous namespace)::original_out_wgmma<false>(H100Visit, (anonymous namespace)::Maps)": {
+          "registers": 94,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "(anonymous namespace)::original_qkv_wgmma(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 168,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      },
+      "h100_original_attn.cu": {
+        "void (anonymous namespace)::original_attn_wgmma<3>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 149,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void (anonymous namespace)::original_attn_wgmma<2>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 179,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void (anonymous namespace)::original_attn_wgmma<1>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 121,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      },
+      "h100_original_mlp.cu": {
+        "void (anonymous namespace)::original_async_mlp<4>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 254,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void (anonymous namespace)::original_async_mlp<3>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 255,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void (anonymous namespace)::original_async_mlp<2>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 225,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void (anonymous namespace)::original_async_mlp<1>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 196,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      },
+      "mlp_cap_240": {
+        "void (anonymous namespace)::original_async_mlp<4>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 240,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void (anonymous namespace)::original_async_mlp<3>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 240,
+          "stack_bytes": 32,
+          "spill_store_bytes": 52,
+          "spill_load_bytes": 52
+        },
+        "void (anonymous namespace)::original_async_mlp<2>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 222,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void (anonymous namespace)::original_async_mlp<1>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 195,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      },
+      "mlp_cap_224": {
+        "void (anonymous namespace)::original_async_mlp<4>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 224,
+          "stack_bytes": 72,
+          "spill_store_bytes": 192,
+          "spill_load_bytes": 192
+        },
+        "void (anonymous namespace)::original_async_mlp<3>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 224,
+          "stack_bytes": 40,
+          "spill_store_bytes": 52,
+          "spill_load_bytes": 68
+        },
+        "void (anonymous namespace)::original_async_mlp<2>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 214,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        },
+        "void (anonymous namespace)::original_async_mlp<1>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 195,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      },
+      "mlp_cap_192": {
+        "void (anonymous namespace)::original_async_mlp<4>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 192,
+          "stack_bytes": 248,
+          "spill_store_bytes": 444,
+          "spill_load_bytes": 516
+        },
+        "void (anonymous namespace)::original_async_mlp<3>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 192,
+          "stack_bytes": 248,
+          "spill_store_bytes": 348,
+          "spill_load_bytes": 680
+        },
+        "void (anonymous namespace)::original_async_mlp<2>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 192,
+          "stack_bytes": 8,
+          "spill_store_bytes": 8,
+          "spill_load_bytes": 8
+        },
+        "void (anonymous namespace)::original_async_mlp<1>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 186,
+          "stack_bytes": 0,
+          "spill_store_bytes": 0,
+          "spill_load_bytes": 0
+        }
+      },
+      "mlp_cap_160": {
+        "void (anonymous namespace)::original_async_mlp<4>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 160,
+          "stack_bytes": 552,
+          "spill_store_bytes": 1296,
+          "spill_load_bytes": 1452
+        },
+        "void (anonymous namespace)::original_async_mlp<3>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 160,
+          "stack_bytes": 472,
+          "spill_store_bytes": 1356,
+          "spill_load_bytes": 1792
+        },
+        "void (anonymous namespace)::original_async_mlp<2>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 160,
+          "stack_bytes": 280,
+          "spill_store_bytes": 560,
+          "spill_load_bytes": 580
+        },
+        "void (anonymous namespace)::original_async_mlp<1>(H100Visit, H100VisitTape, (anonymous namespace)::Maps)": {
+          "registers": 160,
+          "stack_bytes": 128,
+          "spill_store_bytes": 176,
+          "spill_load_bytes": 176
+        }
+      }
+    },
+    "cpu_function_seconds": 35.28011207
+  }
+}

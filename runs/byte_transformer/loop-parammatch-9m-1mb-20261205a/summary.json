@@ -1,0 +1,61 @@
+{
+  "config": {
+    "context": 1024,
+    "width": 256,
+    "heads": 4,
+    "layers": 4,
+    "position_encoding": "rope",
+    "mixer": "attention",
+    "loop_middle": true,
+    "ppmd_match": true,
+    "ffn_width": 3912
+  },
+  "parameters": 9286944,
+  "gpu": "NVIDIA L40S",
+  "seed": 42,
+  "batch": 16,
+  "epochs": 1,
+  "train_bytes": 1000000,
+  "train_offset": 900000000,
+  "heldout_bytes": 1000000,
+  "heldout_offset": 890000000,
+  "optimizer": "anvil2-only",
+  "cautious_decay": true,
+  "lr_schedule": "exp",
+  "initial_lr": 0.001,
+  "warm_start_lr_source": null,
+  "lr_schedule_horizon": 30520,
+  "anvil_schedule_horizon": 30520,
+  "train_precision": "bf16",
+  "eval_precision": "fp32",
+  "full_batches_compiled": true,
+  "train_prefetch_depth": 4,
+  "fuse_adapter_updates": true,
+  "warmup_seconds": 24.474742508999995,
+  "parent": null,
+  "parent_sha256": null,
+  "warm_start_max_logit_change": null,
+  "initial_heldout_bpb": null,
+  "train_sha256": "09d77571c56e6b9e233036cb4767c0cc9ce5b929d2e7bf21d9766035c2edfb09",
+  "heldout_sha256": "b9a45268b230d71c7b5c8f113503c1df0702f6c7b1b86d6558ea31cf979c8fa3",
+  "epoch_curve": [
+    {
+      "epoch": 1,
+      "step": 62,
+      "last_lr": 0.0009940301562729396,
+      "train_seconds": 1.6196148490000013,
+      "train_bpb": 1.5181460036721777,
+      "heldout_bpb": 1.9445228074606788,
+      "order_sha256": "c347701ef78776d5f512ce8996f208f565cd1e54be84246db3658925e60d64bd",
+      "steady_full_step_ms": 25.30138786792449,
+      "steady_steps": 53,
+      "peak_training_allocated_bytes": 2550029824,
+      "estimated_100mb_train_seconds": 154.43967154581108,
+      "eval_seconds": 3.1137955219999967
+    }
+  ],
+  "feature_manifest_sha256": {
+    "train": "c967e49c970936ca0509384ab7754041098398814db9afdf1b82288f36635e10",
+    "heldout": "a44e8d3b51f4633c1a14eb43b4e231948e794fe2d3d510319c32fe939ae76801"
+  }
+}

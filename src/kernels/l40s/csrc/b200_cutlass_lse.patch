@@ -1,0 +1,41 @@
+--- a/collective/sm100_fmha_fwd_mainloop_tma_warpspecialized.hpp
++++ b/collective/sm100_fmha_fwd_mainloop_tma_warpspecialized.hpp
+@@ -192,6 +192,7 @@
+ 
+     // scaling factor to quantize O
+     float inv_scale_o = 1.0f;
++    float* training_lse = nullptr;
+   };
+ 
+   struct Params {
+@@ -201,6 +202,7 @@
+     float scale_softmax_log2;
+ 
+     float scale_output;
++    float* training_lse;
+   };
+ 
+   template<class ProblemShape>
+@@ -224,7 +226,7 @@
+         Load::to_underlying_arguments(problem_shape, args.load, workspace),
+         args.scale_q * args.scale_k * scale_softmax,
+         args.scale_q * args.scale_k * log2_e * scale_softmax,
+-        args.scale_v * args.inv_scale_o
++        args.scale_v * args.inv_scale_o, args.training_lse
+     };
+   }
+ 
+@@ -695,6 +697,13 @@
+     row_sum = local_row_sum;
+ 
+     if (final_call) {
++      // The softmax warp already has the final unscaled maximum and FP32 sum.
++      const int row = get<0>(tTMEM_LOADcS(0));
++      const int seq = get<0>(problem_shape);
++      if (params.training_lse && row < seq) {
++        const int bh = get<2,1>(blk_coord) * size<3,0>(problem_shape) + get<2,0>(blk_coord);
++        params.training_lse[bh * seq + row] = row_max * params.scale_softmax + ::logf(row_sum);
++      }
+       // re-acquire the S part in the final step
+       pipeline_s.consumer_wait(pipeline_s_consumer_state);
+ 

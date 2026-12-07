@@ -10,19 +10,27 @@ from .model import ByteTransformer
 
 
 class TestAttentionPair(unittest.TestCase):
-    def test_loop_has_four_weight_sets_and_accumulates_both_uses(self):
-        cfg = dict(context=35, width=16, heads=4, layers=4, position_encoding="rope")
+    def test_loop_has_four_weight_sets_and_accumulates_both_uses(self) -> None:
+        self.check_loop(4, (0, 1, 2, 1, 2, 3))
+
+    def test_six_layers_repeat_the_middle_four(self) -> None:
+        self.check_loop(6, (0, 1, 2, 3, 4, 1, 2, 3, 4, 5))
+
+    def test_six_layers_repeat_each_middle_pair(self) -> None:
+        self.check_loop(6, (0, 1, 2, 1, 2, 3, 4, 3, 4, 5), loop_middle_pairs=True)
+
+    def check_loop(self, layers: int, order: tuple[int, ...], loop_middle_pairs: bool = False) -> None:
+        cfg = dict(context=35, width=16, heads=4, layers=layers, position_encoding="rope")
         torch.manual_seed(42)
         original = ByteTransformer(**cfg)
         torch.manual_seed(42)
-        tied = ByteTransformer(**cfg, loop_middle=True)
+        tied = ByteTransformer(**cfg, loop_middle=True, loop_middle_pairs=loop_middle_pairs)
         self.assertEqual(original.state_dict().keys(), tied.state_dict().keys())
         for a, b in zip(original.parameters(), tied.parameters(), strict=True):
             self.assertTrue(torch.equal(a, b))
-        self.assertEqual(len(tied.blocks), 4)
+        self.assertEqual(len(tied.blocks), layers)
         x = torch.randint(256, (2, 35))
         target = torch.randint(256, x.shape)
-        order = (0, 1, 2, 1, 2, 3)
         separate = [copy.deepcopy(original.blocks[i]) for i in order]
         h = original.emb(x)
         for block in separate:
@@ -32,7 +40,7 @@ class TestAttentionPair(unittest.TestCase):
         torch.testing.assert_close(result, reference)
         for logits in (reference, result):
             F.cross_entropy(logits.flatten(0, 1), target.flatten()).backward()
-        for i in (1, 2):
+        for i in range(layers):
             expected = sum(block.qkv.weight.grad for j, block in zip(order, separate) if j == i)
             torch.testing.assert_close(tied.blocks[i].qkv.weight.grad, expected)
 

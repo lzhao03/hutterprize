@@ -1,0 +1,857 @@
+{
+  "gpu": "NVIDIA B200, 620.70.06, 120 MHz, 3996 MHz",
+  "gpu_at_end": "NVIDIA B200, 620.70.06, 1965 MHz, 3996 MHz",
+  "result": {
+    "inputs": 4,
+    "batch": 16,
+    "sequence": 1024,
+    "validation_modes": [
+      "direct",
+      "graph"
+    ],
+    "timing": {
+      "qk_control": {
+        "mean_ms": 0.103303556,
+        "median_ms": 0.1031679995,
+        "samples_ms": [
+          0.1031040028,
+          0.1031280011,
+          0.1032240018,
+          0.1031199992,
+          0.1029840037,
+          0.1031199992,
+          0.1030400023,
+          0.1031759977,
+          0.1035119966,
+          0.1031600013,
+          0.103079997,
+          0.103008002,
+          0.1036240011,
+          0.1030239984,
+          0.1040719971,
+          0.1036320031,
+          0.1036560014,
+          0.102959998,
+          0.1036560014,
+          0.103703998,
+          0.1032240018,
+          0.1035040021,
+          0.1031119972,
+          0.1039360017,
+          0.1031759977,
+          0.1039120033,
+          0.1032319963,
+          0.1034720019,
+          0.1031439975,
+          0.1029200032,
+          0.1029679999,
+          0.1030640006,
+          0.1034160033,
+          0.1036880016,
+          0.1030400023,
+          0.103136003
+        ]
+      },
+      "query_lanes": {
+        "mean_ms": 0.1022855553,
+        "median_ms": 0.1024079993,
+        "samples_ms": [
+          0.1021599993,
+          0.1026159972,
+          0.1019359976,
+          0.1021279991,
+          0.1020879969,
+          0.102583997,
+          0.1021599993,
+          0.1022080034,
+          0.1020559967,
+          0.1024319977,
+          0.102583997,
+          0.1022080034,
+          0.1024319977,
+          0.1026239991,
+          0.1011520028,
+          0.1025199965,
+          0.1016400009,
+          0.1025760025,
+          0.1024880037,
+          0.1023999974,
+          0.1016559973,
+          0.102632001,
+          0.101631999,
+          0.1024719998,
+          0.1025680006,
+          0.1023920029,
+          0.102583997,
+          0.1021279991,
+          0.1019359976,
+          0.1024560034,
+          0.1029679999,
+          0.1024560034,
+          0.102136001,
+          0.1026799977,
+          0.1021760032,
+          0.1024160013
+        ]
+      },
+      "groups_ready_capped": {
+        "mean_ms": 0.1249548888,
+        "median_ms": 0.1248679981,
+        "samples_ms": [
+          0.1254719943,
+          0.127015993,
+          0.126000002,
+          0.1245760024,
+          0.1256079972,
+          0.1246960014,
+          0.1250959933,
+          0.1255760044,
+          0.1255519986,
+          0.1249760017,
+          0.1246400028,
+          0.1239759997,
+          0.1249599978,
+          0.1245120019,
+          0.1239600033,
+          0.1262239963,
+          0.1239920035,
+          0.1234640032,
+          0.1246320009,
+          0.1256639957,
+          0.1247759983,
+          0.1254640073,
+          0.1264960021,
+          0.125248,
+          0.1251839995,
+          0.1225999966,
+          0.1252879947,
+          0.1267360002,
+          0.1239200011,
+          0.125752002,
+          0.1245039999,
+          0.1238320023,
+          0.1247119978,
+          0.1246320009,
+          0.1245279983,
+          0.1241120026
+        ]
+      }
+    },
+    "attention_timing": {
+      "qk_control": {
+        "mean_ms": 0.04417022225,
+        "median_ms": 0.04419199936,
+        "samples_ms": [
+          0.04428000003,
+          0.04386400059,
+          0.04424799979,
+          0.04420800135,
+          0.04414400086,
+          0.04413599893,
+          0.04386400059,
+          0.04459999874,
+          0.04419999942,
+          0.04369600117,
+          0.04408000037,
+          0.04426399991,
+          0.04362399876,
+          0.04464799911,
+          0.04464799911,
+          0.04409600049,
+          0.04467200115,
+          0.04427200183,
+          0.04359199852,
+          0.04472000152,
+          0.04428799823,
+          0.04358400032,
+          0.0441839993,
+          0.04375199974,
+          0.04369600117,
+          0.04484000057,
+          0.04459999874,
+          0.04376799986,
+          0.04364800081,
+          0.04411999881,
+          0.04377600178,
+          0.04430399835,
+          0.04521600157,
+          0.04376799986,
+          0.04452800006,
+          0.04419999942
+        ]
+      },
+      "query_lanes": {
+        "mean_ms": 0.04367866636,
+        "median_ms": 0.04365999997,
+        "samples_ms": [
+          0.043655999,
+          0.04369600117,
+          0.04376799986,
+          0.04389600083,
+          0.04375199974,
+          0.04371999949,
+          0.0438079983,
+          0.0438000001,
+          0.04378399998,
+          0.04374400154,
+          0.04362399876,
+          0.04368799925,
+          0.04358400032,
+          0.04360799864,
+          0.04368799925,
+          0.0435680002,
+          0.04373599961,
+          0.04362399876,
+          0.04363999888,
+          0.04361600056,
+          0.04363200068,
+          0.04379199818,
+          0.04363999888,
+          0.04358400032,
+          0.04360000044,
+          0.04360000044,
+          0.04362399876,
+          0.0438079983,
+          0.04348000139,
+          0.0438079983,
+          0.04359199852,
+          0.04370399937,
+          0.04376799986,
+          0.04366400093,
+          0.04353599995,
+          0.04360000044
+        ]
+      },
+      "groups_ready_capped": {
+        "mean_ms": 0.0660362223,
+        "median_ms": 0.0658239983,
+        "samples_ms": [
+          0.06523200125,
+          0.0667200014,
+          0.06760799885,
+          0.06556800008,
+          0.06558399647,
+          0.06563200057,
+          0.0645840019,
+          0.06716799736,
+          0.06471999735,
+          0.06684000045,
+          0.06516800076,
+          0.06627199799,
+          0.06560800225,
+          0.06676799804,
+          0.06508000195,
+          0.06454399973,
+          0.06620000303,
+          0.06606400013,
+          0.06574399769,
+          0.06430400163,
+          0.06718400121,
+          0.06705600023,
+          0.06614399701,
+          0.06465599686,
+          0.06715200096,
+          0.06577599794,
+          0.0658319965,
+          0.06715200096,
+          0.06734400243,
+          0.06768800318,
+          0.06539200246,
+          0.06688000262,
+          0.0658160001,
+          0.0658160001,
+          0.06680800021,
+          0.065200001
+        ]
+      }
+    },
+    "sm_count": 148,
+    "graph_nodes": {
+      "qk_control": 3,
+      "query_lanes": 3,
+      "groups_ready_capped": 3
+    },
+    "checks": {
+      "qk_control": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "ln1": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "mean1": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "rstd1": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "attn": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "lse": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "mid": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true,
+          "update_rel_l2": 0
+        }
+      },
+      "query_lanes": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "ln1": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "mean1": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "rstd1": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "attn": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "lse": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "mid": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true,
+          "update_rel_l2": 0
+        }
+      },
+      "groups_ready_capped": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "ln1": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "mean1": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "rstd1": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "attn": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "lse": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true
+        },
+        "mid": {
+          "different": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rel_l2": 0,
+          "bitwise_equal": true,
+          "update_rel_l2": 0
+        }
+      }
+    },
+    "attention_tail_cases": [
+      {
+        "arm": "query_lanes",
+        "batch": 3,
+        "sequence": 63,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "query_lanes",
+        "batch": 3,
+        "sequence": 64,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "query_lanes",
+        "batch": 3,
+        "sequence": 65,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "query_lanes",
+        "batch": 3,
+        "sequence": 128,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "query_lanes",
+        "batch": 3,
+        "sequence": 143,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "query_lanes",
+        "batch": 3,
+        "sequence": 257,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "query_lanes",
+        "batch": 3,
+        "sequence": 511,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "query_lanes",
+        "batch": 3,
+        "sequence": 769,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "groups_ready_capped",
+        "batch": 3,
+        "sequence": 63,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "groups_ready_capped",
+        "batch": 3,
+        "sequence": 64,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "groups_ready_capped",
+        "batch": 3,
+        "sequence": 65,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "groups_ready_capped",
+        "batch": 3,
+        "sequence": 128,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "groups_ready_capped",
+        "batch": 3,
+        "sequence": 143,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "groups_ready_capped",
+        "batch": 3,
+        "sequence": 257,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "groups_ready_capped",
+        "batch": 3,
+        "sequence": 511,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      },
+      {
+        "arm": "groups_ready_capped",
+        "batch": 3,
+        "sequence": 769,
+        "attn_different": 0,
+        "lse_different": 0,
+        "nonfinite": 0
+      }
+    ],
+    "outputs_pass": true
+  },
+  "status": 0,
+  "error": null,
+  "diagnostic": "",
+  "counters": {
+    "qk_control": {
+      "stages": [
+        {
+          "Kernel Name": "void <unnamed>::b200_qkv_resident_projection<1>(H100Visit, H100VisitTape, CUtensorMap_st)",
+          "gpu__time_duration.sum": "48704",
+          "launch__grid_size": "256",
+          "launch__waves_per_multiprocessor": "0.86",
+          "launch__registers_per_thread_allocated": "120",
+          "sm__cycles_active.sum": "11971184",
+          "sm__cycles_elapsed.sum": "13434884",
+          "smsp__warps_eligible.avg.per_cycle_active": "0.56",
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": "37.89",
+          "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "2.11",
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "5.85",
+          "launch__shared_mem_per_block_allocated": "101376",
+          "launch__occupancy_limit_shared_mem": "2",
+          "launch__occupancy_limit_registers": "2",
+          "sm__ctas_active.avg.per_cycle_active": "1.69",
+          "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "0.85"
+        },
+        {
+          "Kernel Name": "void <unnamed>::b200_causal_attention<1, 0>(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "gpu__time_duration.sum": "46208",
+          "launch__grid_size": "512",
+          "launch__waves_per_multiprocessor": "1.15",
+          "launch__registers_per_thread_allocated": "144",
+          "sm__cycles_active.sum": "9966057",
+          "sm__cycles_elapsed.sum": "12229980",
+          "smsp__warps_eligible.avg.per_cycle_active": "0.98",
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": "59.00",
+          "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "0.60",
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "9.65",
+          "launch__shared_mem_per_block_allocated": "52224",
+          "launch__occupancy_limit_shared_mem": "3",
+          "launch__occupancy_limit_registers": "3",
+          "sm__ctas_active.avg.per_cycle_active": "2.59",
+          "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "0.33"
+        },
+        {
+          "Kernel Name": "void <unnamed>::out_residual_prefetch<4>(H100Visit)",
+          "gpu__time_duration.sum": "18656",
+          "launch__grid_size": "256",
+          "launch__waves_per_multiprocessor": "0.86",
+          "launch__registers_per_thread_allocated": "232",
+          "sm__cycles_active.sum": "3438389",
+          "sm__cycles_elapsed.sum": "5089786",
+          "smsp__warps_eligible.avg.per_cycle_active": "0.23",
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": "19.82",
+          "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "3.38",
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "20.60",
+          "launch__shared_mem_per_block_allocated": "50176",
+          "launch__occupancy_limit_shared_mem": "2",
+          "launch__occupancy_limit_registers": "2",
+          "sm__ctas_active.avg.per_cycle_active": "1.68",
+          "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "0.13"
+        }
+      ]
+    },
+    "query_lanes": {
+      "stages": [
+        {
+          "Kernel Name": "void <unnamed>::b200_qkv_resident_projection<1>(H100Visit, H100VisitTape, CUtensorMap_st)",
+          "gpu__time_duration.sum": "49024",
+          "launch__grid_size": "256",
+          "launch__waves_per_multiprocessor": "0.86",
+          "launch__registers_per_thread_allocated": "120",
+          "sm__cycles_active.sum": "12075966",
+          "sm__cycles_elapsed.sum": "13542300",
+          "smsp__warps_eligible.avg.per_cycle_active": "0.56",
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": "37.58",
+          "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "2.22",
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "5.81",
+          "launch__shared_mem_per_block_allocated": "101376",
+          "launch__occupancy_limit_shared_mem": "2",
+          "launch__occupancy_limit_registers": "2",
+          "sm__ctas_active.avg.per_cycle_active": "1.69",
+          "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "0.89"
+        },
+        {
+          "Kernel Name": "<unnamed>::b200_four_lanes_per_row(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "gpu__time_duration.sum": "45568",
+          "launch__grid_size": "512",
+          "launch__waves_per_multiprocessor": "1.15",
+          "launch__registers_per_thread_allocated": "80",
+          "sm__cycles_active.sum": "9696090",
+          "sm__cycles_elapsed.sum": "12001516",
+          "smsp__warps_eligible.avg.per_cycle_active": "1.87",
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": "70.11",
+          "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "1.08",
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "9.83",
+          "launch__shared_mem_per_block_allocated": "52224",
+          "launch__occupancy_limit_shared_mem": "3",
+          "launch__occupancy_limit_registers": "3",
+          "sm__ctas_active.avg.per_cycle_active": "2.74",
+          "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "0.95"
+        },
+        {
+          "Kernel Name": "void <unnamed>::out_residual_prefetch<4>(H100Visit)",
+          "gpu__time_duration.sum": "19456",
+          "launch__grid_size": "256",
+          "launch__waves_per_multiprocessor": "0.86",
+          "launch__registers_per_thread_allocated": "232",
+          "sm__cycles_active.sum": "3430034",
+          "sm__cycles_elapsed.sum": "5320024",
+          "smsp__warps_eligible.avg.per_cycle_active": "0.23",
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": "19.87",
+          "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "3.27",
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "19.71",
+          "launch__shared_mem_per_block_allocated": "50176",
+          "launch__occupancy_limit_shared_mem": "2",
+          "launch__occupancy_limit_registers": "2",
+          "sm__ctas_active.avg.per_cycle_active": "1.68",
+          "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "0.14"
+        }
+      ]
+    },
+    "groups_ready_capped": {
+      "stages": [
+        {
+          "Kernel Name": "void <unnamed>::b200_qkv_resident_projection<1>(H100Visit, H100VisitTape, CUtensorMap_st)",
+          "gpu__time_duration.sum": "48864",
+          "launch__grid_size": "256",
+          "launch__waves_per_multiprocessor": "0.86",
+          "launch__registers_per_thread_allocated": "120",
+          "sm__cycles_active.sum": "11997342",
+          "sm__cycles_elapsed.sum": "13508688",
+          "smsp__warps_eligible.avg.per_cycle_active": "0.56",
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": "37.81",
+          "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "2.22",
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "5.82",
+          "launch__shared_mem_per_block_allocated": "101376",
+          "launch__occupancy_limit_shared_mem": "2",
+          "launch__occupancy_limit_registers": "2",
+          "sm__ctas_active.avg.per_cycle_active": "1.69",
+          "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "0.84"
+        },
+        {
+          "Kernel Name": "<unnamed>::b200_two_softmax_groups_resident(H100Visit, H100VisitTape, <unnamed>::Maps)",
+          "gpu__time_duration.sum": "68928",
+          "launch__grid_size": "256",
+          "launch__waves_per_multiprocessor": "0.86",
+          "launch__registers_per_thread_allocated": "96",
+          "sm__cycles_active.sum": "13190323",
+          "sm__cycles_elapsed.sum": "18575702",
+          "smsp__warps_eligible.avg.per_cycle_active": "0.67",
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": "46.26",
+          "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "1.67",
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "6.35",
+          "launch__shared_mem_per_block_allocated": "69632",
+          "launch__occupancy_limit_shared_mem": "2",
+          "launch__occupancy_limit_registers": "2",
+          "sm__ctas_active.avg.per_cycle_active": "1.44",
+          "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "0.58"
+        },
+        {
+          "Kernel Name": "void <unnamed>::out_residual_prefetch<4>(H100Visit)",
+          "gpu__time_duration.sum": "18752",
+          "launch__grid_size": "256",
+          "launch__waves_per_multiprocessor": "0.86",
+          "launch__registers_per_thread_allocated": "232",
+          "sm__cycles_active.sum": "3514378",
+          "sm__cycles_elapsed.sum": "5119480",
+          "smsp__warps_eligible.avg.per_cycle_active": "0.23",
+          "smsp__issue_active.avg.pct_of_peak_sustained_active": "19.49",
+          "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": "3.39",
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": "20.48",
+          "launch__shared_mem_per_block_allocated": "50176",
+          "launch__occupancy_limit_shared_mem": "2",
+          "launch__occupancy_limit_registers": "2",
+          "sm__ctas_active.avg.per_cycle_active": "1.68",
+          "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": "0.14"
+        }
+      ]
+    }
+  },
+  "gpu_function_seconds": 15.991674972999999,
+  "build": {
+    "sha256": "31515c10814dab6ce1af1ccf8519f40dd682cbbb9e93b42bea9f66b2e0d2e21b",
+    "sources": {
+      "b200_qkv.cu": "dd91abbc1983059dea4492b30f320ff1ede7435ee26ef50b6cd662dbce634a43",
+      "b200_attention.cu": "9f68a1957d8f0aa12570ba1a14124fcb80322626bc7d6646e84f4e201f0e2ab5",
+      "b200_attention_bench.cu": "abdee2309f473baa9d9081ab8aa739a01ad86031669faf92e67b714672801af3",
+      "h100_visit_reference.cu": "86345cbe552f1b5abf022492c7bdb229c2e95facddcbd14453ad351c98172361",
+      "b200_qkv.cuh": "8c00bbc7d05a06013447ca467efdace59c0decde6421786b0b76596a3cce6320",
+      "b200_attention.cuh": "5a70e6bc8834429404bba70bbc4bc9b0c7eeccfe3c6f13774aee92e09e84ff24",
+      "h100_visit_bench.cu": "b4438d0cb89c0550e04422c4bba978854853b192a96a78b60bdab157b9e24e9c",
+      "h100_visit_compare.cuh": "f062b2e9cefc1f0f083d7f4f7de94a16132b5b5e8ba106e5ab3108585981157e",
+      "h100_visit_reference.cuh": "5ba5cae581fbb2bc5c825563d7de1677a61c7fc2ec02ec6c95a93bcb588215a9",
+      "h100_visit_kernels.cuh": "7ff7ac18c7842bb33d4f5268edef0fa9d9c46ab3dda2994da0a362e6cbb61caf",
+      "chained_mlp_stages.cuh": "ca5e99ef75b890080cf4d464e9941d86ca5b7862d6259a718c617aa6dc53b5d2",
+      "gemm_stages.cuh": "17f4520a0e6e01e647f9028994e6ac73d245538ed03d7dbf510047fb78cc57cd",
+      "stagger_stages.cuh": "07c25dfdfeee4f7254056cfb86134106cecc85a601796f3e37d67bef9b7951ac",
+      "flash_attn_stages.cuh": "c416f4d2627871eb9e75120d2e2f61578da481200fa7d559aedc70aebf926a59",
+      "common.cuh": "6f537cf92b07e77bb13514cf2b0b2f7d00c904259619cbdbea1d8be8e11e6201",
+      "megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f",
+      "b200_qkv_resident.cu": "bbd62c897b2101bb90dc92b0eb2cd1877d4d464e7923c754712071c9b8dab81f",
+      "b200_query_tiling.cuh": "b15c38fa3ddc44e4358bedde076f2aa793571de01d04f550b7ef4775650114c1",
+      "b200_query_groups.cuh": "c89eaad8752ad7b7174324ae3782e9fe97a5e2f510be94d236064e6615fd4c30",
+      "b200_query_compact.cuh": "558dccfd8b16e783c789f40e84ea848729b65f8f007cdca27efacd11ac178695",
+      "b200_query_correction.cuh": "5b0bb65e64a505bbb4ea9ae28ddb821342506ea774687481ed34e5f61100a634",
+      "b200_query_lanes.cuh": "4d197598543116722cfa7a61914ca5419b80d2f5c49e2843182520011b83f5ca"
+    },
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jan_15_19:20:09_PST_2025\nCuda compilation tools, release 12.8, V12.8.61\nBuild cuda_12.8.r12.8/compiler.35404655_0",
+    "flags": [
+      "nvcc",
+      "-O3",
+      "--std=c++17",
+      "-arch=sm_100a",
+      "--expt-relaxed-constexpr",
+      "--extended-lambda",
+      "-lineinfo",
+      "-Xptxas=-v",
+      "--keep",
+      "-DHUTTER_L40S_CUTLASS",
+      "-I/tmp/tmpf8sd4t25/cutlass-ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e/include",
+      "-DHUTTER_B200_QKV_REWRITE",
+      "-DHUTTER_B200_QKV_RESIDENCY",
+      "-DHUTTER_B200_QKV_PREFETCH",
+      "-DHUTTER_B200_RESIDUAL_PREFETCH",
+      "-DHUTTER_B200_ATTN_128",
+      "-DHUTTER_B200_QUERY_TILING",
+      "-DHUTTER_B200_QUERY_GROUPS",
+      "-DHUTTER_B200_QUERY_COMPACT",
+      "-DHUTTER_B200_QUERY_LANES",
+      "b200_qkv.cu",
+      "b200_attention.cu",
+      "b200_attention_bench.cu",
+      "h100_visit_reference.cu",
+      "-L/usr/local/cuda/lib64/stubs",
+      "-lcuda",
+      "-lcublas",
+      "-o",
+      "mlp"
+    ],
+    "cutlass_commit": "ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e",
+    "native_ptx": {
+      "alloc": 58,
+      "mma": 1152,
+      "ld": 822,
+      "st": 1336,
+      "commit": 204,
+      "dealloc": 58,
+      "mma_with_tmem_a": 224
+    },
+    "ptxas": "ptxas info    : 3 bytes gmem\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1EEEv9H100Visit13H100VisitTape14CUtensorMap_st' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1EEEv9H100Visit13H100VisitTape14CUtensorMap_st\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 116 registers, used 1 barriers\nptxas info    : Compile time = 228.629 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb0EEEv9H100Visit13H100VisitTape14CUtensorMap_st' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb0EEEv9H100Visit13H100VisitTape14CUtensorMap_st\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 116 registers, used 1 barriers\nptxas info    : Compile time = 213.374 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb1EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb1EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 116 registers, used 1 barriers\nptxas info    : Compile time = 517.902 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    8 bytes stack frame, 8 bytes spill stores, 24 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers, 8 bytes cumulative stack size\nptxas info    : Compile time = 192.359 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 92 registers, used 1 barriers\nptxas info    : Compile time = 222.285 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 58 registers, used 1 barriers\nptxas info    : Compile time = 107.596 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 61 registers, used 1 barriers\nptxas info    : Compile time = 107.465 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers\nptxas info    : Compile time = 181.147 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb0ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__9cc3f943_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb0ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers\nptxas info    : Compile time = 176.538 ms\nptxas info    : 3 bytes gmem\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi2ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi2ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 132 registers, used 1 barriers\nptxas info    : Compile time = 267.869 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    8 bytes stack frame, 8 bytes spill stores, 32 bytes spill loads\nptxas info    : Used 128 registers, used 1 barriers, 8 bytes cumulative stack size\nptxas info    : Compile time = 267.951 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 132 registers, used 1 barriers\nptxas info    : Compile time = 250.181 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi2ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi2ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 132 registers, used 1 barriers\nptxas info    : Compile time = 250.667 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 128 registers, used 1 barriers\nptxas info    : Compile time = 267.632 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 132 registers, used 1 barriers\nptxas info    : Compile time = 221.076 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi2ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi2ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 133 registers, used 1 barriers\nptxas info    : Compile time = 112.928 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi2ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi2ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 128 registers, used 1 barriers\nptxas info    : Compile time = 123.791 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 130 registers, used 1 barriers\nptxas info    : Compile time = 122.349 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 168 registers, used 1 barriers\nptxas info    : Compile time = 126.785 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 137 registers, used 1 barriers\nptxas info    : Compile time = 120.467 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_attention_128ILi0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 134 registers, used 1 barriers\nptxas info    : Compile time = 124.565 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b23b200_four_lanes_per_rowE9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b23b200_four_lanes_per_rowE9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 79 registers, used 1 barriers\nptxas info    : Compile time = 86.582 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b24b200_separate_correctionE9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b24b200_separate_correctionE9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 128 registers, used 1 barriers\nptxas info    : Compile time = 121.639 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_query_compactE9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b18b200_query_compactE9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 88 registers, used 1 barriers\nptxas info    : Compile time = 75.769 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b23b200_two_softmax_groupsILb0EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b23b200_two_softmax_groupsILb0EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 136 registers, used 1 barriers\nptxas info    : Compile time = 223.394 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b23b200_two_softmax_groupsILb1EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b23b200_two_softmax_groupsILb1EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 136 registers, used 1 barriers\nptxas info    : Compile time = 213.050 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b32b200_two_softmax_groups_residentE9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b32b200_two_softmax_groups_residentE9H100Visit13H100VisitTapeNS_4MapsE\n    40 bytes stack frame, 84 bytes spill stores, 196 bytes spill loads\nptxas info    : Used 96 registers, used 1 barriers, 40 bytes cumulative stack size\nptxas info    : Compile time = 205.312 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 137 registers, used 1 barriers\nptxas info    : Compile time = 110.253 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__0a818d41_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 135 registers, used 1 barriers\nptxas info    : Compile time = 116.105 ms\nptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function '_ZN11visit_check7compareIfEEvPKT_S3_iPKfPNS_5StatsE' for 'sm_100a'\nptxas info    : Function properties for _ZN11visit_check7compareIfEEvPKT_S3_iPKfPNS_5StatsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 0 barriers\nptxas info    : Compile time = 13.600 ms\nptxas info    : Compiling entry function '_ZN11visit_check7compareI13__nv_bfloat16EEvPKT_S4_iPKfPNS_5StatsE' for 'sm_100a'\nptxas info    : Function properties for _ZN11visit_check7compareI13__nv_bfloat16EEvPKT_S4_iPKfPNS_5StatsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 0 barriers\nptxas info    : Compile time = 13.212 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__66fc7961_23_b200_attention_bench_cu_9eb36a1f14uniform_scoresE9H100VisitNS_8ExpectedE' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__66fc7961_23_b200_attention_bench_cu_9eb36a1f14uniform_scoresE9H100VisitNS_8ExpectedE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 32 registers, used 0 barriers\nptxas info    : Compile time = 13.664 ms\nptxas info    : 10 bytes gmem\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d21out_residual_prefetchILi4EEEv9H100Visit' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d21out_residual_prefetchILi4EEEv9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 232 registers, used 1 barriers\nptxas info    : Compile time = 264.374 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d21out_residual_prefetchILi2EEEv9H100Visit' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d21out_residual_prefetchILi2EEEv9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 232 registers, used 1 barriers\nptxas info    : Compile time = 241.806 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d13reference_mlpE9H100Visit13H100VisitTape' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d13reference_mlpE9H100Visit13H100VisitTape\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 239 registers, used 1 barriers\nptxas info    : Compile time = 181.518 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d13reference_outE9H100Visit' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d13reference_outE9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 236 registers, used 1 barriers\nptxas info    : Compile time = 252.508 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d19reference_attentionE9H100Visit13H100VisitTape' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d19reference_attentionE9H100Visit13H100VisitTape\n    32 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 209 registers, used 1 barriers, 32 bytes cumulative stack size\nptxas info    : Compile time = 129.751 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d13reference_qkvE9H100Visit13H100VisitTape' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__99cb99f5_23_h100_visit_reference_cu_23af371d13reference_qkvE9H100Visit13H100VisitTape\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 252 registers, used 1 barriers\nptxas info    : Compile time = 265.366 ms\n",
+    "ln_sass": {}
+  }
+}

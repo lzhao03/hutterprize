@@ -1,0 +1,560 @@
+{
+  "result": {
+    "sms": 148,
+    "sweeps": 7,
+    "clock_ghz": 1.962097,
+    "dense_peak_pflops": 2.25,
+    "shared_reservation_bytes": 131072,
+    "cases": [
+      {
+        "m": 64,
+        "n": 128,
+        "k": 16,
+        "accumulators": 1,
+        "count": 64,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 4543,
+          "p50": 4566,
+          "p90": 4580
+        },
+        "grid_span_ns": {
+          "p10": 2592,
+          "p50": 2656,
+          "p90": 2688
+        },
+        "grid_pflops": {
+          "p10": 0.923746,
+          "p50": 0.934875,
+          "p90": 0.934875
+        },
+        "sm_equivalent_pflops": 1.067005,
+        "sweep_grid_spans_ns": [
+          2592,
+          2688,
+          2656,
+          2656,
+          2656,
+          2688,
+          2656
+        ]
+      },
+      {
+        "m": 64,
+        "n": 128,
+        "k": 16,
+        "accumulators": 2,
+        "count": 64,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 4544,
+          "p50": 4570,
+          "p90": 4586
+        },
+        "grid_span_ns": {
+          "p10": 2592,
+          "p50": 2656,
+          "p90": 2688
+        },
+        "grid_pflops": {
+          "p10": 0.923746,
+          "p50": 0.934875,
+          "p90": 0.946276
+        },
+        "sm_equivalent_pflops": 1.066071,
+        "sweep_grid_spans_ns": [
+          2656,
+          2592,
+          2656,
+          2656,
+          2688,
+          2688,
+          2624
+        ]
+      },
+      {
+        "m": 128,
+        "n": 128,
+        "k": 16,
+        "accumulators": 1,
+        "count": 64,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 4513,
+          "p50": 4565,
+          "p90": 4585
+        },
+        "grid_span_ns": {
+          "p10": 2528,
+          "p50": 2656,
+          "p90": 2688
+        },
+        "grid_pflops": {
+          "p10": 1.825756,
+          "p50": 1.86975,
+          "p90": 1.86975
+        },
+        "sm_equivalent_pflops": 2.134477,
+        "sweep_grid_spans_ns": [
+          2720,
+          2656,
+          2528,
+          2656,
+          2688,
+          2656,
+          2688
+        ]
+      },
+      {
+        "m": 128,
+        "n": 128,
+        "k": 16,
+        "accumulators": 2,
+        "count": 64,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 4548,
+          "p50": 4569,
+          "p90": 4585
+        },
+        "grid_span_ns": {
+          "p10": 2624,
+          "p50": 2720,
+          "p90": 2752
+        },
+        "grid_pflops": {
+          "p10": 1.783784,
+          "p50": 1.825756,
+          "p90": 1.847491
+        },
+        "sm_equivalent_pflops": 2.132608,
+        "sweep_grid_spans_ns": [
+          2752,
+          2784,
+          2624,
+          2688,
+          2688,
+          2720,
+          2720
+        ]
+      },
+      {
+        "m": 64,
+        "n": 256,
+        "k": 16,
+        "accumulators": 1,
+        "count": 64,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 8538,
+          "p50": 8575,
+          "p90": 8596
+        },
+        "grid_span_ns": {
+          "p10": 4672,
+          "p50": 4864,
+          "p90": 4896
+        },
+        "grid_pflops": {
+          "p10": 1.014309,
+          "p50": 1.020982,
+          "p90": 1.041539
+        },
+        "sm_equivalent_pflops": 1.136313,
+        "sweep_grid_spans_ns": [
+          4896,
+          4864,
+          4896,
+          4768,
+          4672,
+          4800,
+          4864
+        ]
+      },
+      {
+        "m": 64,
+        "n": 256,
+        "k": 16,
+        "accumulators": 2,
+        "count": 64,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 8538,
+          "p50": 8578,
+          "p90": 8596
+        },
+        "grid_span_ns": {
+          "p10": 4768,
+          "p50": 4896,
+          "p90": 4896
+        },
+        "grid_pflops": {
+          "p10": 1.014309,
+          "p50": 1.014309,
+          "p90": 1.027743
+        },
+        "sm_equivalent_pflops": 1.135916,
+        "sweep_grid_spans_ns": [
+          4896,
+          4896,
+          4896,
+          4896,
+          4832,
+          4768,
+          4864
+        ]
+      },
+      {
+        "m": 128,
+        "n": 256,
+        "k": 16,
+        "accumulators": 1,
+        "count": 64,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 8570,
+          "p50": 8607,
+          "p90": 8625
+        },
+        "grid_span_ns": {
+          "p10": 4768,
+          "p50": 4928,
+          "p90": 4992
+        },
+        "grid_pflops": {
+          "p10": 1.976933,
+          "p50": 2.015445,
+          "p90": 2.015445
+        },
+        "sm_equivalent_pflops": 2.264177,
+        "sweep_grid_spans_ns": [
+          5024,
+          4928,
+          4928,
+          4992,
+          4928,
+          4960,
+          4768
+        ]
+      },
+      {
+        "m": 128,
+        "n": 256,
+        "k": 16,
+        "accumulators": 2,
+        "count": 64,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 8591,
+          "p50": 8611,
+          "p90": 8627
+        },
+        "grid_span_ns": {
+          "p10": 4896,
+          "p50": 4928,
+          "p90": 4992
+        },
+        "grid_pflops": {
+          "p10": 1.989606,
+          "p50": 2.015445,
+          "p90": 2.015445
+        },
+        "sm_equivalent_pflops": 2.263125,
+        "sweep_grid_spans_ns": [
+          4992,
+          4928,
+          4992,
+          4928,
+          4928,
+          4928,
+          4896
+        ]
+      },
+      {
+        "m": 64,
+        "n": 128,
+        "k": 16,
+        "accumulators": 1,
+        "count": 512,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 34209,
+          "p50": 34230,
+          "p90": 34259
+        },
+        "grid_span_ns": {
+          "p10": 18816,
+          "p50": 18880,
+          "p90": 18944
+        },
+        "grid_pflops": {
+          "p10": 1.043289,
+          "p50": 1.05213,
+          "p90": 1.055709
+        },
+        "sm_equivalent_pflops": 1.138637,
+        "sweep_grid_spans_ns": [
+          19040,
+          18944,
+          18880,
+          18912,
+          18816,
+          18880,
+          18816
+        ]
+      },
+      {
+        "m": 64,
+        "n": 128,
+        "k": 16,
+        "accumulators": 2,
+        "count": 512,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 34224,
+          "p50": 34250,
+          "p90": 34275
+        },
+        "grid_span_ns": {
+          "p10": 18816,
+          "p50": 18880,
+          "p90": 18944
+        },
+        "grid_pflops": {
+          "p10": 1.039794,
+          "p50": 1.05213,
+          "p90": 1.053917
+        },
+        "sm_equivalent_pflops": 1.137972,
+        "sweep_grid_spans_ns": [
+          19104,
+          18944,
+          18944,
+          18848,
+          18880,
+          18848,
+          18816
+        ]
+      },
+      {
+        "m": 128,
+        "n": 128,
+        "k": 16,
+        "accumulators": 1,
+        "count": 512,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 34224,
+          "p50": 34247,
+          "p90": 34278
+        },
+        "grid_span_ns": {
+          "p10": 19232,
+          "p50": 19424,
+          "p90": 19488
+        },
+        "grid_pflops": {
+          "p10": 2.02201,
+          "p50": 2.045328,
+          "p90": 2.055487
+        },
+        "sm_equivalent_pflops": 2.276143,
+        "sweep_grid_spans_ns": [
+          19648,
+          19328,
+          19488,
+          19424,
+          19456,
+          19232,
+          19328
+        ]
+      },
+      {
+        "m": 128,
+        "n": 128,
+        "k": 16,
+        "accumulators": 2,
+        "count": 512,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 34258,
+          "p50": 34280,
+          "p90": 34305
+        },
+        "grid_span_ns": {
+          "p10": 19264,
+          "p50": 19392,
+          "p90": 19456
+        },
+        "grid_pflops": {
+          "p10": 2.028618,
+          "p50": 2.048703,
+          "p90": 2.058895
+        },
+        "sm_equivalent_pflops": 2.273952,
+        "sweep_grid_spans_ns": [
+          19584,
+          19424,
+          19456,
+          19296,
+          19392,
+          19264,
+          19328
+        ]
+      },
+      {
+        "m": 64,
+        "n": 256,
+        "k": 16,
+        "accumulators": 1,
+        "count": 512,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 65900,
+          "p50": 65924,
+          "p90": 65940
+        },
+        "grid_span_ns": {
+          "p10": 36064,
+          "p50": 36192,
+          "p90": 36288
+        },
+        "grid_pflops": {
+          "p10": 1.088093,
+          "p50": 1.097714,
+          "p90": 1.100633
+        },
+        "sm_equivalent_pflops": 1.182439,
+        "sweep_grid_spans_ns": [
+          36512,
+          36224,
+          36288,
+          36096,
+          36192,
+          36064,
+          36128
+        ]
+      },
+      {
+        "m": 64,
+        "n": 256,
+        "k": 16,
+        "accumulators": 2,
+        "count": 512,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 65906,
+          "p50": 65928,
+          "p90": 65943
+        },
+        "grid_span_ns": {
+          "p10": 36128,
+          "p50": 36192,
+          "p90": 36288
+        },
+        "grid_pflops": {
+          "p10": 1.089047,
+          "p50": 1.097714,
+          "p90": 1.099658
+        },
+        "sm_equivalent_pflops": 1.182367,
+        "sweep_grid_spans_ns": [
+          36480,
+          36288,
+          36256,
+          36192,
+          36160,
+          36128,
+          36128
+        ]
+      },
+      {
+        "m": 128,
+        "n": 256,
+        "k": 16,
+        "accumulators": 1,
+        "count": 512,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 65936,
+          "p50": 65955,
+          "p90": 65971
+        },
+        "grid_span_ns": {
+          "p10": 36896,
+          "p50": 37184,
+          "p90": 37440
+        },
+        "grid_pflops": {
+          "p10": 2.113215,
+          "p50": 2.136857,
+          "p90": 2.147948
+        },
+        "sm_equivalent_pflops": 2.363766,
+        "sweep_grid_spans_ns": [
+          37600,
+          37440,
+          37344,
+          37184,
+          36992,
+          37120,
+          36896
+        ]
+      },
+      {
+        "m": 128,
+        "n": 256,
+        "k": 16,
+        "accumulators": 2,
+        "count": 512,
+        "min_distinct_sms": 148,
+        "mismatched_elements": 0,
+        "completion_cycles": {
+          "p10": 65938,
+          "p50": 65959,
+          "p90": 65971
+        },
+        "grid_span_ns": {
+          "p10": 36736,
+          "p50": 37152,
+          "p90": 37440
+        },
+        "grid_pflops": {
+          "p10": 2.120434,
+          "p50": 2.138698,
+          "p90": 2.157279
+        },
+        "sm_equivalent_pflops": 2.363622,
+        "sweep_grid_spans_ns": [
+          37440,
+          37472,
+          37152,
+          37312,
+          36736,
+          37152,
+          36832
+        ]
+      }
+    ],
+    "outputs_pass": true
+  },
+  "gpu_function_seconds": 0.7145766999999998,
+  "source_sha256": "a93b34dcfcc8f68443fc55f32d2200c1e1cfdfd8d35bc74191ea90a9a04a16ea",
+  "binary_sha256": "b827b92c94ae8c43c621876d0f2472e67a0cd643192d4535792cc643a1ee6573",
+  "ptxas": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE6EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE6EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 45.037 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE5EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE5EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 37.160 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE4EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE4EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 48.570 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE3EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE3EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 55.768 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE2EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE2EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 51.225 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE1EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE1EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 41.511 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi64ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 29.419 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi32ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi32ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 21.077 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi16ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi16ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 17.567 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi8ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi8ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 15.786 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi4ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi4ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 14.971 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi2ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi2ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 14.522 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi1ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi1ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 14.107 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi0ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi256ELi0ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 13.785 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE6EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE6EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 31.291 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE5EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE5EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 35.018 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE4EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE4EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 44.363 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE3EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE3EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 50.137 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE2EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE2EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 55.950 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE1EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE1EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 46.948 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi64ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 30.412 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi32ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi32ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 21.215 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi16ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi16ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 17.563 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi8ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi8ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 15.779 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi4ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi4ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 14.997 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi2ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi2ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 14.514 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi1ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi1ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 14.036 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi0ELNS_4ModeE0EEEvPNS_6SampleE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main5probeILi128ELi0ELNS_4ModeE0EEEvPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 21 registers, used 1 barriers\nptxas info    : Compile time = 13.786 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi128ELi256ELi2EEEvPNS_10TileSampleEi' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi128ELi256ELi2EEEvPNS_10TileSampleEi\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 1 barriers\nptxas info    : Compile time = 39.291 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi128ELi256ELi1EEEvPNS_10TileSampleEi' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi128ELi256ELi1EEEvPNS_10TileSampleEi\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 25 registers, used 1 barriers\nptxas info    : Compile time = 32.246 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi64ELi256ELi2EEEvPNS_10TileSampleEi' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi64ELi256ELi2EEEvPNS_10TileSampleEi\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 1 barriers\nptxas info    : Compile time = 30.622 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi64ELi256ELi1EEEvPNS_10TileSampleEi' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi64ELi256ELi1EEEvPNS_10TileSampleEi\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 25 registers, used 1 barriers\nptxas info    : Compile time = 26.296 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi128ELi128ELi2EEEvPNS_10TileSampleEi' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi128ELi128ELi2EEEvPNS_10TileSampleEi\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 1 barriers\nptxas info    : Compile time = 82.268 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi128ELi128ELi1EEEvPNS_10TileSampleEi' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi128ELi128ELi1EEEvPNS_10TileSampleEi\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 25 registers, used 1 barriers\nptxas info    : Compile time = 54.171 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi64ELi128ELi2EEEvPNS_10TileSampleEi' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi64ELi128ELi2EEEvPNS_10TileSampleEi\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 1 barriers\nptxas info    : Compile time = 39.766 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi64ELi128ELi1EEEvPNS_10TileSampleEi' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main10tile_probeILi64ELi128ELi1EEEvPNS_10TileSampleEi\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 25 registers, used 1 barriers\nptxas info    : Compile time = 33.329 ms\nptxas info    : Compiling entry function '_ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main11clock_ratioEPNS_11CalibrationE' for 'sm_100a'\nptxas info    : Function properties for _ZN48_GLOBAL__N__e0fb9da8_19_b200_mma_cadence_cu_main11clock_ratioEPNS_11CalibrationE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 16 registers, used 0 barriers\nptxas info    : Compile time = 1.555 ms\n"
+}

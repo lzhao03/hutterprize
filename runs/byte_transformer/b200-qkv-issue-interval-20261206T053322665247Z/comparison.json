@@ -1,0 +1,2893 @@
+{
+  "gpu": "NVIDIA B200, 620.70.06, 120 MHz, 3996 MHz",
+  "gpu_at_end": "NVIDIA B200, 620.70.06, 1965 MHz, 3996 MHz",
+  "result": {
+    "batch": 16,
+    "sequence": 1024,
+    "inputs": 4,
+    "timing": {
+      "shared_ln": {
+        "mean_ms": 0.04127288879,
+        "median_ms": 0.04144000076,
+        "samples_ms": [
+          0.04207200184,
+          0.04164800048,
+          0.04103200138,
+          0.04092000052,
+          0.04156799987,
+          0.04165599868,
+          0.04092799872,
+          0.04087999836,
+          0.04156799987,
+          0.04145599902,
+          0.04153599963,
+          0.04159199819,
+          0.04088800028,
+          0.04144800082,
+          0.04177600145,
+          0.04138400033,
+          0.0416719988,
+          0.04148799926,
+          0.04147199914,
+          0.04168000072,
+          0.04152800143,
+          0.04160799831,
+          0.04021599889,
+          0.04100000113,
+          0.04058400169,
+          0.04088800028,
+          0.04146400094,
+          0.04139199853,
+          0.04095200077,
+          0.04142399877,
+          0.04039200023,
+          0.0410559997,
+          0.0409119986,
+          0.04153599963,
+          0.0414320007,
+          0.04077599943
+        ]
+      },
+      "light": {
+        "mean_ms": 0.04158688885,
+        "median_ms": 0.04156000167,
+        "samples_ms": [
+          0.04185599834,
+          0.04145599902,
+          0.04163999856,
+          0.04156000167,
+          0.04161600024,
+          0.04159199819,
+          0.04155199975,
+          0.04148000106,
+          0.04156799987,
+          0.04160799831,
+          0.04143999889,
+          0.04152800143,
+          0.04163200036,
+          0.04144800082,
+          0.0418960005,
+          0.04153599963,
+          0.04138400033,
+          0.04161600024,
+          0.04165599868,
+          0.04154400155,
+          0.0416640006,
+          0.04183999822,
+          0.04156000167,
+          0.04192800075,
+          0.04160000011,
+          0.04168000072,
+          0.04146400094,
+          0.04195199907,
+          0.04139199853,
+          0.04148799926,
+          0.04140000045,
+          0.04152800143,
+          0.04160000011,
+          0.04146400094,
+          0.04143999889,
+          0.0415199995
+        ]
+      },
+      "observer": {
+        "mean_ms": 0.04164311114,
+        "median_ms": 0.04157600179,
+        "samples_ms": [
+          0.04160799831,
+          0.04140799865,
+          0.04157600179,
+          0.04159199819,
+          0.04158399999,
+          0.04149600118,
+          0.04153599963,
+          0.04154400155,
+          0.04143999889,
+          0.04163999856,
+          0.04196799919,
+          0.04198399931,
+          0.04184800014,
+          0.04144800082,
+          0.04149600118,
+          0.04144800082,
+          0.04187199846,
+          0.04192800075,
+          0.04157600179,
+          0.04169600084,
+          0.04186400026,
+          0.04156000167,
+          0.04184800014,
+          0.04159199819,
+          0.04201599956,
+          0.04193599895,
+          0.04143999889,
+          0.04143999889,
+          0.0418960005,
+          0.04148000106,
+          0.04183200002,
+          0.0415199995,
+          0.04150399938,
+          0.04151200131,
+          0.04149600118,
+          0.04152800143
+        ]
+      }
+    },
+    "resources": {
+      "shared_ln": {
+        "regs_per_thread": 110,
+        "static_shared_bytes": 0,
+        "local_bytes_per_thread": 0,
+        "blocks_per_sm_limit": 1
+      },
+      "light": {
+        "regs_per_thread": 116,
+        "static_shared_bytes": 896,
+        "local_bytes_per_thread": 0,
+        "blocks_per_sm_limit": 1
+      },
+      "observer": {
+        "regs_per_thread": 96,
+        "static_shared_bytes": 896,
+        "local_bytes_per_thread": 0,
+        "blocks_per_sm_limit": 1
+      }
+    },
+    "trace": {
+      "rounds": 4,
+      "inputs": 4,
+      "ctas": 256,
+      "words": 91,
+      "modes": [
+        "light",
+        "observer"
+      ],
+      "layout": "round,mode,input,CTA,word",
+      "dtype": "uint64_le",
+      "names": [
+        "entry",
+        "ns_begin",
+        "norm_begin",
+        "local_norm_end",
+        "dsm_issued",
+        "peer_seen",
+        "norm_ready",
+        "exit",
+        "ns_end",
+        "clock_pair",
+        "q_weight_lower",
+        "q_weight_upper",
+        "q_mma_lower",
+        "q_mma_upper",
+        "q_weight_enter",
+        "q_weight_seen",
+        "q_first_issue_before",
+        "q_first_issue_after",
+        "q_last_commit",
+        "q_done_seen",
+        "q_barrier_release",
+        "q_read_done0",
+        "q_read_done1",
+        "q_read_done2",
+        "q_read_done3",
+        "q_read_done4",
+        "q_read_done5",
+        "q_read_done6",
+        "q_read_done7",
+        "q_finish0",
+        "q_finish1",
+        "q_finish2",
+        "q_finish3",
+        "q_finish4",
+        "q_finish5",
+        "q_finish6",
+        "q_finish7",
+        "k_weight_lower",
+        "k_weight_upper",
+        "k_mma_lower",
+        "k_mma_upper",
+        "k_weight_enter",
+        "k_weight_seen",
+        "k_first_issue_before",
+        "k_first_issue_after",
+        "k_last_commit",
+        "k_done_seen",
+        "k_barrier_release",
+        "k_read_done0",
+        "k_read_done1",
+        "k_read_done2",
+        "k_read_done3",
+        "k_read_done4",
+        "k_read_done5",
+        "k_read_done6",
+        "k_read_done7",
+        "k_finish0",
+        "k_finish1",
+        "k_finish2",
+        "k_finish3",
+        "k_finish4",
+        "k_finish5",
+        "k_finish6",
+        "k_finish7",
+        "v_weight_lower",
+        "v_weight_upper",
+        "v_mma_lower",
+        "v_mma_upper",
+        "v_weight_enter",
+        "v_weight_seen",
+        "v_first_issue_before",
+        "v_first_issue_after",
+        "v_last_commit",
+        "v_done_seen",
+        "v_barrier_release",
+        "v_read_done0",
+        "v_read_done1",
+        "v_read_done2",
+        "v_read_done3",
+        "v_read_done4",
+        "v_read_done5",
+        "v_read_done6",
+        "v_read_done7",
+        "v_finish0",
+        "v_finish1",
+        "v_finish2",
+        "v_finish3",
+        "v_finish4",
+        "v_finish5",
+        "v_finish6",
+        "v_finish7"
+      ]
+    },
+    "validation_modes": [
+      "direct",
+      "graph"
+    ],
+    "checks": {
+      "shared_ln": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "ln1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mean1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "rstd1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "attn": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "lse": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mid": {
+          "different": 0,
+          "nonfinite": 0
+        }
+      },
+      "light": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "ln1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mean1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "rstd1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "attn": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "lse": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mid": {
+          "different": 0,
+          "nonfinite": 0
+        }
+      },
+      "observer": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "ln1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mean1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "rstd1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "attn": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "lse": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mid": {
+          "different": 0,
+          "nonfinite": 0
+        }
+      }
+    },
+    "outputs_pass": true,
+    "intervals": {
+      "light": {
+        "record_count": 4096,
+        "clock_GHz": {
+          "mean": 1.849227999419541,
+          "min": 1.8220798707294552,
+          "p10": 1.835503737717529,
+          "p50": 1.8494626350105157,
+          "p90": 1.863803697999144,
+          "max": 1.8763452914798204
+        },
+        "clock_interpretation": "Direct clock64 values use per-SM cycles. Metrics ending in aligned are an optional fixed inter-warp clock-offset sensitivity analysis constrained by Q/K rendezvous and issuer/observer readiness witnesses. The terminal V handoff is excluded from those constraints.",
+        "clock_checks": {
+          "cycles": {
+            "terminal_release_minus_last_finish_raw": {
+              "mean": -58.059814453125,
+              "min": -575,
+              "p10": -98.5,
+              "p50": -62.0,
+              "p90": 7.0,
+              "max": 43
+            },
+            "terminal_release_minus_issuer_finish": {
+              "mean": 26.9404296875,
+              "min": 25,
+              "p10": 25.0,
+              "p50": 26.0,
+              "p90": 29.0,
+              "max": 48
+            },
+            "q_release_minus_last_finish_raw": {
+              "mean": 28.82568359375,
+              "min": 25,
+              "p10": 27.0,
+              "p50": 27.0,
+              "p90": 32.0,
+              "max": 80
+            },
+            "k_release_minus_last_finish_raw": {
+              "mean": 30.302490234375,
+              "min": 25,
+              "p10": 27.0,
+              "p50": 28.0,
+              "p90": 37.0,
+              "max": 83
+            }
+          },
+          "ns": {
+            "terminal_release_minus_last_finish_raw": {
+              "mean": -31.404552128487925,
+              "min": -308.77103599802575,
+              "p10": -53.32147016885361,
+              "p50": -33.254392651670244,
+              "p90": 3.788697678578948,
+              "max": 23.564055004796927
+            },
+            "terminal_release_minus_issuer_finish": {
+              "mean": 14.569296993523071,
+              "min": 13.338815038143528,
+              "p10": 13.47057936310189,
+              "p50": 14.126574258981726,
+              "p90": 15.753817241725782,
+              "max": 26.209893235115857
+            },
+            "q_release_minus_last_finish_raw": {
+              "mean": 15.588474866949145,
+              "min": 13.363847243628665,
+              "p10": 14.503481499765211,
+              "p50": 14.661386225449586,
+              "p90": 17.433549591277355,
+              "max": 43.59139103811291
+            },
+            "k_release_minus_last_finish_raw": {
+              "mean": 16.38722328030307,
+              "min": 13.402750796487684,
+              "p10": 14.520642465998893,
+              "p50": 15.044449684855792,
+              "p90": 19.944212491960485,
+              "max": 45.139167114042486
+            }
+          },
+          "frequency": {
+            "terminal_cross_warp_inversion": {
+              "true": 3641,
+              "count": 4096,
+              "fraction": 0.888916015625
+            }
+          }
+        },
+        "startup": {
+          "cycles": {
+            "entry_to_norm_begin": {
+              "mean": 920.731689453125,
+              "min": 664,
+              "p10": 698.0,
+              "p50": 853.0,
+              "p90": 1239.0,
+              "max": 1644
+            },
+            "local_norm": {
+              "mean": 13869.755126953125,
+              "min": 10473,
+              "p10": 12802.0,
+              "p50": 13845.0,
+              "p90": 14912.5,
+              "max": 18094
+            },
+            "local_norm_end_to_dsm_issued": {
+              "mean": 2562.950439453125,
+              "min": 817,
+              "p10": 1538.5,
+              "p50": 2476.5,
+              "p90": 3688.5,
+              "max": 6456
+            },
+            "dsm_issued_to_peer_seen": {
+              "mean": 3798.571044921875,
+              "min": 2644,
+              "p10": 3006.0,
+              "p50": 3650.0,
+              "p90": 4736.0,
+              "max": 5546
+            },
+            "peer_seen_to_norm_ready": {
+              "mean": 1220.053955078125,
+              "min": 407,
+              "p10": 648.5,
+              "p50": 1011.0,
+              "p90": 2434.5,
+              "max": 3256
+            },
+            "entry_to_norm_ready": {
+              "mean": 22372.062255859375,
+              "min": 18811,
+              "p10": 20519.0,
+              "p50": 22392.5,
+              "p90": 23946.5,
+              "max": 25644
+            },
+            "norm_ready_to_first_issue": {
+              "mean": 314.208984375,
+              "min": 152,
+              "p10": 171.0,
+              "p50": 259.0,
+              "p90": 489.0,
+              "max": 1187
+            },
+            "entry_to_first_issue": {
+              "mean": 22686.271240234375,
+              "min": 18988,
+              "p10": 20699.5,
+              "p50": 22725.5,
+              "p90": 24361.5,
+              "max": 26131
+            },
+            "first_issue_to_exit": {
+              "mean": 40623.09765625,
+              "min": 34222,
+              "p10": 36432.0,
+              "p50": 40554.5,
+              "p90": 43733.0,
+              "max": 45860
+            },
+            "total_cta": {
+              "mean": 63309.368896484375,
+              "min": 54145,
+              "p10": 56986.0,
+              "p50": 64169.5,
+              "p90": 66315.0,
+              "max": 69261
+            },
+            "clock_pair": {
+              "mean": 36.05078125,
+              "min": 32,
+              "p10": 32.0,
+              "p50": 32.0,
+              "p90": 41.5,
+              "max": 116
+            }
+          },
+          "ns": {
+            "entry_to_norm_begin": {
+              "mean": 498.02720018168833,
+              "min": 356.7437185929648,
+              "p10": 376.35570605832595,
+              "p50": 462.5154551923409,
+              "p90": 672.5483701905109,
+              "max": 886.3164091243561
+            },
+            "local_norm": {
+              "mean": 7500.67220283679,
+              "min": 5649.590256992466,
+              "p10": 6906.718623433415,
+              "p50": 7490.140941259013,
+              "p90": 8074.085030407419,
+              "max": 9697.31696475186
+            },
+            "local_norm_end_to_dsm_issued": {
+              "mean": 1385.7942967063939,
+              "min": 441.50235861464273,
+              "p10": 831.6197665169234,
+              "p50": 1338.5120840079605,
+              "p90": 1993.9848055854868,
+              "max": 3482.027244023455
+            },
+            "dsm_issued_to_peer_seen": {
+              "mean": 2054.6442513544557,
+              "min": 1409.1223038776363,
+              "p10": 1624.1529295998655,
+              "p50": 1972.0857604058308,
+              "p90": 2565.7918731091327,
+              "max": 3009.4798370358985
+            },
+            "peer_seen_to_norm_ready": {
+              "mean": 659.8989638545684,
+              "min": 219.0010073614878,
+              "p10": 350.02001435481645,
+              "p50": 546.3059826189749,
+              "p90": 1313.2146455982997,
+              "max": 1762.934771947033
+            },
+            "entry_to_norm_ready": {
+              "mean": 12099.036914933897,
+              "min": 10141.476388037087,
+              "p10": 11080.432951233737,
+              "p50": 12112.110841061207,
+              "p90": 12982.439670896621,
+              "max": 13880.869183922046
+            },
+            "norm_ready_to_first_issue": {
+              "mean": 169.9752478867491,
+              "min": 81.56550331156936,
+              "p10": 92.5742230351818,
+              "p50": 139.62546882855742,
+              "p90": 265.43158253621516,
+              "max": 649.4004499991788
+            },
+            "entry_to_first_issue": {
+              "mean": 12269.012162820645,
+              "min": 10236.901475522205,
+              "p10": 11180.61595979856,
+              "p50": 12288.998977128304,
+              "p90": 13199.197761692254,
+              "max": 14144.47795371498
+            },
+            "first_issue_to_exit": {
+              "mean": 21968.550337179353,
+              "min": 18449.501854660404,
+              "p10": 19657.93743286812,
+              "p50": 21949.607741661122,
+              "p90": 23667.925480645565,
+              "max": 24647.769046279576
+            },
+            "total_cta": {
+              "mean": 34237.5625,
+              "min": 29216.000000000004,
+              "p10": 30784.0,
+              "p50": 34720.0,
+              "p90": 35872.0,
+              "max": 37056.0
+            },
+            "clock_pair": {
+              "mean": 19.49810518824176,
+              "min": 17.05443030411663,
+              "p10": 17.179877144689648,
+              "p50": 17.34192896954056,
+              "p90": 22.525466828889087,
+              "max": 62.68673050615595
+            }
+          },
+          "frequency": {}
+        },
+        "Q_to_K": {
+          "cycles": {
+            "prior_done_seen_to_issue": {
+              "mean": 218.28076171875,
+              "min": 168,
+              "p10": 173.0,
+              "p50": 205.0,
+              "p90": 272.0,
+              "max": 518
+            },
+            "first_weight_wait_on_issuer": {
+              "mean": 83.3427734375,
+              "min": 61,
+              "p10": 63.0,
+              "p50": 68.0,
+              "p90": 127.0,
+              "max": 367
+            },
+            "weight_seen_to_first_mma": {
+              "mean": 83.037109375,
+              "min": 60,
+              "p10": 60.0,
+              "p50": 70.0,
+              "p90": 129.0,
+              "max": 313
+            },
+            "first_mma_clock_bracket": {
+              "mean": 68.89404296875,
+              "min": 60,
+              "p10": 60.0,
+              "p50": 67.0,
+              "p90": 80.0,
+              "max": 285
+            },
+            "prior_panel_last_consumer_finish_minus_issue": {
+              "mean": 14164.90966796875,
+              "min": 11009,
+              "p10": 12254.0,
+              "p50": 14077.0,
+              "p90": 15949.0,
+              "max": 17643
+            }
+          },
+          "ns": {
+            "prior_done_seen_to_issue": {
+              "mean": 118.0414958646972,
+              "min": 89.68483700798052,
+              "p10": 93.37391786263564,
+              "p50": 110.85531495896117,
+              "p90": 146.8751310394302,
+              "max": 278.86110778801293
+            },
+            "first_weight_wait_on_issuer": {
+              "mean": 45.07229267753946,
+              "min": 32.989518077852516,
+              "p10": 34.104793128521464,
+              "p50": 36.54566155512637,
+              "p90": 68.69536306182182,
+              "max": 198.61588415431726
+            },
+            "weight_seen_to_first_mma": {
+              "mean": 44.900631127926985,
+              "min": 32.03029893142161,
+              "p10": 32.50325998418148,
+              "p50": 38.02214695425424,
+              "p90": 69.7657617368757,
+              "max": 167.88848056317937
+            },
+            "first_mma_clock_bracket": {
+              "mean": 37.25683228168939,
+              "min": 32.04986298425662,
+              "p10": 32.656358960426346,
+              "p50": 36.16459116927832,
+              "p90": 42.9889240077801,
+              "max": 154.44712233683603
+            },
+            "prior_panel_last_consumer_finish_minus_issue": {
+              "mean": 7660.22647004438,
+              "min": 5924.0237226949575,
+              "p10": 6612.340731541688,
+              "p50": 7618.265017839982,
+              "p90": 8615.940186359177,
+              "max": 9531.53817426766
+            }
+          },
+          "frequency": {
+            "issued_before_prior_panel_all_consumers_finished": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            }
+          }
+        },
+        "K_to_V": {
+          "cycles": {
+            "prior_done_seen_to_issue": {
+              "mean": 215.394775390625,
+              "min": 171,
+              "p10": 190.0,
+              "p50": 203.0,
+              "p90": 257.0,
+              "max": 347
+            },
+            "first_weight_wait_on_issuer": {
+              "mean": 71.0654296875,
+              "min": 63,
+              "p10": 65.0,
+              "p50": 68.0,
+              "p90": 81.0,
+              "max": 157
+            },
+            "weight_seen_to_first_mma": {
+              "mean": 84.6494140625,
+              "min": 60,
+              "p10": 72.0,
+              "p50": 79.0,
+              "p90": 104.0,
+              "max": 210
+            },
+            "first_mma_clock_bracket": {
+              "mean": 77.19384765625,
+              "min": 60,
+              "p10": 66.0,
+              "p50": 73.0,
+              "p90": 92.0,
+              "max": 171
+            },
+            "prior_panel_last_consumer_finish_minus_issue": {
+              "mean": 13965.952880859375,
+              "min": 11035,
+              "p10": 12273.0,
+              "p50": 14005.0,
+              "p90": 15523.5,
+              "max": 16768
+            },
+            "last_read_to_first_issue_before_raw": {
+              "mean": 2700.5830078125,
+              "min": 2151,
+              "p10": 2242.0,
+              "p50": 2551.0,
+              "p90": 3402.0,
+              "max": 4430
+            },
+            "last_read_to_first_issue_after_raw": {
+              "mean": 2777.77685546875,
+              "min": 2214,
+              "p10": 2314.5,
+              "p50": 2630.5,
+              "p90": 3479.5,
+              "max": 4503
+            },
+            "last_read_to_first_issue_lower_aligned": {
+              "mean": 2575.059326171875,
+              "min": 2151,
+              "p10": 2242.0,
+              "p50": 2481.0,
+              "p90": 2997.0,
+              "max": 4259
+            },
+            "last_read_to_first_issue_upper_aligned": {
+              "mean": 2777.77685546875,
+              "min": 2214,
+              "p10": 2314.5,
+              "p50": 2630.5,
+              "p90": 3479.5,
+              "max": 4503
+            },
+            "issuer_read_minus_last_other_read_raw": {
+              "mean": 3247.86279296875,
+              "min": 1598,
+              "p10": 2389.0,
+              "p50": 3253.0,
+              "p90": 4073.0,
+              "max": 5292
+            },
+            "issuer_read_to_issuer_finish": {
+              "mean": 2229.18994140625,
+              "min": 1754,
+              "p10": 1757.0,
+              "p50": 2095.5,
+              "p90": 2892.0,
+              "max": 3946
+            },
+            "issuer_finish_to_first_issue_before": {
+              "mean": 471.39306640625,
+              "min": 385,
+              "p10": 421.0,
+              "p50": 472.0,
+              "p90": 534.0,
+              "max": 628
+            },
+            "issuer_finish_to_first_issue_after": {
+              "mean": 548.5869140625,
+              "min": 456,
+              "p10": 492.0,
+              "p50": 550.0,
+              "p90": 618.0,
+              "max": 700
+            },
+            "other_consumer_wait_upper_aligned": {
+              "mean": 15.351318359375,
+              "min": 0,
+              "p10": 0.0,
+              "p50": 27.0,
+              "p90": 31.0,
+              "max": 80
+            },
+            "reused_slot_last_read_to_last_consumer_finish": {
+              "mean": 2229.18994140625,
+              "min": 1754,
+              "p10": 1757.0,
+              "p50": 2095.5,
+              "p90": 2892.0,
+              "max": 3946
+            },
+            "issuer_warp_finish_to_last_consumer_finish": {
+              "mean": 0.0,
+              "min": 0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 0.0,
+              "max": 0
+            },
+            "reused_slot_last_consumer_finish_to_barrier_release": {
+              "mean": 28.82568359375,
+              "min": 25,
+              "p10": 27.0,
+              "p50": 27.0,
+              "p90": 32.0,
+              "max": 80
+            },
+            "reused_slot_barrier_release_to_next_issue": {
+              "mean": 442.5673828125,
+              "min": 358,
+              "p10": 394.0,
+              "p50": 441.0,
+              "p90": 504.0,
+              "max": 595
+            },
+            "reused_slot_barrier_release_to_prior_done_seen": {
+              "mean": 227.172607421875,
+              "min": 175,
+              "p10": 198.0,
+              "p50": 212.0,
+              "p90": 271.0,
+              "max": 352
+            }
+          },
+          "ns": {
+            "prior_done_seen_to_issue": {
+              "mean": 116.47927530863063,
+              "min": 91.70559008195804,
+              "p10": 102.64050245068748,
+              "p50": 109.80519360442773,
+              "p90": 139.4189958399024,
+              "max": 188.62397511588927
+            },
+            "first_weight_wait_on_issuer": {
+              "mean": 38.430824675958405,
+              "min": 33.85663160177855,
+              "p10": 34.94558385573343,
+              "p50": 36.66250553081984,
+              "p90": 43.54450168156293,
+              "max": 85.45412537240834
+            },
+            "weight_seen_to_first_mma": {
+              "mean": 45.7747238735112,
+              "min": 32.177400028757205,
+              "p10": 38.666311556683056,
+              "p50": 42.686328577691185,
+              "p90": 56.4976749677671,
+              "max": 114.15283796638832
+            },
+            "first_mma_clock_bracket": {
+              "mean": 41.745108382500796,
+              "min": 32.0527312768546,
+              "p10": 35.79670571844072,
+              "p50": 39.74650918097089,
+              "p90": 49.8217615877707,
+              "max": 92.29017246099097
+            },
+            "prior_panel_last_consumer_finish_minus_issue": {
+              "mean": 7552.644457562705,
+              "min": 5934.415712185293,
+              "p10": 6625.182762502614,
+              "p50": 7573.599108433352,
+              "p90": 8401.033009561965,
+              "max": 9083.025677917578
+            },
+            "last_read_to_first_issue_before_raw": {
+              "mean": 1460.3396015190829,
+              "min": 1159.1993671442385,
+              "p10": 1210.9183573548992,
+              "p50": 1381.7306099621587,
+              "p90": 1835.8726174038911,
+              "max": 2397.706137440393
+            },
+            "last_read_to_first_issue_after_raw": {
+              "mean": 1502.0847099015837,
+              "min": 1193.1508130438606,
+              "p10": 1250.102716519154,
+              "p50": 1422.4131400902652,
+              "p90": 1879.981900351882,
+              "max": 2437.2168706307198
+            },
+            "last_read_to_first_issue_lower_aligned": {
+              "mean": 1392.494274892634,
+              "min": 1159.1993671442385,
+              "p10": 1210.9183573548992,
+              "p50": 1343.6613992827365,
+              "p90": 1618.977608524224,
+              "max": 2279.181564798879
+            },
+            "last_read_to_first_issue_upper_aligned": {
+              "mean": 1502.0847099015837,
+              "min": 1193.1508130438606,
+              "p10": 1250.102716519154,
+              "p50": 1422.4131400902652,
+              "p90": 1879.981900351882,
+              "max": 2437.2168706307198
+            },
+            "issuer_read_minus_last_other_read_raw": {
+              "mean": 1756.3702623878005,
+              "min": 859.5365788522865,
+              "p10": 1290.9902636431548,
+              "p50": 1756.20338938315,
+              "p90": 2206.985662293862,
+              "max": 2855.1686334221545
+            },
+            "issuer_read_to_issuer_finish": {
+              "mean": 1205.4230021922338,
+              "min": 936.668790818033,
+              "p10": 953.2075561712887,
+              "p50": 1133.5384676811327,
+              "p90": 1566.1271711185443,
+              "max": 2135.7445639593207
+            },
+            "issuer_finish_to_first_issue_before": {
+              "mean": 254.916599326849,
+              "min": 206.4716501845254,
+              "p10": 227.7443691374932,
+              "p50": 255.23812835828608,
+              "p90": 288.3864068493432,
+              "max": 342.64226802534415
+            },
+            "issuer_finish_to_first_issue_after": {
+              "mean": 296.6617077093498,
+              "min": 246.15711021999263,
+              "p10": 266.44144252423655,
+              "p50": 297.5448751311613,
+              "p90": 334.00334792952276,
+              "max": 381.92609493270845
+            },
+            "other_consumer_wait_upper_aligned": {
+              "mean": 8.30326652168209,
+              "min": 0.0,
+              "p10": 0.0,
+              "p50": 14.4464030558213,
+              "p90": 16.612667360801453,
+              "max": 43.59139103811291
+            },
+            "reused_slot_last_read_to_last_consumer_finish": {
+              "mean": 1205.4230021922338,
+              "min": 936.668790818033,
+              "p10": 953.2075561712887,
+              "p50": 1133.5384676811327,
+              "p90": 1566.1271711185443,
+              "max": 2135.7445639593207
+            },
+            "issuer_warp_finish_to_last_consumer_finish": {
+              "mean": 0.0,
+              "min": 0.0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "reused_slot_last_consumer_finish_to_barrier_release": {
+              "mean": 15.588474866949145,
+              "min": 13.363847243628665,
+              "p10": 14.503481499765211,
+              "p50": 14.661386225449586,
+              "p90": 17.433549591277355,
+              "max": 43.59139103811291
+            },
+            "reused_slot_barrier_release_to_next_issue": {
+              "mean": 239.32812445989984,
+              "min": 191.99182017158466,
+              "p10": 212.92333899139092,
+              "p50": 238.71426228450406,
+              "p90": 271.8774433162187,
+              "max": 324.6371806928022
+            },
+            "reused_slot_barrier_release_to_prior_done_seen": {
+              "mean": 122.8488491512692,
+              "min": 95.32838446173568,
+              "p10": 106.84317459740703,
+              "p50": 114.43080290195027,
+              "p90": 146.7955644211533,
+              "max": 190.92669913825404
+            }
+          },
+          "frequency": {
+            "issued_before_prior_panel_all_consumers_finished": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "issuer_warp_last_to_read_reused_slot": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "issuer_warp_definitely_last_to_read_aligned": {
+              "true": 2931,
+              "count": 4096,
+              "fraction": 0.715576171875
+            },
+            "issuer_warp_last_to_finish_reused_slot": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            }
+          }
+        }
+      },
+      "observer": {
+        "record_count": 4096,
+        "clock_GHz": {
+          "mean": 1.846706347376131,
+          "min": 1.8226656626506024,
+          "p10": 1.8353878928229332,
+          "p50": 1.8467223904372778,
+          "p90": 1.8574484061564691,
+          "max": 1.870168948763251
+        },
+        "clock_interpretation": "Direct clock64 values use per-SM cycles. Metrics ending in aligned are an optional fixed inter-warp clock-offset sensitivity analysis constrained by Q/K rendezvous and issuer/observer readiness witnesses. The terminal V handoff is excluded from those constraints.",
+        "clock_checks": {
+          "cycles": {
+            "terminal_release_minus_last_finish_raw": {
+              "mean": -61.6064453125,
+              "min": -657,
+              "p10": -114.0,
+              "p50": -60.0,
+              "p90": 9.0,
+              "max": 48
+            },
+            "terminal_release_minus_issuer_finish": {
+              "mean": 33.95166015625,
+              "min": 31,
+              "p10": 31.0,
+              "p50": 32.0,
+              "p90": 41.0,
+              "max": 53
+            },
+            "q_release_minus_last_finish_raw": {
+              "mean": 35.341552734375,
+              "min": 31,
+              "p10": 31.0,
+              "p50": 33.0,
+              "p90": 42.0,
+              "max": 87
+            },
+            "k_release_minus_last_finish_raw": {
+              "mean": 34.540283203125,
+              "min": 31,
+              "p10": 31.0,
+              "p50": 33.0,
+              "p90": 41.0,
+              "max": 60
+            }
+          },
+          "ns": {
+            "terminal_release_minus_last_finish_raw": {
+              "mean": -33.36507913649673,
+              "min": -354.56887035447073,
+              "p10": -61.69319283100277,
+              "p50": -32.53418036916125,
+              "p90": 4.868839114753869,
+              "max": 26.21698744379269
+            },
+            "terminal_release_minus_issuer_finish": {
+              "mean": 18.385887804592805,
+              "min": 16.576042512362537,
+              "p10": 16.737989736121982,
+              "p50": 17.41212385188228,
+              "p90": 21.983642380700516,
+              "max": 28.660013011122924
+            },
+            "q_release_minus_last_finish_raw": {
+              "mean": 19.13759940038868,
+              "min": 16.60219151977132,
+              "p10": 16.755135894898228,
+              "p50": 17.86124742247354,
+              "p90": 22.79547677087186,
+              "max": 47.234489884544544
+            },
+            "k_release_minus_last_finish_raw": {
+              "mean": 18.704653380284967,
+              "min": 16.587922036425603,
+              "p10": 16.72617789652854,
+              "p50": 17.799856525540246,
+              "p90": 22.139356237072715,
+              "max": 32.56826335620037
+            }
+          },
+          "frequency": {
+            "terminal_cross_warp_inversion": {
+              "true": 3610,
+              "count": 4096,
+              "fraction": 0.88134765625
+            }
+          }
+        },
+        "startup": {
+          "cycles": {
+            "entry_to_norm_begin": {
+              "mean": 923.923095703125,
+              "min": 708,
+              "p10": 741.0,
+              "p50": 842.0,
+              "p90": 1233.0,
+              "max": 1582
+            },
+            "local_norm": {
+              "mean": 13933.4794921875,
+              "min": 10346,
+              "p10": 12838.0,
+              "p50": 13907.5,
+              "p90": 14980.0,
+              "max": 17560
+            },
+            "local_norm_end_to_dsm_issued": {
+              "mean": 2530.4140625,
+              "min": 721,
+              "p10": 1519.0,
+              "p50": 2450.0,
+              "p90": 3585.5,
+              "max": 6101
+            },
+            "dsm_issued_to_peer_seen": {
+              "mean": 3755.12158203125,
+              "min": 2764,
+              "p10": 3021.0,
+              "p50": 3635.0,
+              "p90": 4683.5,
+              "max": 5343
+            },
+            "peer_seen_to_norm_ready": {
+              "mean": 1181.359619140625,
+              "min": 410,
+              "p10": 584.0,
+              "p50": 954.5,
+              "p90": 2374.5,
+              "max": 3284
+            },
+            "entry_to_norm_ready": {
+              "mean": 22324.2978515625,
+              "min": 18590,
+              "p10": 20286.5,
+              "p50": 22417.0,
+              "p90": 23876.0,
+              "max": 25510
+            },
+            "norm_ready_to_first_issue": {
+              "mean": 370.68212890625,
+              "min": 257,
+              "p10": 283.0,
+              "p50": 310.0,
+              "p90": 509.5,
+              "max": 1635
+            },
+            "entry_to_first_issue": {
+              "mean": 22694.97998046875,
+              "min": 18892,
+              "p10": 20606.5,
+              "p50": 22819.5,
+              "p90": 24246.5,
+              "max": 25968
+            },
+            "first_issue_to_exit": {
+              "mean": 41394.641357421875,
+              "min": 34445,
+              "p10": 37280.5,
+              "p50": 41605.5,
+              "p90": 44383.0,
+              "max": 46291
+            },
+            "total_cta": {
+              "mean": 64089.621337890625,
+              "min": 53346,
+              "p10": 57802.5,
+              "p50": 64945.0,
+              "p90": 67070.0,
+              "max": 69690
+            },
+            "clock_pair": {
+              "mean": 33.83203125,
+              "min": 32,
+              "p10": 32.0,
+              "p50": 32.0,
+              "p90": 34.0,
+              "max": 123
+            }
+          },
+          "ns": {
+            "entry_to_norm_begin": {
+              "mean": 500.45371605528334,
+              "min": 382.09967362428847,
+              "p10": 400.1189054415239,
+              "p50": 456.2286268369485,
+              "p90": 669.2149770761497,
+              "max": 855.7163712200208
+            },
+            "local_norm": {
+              "mean": 7545.439671516745,
+              "min": 5594.468148888334,
+              "p10": 6940.343132025082,
+              "p50": 7535.13284625276,
+              "p90": 8129.412566526466,
+              "max": 9497.54586609483
+            },
+            "local_norm_end_to_dsm_issued": {
+              "mean": 1370.135760750777,
+              "min": 389.56057799184885,
+              "p10": 822.222577626563,
+              "p50": 1326.6705309660238,
+              "p90": 1940.8883533532933,
+              "max": 3302.7639701250787
+            },
+            "dsm_issued_to_peer_seen": {
+              "mean": 2033.8977891139195,
+              "min": 1495.330299502593,
+              "p10": 1632.1691705519643,
+              "p50": 1965.7577117896326,
+              "p90": 2539.267866460772,
+              "max": 2892.212266254422
+            },
+            "peer_seen_to_norm_ready": {
+              "mean": 639.8332859770749,
+              "min": 222.84372842347526,
+              "p10": 316.3655523485145,
+              "p50": 517.3810357575464,
+              "p90": 1290.419212309,
+              "max": 1793.0711380220462
+            },
+            "entry_to_norm_ready": {
+              "mean": 12089.7602234138,
+              "min": 10080.821804821355,
+              "p10": 10964.977398445108,
+              "p50": 12144.140136640595,
+              "p90": 12962.990076492955,
+              "max": 13846.609369325748
+            },
+            "norm_ready_to_first_issue": {
+              "mean": 200.750139229241,
+              "min": 138.00064895934733,
+              "p10": 153.28805102733926,
+              "p50": 167.62723026322527,
+              "p90": 276.7347514314214,
+              "max": 881.7409780124262
+            },
+            "entry_to_first_issue": {
+              "mean": 12290.510362643041,
+              "min": 10244.47657334463,
+              "p10": 11145.70542391386,
+              "p50": 12364.176662862366,
+              "p90": 13159.535903440976,
+              "max": 14086.843459190328
+            },
+            "first_issue_to_exit": {
+              "mean": 22416.138074856957,
+              "min": 18678.53184868594,
+              "p10": 20151.686855199674,
+              "p50": 22543.880799788894,
+              "p90": 24018.7957597773,
+              "max": 25124.275850193713
+            },
+            "total_cta": {
+              "mean": 34706.6484375,
+              "min": 28928.000000000004,
+              "p10": 31232.0,
+              "p50": 35200.0,
+              "p90": 36288.0,
+              "max": 37824.0
+            },
+            "clock_pair": {
+              "mean": 18.32168817659159,
+              "min": 17.110753561148424,
+              "p10": 17.23361031192119,
+              "p50": 17.346885245243953,
+              "p90": 18.611996070635644,
+              "max": 66.90862960261329
+            }
+          },
+          "frequency": {}
+        },
+        "Q_to_K": {
+          "cycles": {
+            "prior_done_seen_to_issue": {
+              "mean": 239.5166015625,
+              "min": 180,
+              "p10": 191.0,
+              "p50": 227.0,
+              "p90": 307.0,
+              "max": 514
+            },
+            "first_weight_wait_on_issuer": {
+              "mean": 87.225341796875,
+              "min": 59,
+              "p10": 64.0,
+              "p50": 71.0,
+              "p90": 130.0,
+              "max": 373
+            },
+            "weight_seen_to_first_mma": {
+              "mean": 76.8974609375,
+              "min": 60,
+              "p10": 61.0,
+              "p50": 70.0,
+              "p90": 103.0,
+              "max": 241
+            },
+            "first_mma_clock_bracket": {
+              "mean": 67.3505859375,
+              "min": 60,
+              "p10": 60.0,
+              "p50": 66.0,
+              "p90": 76.0,
+              "max": 200
+            },
+            "prior_panel_last_consumer_finish_minus_issue": {
+              "mean": 14477.051513671875,
+              "min": 11388,
+              "p10": 12792.5,
+              "p50": 14647.0,
+              "p90": 16010.5,
+              "max": 17569
+            },
+            "ready_to_issue_lower_aligned": {
+              "mean": 76.923583984375,
+              "min": 60,
+              "p10": 61.0,
+              "p50": 70.0,
+              "p90": 103.0,
+              "max": 241
+            },
+            "ready_to_issue_upper_aligned": {
+              "mean": 3655.135986328125,
+              "min": 2792,
+              "p10": 3134.0,
+              "p50": 3680.0,
+              "p90": 4101.0,
+              "max": 4597
+            },
+            "ready_uncertainty": {
+              "mean": 257.691162109375,
+              "min": 64,
+              "p10": 190.0,
+              "p50": 264.0,
+              "p90": 332.0,
+              "max": 466
+            },
+            "ready_to_issue_lower": {
+              "mean": 374.770263671875,
+              "min": 60,
+              "p10": 75.0,
+              "p50": 416.0,
+              "p90": 615.0,
+              "max": 828
+            },
+            "ready_to_issue_upper": {
+              "mean": 699.81201171875,
+              "min": 192,
+              "p10": 382.0,
+              "p50": 728.0,
+              "p90": 992.5,
+              "max": 1306
+            }
+          },
+          "ns": {
+            "prior_done_seen_to_issue": {
+              "mean": 129.70410013157573,
+              "min": 97.1772378634088,
+              "p10": 103.47611610938446,
+              "p50": 123.11770586028031,
+              "p90": 166.30636724201702,
+              "max": 277.2460170759616
+            },
+            "first_weight_wait_on_issuer": {
+              "mean": 47.23609520548566,
+              "min": 31.84527494973351,
+              "p10": 34.73290612652606,
+              "p50": 38.72656638071503,
+              "p90": 70.40586247020354,
+              "max": 201.19214857847018
+            },
+            "weight_seen_to_first_mma": {
+              "mean": 41.64146910424023,
+              "min": 32.181870725363645,
+              "p10": 32.99277068497825,
+              "p50": 37.78482689750007,
+              "p90": 55.71321367342931,
+              "max": 130.1662431941924
+            },
+            "first_mma_clock_bracket": {
+              "mean": 36.47192850899088,
+              "min": 32.194636038456316,
+              "p10": 32.65311541418113,
+              "p50": 35.51764655034161,
+              "p90": 41.050586748510554,
+              "max": 108.243738982674
+            },
+            "prior_panel_last_consumer_finish_minus_issue": {
+              "mean": 7839.70652810682,
+              "min": 6170.507250665877,
+              "p10": 6911.59245003264,
+              "p50": 7934.14394186346,
+              "p90": 8669.61047651009,
+              "max": 9559.834845653635
+            },
+            "ready_to_issue_lower_aligned": {
+              "mean": 41.65566338220718,
+              "min": 32.181870725363645,
+              "p10": 32.99277068497825,
+              "p50": 37.79200949416676,
+              "p90": 55.76602443204594,
+              "max": 130.1662431941924
+            },
+            "ready_to_issue_upper_aligned": {
+              "mean": 1979.2652870787874,
+              "min": 1506.3393579714054,
+              "p10": 1696.4004220598672,
+              "p50": 1992.7888461946477,
+              "p90": 2219.8544409124097,
+              "max": 2491.797989965556
+            },
+            "ready_uncertainty": {
+              "mean": 139.5437132585184,
+              "min": 34.6569118686791,
+              "p10": 102.86552365464303,
+              "p50": 143.04479227626325,
+              "p90": 179.94722137743915,
+              "max": 252.43000812043226
+            },
+            "ready_to_issue_lower": {
+              "mean": 202.91574829033993,
+              "min": 32.23149693934335,
+              "p10": 40.35337180409644,
+              "p50": 225.03315310399748,
+              "p90": 333.0093963380841,
+              "max": 445.8900623450762
+            },
+            "ready_to_issue_upper": {
+              "mean": 378.9313900578492,
+              "min": 103.94620369238294,
+              "p10": 206.7227237242389,
+              "p50": 393.9176944940182,
+              "p90": 537.8734570678719,
+              "max": 707.5728085330128
+            }
+          },
+          "frequency": {
+            "issued_before_prior_panel_all_consumers_finished": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "first_weight_definitely_ready_before_prior_mma": {
+              "true": 0,
+              "count": 4096,
+              "fraction": 0.0
+            },
+            "prior_mma_definitely_ready_before_first_weight": {
+              "true": 1467,
+              "count": 4096,
+              "fraction": 0.358154296875
+            },
+            "definitely_ready_before_first_mma": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            }
+          }
+        },
+        "K_to_V": {
+          "cycles": {
+            "prior_done_seen_to_issue": {
+              "mean": 224.21240234375,
+              "min": 181,
+              "p10": 192.0,
+              "p50": 211.0,
+              "p90": 284.0,
+              "max": 389
+            },
+            "first_weight_wait_on_issuer": {
+              "mean": 72.4248046875,
+              "min": 61,
+              "p10": 64.0,
+              "p50": 68.0,
+              "p90": 83.0,
+              "max": 171
+            },
+            "weight_seen_to_first_mma": {
+              "mean": 80.3193359375,
+              "min": 60,
+              "p10": 65.0,
+              "p50": 75.0,
+              "p90": 98.0,
+              "max": 235
+            },
+            "first_mma_clock_bracket": {
+              "mean": 70.64892578125,
+              "min": 60,
+              "p10": 64.0,
+              "p50": 69.0,
+              "p90": 80.0,
+              "max": 120
+            },
+            "prior_panel_last_consumer_finish_minus_issue": {
+              "mean": 14150.2470703125,
+              "min": 11269,
+              "p10": 12311.5,
+              "p50": 14282.0,
+              "p90": 15690.5,
+              "max": 16773
+            },
+            "last_read_to_first_issue_before_raw": {
+              "mean": 2759.225341796875,
+              "min": 2236,
+              "p10": 2331.0,
+              "p50": 2621.5,
+              "p90": 3369.0,
+              "max": 4197
+            },
+            "last_read_to_first_issue_after_raw": {
+              "mean": 2829.874267578125,
+              "min": 2306,
+              "p10": 2400.0,
+              "p50": 2689.0,
+              "p90": 3441.0,
+              "max": 4288
+            },
+            "last_read_to_first_issue_lower_aligned": {
+              "mean": 2703.01708984375,
+              "min": 2236,
+              "p10": 2331.0,
+              "p50": 2601.0,
+              "p90": 3220.0,
+              "max": 4179
+            },
+            "last_read_to_first_issue_upper_aligned": {
+              "mean": 2829.874267578125,
+              "min": 2306,
+              "p10": 2400.0,
+              "p50": 2689.0,
+              "p90": 3441.0,
+              "max": 4288
+            },
+            "issuer_read_minus_last_other_read_raw": {
+              "mean": 3614.709228515625,
+              "min": 1385,
+              "p10": 2829.5,
+              "p50": 3649.5,
+              "p90": 4359.0,
+              "max": 5107
+            },
+            "issuer_read_to_issuer_finish": {
+              "mean": 2266.268798828125,
+              "min": 1822,
+              "p10": 1850.0,
+              "p50": 2132.0,
+              "p90": 2859.5,
+              "max": 3651
+            },
+            "issuer_finish_to_first_issue_before": {
+              "mean": 492.95654296875,
+              "min": 400,
+              "p10": 428.0,
+              "p50": 487.0,
+              "p90": 568.0,
+              "max": 758
+            },
+            "issuer_finish_to_first_issue_after": {
+              "mean": 563.60546875,
+              "min": 462,
+              "p10": 497.0,
+              "p50": 556.0,
+              "p90": 643.5,
+              "max": 823
+            },
+            "other_consumer_wait_upper_aligned": {
+              "mean": 12.85498046875,
+              "min": 0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 37.0,
+              "max": 86
+            },
+            "reused_slot_last_read_to_last_consumer_finish": {
+              "mean": 2266.268798828125,
+              "min": 1822,
+              "p10": 1850.0,
+              "p50": 2132.0,
+              "p90": 2859.5,
+              "max": 3651
+            },
+            "issuer_warp_finish_to_last_consumer_finish": {
+              "mean": 0.0,
+              "min": 0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 0.0,
+              "max": 0
+            },
+            "reused_slot_last_consumer_finish_to_barrier_release": {
+              "mean": 35.341552734375,
+              "min": 31,
+              "p10": 31.0,
+              "p50": 33.0,
+              "p90": 42.0,
+              "max": 87
+            },
+            "reused_slot_barrier_release_to_next_issue": {
+              "mean": 457.614990234375,
+              "min": 364,
+              "p10": 395.0,
+              "p50": 454.0,
+              "p90": 529.0,
+              "max": 699
+            },
+            "reused_slot_barrier_release_to_prior_done_seen": {
+              "mean": 233.402587890625,
+              "min": 167,
+              "p10": 192.0,
+              "p50": 242.0,
+              "p90": 272.0,
+              "max": 391
+            },
+            "ready_to_issue_lower_aligned": {
+              "mean": 10151.75537109375,
+              "min": 7269,
+              "p10": 8658.0,
+              "p50": 10267.0,
+              "p90": 11582.5,
+              "max": 13061
+            },
+            "ready_to_issue_upper_aligned": {
+              "mean": 13937.0859375,
+              "min": 10959,
+              "p10": 12288.5,
+              "p50": 14015.0,
+              "p90": 15605.0,
+              "max": 17173
+            },
+            "ready_uncertainty": {
+              "mean": 205.42236328125,
+              "min": 166,
+              "p10": 171.0,
+              "p50": 187.0,
+              "p90": 263.0,
+              "max": 394
+            },
+            "ready_to_issue_lower": {
+              "mean": 10703.23583984375,
+              "min": 7879,
+              "p10": 9150.0,
+              "p50": 10798.5,
+              "p90": 12277.5,
+              "max": 13815
+            },
+            "ready_to_issue_upper": {
+              "mean": 10979.30712890625,
+              "min": 8127,
+              "p10": 9429.5,
+              "p50": 11074.0,
+              "p90": 12550.0,
+              "max": 14077
+            },
+            "post_read_ready_to_issue_lower": {
+              "mean": 2759.225341796875,
+              "min": 2236,
+              "p10": 2331.0,
+              "p50": 2621.5,
+              "p90": 3369.0,
+              "max": 4197
+            },
+            "post_read_ready_to_issue_upper": {
+              "mean": 2829.874267578125,
+              "min": 2306,
+              "p10": 2400.0,
+              "p50": 2689.0,
+              "p90": 3441.0,
+              "max": 4288
+            },
+            "post_read_ready_to_issue_lower_aligned": {
+              "mean": 2703.01708984375,
+              "min": 2236,
+              "p10": 2331.0,
+              "p50": 2601.0,
+              "p90": 3220.0,
+              "max": 4179
+            },
+            "post_read_ready_to_issue_upper_aligned": {
+              "mean": 2829.874267578125,
+              "min": 2306,
+              "p10": 2400.0,
+              "p50": 2689.0,
+              "p90": 3441.0,
+              "max": 4288
+            },
+            "operands_ready_before_issuer_last_read_lower_aligned": {
+              "mean": 7392.530029296875,
+              "min": 4965,
+              "p10": 6176.0,
+              "p50": 7574.5,
+              "p90": 8359.0,
+              "max": 9394
+            },
+            "post_read_ready_to_last_finish_lower": {
+              "mean": 2266.268798828125,
+              "min": 1822,
+              "p10": 1850.0,
+              "p50": 2132.0,
+              "p90": 2859.5,
+              "max": 3651
+            },
+            "post_read_ready_to_last_finish_upper": {
+              "mean": 2266.268798828125,
+              "min": 1822,
+              "p10": 1850.0,
+              "p50": 2132.0,
+              "p90": 2859.5,
+              "max": 3651
+            },
+            "post_read_ready_to_issuer_warp_finish_lower": {
+              "mean": 2266.268798828125,
+              "min": 1822,
+              "p10": 1850.0,
+              "p50": 2132.0,
+              "p90": 2859.5,
+              "max": 3651
+            },
+            "post_read_ready_to_issuer_warp_finish_upper": {
+              "mean": 2266.268798828125,
+              "min": 1822,
+              "p10": 1850.0,
+              "p50": 2132.0,
+              "p90": 2859.5,
+              "max": 3651
+            },
+            "issuer_finished_waiting_for_other_consumers_lower": {
+              "mean": 0.0,
+              "min": 0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 0.0,
+              "max": 0
+            },
+            "issuer_finished_waiting_for_other_consumers_upper": {
+              "mean": 0.0,
+              "min": 0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 0.0,
+              "max": 0
+            },
+            "post_read_ready_to_barrier_release_lower": {
+              "mean": 2301.6103515625,
+              "min": 1853,
+              "p10": 1883.0,
+              "p50": 2168.0,
+              "p90": 2900.5,
+              "max": 3683
+            },
+            "post_read_ready_to_barrier_release_upper": {
+              "mean": 2301.6103515625,
+              "min": 1853,
+              "p10": 1883.0,
+              "p50": 2168.0,
+              "p90": 2900.5,
+              "max": 3683
+            },
+            "after_finish_and_ready_to_issue_lower": {
+              "mean": 492.95654296875,
+              "min": 400,
+              "p10": 428.0,
+              "p50": 487.0,
+              "p90": 568.0,
+              "max": 758
+            },
+            "after_finish_and_ready_to_issue_upper": {
+              "mean": 563.60546875,
+              "min": 462,
+              "p10": 497.0,
+              "p50": 556.0,
+              "p90": 643.5,
+              "max": 823
+            }
+          },
+          "ns": {
+            "prior_done_seen_to_issue": {
+              "mean": 121.41562316287406,
+              "min": 97.77491961414792,
+              "p10": 104.00007107937466,
+              "p50": 114.1500736411171,
+              "p90": 153.7062186003891,
+              "max": 208.64996056064558
+            },
+            "first_weight_wait_on_issuer": {
+              "mean": 39.21961716889906,
+              "min": 33.05650068297529,
+              "p10": 34.61390225762797,
+              "p50": 36.756050492692914,
+              "p90": 44.65925466610557,
+              "max": 92.33284359556565
+            },
+            "weight_seen_to_first_mma": {
+              "mean": 43.49436090408886,
+              "min": 32.26374329839162,
+              "p10": 35.28652029481793,
+              "p50": 40.52932349921089,
+              "p90": 53.15569874677682,
+              "max": 126.04817668830775
+            },
+            "first_mma_clock_bracket": {
+              "mean": 38.2571679879172,
+              "min": 32.12753658462381,
+              "p10": 34.41901687112062,
+              "p50": 37.40149929795135,
+              "p90": 43.16496013682332,
+              "max": 64.93632648226026
+            },
+            "prior_panel_last_consumer_finish_minus_issue": {
+              "mean": 7662.745711710271,
+              "min": 6096.812313733741,
+              "p10": 6653.242186867427,
+              "p50": 7741.733005197425,
+              "p90": 8487.760240577096,
+              "max": 9101.753134842813
+            },
+            "last_read_to_first_issue_before_raw": {
+              "mean": 1494.0825652125131,
+              "min": 1207.0820826071508,
+              "p10": 1260.498259755168,
+              "p50": 1420.9280695445386,
+              "p90": 1828.335431129125,
+              "max": 2260.8807311821483
+            },
+            "last_read_to_first_issue_after_raw": {
+              "mean": 1532.3397332004301,
+              "min": 1244.8708776798255,
+              "p10": 1297.768418525095,
+              "p50": 1458.3781242020486,
+              "p90": 1868.0483669407915,
+              "max": 2320.3216981837204
+            },
+            "last_read_to_first_issue_lower_aligned": {
+              "mean": 1463.670598143198,
+              "min": 1207.0820826071508,
+              "p10": 1260.498259755168,
+              "p50": 1409.741485984882,
+              "p90": 1741.649077981441,
+              "max": 2260.124672994992
+            },
+            "last_read_to_first_issue_upper_aligned": {
+              "mean": 1532.3397332004301,
+              "min": 1244.8708776798255,
+              "p10": 1297.768418525095,
+              "p50": 1458.3781242020486,
+              "p90": 1868.0483669407915,
+              "max": 2320.3216981837204
+            },
+            "issuer_read_minus_last_other_read_raw": {
+              "mean": 1957.421214856089,
+              "min": 746.5975564605702,
+              "p10": 1535.280997671201,
+              "p50": 1975.1875085884617,
+              "p90": 2358.310443839427,
+              "max": 2773.526921604993
+            },
+            "issuer_read_to_issuer_finish": {
+              "mean": 1227.1399260561982,
+              "min": 980.2513323983169,
+              "p10": 1001.692003519122,
+              "p50": 1156.6760542679249,
+              "p90": 1549.897834528991,
+              "max": 1976.6514089244336
+            },
+            "issuer_finish_to_first_issue_before": {
+              "mean": 266.9426391563148,
+              "min": 217.14445358456595,
+              "p10": 231.82669915223408,
+              "p50": 263.66003442506394,
+              "p90": 307.5404800916347,
+              "max": 409.07041834594963
+            },
+            "issuer_finish_to_first_issue_after": {
+              "mean": 305.19980714423195,
+              "min": 250.80184389017367,
+              "p10": 269.1313323390704,
+              "p50": 300.8426613553953,
+              "p90": 348.2805876310407,
+              "max": 444.1490162252197
+            },
+            "other_consumer_wait_upper_aligned": {
+              "mean": 6.963033370021902,
+              "min": 0.0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 20.025242032037923,
+              "max": 46.56088527138873
+            },
+            "reused_slot_last_read_to_last_consumer_finish": {
+              "mean": 1227.1399260561982,
+              "min": 980.2513323983169,
+              "p10": 1001.692003519122,
+              "p50": 1156.6760542679249,
+              "p90": 1549.897834528991,
+              "max": 1976.6514089244336
+            },
+            "issuer_warp_finish_to_last_consumer_finish": {
+              "mean": 0.0,
+              "min": 0.0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "reused_slot_last_consumer_finish_to_barrier_release": {
+              "mean": 19.13759940038868,
+              "min": 16.60219151977132,
+              "p10": 16.755135894898228,
+              "p50": 17.86124742247354,
+              "p90": 22.79547677087186,
+              "max": 47.234489884544544
+            },
+            "reused_slot_barrier_release_to_next_issue": {
+              "mean": 247.8050397559261,
+              "min": 197.60145276195502,
+              "p10": 213.67682513124691,
+              "p50": 245.6124769483133,
+              "p90": 286.53100723535977,
+              "max": 379.23704992638204
+            },
+            "reused_slot_barrier_release_to_prior_done_seen": {
+              "mean": 126.38941659305205,
+              "min": 90.37504533913675,
+              "p10": 103.96724616138721,
+              "p50": 131.0590410258097,
+              "p90": 147.4251549215149,
+              "max": 210.5362082140877
+            },
+            "ready_to_issue_lower_aligned": {
+              "mean": 5497.443880998957,
+              "min": 3928.270625795984,
+              "p10": 4682.227017697155,
+              "p50": 5564.7619470544905,
+              "p90": 6264.550022531574,
+              "max": 7050.643739160082
+            },
+            "ready_to_issue_upper_aligned": {
+              "mean": 7547.210182235152,
+              "min": 5907.391988503683,
+              "p10": 6645.327907445688,
+              "p50": 7595.878153554906,
+              "p90": 8443.015544929056,
+              "max": 9351.881485910755
+            },
+            "ready_uncertainty": {
+              "mean": 111.2411430944563,
+              "min": 89.15828735242441,
+              "p10": 92.68777678750624,
+              "p50": 101.16209781963397,
+              "p90": 142.33131422369473,
+              "max": 213.82998116303094
+            },
+            "ready_to_issue_lower": {
+              "mean": 5796.048512838833,
+              "min": 4257.923271515553,
+              "p10": 4952.830213532701,
+              "p50": 5849.552719806787,
+              "p90": 6644.416733140319,
+              "max": 7499.779063650711
+            },
+            "ready_to_issue_upper": {
+              "mean": 5945.546823921206,
+              "min": 4391.945986496625,
+              "p10": 5101.658643185292,
+              "p50": 5998.016252356588,
+              "p90": 6795.040648063548,
+              "max": 7642.0115728563915
+            },
+            "post_read_ready_to_issue_lower": {
+              "mean": 1494.0825652125131,
+              "min": 1207.0820826071508,
+              "p10": 1260.498259755168,
+              "p50": 1420.9280695445386,
+              "p90": 1828.335431129125,
+              "max": 2260.8807311821483
+            },
+            "post_read_ready_to_issue_upper": {
+              "mean": 1532.3397332004301,
+              "min": 1244.8708776798255,
+              "p10": 1297.768418525095,
+              "p50": 1458.3781242020486,
+              "p90": 1868.0483669407915,
+              "max": 2320.3216981837204
+            },
+            "post_read_ready_to_issue_lower_aligned": {
+              "mean": 1463.670598143198,
+              "min": 1207.0820826071508,
+              "p10": 1260.498259755168,
+              "p50": 1409.741485984882,
+              "p90": 1741.649077981441,
+              "max": 2260.124672994992
+            },
+            "post_read_ready_to_issue_upper_aligned": {
+              "mean": 1532.3397332004301,
+              "min": 1244.8708776798255,
+              "p10": 1297.768418525095,
+              "p50": 1458.3781242020486,
+              "p90": 1868.0483669407915,
+              "max": 2320.3216981837204
+            },
+            "operands_ready_before_issuer_last_read_lower_aligned": {
+              "mean": 4003.3613157864434,
+              "min": 2683.156370487971,
+              "p10": 3342.018181645858,
+              "p50": 4103.753880615917,
+              "p90": 4529.792216314144,
+              "max": 5101.725455562425
+            },
+            "post_read_ready_to_last_finish_lower": {
+              "mean": 1227.1399260561982,
+              "min": 980.2513323983169,
+              "p10": 1001.692003519122,
+              "p50": 1156.6760542679249,
+              "p90": 1549.897834528991,
+              "max": 1976.6514089244336
+            },
+            "post_read_ready_to_last_finish_upper": {
+              "mean": 1227.1399260561982,
+              "min": 980.2513323983169,
+              "p10": 1001.692003519122,
+              "p50": 1156.6760542679249,
+              "p90": 1549.897834528991,
+              "max": 1976.6514089244336
+            },
+            "post_read_ready_to_issuer_warp_finish_lower": {
+              "mean": 1227.1399260561982,
+              "min": 980.2513323983169,
+              "p10": 1001.692003519122,
+              "p50": 1156.6760542679249,
+              "p90": 1549.897834528991,
+              "max": 1976.6514089244336
+            },
+            "post_read_ready_to_issuer_warp_finish_upper": {
+              "mean": 1227.1399260561982,
+              "min": 980.2513323983169,
+              "p10": 1001.692003519122,
+              "p50": 1156.6760542679249,
+              "p90": 1549.897834528991,
+              "max": 1976.6514089244336
+            },
+            "issuer_finished_waiting_for_other_consumers_lower": {
+              "mean": 0.0,
+              "min": 0.0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "issuer_finished_waiting_for_other_consumers_upper": {
+              "mean": 0.0,
+              "min": 0.0,
+              "p10": 0.0,
+              "p50": 0.0,
+              "p90": 0.0,
+              "max": 0.0
+            },
+            "post_read_ready_to_barrier_release_lower": {
+              "mean": 1246.277525456587,
+              "min": 996.9295932678822,
+              "p10": 1019.6152413430938,
+              "p50": 1176.2624873342597,
+              "p90": 1569.5100720031774,
+              "max": 2008.9389042529335
+            },
+            "post_read_ready_to_barrier_release_upper": {
+              "mean": 1246.277525456587,
+              "min": 996.9295932678822,
+              "p10": 1019.6152413430938,
+              "p50": 1176.2624873342597,
+              "p90": 1569.5100720031774,
+              "max": 2008.9389042529335
+            },
+            "after_finish_and_ready_to_issue_lower": {
+              "mean": 266.9426391563148,
+              "min": 217.14445358456595,
+              "p10": 231.82669915223408,
+              "p50": 263.66003442506394,
+              "p90": 307.5404800916347,
+              "max": 409.07041834594963
+            },
+            "after_finish_and_ready_to_issue_upper": {
+              "mean": 305.19980714423195,
+              "min": 250.80184389017367,
+              "p10": 269.1313323390704,
+              "p50": 300.8426613553953,
+              "p90": 348.2805876310407,
+              "max": 444.1490162252197
+            }
+          },
+          "frequency": {
+            "issued_before_prior_panel_all_consumers_finished": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "issuer_warp_last_to_read_reused_slot": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "issuer_warp_definitely_last_to_read_aligned": {
+              "true": 3500,
+              "count": 4096,
+              "fraction": 0.8544921875
+            },
+            "issuer_warp_last_to_finish_reused_slot": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "first_weight_definitely_ready_before_prior_mma": {
+              "true": 0,
+              "count": 4096,
+              "fraction": 0.0
+            },
+            "prior_mma_definitely_ready_before_first_weight": {
+              "true": 3529,
+              "count": 4096,
+              "fraction": 0.861572265625
+            },
+            "definitely_ready_before_first_mma": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "operands_definitely_ready_before_reused_slot_last_read": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "operands_possibly_ready_before_reused_slot_last_read": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "operands_definitely_ready_before_reused_slot_last_finish": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "operands_possibly_ready_before_reused_slot_last_finish": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "operands_definitely_ready_before_reused_slot_barrier_release": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "operands_possibly_ready_before_reused_slot_barrier_release": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "operands_definitely_ready_before_reused_slot_last_read_aligned": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            },
+            "positive_post_read_ready_to_issue_lower": {
+              "true": 4096,
+              "count": 4096,
+              "fraction": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": 0,
+  "error": null,
+  "diagnostic": "",
+  "counters": {},
+  "gpu_function_seconds": 1.4335711780000002,
+  "trace_sha256": "48c01be1941ecf98d5f5cd0179a94b8f56069800ad6119aa4b92fdd181be0be1",
+  "build": {
+    "sha256": "4c1b380fedd5211dbc8d72dbbaba675f1b1ff23b80c229ad319b7e50cb07050e",
+    "sources": {
+      "b200_qkv.cu": "f5862b8fb7560a28278f6e8a482f47bf5c9c82377720414cda2cdfdab80a0b25",
+      "b200_attention.cu": "9f68a1957d8f0aa12570ba1a14124fcb80322626bc7d6646e84f4e201f0e2ab5",
+      "b200_attention_bench.cu": "8918899e1a529d070f231868e8cefd4c2dfdbc8fb4afaf0dbff48b6218727294",
+      "h100_visit_reference.cu": "86345cbe552f1b5abf022492c7bdb229c2e95facddcbd14453ad351c98172361",
+      "b200_qkv.cuh": "4972fc93f411b58955df7be9e637e19d3aa53dd2ccc7247a658efa43f277f33a",
+      "b200_attention.cuh": "77f240999393f01d464ce41f10728a41351d76f619e2a052bc7d611f9a3f8f66",
+      "h100_visit_bench.cu": "b4438d0cb89c0550e04422c4bba978854853b192a96a78b60bdab157b9e24e9c",
+      "h100_visit_compare.cuh": "f062b2e9cefc1f0f083d7f4f7de94a16132b5b5e8ba106e5ab3108585981157e",
+      "h100_visit_reference.cuh": "5ba5cae581fbb2bc5c825563d7de1677a61c7fc2ec02ec6c95a93bcb588215a9",
+      "h100_visit_kernels.cuh": "7ff7ac18c7842bb33d4f5268edef0fa9d9c46ab3dda2994da0a362e6cbb61caf",
+      "chained_mlp_stages.cuh": "ca5e99ef75b890080cf4d464e9941d86ca5b7862d6259a718c617aa6dc53b5d2",
+      "gemm_stages.cuh": "95f4760b1a28c4b466b6c1be97cc44647383298f882bfad4a90d7eac22c4716b",
+      "stagger_stages.cuh": "07c25dfdfeee4f7254056cfb86134106cecc85a601796f3e37d67bef9b7951ac",
+      "flash_attn_stages.cuh": "c416f4d2627871eb9e75120d2e2f61578da481200fa7d559aedc70aebf926a59",
+      "common.cuh": "6f537cf92b07e77bb13514cf2b0b2f7d00c904259619cbdbea1d8be8e11e6201",
+      "megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f",
+      "b200_qkv_resident.cu": "469ba9f6bc58b945486e901f3fc708c6486f663d89bb6ebab909c093f4296812",
+      "b200_query_tiling.cuh": "b15c38fa3ddc44e4358bedde076f2aa793571de01d04f550b7ef4775650114c1",
+      "b200_query_groups.cuh": "c89eaad8752ad7b7174324ae3782e9fe97a5e2f510be94d236064e6615fd4c30",
+      "b200_query_compact.cuh": "558dccfd8b16e783c789f40e84ea848729b65f8f007cdca27efacd11ac178695",
+      "b200_query_correction.cuh": "5b0bb65e64a505bbb4ea9ae28ddb821342506ea774687481ed34e5f61100a634",
+      "b200_query_lanes.cuh": "b80915b525c29fc1721b98b80926a8d42cd04aa0aa861eba581fbd6a453a075e",
+      "b200_projection_ceiling.cuh": "6366edcc2222d9924821ac1b287ce307aa291ec455b0f384df6703d50d5efc8a",
+      "b200_qkv_issue_bench.cuh": "08073439b3496f7751aef37af322a27a10580c82aaef2bc6b75465ad9dbb3c19"
+    },
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jan_15_19:20:09_PST_2025\nCuda compilation tools, release 12.8, V12.8.61\nBuild cuda_12.8.r12.8/compiler.35404655_0",
+    "flags": [
+      "nvcc",
+      "-O3",
+      "--std=c++17",
+      "-arch=sm_100a",
+      "--expt-relaxed-constexpr",
+      "--extended-lambda",
+      "-lineinfo",
+      "-Xptxas=-v",
+      "--keep",
+      "-DHUTTER_L40S_CUTLASS",
+      "-I/tmp/tmpyacbekwo/cutlass-ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e/include",
+      "-DHUTTER_B200_QKV_REWRITE",
+      "-DHUTTER_B200_QKV_RESIDENCY",
+      "-DHUTTER_B200_QKV_PREFETCH",
+      "-DHUTTER_B200_RESIDUAL_PREFETCH",
+      "-DHUTTER_B200_ATTN_128",
+      "-DHUTTER_B200_QUERY_TILING",
+      "-DHUTTER_B200_QUERY_GROUPS",
+      "-DHUTTER_B200_QUERY_COMPACT",
+      "-DHUTTER_B200_QUERY_LANES",
+      "-DHUTTER_B200_ATTENTION_REDESIGN",
+      "-DHUTTER_B200_ATTENTION_HEADROOM",
+      "-DHUTTER_B200_QKV_ISSUE_INTERVAL",
+      "b200_qkv.cu",
+      "b200_attention.cu",
+      "b200_attention_bench.cu",
+      "h100_visit_reference.cu",
+      "-L/usr/local/cuda/lib64/stubs",
+      "-lcuda",
+      "-lcublas",
+      "-o",
+      "mlp"
+    ],
+    "cutlass_commit": "ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e",
+    "native_ptx": {
+      "alloc": 76,
+      "mma": 1488,
+      "ld": 1094,
+      "st": 1488,
+      "commit": 288,
+      "dealloc": 76,
+      "mma_with_tmem_a": 264
+    },
+    "ptxas": "ectionILb1ELi1024ELb1ELi2EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 116 registers, used 16 barriers, 896 bytes smem\nptxas info    : Compile time = 219.511 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1ELi1024ELb1ELi1EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1ELi1024ELb1ELi1EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 96 registers, used 16 barriers, 896 bytes smem\nptxas info    : Compile time = 208.071 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1ELi1024ELb1ELi0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1ELi1024ELb1ELi0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 110 registers, used 16 barriers\nptxas info    : Compile time = 190.756 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb1EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb1EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 116 registers, used 1 barriers\nptxas info    : Compile time = 534.351 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    8 bytes stack frame, 8 bytes spill stores, 24 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers, 8 bytes cumulative stack size\nptxas info    : Compile time = 219.656 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 92 registers, used 1 barriers\nptxas info    : Compile time = 213.762 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 58 registers, used 1 barriers\nptxas info    : Compile time = 122.496 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 61 registers, used 1 barriers\nptxas info    : Compile time = 117.376 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers\nptxas info    : Compile time = 203.556 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb0ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb0ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers\nptxas info    : Compile time = 188.882 ms\nptxas info    : 3 bytes gmem\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi2ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi2ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 132 registers, used 1 barriers\nptxas info    : Compile time = 273.075 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    8 bytes stack frame, 8 bytes spill stores, 32 bytes spill loads\nptxas info    : Used 128 registers, used 1 barriers, 8 bytes cumulative stack size\nptxas info    : Compile time = 269.314 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 132 registers, used 1 barriers\nptxas info    : Compile time = 264.966 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi2ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi2ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 132 registers, used 1 barriers\nptxas info    : Compile time = 255.158 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 128 registers, used 1 barriers\nptxas info    : Compile time = 260.527 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b27b200_independent_query_pairILi0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 132 registers, used 1 barriers\nptxas info    : Compile time = 241.084 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi2ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi2ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 133 registers, used 1 barriers\nptxas info    : Compile time = 124.298 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi2ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi2ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 128 registers, used 1 barriers\nptxas info    : Compile time = 132.670 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 130 registers, used 1 barriers\nptxas info    : Compile time = 116.595 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 168 registers, used 1 barriers\nptxas info    : Compile time = 135.015 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 137 registers, used 1 barriers\nptxas info    : Compile time = 120.896 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_attention_128ILi0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsEPm\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 134 registers, used 1 barriers\nptxas info    : Compile time = 117.779 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b22b200_four_lanes_packedILb1EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b22b200_four_lanes_packedILb1EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers\nptxas info    : Compile time = 81.419 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b22b200_four_lanes_packedILb0EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b22b200_four_lanes_packedILb0EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers\nptxas info    : Compile time = 81.951 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_four_lanes_redesignILb1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_four_lanes_redesignILb1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers\nptxas info    : Compile time = 87.057 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_four_lanes_redesignILb0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_four_lanes_redesignILb0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers\nptxas info    : Compile time = 86.921 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_four_lanes_redesignILb1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_four_lanes_redesignILb1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers\nptxas info    : Compile time = 89.947 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b23b200_four_lanes_per_rowE9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b23b200_four_lanes_per_rowE9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 79 registers, used 1 barriers\nptxas info    : Compile time = 85.036 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_separate_correctionE9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_separate_correctionE9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 128 registers, used 1 barriers\nptxas info    : Compile time = 128.039 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_query_compactE9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b18b200_query_compactE9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 88 registers, used 1 barriers\nptxas info    : Compile time = 81.527 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b23b200_two_softmax_groupsILb0EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b23b200_two_softmax_groupsILb0EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 136 registers, used 1 barriers\nptxas info    : Compile time = 251.996 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b23b200_two_softmax_groupsILb1EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b23b200_two_softmax_groupsILb1EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 136 registers, used 1 barriers\nptxas info    : Compile time = 253.373 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b32b200_two_softmax_groups_residentE9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b32b200_two_softmax_groups_residentE9H100Visit13H100VisitTapeNS_4MapsE\n    40 bytes stack frame, 84 bytes spill stores, 196 bytes spill loads\nptxas info    : Used 96 registers, used 1 barriers, 40 bytes cumulative stack size\nptxas info    : Compile time = 266.094 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 137 registers, used 1 barriers\nptxas info    : Compile time = 131.092 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb0ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 135 registers, used 1 barriers\nptxas info    : Compile time = 124.967 ms\nptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function '_ZN11visit_check7compareIfEEvPKT_S3_iPKfPNS_5StatsE' for 'sm_100a'\nptxas info    : Function properties for _ZN11visit_check7compareIfEEvPKT_S3_iPKfPNS_5StatsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 0 barriers\nptxas info    : Compile time = 13.713 ms\nptxas info    : Compiling entry function '_ZN11visit_check7compareI13__nv_bfloat16EEvPKT_S4_iPKfPNS_5StatsE' for 'sm_100a'\nptxas info    : Function properties for _ZN11visit_check7compareI13__nv_bfloat16EEvPKT_S4_iPKfPNS_5StatsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 0 barriers\nptxas info    : Compile time = 13.462 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__36a5c89a_23_b200_attention_bench_cu_9eb36a1f14uniform_scoresE9H100VisitNS_8ExpectedE' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__36a5c89a_23_b200_attention_bench_cu_9eb36a1f14uniform_scoresE9H100VisitNS_8ExpectedE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 32 registers, used 0 barriers\nptxas info    : Compile time = 13.161 ms\nptxas info    : 10 bytes gmem\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d21out_residual_prefetchILi4EEEv9H100Visit' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d21out_residual_prefetchILi4EEEv9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 232 registers, used 1 barriers\nptxas info    : Compile time = 287.858 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d21out_residual_prefetchILi2EEEv9H100Visit' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d21out_residual_prefetchILi2EEEv9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 232 registers, used 1 barriers\nptxas info    : Compile time = 314.839 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d13reference_mlpE9H100Visit13H100VisitTape' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d13reference_mlpE9H100Visit13H100VisitTape\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 239 registers, used 1 barriers\nptxas info    : Compile time = 255.466 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d13reference_outE9H100Visit' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d13reference_outE9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 236 registers, used 1 barriers\nptxas info    : Compile time = 265.157 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d19reference_attentionE9H100Visit13H100VisitTape' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d19reference_attentionE9H100Visit13H100VisitTape\n    32 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 209 registers, used 1 barriers, 32 bytes cumulative stack size\nptxas info    : Compile time = 155.785 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d13reference_qkvE9H100Visit13H100VisitTape' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__c992280e_23_h100_visit_reference_cu_23af371d13reference_qkvE9H100Visit13H100VisitTape\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 252 registers, used 1 barriers\nptxas info    : Compile time = 281.053 ms\n",
+    "ln_sass": {},
+    "redesign_sass": {
+      "_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb0ELi0ELb0ELi0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy": {
+        "instructions": 4488,
+        "MUFU.RCP": 22,
+        "MUFU.EX2": 0,
+        "FSEL": 2,
+        "FFMA": 25,
+        "FFMA.RM": 0,
+        "FFMA.SAT": 0,
+        "F2F": 392,
+        "F2FP": 0,
+        "PRMT": 140,
+        "LDTM": 5,
+        "STTM": 0,
+        "resources": [
+          "0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+          "ptxas info    : Used 116 registers, used 1 barriers"
+        ]
+      },
+      "_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1ELi0ELb0ELi0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy": {
+        "instructions": 4520,
+        "MUFU.RCP": 22,
+        "MUFU.EX2": 0,
+        "FSEL": 2,
+        "FFMA": 25,
+        "FFMA.RM": 0,
+        "FFMA.SAT": 0,
+        "F2F": 392,
+        "F2FP": 0,
+        "PRMT": 140,
+        "LDTM": 5,
+        "STTM": 0,
+        "resources": [
+          "0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+          "ptxas info    : Used 116 registers, used 1 barriers"
+        ]
+      },
+      "_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1ELi1024ELb0ELi0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy": {
+        "instructions": 3896,
+        "MUFU.RCP": 0,
+        "MUFU.EX2": 0,
+        "FSEL": 2,
+        "FFMA": 25,
+        "FFMA.RM": 0,
+        "FFMA.SAT": 0,
+        "F2F": 392,
+        "F2FP": 0,
+        "PRMT": 140,
+        "LDTM": 5,
+        "STTM": 0,
+        "resources": [
+          "0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+          "ptxas info    : Used 113 registers, used 1 barriers"
+        ]
+      },
+      "_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1ELi1024ELb1ELi0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy": {
+        "instructions": 4072,
+        "MUFU.RCP": 0,
+        "MUFU.EX2": 0,
+        "FSEL": 2,
+        "FFMA": 25,
+        "FFMA.RM": 0,
+        "FFMA.SAT": 0,
+        "F2F": 392,
+        "F2FP": 0,
+        "PRMT": 140,
+        "LDTM": 5,
+        "STTM": 0,
+        "resources": [
+          "0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+          "ptxas info    : Used 110 registers, used 16 barriers"
+        ]
+      },
+      "_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1ELi1024ELb1ELi1EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy": {
+        "instructions": 3952,
+        "MUFU.RCP": 0,
+        "MUFU.EX2": 0,
+        "FSEL": 2,
+        "FFMA": 25,
+        "FFMA.RM": 0,
+        "FFMA.SAT": 0,
+        "F2F": 392,
+        "F2FP": 0,
+        "PRMT": 144,
+        "LDTM": 5,
+        "STTM": 0,
+        "resources": [
+          "0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+          "ptxas info    : Used 96 registers, used 16 barriers, 896 bytes smem"
+        ],
+        "timer_sites": [
+          [
+            "/*0110*/                   ULOP3.LUT UR4, UR4, 0xfffffc00, URZ, 0xc0, !UPT ;",
+            "/*0120*/               @P1 BRA 0x4b0 ;",
+            "/*0130*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*0140*/                   ULEA UR21, UR16, UR9, 0x18 ;",
+            "/*0150*/                   CS2R R6, SR_GLOBALTIMERLO ;"
+          ],
+          [
+            "/*0130*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*0140*/                   ULEA UR21, UR16, UR9, 0x18 ;",
+            "/*0150*/                   CS2R R6, SR_GLOBALTIMERLO ;",
+            "/*0160*/                   UMOV UR6, 0x1 ;",
+            "/*0170*/                   STS.128 [UR21+0x30], R4 ;"
+          ],
+          [
+            "/*0880*/                   IMAD.U32 R30, RZ, RZ, UR6 ;",
+            "/*0890*/               @P1 BRA 0x8f0 ;",
+            "/*08a0*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*08b0*/                   S2UR UR7, SR_CgaCtaId ;",
+            "/*08c0*/                   UMOV UR6, 0x400 ;"
+          ],
+          [
+            "/*1be0*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*1bf0*/                   ISETP.NE.AND P3, PT, R3, RZ, PT ;",
+            "/*1c00*/              @!P3 CS2R R4, SR_CLOCKLO ;",
+            "/*1c10*/              @!P3 S2R R7, SR_CgaCtaId ;",
+            "/*1c20*/                   LDC R2, c[0x0][0x36c] ;"
+          ],
+          [
+            "/*20d0*/                   UBLKCP.S.S [UR8], [UR7], UR6 ;",
+            "/*20e0*/               @P1 BRA.U.ANY 0x2080 ;",
+            "/*20f0*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*2100*/                   S2UR UR7, SR_CgaCtaId ;",
+            "/*2110*/                   UMOV UR6, 0x400 ;"
+          ],
+          [
+            "/*2c30*/              @!P0 BRA 0xe480 ;",
+            "/*2c40*/                   NOP ;",
+            "/*2c50*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*2c60*/                   S2UR UR7, SR_CgaCtaId ;",
+            "/*2c70*/                   UMOV UR6, 0x400 ;"
+          ],
+          [
+            "/*2df0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*2e00*/                   NOP ;",
+            "/*2e10*/              @!P3 CS2R R4, SR_CLOCKLO ;",
+            "/*2e20*/              @!P3 S2R R7, SR_CgaCtaId ;",
+            "/*2e30*/              @!P3 MOV R0, 0x400 ;"
+          ],
+          [
+            "/*2f90*/                   IMAD.MOV.U32 R8, RZ, RZ, R4 ;",
+            "/*2fa0*/                   IMAD.MOV.U32 R9, RZ, RZ, R5 ;",
+            "/*2fb0*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*2fc0*/                   SYNCS.PHASECHK.TRANS64 P0, [R2+URZ], RZ ;",
+            "/*2fd0*/                   CS2R R6, SR_CLOCKLO ;"
+          ],
+          [
+            "/*2fb0*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*2fc0*/                   SYNCS.PHASECHK.TRANS64 P0, [R2+URZ], RZ ;",
+            "/*2fd0*/                   CS2R R6, SR_CLOCKLO ;",
+            "/*2fe0*/                   SEL R6, R6, RZ, P0 ;",
+            "/*2ff0*/                   SEL R7, R7, RZ, P0 ;"
+          ],
+          [
+            "/*3150*/                   VIADD R26, R21.reuse, 0x10000 ;",
+            "/*3160*/                   VIADD R12, R21, 0x18010 ;",
+            "/*3170*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*3180*/                   S2R R7, SR_CgaCtaId ;",
+            "/*3190*/                   MOV R0, 0x400 ;"
+          ],
+          [
+            "/*31d0*/              @!P0 BRA 0xe720 ;",
+            "/*31e0*/                   NOP ;",
+            "/*31f0*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*3200*/                   STS.64 [R23+0xa8], R4 ;",
+            "/*3210*/                   R2UR UR6, R21 ;"
+          ],
+          [
+            "/*3250*/                   USHF.R.U32.HI UR6, URZ, 0x4, UR6 ;",
+            "/*3260*/                   ULOP3.LUT UR6, UR6, 0x10000, URZ, 0xfc, !UPT ;",
+            "/*3270*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*3280*/                   IMAD.MOV.U32 R24, RZ, RZ, 0x0 ;",
+            "/*3290*/                   R2UR UR8, R8 ;"
+          ],
+          [
+            "/*3340*/                   PLOP3.LUT P1, PT, PT, PT, PT, 0x8, 0x80 ;",
+            "/*3350*/               @P0 BRA.U.ANY 0x3300 ;",
+            "/*3360*/                   CS2R R6, SR_CLOCKLO ;",
+            "/*3370*/                   VIADD R0, R21, 0x10020 ;",
+            "/*3380*/                   STS.128 [R23+0xb0], R4 ;"
+          ],
+          [
+            "/*4860*/                   PLOP3.LUT P1, PT, PT, PT, PT, 0x8, 0x80 ;",
+            "/*4870*/               @P0 BRA.U.ANY 0x4830 ;",
+            "/*4880*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*4890*/                   STS.64 [R23+0xc0], R4 ;",
+            "/*48a0*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [R21+URZ+0x18020], RZ ;"
+          ],
+          [
+            "/*5180*/                   IMAD R29, R21.reuse, 0xd8, R28 ;",
+            "/*5190*/                   NOP ;",
+            "/*51a0*/              @!P1 CS2R R4, SR_CLOCKLO ;",
+            "/*51b0*/                   S2R R8, SR_CTAID.X ;",
+            "/*51c0*/                   BSSY B0, 0x6da0 ;"
+          ],
+          [
+            "/*5260*/                   LOP3.LUT R17, R4, 0x80, RZ, 0xc0, !PT ;",
+            "/*5270*/                   IMAD.IADD R17, R2, 0x1, R17 ;",
+            "/*5280*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*5290*/                   STS.64 [R29+0x178], R4 ;",
+            "/*52a0*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [R12+URZ+0x8], RZ ;"
+          ],
+          [
+            "/*52d0*/                   BSYNC B1 ;",
+            "/*52e0*/                   NOP ;",
+            "/*52f0*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*5300*/                   S2R R9, SR_SWINHI ;",
+            "/*5310*/                   VIADD R6, R6, 0x380 ;"
+          ],
+          [
+            "/*53e0*/                   USHF.R.U32.HI UR7, URZ, 0x4, UR7 ;",
+            "/*53f0*/                   ULOP3.LUT UR8, UR7, 0x10000, URZ, 0xfc, !UPT ;",
+            "/*5400*/                   CS2R R6, SR_CLOCKLO ;",
+            "/*5410*/                   IMAD.MOV.U32 R10, RZ, RZ, 0x0 ;",
+            "/*5420*/                   PLOP3.LUT P0, PT, PT, PT, PT, 0x80, 0x8 ;"
+          ],
+          [
+            "/*54d0*/                   UTCHMMA gdesc[UR8], gdesc[UR20], tmem[UR7], tmem[UR18], idesc[UR19], !UPT ;",
+            "/*54e0*/               @P0 BRA.U.ANY 0x5470 ;",
+            "/*54f0*/                   CS2R R8, SR_CLOCKLO ;",
+            "/*5500*/                   STS.64 [R29+0x188], R6 ;",
+            "/*5510*/                   R2UR UR17, R18 ;"
+          ],
+          [
+            "/*6be0*/                   PLOP3.LUT P2, PT, PT, PT, PT, 0x8, 0x80 ;",
+            "/*6bf0*/               @P0 BRA.U.ANY 0x6ba0 ;",
+            "/*6c00*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*6c10*/                   STS.64 [R29+0x198], R4 ;",
+            "/*6c20*/                   ISETP.NE.AND P0, PT, R21, RZ, PT ;"
+          ],
+          [
+            "/*ae90*/                   LDTM.16dp256bit.x4 R4, tmem[UR7+0x60] ;",
+            "/*aea0*/                   NOP ;",
+            "/*aeb0*/              @!P0 CS2R R58, SR_CLOCKLO ;",
+            "/*aec0*/                   VIADD R48, R38, 0x180 ;",
+            "/*aed0*/                   LOP3.LUT P3, RZ, R48, 0x7, RZ, 0xc0, !PT ;"
+          ],
+          [
+            "/*c4c0*/                   LDTM.16dp256bit.x4 R4, tmem[UR6] ;",
+            "/*c4d0*/                   NOP ;",
+            "/*c4e0*/              @!P0 CS2R R52, SR_CLOCKLO ;",
+            "/*c4f0*/                   LDC.64 R38, c[0x0][0x3d0] ;",
+            "/*c500*/                   LOP3.LUT R44, R88, 0x6, RZ, 0xc0, !PT ;"
+          ],
+          [
+            "/*d110*/                   ISETP.NE.AND P0, PT, R93, RZ, PT ;",
+            "/*d120*/                   NOP ;",
+            "/*d130*/              @!P0 CS2R R4, SR_CLOCKLO ;",
+            "/*d140*/              @!P0 SHF.R.U32.HI R6, RZ, 0x2, R3 ;",
+            "/*d150*/                   WARPSYNC.ALL ;"
+          ],
+          [
+            "/*d1a0*/              @!P0 STS.64 [R7+0x118], R4 ;",
+            "/*d1b0*/                   BAR.SYNC.DEFER_BLOCKING 0x1, 0x100 ;",
+            "/*d1c0*/              @!P1 CS2R R4, SR_CLOCKLO ;",
+            "/*d1d0*/              @!P1 STS.64 [R29+0xd0], R4 ;",
+            "/*d1e0*/                   VIADD R21, R21, 0x1 ;"
+          ],
+          [
+            "/*d4e0*/                   WARPSYNC.ALL ;",
+            "/*d4f0*/                   NOP ;",
+            "/*d500*/              @!P1 CS2R R4, SR_CLOCKLO ;",
+            "/*d510*/              @!P1 S2R R7, SR_CgaCtaId ;",
+            "/*d520*/              @!P1 MOV R0, 0x400 ;"
+          ],
+          [
+            "/*d530*/              @!P1 LEA R28, R7, R0, 0x18 ;",
+            "/*d540*/              @!P1 STS.64 [R28+0x68], R4 ;",
+            "/*d550*/              @!P1 CS2R R6, SR_CLOCKLO ;",
+            "/*d560*/              @!P1 CS2R R4, SR_GLOBALTIMERLO ;",
+            "/*d570*/              @!P1 STS.128 [R28+0x70], R4 ;"
+          ],
+          [
+            "/*d540*/              @!P1 STS.64 [R28+0x68], R4 ;",
+            "/*d550*/              @!P1 CS2R R6, SR_CLOCKLO ;",
+            "/*d560*/              @!P1 CS2R R4, SR_GLOBALTIMERLO ;",
+            "/*d570*/              @!P1 STS.128 [R28+0x70], R4 ;",
+            "/*d580*/                   WARPSYNC.ALL ;"
+          ]
+        ]
+      },
+      "_ZN44_GLOBAL__N__89104e44_11_b200_qkv_cu_7e95ea7628b200_qkv_resident_projectionILb1ELi1024ELb1ELi2EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy": {
+        "instructions": 4184,
+        "MUFU.RCP": 0,
+        "MUFU.EX2": 0,
+        "FSEL": 2,
+        "FFMA": 25,
+        "FFMA.RM": 0,
+        "FFMA.SAT": 0,
+        "F2F": 392,
+        "F2FP": 0,
+        "PRMT": 142,
+        "LDTM": 5,
+        "STTM": 0,
+        "resources": [
+          "0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+          "ptxas info    : Used 116 registers, used 16 barriers, 896 bytes smem"
+        ],
+        "timer_sites": [
+          [
+            "/*0110*/                   LOP3.LUT R26, R3, 0xffffff80, RZ, 0xc0, !PT ;",
+            "/*0120*/               @P1 BRA 0x490 ;",
+            "/*0130*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*0140*/                   LEA R9, R11, R0, 0x18 ;",
+            "/*0150*/                   CS2R R6, SR_GLOBALTIMERLO ;"
+          ],
+          [
+            "/*0130*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*0140*/                   LEA R9, R11, R0, 0x18 ;",
+            "/*0150*/                   CS2R R6, SR_GLOBALTIMERLO ;",
+            "/*0160*/                   R2UR UR6, R24 ;",
+            "/*0170*/                   UMOV UR4, 0x1 ;"
+          ],
+          [
+            "/*07e0*/                   ULEA UR4, UR5, UR4, 0x18 ;",
+            "/*07f0*/               @P0 STS.U8 [UR4], R0 ;",
+            "/*0800*/              @!P1 CS2R R4, SR_CLOCKLO ;",
+            "/*0810*/              @!P1 S2R R7, SR_CgaCtaId ;",
+            "/*0820*/              @!P1 MOV R0, 0x400 ;"
+          ],
+          [
+            "/*1e80*/                   FENCE.VIEW.ASYNC.S ;",
+            "/*1e90*/                   ISETP.NE.AND P1, PT, R68, RZ, PT ;",
+            "/*1ea0*/              @!P1 CS2R R4, SR_CLOCKLO ;",
+            "/*1eb0*/              @!P1 S2R R7, SR_CgaCtaId ;",
+            "/*1ec0*/                   LDC R6, c[0x0][0x36c] ;"
+          ],
+          [
+            "/*2330*/                   PLOP3.LUT P3, PT, PT, PT, PT, 0x8, 0x80 ;",
+            "/*2340*/               @P0 BRA.U.ANY 0x22f0 ;",
+            "/*2350*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*2360*/                   S2UR UR5, SR_CgaCtaId ;",
+            "/*2370*/                   UMOV UR4, 0x400 ;"
+          ],
+          [
+            "/*3440*/              @!P0 BRA 0xf3b0 ;",
+            "/*3450*/                   NOP ;",
+            "/*3460*/                   CS2R R8, SR_CLOCKLO ;",
+            "/*3470*/                   S2UR UR5, SR_CgaCtaId ;",
+            "/*3480*/                   UMOV UR4, 0x400 ;"
+          ],
+          [
+            "/*3600*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*3610*/                   NOP ;",
+            "/*3620*/              @!P1 CS2R R8, SR_CLOCKLO ;",
+            "/*3630*/              @!P1 S2R R11, SR_CgaCtaId ;",
+            "/*3640*/                   R2UR UR4, R102 ;"
+          ],
+          [
+            "/*36e0*/                   VIADD R40, R39.reuse, 0x10000 ;",
+            "/*36f0*/                   VIADD R18, R39, 0x18010 ;",
+            "/*3700*/                   CS2R R8, SR_CLOCKLO ;",
+            "/*3710*/                   S2R R11, SR_CgaCtaId ;",
+            "/*3720*/                   MOV R0, 0x400 ;"
+          ],
+          [
+            "/*3760*/              @!P0 BRA 0xf650 ;",
+            "/*3770*/                   NOP ;",
+            "/*3780*/                   CS2R R8, SR_CLOCKLO ;",
+            "/*3790*/                   STS.64 [R41+0xa8], R8 ;",
+            "/*37a0*/                   R2UR UR4, R39 ;"
+          ],
+          [
+            "/*37e0*/                   USHF.R.U32.HI UR4, URZ, 0x4, UR4 ;",
+            "/*37f0*/                   ULOP3.LUT UR4, UR4, 0x10000, URZ, 0xfc, !UPT ;",
+            "/*3800*/                   CS2R R8, SR_CLOCKLO ;",
+            "/*3810*/                   IMAD.MOV.U32 R42, RZ, RZ, 0x0 ;",
+            "/*3820*/                   R2UR UR6, R14 ;"
+          ],
+          [
+            "/*38d0*/                   PLOP3.LUT P1, PT, PT, PT, PT, 0x8, 0x80 ;",
+            "/*38e0*/               @P0 BRA.U.ANY 0x3890 ;",
+            "/*38f0*/                   CS2R R10, SR_CLOCKLO ;",
+            "/*3900*/                   VIADD R0, R39, 0x10020 ;",
+            "/*3910*/                   STS.128 [R41+0xb0], R8 ;"
+          ],
+          [
+            "/*4de0*/                   PLOP3.LUT P1, PT, PT, PT, PT, 0x8, 0x80 ;",
+            "/*4df0*/               @P0 BRA.U.ANY 0x4db0 ;",
+            "/*4e00*/                   CS2R R8, SR_CLOCKLO ;",
+            "/*4e10*/                   STS.64 [R41+0xc0], R8 ;",
+            "/*4e20*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [R39+URZ+0x18020], RZ ;"
+          ],
+          [
+            "/*57e0*/                   IMAD R60, R74, 0xd8, R59 ;",
+            "/*57f0*/                   NOP ;",
+            "/*5800*/              @!P1 CS2R R4, SR_CLOCKLO ;",
+            "/*5810*/              @!P1 STS.64 [R60+0xc8], R4 ;",
+            "/*5820*/                   ISETP.NE.AND P1, PT, R74, 0x2, PT ;"
+          ],
+          [
+            "/*58b0*/                   IMAD.IADD R14, R82, 0x1, R5 ;",
+            "/*58c0*/                   IMAD.IADD R15, R47, 0x1, R6 ;",
+            "/*58d0*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*58e0*/                   STS.64 [R60+0x178], R4 ;",
+            "/*58f0*/                   SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [R0+URZ+0x18000], RZ ;"
+          ],
+          [
+            "/*5920*/                   BSYNC B1 ;",
+            "/*5930*/                   NOP ;",
+            "/*5940*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*5950*/                   S2R R0, SR_SWINHI ;",
+            "/*5960*/                   VIADD R7, R7, 0x380 ;"
+          ],
+          [
+            "/*5a30*/                   USHF.R.U32.HI UR5, URZ, 0x4, UR5 ;",
+            "/*5a40*/                   ULOP3.LUT UR6, UR5, 0x10000, URZ, 0xfc, !UPT ;",
+            "/*5a50*/                   CS2R R10, SR_CLOCKLO ;",
+            "/*5a60*/                   IMAD.MOV.U32 R4, RZ, RZ, 0x0 ;",
+            "/*5a70*/                   PLOP3.LUT P0, PT, PT, PT, PT, 0x80, 0x8 ;"
+          ],
+          [
+            "/*5b20*/                   UTCHMMA gdesc[UR6], gdesc[UR10], tmem[UR5], tmem[UR8], idesc[UR9], !UPT ;",
+            "/*5b30*/               @P0 BRA.U.ANY 0x5ac0 ;",
+            "/*5b40*/                   CS2R R8, SR_CLOCKLO ;",
+            "/*5b50*/                   STS.64 [R60+0x188], R10 ;",
+            "/*5b60*/                   R2UR UR5, R0 ;"
+          ],
+          [
+            "/*70c0*/                   PLOP3.LUT P2, PT, PT, PT, PT, 0x8, 0x80 ;",
+            "/*70d0*/               @P0 BRA.U.ANY 0x7080 ;",
+            "/*70e0*/                   CS2R R4, SR_CLOCKLO ;",
+            "/*70f0*/                   STS.64 [R60+0x198], R4 ;",
+            "/*7100*/                   ISETP.NE.AND P0, PT, R74, RZ, PT ;"
+          ],
+          [
+            "/*b940*/                   LDTM.16dp256bit.x4 R4, tmem[UR5+0x60] ;",
+            "/*b950*/                   NOP ;",
+            "/*b960*/              @!P0 CS2R R88, SR_CLOCKLO ;",
+            "/*b970*/                   VIADD R71, R104.reuse, 0x180 ;",
+            "/*b980*/                   VIADD R70, R104, 0x1a0 ;"
+          ],
+          [
+            "/*d140*/                   LDTM.16dp256bit.x4 R4, tmem[UR4] ;",
+            "/*d150*/                   NOP ;",
+            "/*d160*/              @!P0 CS2R R86, SR_CLOCKLO ;",
+            "/*d170*/                   LDC.64 R104, c[0x0][0x3d0] ;",
+            "/*d180*/                   IMAD R111, R107, 0x80, R109 ;"
+          ],
+          [
+            "/*df20*/                   ISETP.NE.AND P0, PT, R83, RZ, PT ;",
+            "/*df30*/                   NOP ;",
+            "/*df40*/              @!P0 CS2R R4, SR_CLOCKLO ;",
+            "/*df50*/              @!P0 STS.64 [R61+0x118], R4 ;",
+            "/*df60*/                   WARPSYNC.ALL ;"
+          ],
+          [
+            "/*df80*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+            "/*df90*/                   ISETP.NE.AND P1, PT, R68, RZ, PT ;",
+            "/*dfa0*/              @!P1 CS2R R4, SR_CLOCKLO ;",
+            "/*dfb0*/              @!P1 STS.64 [R60+0xd0], R4 ;",
+            "/*dfc0*/                   VIADD R74, R74, 0x1 ;"
+          ],
+          [
+            "/*e2c0*/                   WARPSYNC.ALL ;",
+            "/*e2d0*/                   NOP ;",
+            "/*e2e0*/              @!P1 CS2R R2, SR_CLOCKLO ;",
+            "/*e2f0*/              @!P1 S2R R5, SR_CgaCtaId ;",
+            "/*e300*/              @!P1 MOV R0, 0x400 ;"
+          ],
+          [
+            "/*e310*/              @!P1 LEA R59, R5, R0, 0x18 ;",
+            "/*e320*/              @!P1 STS.64 [R59+0x68], R2 ;",
+            "/*e330*/              @!P1 CS2R R6, SR_CLOCKLO ;",
+            "/*e340*/              @!P1 CS2R R4, SR_GLOBALTIMERLO ;",
+            "/*e350*/              @!P1 STS.128 [R59+0x70], R4 ;"
+          ],
+          [
+            "/*e320*/              @!P1 STS.64 [R59+0x68], R2 ;",
+            "/*e330*/              @!P1 CS2R R6, SR_CLOCKLO ;",
+            "/*e340*/              @!P1 CS2R R4, SR_GLOBALTIMERLO ;",
+            "/*e350*/              @!P1 STS.128 [R59+0x70], R4 ;",
+            "/*e360*/                   WARPSYNC.ALL ;"
+          ]
+        ]
+      },
+      "_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b22b200_four_lanes_packedILb0EEEv9H100Visit13H100VisitTapeNS_4MapsE": {
+        "instructions": 1472,
+        "MUFU.RCP": 8,
+        "MUFU.EX2": 34,
+        "FSEL": 36,
+        "FFMA": 39,
+        "FFMA.RM": 3,
+        "FFMA.SAT": 2,
+        "F2F": 32,
+        "F2FP": 16,
+        "PRMT": 16,
+        "LDTM": 24,
+        "STTM": 16
+      },
+      "_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b22b200_four_lanes_packedILb1EEEv9H100Visit13H100VisitTapeNS_4MapsE": {
+        "instructions": 1456,
+        "MUFU.RCP": 8,
+        "MUFU.EX2": 34,
+        "FSEL": 36,
+        "FFMA": 39,
+        "FFMA.RM": 3,
+        "FFMA.SAT": 2,
+        "F2F": 32,
+        "F2FP": 16,
+        "PRMT": 16,
+        "LDTM": 20,
+        "STTM": 12
+      },
+      "_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b23b200_four_lanes_per_rowE9H100Visit13H100VisitTapeNS_4MapsE": {
+        "instructions": 1592,
+        "MUFU.RCP": 8,
+        "MUFU.EX2": 34,
+        "FSEL": 36,
+        "FFMA": 103,
+        "FFMA.RM": 35,
+        "FFMA.SAT": 34,
+        "F2F": 64,
+        "F2FP": 0,
+        "PRMT": 32,
+        "LDTM": 24,
+        "STTM": 16
+      },
+      "_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_four_lanes_redesignILb0ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsE": {
+        "instructions": 1496,
+        "MUFU.RCP": 8,
+        "MUFU.EX2": 34,
+        "FSEL": 36,
+        "FFMA": 39,
+        "FFMA.RM": 3,
+        "FFMA.SAT": 2,
+        "F2F": 64,
+        "F2FP": 0,
+        "PRMT": 32,
+        "LDTM": 24,
+        "STTM": 16
+      },
+      "_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_four_lanes_redesignILb1ELb0EEEv9H100Visit13H100VisitTapeNS_4MapsE": {
+        "instructions": 1600,
+        "MUFU.RCP": 8,
+        "MUFU.EX2": 34,
+        "FSEL": 36,
+        "FFMA": 103,
+        "FFMA.RM": 35,
+        "FFMA.SAT": 34,
+        "F2F": 64,
+        "F2FP": 0,
+        "PRMT": 32,
+        "LDTM": 24,
+        "STTM": 16
+      },
+      "_ZN50_GLOBAL__N__9b6f1e11_17_b200_attention_cu_2fd0519b24b200_four_lanes_redesignILb1ELb1EEEv9H100Visit13H100VisitTapeNS_4MapsE": {
+        "instructions": 1504,
+        "MUFU.RCP": 8,
+        "MUFU.EX2": 34,
+        "FSEL": 36,
+        "FFMA": 39,
+        "FFMA.RM": 3,
+        "FFMA.SAT": 2,
+        "F2F": 64,
+        "F2FP": 0,
+        "PRMT": 32,
+        "LDTM": 24,
+        "STTM": 16
+      }
+    }
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "gpu": "NVIDIA B200, 620.70.06, 120 MHz, 3996 MHz",
+  "gpu_at_end": "NVIDIA B200, 620.70.06, 1965 MHz, 3996 MHz",
+  "result": {
+    "inputs": 4,
+    "blocks_per_input": 128,
+    "profile_rounds": 4,
+    "cta_samples": 2048,
+    "timing": {
+      "cached_rope": {
+        "mean_ms": 0.05819399981,
+        "median_ms": 0.05817599967,
+        "samples_ms": [
+          0.05807200074,
+          0.05817599967,
+          0.0580400005,
+          0.05835999921,
+          0.05783199891,
+          0.0584239997,
+          0.05837599933,
+          0.05824799836,
+          0.05817599967,
+          0.0582720004,
+          0.05875200033,
+          0.05815200135,
+          0.05783199891,
+          0.05850400031,
+          0.05835999921,
+          0.05853600055,
+          0.05790400133,
+          0.05843999982,
+          0.0580479987,
+          0.05833600089,
+          0.05791199952,
+          0.05808800086,
+          0.05856800079,
+          0.0580479987,
+          0.05826399848,
+          0.0578880012,
+          0.05801599845,
+          0.05787200108,
+          0.0582799986,
+          0.05817599967,
+          0.0582799986,
+          0.05797600001
+        ]
+      },
+      "epilogue_instrumented": {
+        "mean_ms": 0.05941675021,
+        "median_ms": 0.0594199989,
+        "samples_ms": [
+          0.06031199917,
+          0.05853600055,
+          0.06021599844,
+          0.05828800052,
+          0.06043199822,
+          0.0588079989,
+          0.06043199822,
+          0.05835200101,
+          0.06005600095,
+          0.05836800113,
+          0.06033600122,
+          0.05885599926,
+          0.06108000129,
+          0.0584239997,
+          0.06030400097,
+          0.05835200101,
+          0.0603200011,
+          0.05824000016,
+          0.05998399854,
+          0.05832000077,
+          0.06013600156,
+          0.05859199911,
+          0.06027200073,
+          0.05834399909,
+          0.06132800132,
+          0.05834399909,
+          0.06030400097,
+          0.05818400159,
+          0.06081600115,
+          0.05840000138,
+          0.06031199917,
+          0.05828800052
+        ]
+      }
+    },
+    "sublayer_timing": {
+      "cached_rope": {
+        "mean_ms": 0.1301655006,
+        "median_ms": 0.1301599964,
+        "samples_ms": [
+          0.1301759928,
+          0.1307280064,
+          0.1301919967,
+          0.1304800063,
+          0.1303600073,
+          0.1304800063,
+          0.1299279928,
+          0.1299680024,
+          0.1299359947,
+          0.1306799948,
+          0.1301839948,
+          0.1304800063,
+          0.129648,
+          0.1304879934,
+          0.1304479986,
+          0.130656004,
+          0.1294800043,
+          0.1305679977,
+          0.1301440001,
+          0.1298239976,
+          0.1295440048,
+          0.1300079972,
+          0.1298560053,
+          0.1300480068,
+          0.130400002,
+          0.1300320029,
+          0.1297200024,
+          0.1300400048,
+          0.1294479966,
+          0.1306879967,
+          0.1300320029,
+          0.1306319982
+        ]
+      },
+      "epilogue_instrumented": {
+        "mean_ms": 0.1352730002,
+        "median_ms": 0.1352719963,
+        "samples_ms": [
+          0.135552004,
+          0.1348399967,
+          0.1345040053,
+          0.1351999938,
+          0.1357840002,
+          0.1351840049,
+          0.1357759982,
+          0.1356000006,
+          0.1351439953,
+          0.1351359934,
+          0.1355360001,
+          0.1351040006,
+          0.1351200044,
+          0.1346880049,
+          0.1355919987,
+          0.1352799982,
+          0.1357759982,
+          0.134552002,
+          0.1350319982,
+          0.1350560039,
+          0.1354960054,
+          0.1356160045,
+          0.1355600059,
+          0.1350879967,
+          0.1351439953,
+          0.1354960054,
+          0.1351519972,
+          0.1352719963,
+          0.1352719963,
+          0.1356160045,
+          0.135296002,
+          0.1352719963
+        ]
+      }
+    },
+    "attention_core_timing": {
+      "mean_ms": 0.04442050005,
+      "median_ms": 0.04447600059,
+      "samples_ms": [
+        0.04397600144,
+        0.04467200115,
+        0.04396000132,
+        0.04408799857,
+        0.04406400025,
+        0.04461599886,
+        0.04403200001,
+        0.04467200115,
+        0.04408000037,
+        0.04447999969,
+        0.0439519994,
+        0.04463199899,
+        0.04407199845,
+        0.04487200081,
+        0.04447200149,
+        0.04444799945,
+        0.04416799918,
+        0.04410399869,
+        0.04451199993,
+        0.04451199993,
+        0.04442400113,
+        0.04504799843,
+        0.04468800128,
+        0.04464000091,
+        0.04459200054,
+        0.04391200095,
+        0.04465600103,
+        0.04469599947,
+        0.04436000064,
+        0.04407199845,
+        0.04503199831,
+        0.04495200142
+      ]
+    },
+    "epilogue": {
+      "all": {
+        "panel_samples": 12288,
+        "reconstructed_over_panel": 0.706425927,
+        "tmem_load_issue": {
+          "mean_cycles": 26.24365234,
+          "p10_cycles": 21,
+          "p90_cycles": 34,
+          "sampled_chunk_pct": 1.542990178,
+          "four_chunks_over_panel_pct": 1.071034046
+        },
+        "tmem_load_wait": {
+          "mean_cycles": 2.205973307,
+          "p10_cycles": 2,
+          "p90_cycles": 2,
+          "sampled_chunk_pct": 0.1296997499,
+          "four_chunks_over_panel_pct": 0.09002834231
+        },
+        "bias_conversion_rope_shuffle_address": {
+          "mean_cycles": 1575.140706,
+          "p10_cycles": 1078,
+          "p90_cycles": 1907,
+          "sampled_chunk_pct": 92.61007601,
+          "four_chunks_over_panel_pct": 64.28332846
+        },
+        "store_issue": {
+          "mean_cycles": 97.24047852,
+          "p10_cycles": 75,
+          "p90_cycles": 129,
+          "sampled_chunk_pct": 5.717234067,
+          "four_chunks_over_panel_pct": 3.968497287
+        },
+        "fence_and_block_wait": {
+          "mean_cycles": 120.5262858,
+          "p10_cycles": 101,
+          "p90_cycles": 146,
+          "panel_pct": 1.229704557
+        },
+        "sampled_chunk": {
+          "mean_cycles": 1700.830811,
+          "p10_cycles": 1241,
+          "p90_cycles": 2011
+        },
+        "panel": {
+          "mean_cycles": 9801.239258,
+          "p10_cycles": 8020,
+          "p90_cycles": 10908
+        },
+        "clock_pair": {
+          "mean_cycles": 2.457438151,
+          "p10_cycles": 2,
+          "p90_cycles": 4
+        }
+      },
+      "qk": {
+        "panel_samples": 8192,
+        "reconstructed_over_panel": 0.7339852123,
+        "tmem_load_issue": {
+          "mean_cycles": 22.13598633,
+          "p10_cycles": 21,
+          "p90_cycles": 24,
+          "sampled_chunk_pct": 1.153433541,
+          "four_chunks_over_panel_pct": 0.8328764018
+        },
+        "tmem_load_wait": {
+          "mean_cycles": 2.043701172,
+          "p10_cycles": 2,
+          "p90_cycles": 2,
+          "sampled_chunk_pct": 0.1064905555,
+          "four_chunks_over_panel_pct": 0.0768951721
+        },
+        "bias_conversion_rope_shuffle_address": {
+          "mean_cycles": 1810.867676,
+          "p10_cycles": 1670,
+          "p90_cycles": 1938,
+          "sampled_chunk_pct": 94.35836673,
+          "four_chunks_over_panel_pct": 68.13470751
+        },
+        "store_issue": {
+          "mean_cycles": 84.09106445,
+          "p10_cycles": 74,
+          "p90_cycles": 94,
+          "sampled_chunk_pct": 4.381709169,
+          "four_chunks_over_panel_pct": 3.16396397
+        },
+        "fence_and_block_wait": {
+          "mean_cycles": 126.5184326,
+          "p10_cycles": 103,
+          "p90_cycles": 154,
+          "panel_pct": 1.190078176
+        },
+        "sampled_chunk": {
+          "mean_cycles": 1919.138428,
+          "p10_cycles": 1778,
+          "p90_cycles": 2041
+        },
+        "panel": {
+          "mean_cycles": 10631.10266,
+          "p10_cycles": 9859,
+          "p90_cycles": 10970
+        },
+        "clock_pair": {
+          "mean_cycles": 2.185302734,
+          "p10_cycles": 2,
+          "p90_cycles": 2
+        }
+      },
+      "v": {
+        "panel_samples": 4096,
+        "reconstructed_over_panel": 0.6344526681,
+        "tmem_load_issue": {
+          "mean_cycles": 34.45898438,
+          "p10_cycles": 33,
+          "p90_cycles": 41,
+          "sampled_chunk_pct": 2.725720599,
+          "four_chunks_over_panel_pct": 1.693001618
+        },
+        "tmem_load_wait": {
+          "mean_cycles": 2.530517578,
+          "p10_cycles": 2,
+          "p90_cycles": 2,
+          "sampled_chunk_pct": 0.2001650372,
+          "four_chunks_over_panel_pct": 0.1243266576
+        },
+        "bias_conversion_rope_shuffle_address": {
+          "mean_cycles": 1103.686768,
+          "p10_cycles": 1047,
+          "p90_cycles": 1157,
+          "sampled_chunk_pct": 87.30210167,
+          "four_chunks_over_panel_pct": 54.2251467
+        },
+        "store_issue": {
+          "mean_cycles": 123.5393066,
+          "p10_cycles": 113,
+          "p90_cycles": 136,
+          "sampled_chunk_pct": 9.772012699,
+          "four_chunks_over_panel_pct": 6.069599838
+        },
+        "fence_and_block_wait": {
+          "mean_cycles": 108.5419922,
+          "p10_cycles": 101,
+          "p90_cycles": 133,
+          "panel_pct": 1.333191994
+        },
+        "sampled_chunk": {
+          "mean_cycles": 1264.215576,
+          "p10_cycles": 1214,
+          "p90_cycles": 1318
+        },
+        "panel": {
+          "mean_cycles": 8141.512451,
+          "p10_cycles": 7828,
+          "p90_cycles": 8376
+        },
+        "clock_pair": {
+          "mean_cycles": 3.001708984,
+          "p10_cycles": 2,
+          "p90_cycles": 4
+        }
+      }
+    },
+    "checks": {
+      "cached_rope": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "ln1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mean1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "rstd1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "attn": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "lse": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mid": {
+          "different": 0,
+          "nonfinite": 0
+        }
+      },
+      "epilogue_instrumented": {
+        "q": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "k": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "v": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "ln1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mean1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "rstd1": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "attn": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "lse": {
+          "different": 0,
+          "nonfinite": 0
+        },
+        "mid": {
+          "different": 0,
+          "nonfinite": 0
+        }
+      }
+    },
+    "outputs_pass": true
+  },
+  "status": 0,
+  "error": null,
+  "diagnostic": "",
+  "counters": {
+    "stages": [
+      {
+        "Kernel Name": "void <unnamed>::b200_qkv_projection<1, 1, 0, 1, 0>(H100Visit, H100VisitTape, CUtensorMap_st, unsigned long long *)",
+        "gpu__time_duration.sum": "63616",
+        "dram__bytes_read.sum": "17406720",
+        "dram__bytes_write.sum": "34234880",
+        "lts__t_bytes.sum": "108128288",
+        "sm__ops_path_tensor_src_bf16_dst_fp32.sum": "6442450944"
+      },
+      {
+        "Kernel Name": "void <unnamed>::b200_causal_attention<1>(H100Visit, H100VisitTape, <unnamed>::Maps)",
+        "gpu__time_duration.sum": "47072",
+        "dram__bytes_read.sum": "46592",
+        "dram__bytes_write.sum": "6907648",
+        "lts__t_bytes.sum": "121105056",
+        "sm__ops_path_tensor_src_bf16_dst_fp32.sum": "9663676416"
+      },
+      {
+        "Kernel Name": "<unnamed>::reference_out(H100Visit)",
+        "gpu__time_duration.sum": "27616",
+        "dram__bytes_read.sum": "1159936",
+        "dram__bytes_write.sum": "12443648",
+        "lts__t_bytes.sum": "78823968",
+        "sm__ops_path_tensor_src_bf16_dst_fp32.sum": "2147483648"
+      }
+    ]
+  },
+  "gpu_function_seconds": 3.6922791440000005,
+  "build": {
+    "sha256": "e873e31376ca193d0e34480fdf9fcc8e1f6b9e26fbbed2f76c74c8c57da775a0",
+    "sources": {
+      "b200_qkv.cu": "73a8bcb79f2537363690fec9ea06d35bcf1e265db27a4a91ccf69897293961e3",
+      "b200_attention.cu": "47a29631601891a1ab65de4b9bf3bc804ff260f6429dbca0040a532da13a59ea",
+      "b200_attention_bench.cu": "244b8592884a9c9146c39f711c97ba53018ecb91b4c24734d7b667a0da2a09cf",
+      "h100_visit_reference.cu": "1988e2c1a932f9630001ff8c95f5329376099b96d94978a8b6c79f2d80601ed2",
+      "b200_qkv.cuh": "cafc50a2680ea446b1f4fc6edda47d2d74e7831170d7e7723c61177c7e804ae8",
+      "b200_attention.cuh": "9bac14f4eeaa510fd1c3696b2e60bd4b96047cfbac14c67284e54fc065c069bf",
+      "h100_visit_bench.cu": "b4438d0cb89c0550e04422c4bba978854853b192a96a78b60bdab157b9e24e9c",
+      "h100_visit_compare.cuh": "f062b2e9cefc1f0f083d7f4f7de94a16132b5b5e8ba106e5ab3108585981157e",
+      "h100_visit_reference.cuh": "2ce9a7b27ba92a13572afd8286aff7ab74a66fc42340e1e6be126ff87c7e3dd3",
+      "h100_visit_kernels.cuh": "7ff7ac18c7842bb33d4f5268edef0fa9d9c46ab3dda2994da0a362e6cbb61caf",
+      "chained_mlp_stages.cuh": "ca5e99ef75b890080cf4d464e9941d86ca5b7862d6259a718c617aa6dc53b5d2",
+      "gemm_stages.cuh": "39909114b9e1d274bdbfbfd7ab66557bf6e1207926b62fac8c8976365773e043",
+      "stagger_stages.cuh": "24bf97f474ed16ba6647819860c26ce8a1f2da1bb94492ca0c0778e06d88b9fd",
+      "flash_attn_stages.cuh": "c416f4d2627871eb9e75120d2e2f61578da481200fa7d559aedc70aebf926a59",
+      "common.cuh": "47543845bb45141d85c635f78b673bcb54f763d09e294e538e91cc91f81bb0f2",
+      "megakernel_types.h": "c24a44398ef41e91f158b4d8f34e5455a09de72b968a5ad0bbe79d821d091c3f"
+    },
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jan_15_19:20:09_PST_2025\nCuda compilation tools, release 12.8, V12.8.61\nBuild cuda_12.8.r12.8/compiler.35404655_0",
+    "flags": [
+      "nvcc",
+      "-O3",
+      "--std=c++17",
+      "-arch=sm_100a",
+      "--expt-relaxed-constexpr",
+      "--extended-lambda",
+      "-lineinfo",
+      "-Xptxas=-v",
+      "--keep",
+      "-DHUTTER_L40S_CUTLASS",
+      "-I/tmp/tmpigf85lgc/cutlass-ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e/include",
+      "-DHUTTER_B200_QKV_REWRITE",
+      "b200_qkv.cu",
+      "b200_attention.cu",
+      "b200_attention_bench.cu",
+      "h100_visit_reference.cu",
+      "-L/usr/local/cuda/lib64/stubs",
+      "-lcuda",
+      "-lcublas",
+      "-o",
+      "mlp"
+    ],
+    "cutlass_commit": "ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e",
+    "native_ptx": {
+      "alloc": 18,
+      "mma": 480,
+      "ld": 138,
+      "st": 80,
+      "commit": 36,
+      "dealloc": 18,
+      "mma_with_tmem_a": 8
+    },
+    "ptxas": "ptxas info    : 3 bytes gmem\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb1EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb1EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 116 registers, used 1 barriers\nptxas info    : Compile time = 478.807 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    8 bytes stack frame, 8 bytes spill stores, 24 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers, 8 bytes cumulative stack size\nptxas info    : Compile time = 179.191 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb1ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 92 registers, used 1 barriers\nptxas info    : Compile time = 164.825 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb1ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 58 registers, used 1 barriers\nptxas info    : Compile time = 91.585 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb1ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 61 registers, used 1 barriers\nptxas info    : Compile time = 91.381 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb1ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers\nptxas info    : Compile time = 150.629 ms\nptxas info    : Compiling entry function '_ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb0ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy' for 'sm_100a'\nptxas info    : Function properties for _ZN44_GLOBAL__N__c79beeac_11_b200_qkv_cu_7e95ea7619b200_qkv_projectionILb0ELb0ELb0ELb0ELb0EEEv9H100Visit13H100VisitTape14CUtensorMap_stPy\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers\nptxas info    : Compile time = 152.206 ms\nptxas info    : 3 bytes gmem\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__51038998_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb1EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__51038998_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb1EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 135 registers, used 1 barriers\nptxas info    : Compile time = 109.621 ms\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__51038998_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb0EEEv9H100Visit13H100VisitTapeNS_4MapsE' for 'sm_100a'\nptxas info    : Function properties for _ZN50_GLOBAL__N__51038998_17_b200_attention_cu_2fd0519b21b200_causal_attentionILb0EEEv9H100Visit13H100VisitTapeNS_4MapsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 136 registers, used 1 barriers\nptxas info    : Compile time = 104.585 ms\nptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function '_ZN11visit_check7compareIfEEvPKT_S3_iPKfPNS_5StatsE' for 'sm_100a'\nptxas info    : Function properties for _ZN11visit_check7compareIfEEvPKT_S3_iPKfPNS_5StatsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 0 barriers\nptxas info    : Compile time = 11.409 ms\nptxas info    : Compiling entry function '_ZN11visit_check7compareI13__nv_bfloat16EEvPKT_S4_iPKfPNS_5StatsE' for 'sm_100a'\nptxas info    : Function properties for _ZN11visit_check7compareI13__nv_bfloat16EEvPKT_S4_iPKfPNS_5StatsE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 26 registers, used 0 barriers\nptxas info    : Compile time = 10.252 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__81f42da7_23_b200_attention_bench_cu_9eb36a1f14uniform_scoresE9H100VisitNS_8ExpectedE' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__81f42da7_23_b200_attention_bench_cu_9eb36a1f14uniform_scoresE9H100VisitNS_8ExpectedE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 32 registers, used 0 barriers\nptxas info    : Compile time = 10.471 ms\nptxas info    : 10 bytes gmem\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__7ec3cd33_23_h100_visit_reference_cu_23af371d13reference_mlpE9H100Visit13H100VisitTape' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__7ec3cd33_23_h100_visit_reference_cu_23af371d13reference_mlpE9H100Visit13H100VisitTape\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 239 registers, used 1 barriers\nptxas info    : Compile time = 161.175 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__7ec3cd33_23_h100_visit_reference_cu_23af371d13reference_outE9H100Visit' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__7ec3cd33_23_h100_visit_reference_cu_23af371d13reference_outE9H100Visit\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 236 registers, used 1 barriers\nptxas info    : Compile time = 208.658 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__7ec3cd33_23_h100_visit_reference_cu_23af371d19reference_attentionE9H100Visit13H100VisitTape' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__7ec3cd33_23_h100_visit_reference_cu_23af371d19reference_attentionE9H100Visit13H100VisitTape\n    32 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 209 registers, used 1 barriers, 32 bytes cumulative stack size\nptxas info    : Compile time = 115.688 ms\nptxas info    : Compiling entry function '_ZN56_GLOBAL__N__7ec3cd33_23_h100_visit_reference_cu_23af371d13reference_qkvE9H100Visit13H100VisitTape' for 'sm_100a'\nptxas info    : Function properties for _ZN56_GLOBAL__N__7ec3cd33_23_h100_visit_reference_cu_23af371d13reference_qkvE9H100Visit13H100VisitTape\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 252 registers, used 1 barriers\nptxas info    : Compile time = 227.814 ms\n"
+  }
+}

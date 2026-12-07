@@ -670,12 +670,18 @@ def loop_100mb_five_epochs(run_name: str) -> dict[str, object]:
               volumes={f"{REMOTE}/data": corpus.with_mount_options(read_only=True), f"{REMOTE}/runs": runs})
 def loop_ppmd_match(run_name: str, epochs: int = 1, smoke: bool = False,
                     parent_run: str = "", prefetch: int = 0,
-                    fuse_adapter_updates: bool = False) -> dict[str, object]:
+                    fuse_adapter_updates: bool = False, ffn_width: int = 0,
+                    pilot_1mb: bool = False, layers: int = 4,
+                    loop_middle_pairs: bool = False) -> dict[str, object]:
     import shutil
     from tempfile import TemporaryDirectory
 
     if prefetch < 0:
         raise ValueError("prefetch must be nonnegative")
+    if layers < 3:
+        raise ValueError("A shared middle loop needs at least three stored layers")
+    if ffn_width < 0 or (pilot_1mb and smoke):
+        raise ValueError("Invalid MLP width or incompatible slice options")
     sys.path.insert(0, REMOTE)
     os.environ["TORCHINDUCTOR_COMPILE_THREADS"] = "1"
     from experiments.byte_transformer.loop_ppmd_match import train
@@ -690,12 +696,16 @@ def loop_ppmd_match(run_name: str, epochs: int = 1, smoke: bool = False,
         with TemporaryDirectory() as directory:
             if smoke:
                 train_dir, hold_dir = features / "smoke", features / "heldout"
+            elif pilot_1mb:
+                train_dir, hold_dir = features / "train", features / "heldout"
             else:
                 # Random training batches perform better on the local SSD.
                 train_dir = Path(shutil.copytree(features / "train", Path(directory) / "train"))
                 hold_dir = Path(shutil.copytree(features / "heldout", Path(directory) / "heldout"))
             return train(output, Path(REMOTE) / "data/enwik9", train_dir, hold_dir, epochs, smoke, parent,
-                         prefetch=prefetch, fuse_adapter_updates=fuse_adapter_updates)
+                         prefetch=prefetch, fuse_adapter_updates=fuse_adapter_updates,
+                         ffn_width=ffn_width or None, pilot_1mb=pilot_1mb, layers=layers,
+                         loop_middle_pairs=loop_middle_pairs)
     finally:
         runs.commit()
 

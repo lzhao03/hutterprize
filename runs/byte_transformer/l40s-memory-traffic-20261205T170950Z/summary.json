@@ -1,0 +1,1118 @@
+{
+  "complete": true,
+  "workload": "B16 T1024 current staged_paired_ring2 forward CE backward, six block visits, no optimizer. Full 110 compute kernels. Copy-engine nodes have no shared-memory instruction payload.",
+  "method": "Per-PC NCU thread_inst_executed_true at each executed SASS instruction times decoded operand width. LDSM .2/.4 returns 8/16 bytes per lane; asynchronous LDGSTS.128 contributes 16 destination bytes per executing lane including any zero fill. Includes all ordinary LDS/STS with addresses fanout; measures instruction payload, not bank toggles, replays, or wire energy.",
+  "sizes_bytes": {
+    "write_bytes": 16157048832,
+    "async_write_bytes": 15695085568,
+    "read_bytes": 50989236224,
+    "matrix_read_bytes": 50063212544,
+    "ordinary_or_atomic_write_bytes": 461963264,
+    "ordinary_or_atomic_read_bytes": 926023680
+  },
+  "per_stage_bytes": {
+    "Init": {},
+    "Embed": {},
+    "Ln1": {},
+    "Qkv": {
+      "write_bytes": 905969664,
+      "async_write_bytes": 905969664,
+      "read_bytes": 1811939328,
+      "matrix_read_bytes": 1811939328
+    },
+    "BalancedAttention": {
+      "write_bytes": 905969664,
+      "async_write_bytes": 905969664,
+      "read_bytes": 3472883712,
+      "matrix_read_bytes": 3472883712
+    },
+    "OutResidual": {
+      "write_bytes": 402653184,
+      "async_write_bytes": 402653184,
+      "read_bytes": 805306368,
+      "matrix_read_bytes": 805306368
+    },
+    "Ln2Forward": {},
+    "MlpUpGelu": {
+      "write_bytes": 1610612736,
+      "async_write_bytes": 1610612736,
+      "read_bytes": 3221225472,
+      "matrix_read_bytes": 3221225472
+    },
+    "MlpDownResidual": {
+      "write_bytes": 1610612736,
+      "async_write_bytes": 1610612736,
+      "read_bytes": 3221225472,
+      "matrix_read_bytes": 3221225472
+    },
+    "Head": {
+      "write_bytes": 159449088,
+      "ordinary_or_atomic_write_bytes": 25231360,
+      "async_write_bytes": 134217728,
+      "read_bytes": 218234880,
+      "matrix_read_bytes": 167772160,
+      "ordinary_or_atomic_read_bytes": 50462720
+    },
+    "HeadDx": {
+      "write_bytes": 67108864,
+      "async_write_bytes": 67108864,
+      "read_bytes": 134217728,
+      "matrix_read_bytes": 134217728
+    },
+    "HeadDw": {
+      "write_bytes": 67108864,
+      "async_write_bytes": 67108864,
+      "read_bytes": 134217728,
+      "matrix_read_bytes": 134217728
+    },
+    "HeadLnBwd": {},
+    "MlpBwdRing2": {
+      "write_bytes": 3649044480,
+      "async_write_bytes": 3246391296,
+      "ordinary_or_atomic_write_bytes": 402653184,
+      "read_bytes": 14495514624,
+      "matrix_read_bytes": 14495514624
+    },
+    "MlpDxOwner": {
+      "write_bytes": 1610612736,
+      "async_write_bytes": 1610612736,
+      "read_bytes": 3221225472,
+      "matrix_read_bytes": 3221225472
+    },
+    "Ln2Bwd": {},
+    "OutBwd": {
+      "write_bytes": 405798912,
+      "async_write_bytes": 402653184,
+      "read_bytes": 808452096,
+      "matrix_read_bytes": 805306368,
+      "ordinary_or_atomic_write_bytes": 3145728,
+      "ordinary_or_atomic_read_bytes": 3145728
+    },
+    "OutDw": {
+      "write_bytes": 402653184,
+      "async_write_bytes": 402653184,
+      "read_bytes": 805306368,
+      "matrix_read_bytes": 805306368
+    },
+    "BalancedAttnBwdKV": {
+      "write_bytes": 983040000,
+      "async_write_bytes": 956301312,
+      "ordinary_or_atomic_write_bytes": 26738688,
+      "read_bytes": 8556380160,
+      "matrix_read_bytes": 7700742144,
+      "ordinary_or_atomic_read_bytes": 855638016
+    },
+    "BalancedAttnBwdQ": {
+      "write_bytes": 956301312,
+      "async_write_bytes": 956301312,
+      "read_bytes": 5234491392,
+      "matrix_read_bytes": 5234491392
+    },
+    "QkvDx": {
+      "write_bytes": 1207959552,
+      "async_write_bytes": 1207959552,
+      "read_bytes": 2415919104,
+      "matrix_read_bytes": 2415919104
+    },
+    "QkvDw": {
+      "write_bytes": 1207959552,
+      "async_write_bytes": 1207959552,
+      "read_bytes": 2415919104,
+      "matrix_read_bytes": 2415919104
+    },
+    "Ln1Bwd": {},
+    "EmbedBwd": {
+      "write_bytes": 4194304,
+      "ordinary_or_atomic_write_bytes": 4194304,
+      "read_bytes": 16777216,
+      "ordinary_or_atomic_read_bytes": 16777216
+    },
+    "MeanLoss": {}
+  },
+  "stage_counts": {
+    "Init": 1,
+    "Embed": 1,
+    "Ln1": 6,
+    "Qkv": 6,
+    "BalancedAttention": 6,
+    "OutResidual": 6,
+    "Ln2Forward": 6,
+    "MlpUpGelu": 6,
+    "MlpDownResidual": 6,
+    "Head": 1,
+    "HeadDx": 1,
+    "HeadDw": 1,
+    "HeadLnBwd": 1,
+    "MlpBwdRing2": 6,
+    "MlpDxOwner": 6,
+    "Ln2Bwd": 6,
+    "OutBwd": 6,
+    "OutDw": 6,
+    "BalancedAttnBwdKV": 6,
+    "BalancedAttnBwdQ": 6,
+    "QkvDx": 6,
+    "QkvDw": 6,
+    "Ln1Bwd": 6,
+    "EmbedBwd": 1,
+    "MeanLoss": 1
+  },
+  "predicated_lane_executions": {
+    "LDGSTS.E.BYPASS.128": 980942848,
+    "LDSM.16.M88.2": 1690304512,
+    "LDSM.16.M88.4": 937426944,
+    "LDSM.16.MT88.2": 2181038080,
+    "STS.128": 524288,
+    "STS.64": 2097152,
+    "LDS.128": 3149824,
+    "LDS": 16384,
+    "STS": 108150784,
+    "LDSM.16.MT88.4": 255852544,
+    "LDS.64": 107347968,
+    "STS.U8": 4194304,
+    "LDS.U8": 16777216
+  },
+  "per_stage_predicated_lane_executions": {
+    "Init": {},
+    "Embed": {},
+    "Ln1": {},
+    "Qkv": {
+      "LDGSTS.E.BYPASS.128": 56623104,
+      "LDSM.16.M88.2": 150994944,
+      "LDSM.16.M88.4": 37748736
+    },
+    "BalancedAttention": {
+      "LDGSTS.E.BYPASS.128": 56623104,
+      "LDSM.16.M88.4": 3145728,
+      "LDSM.16.M88.2": 213909504,
+      "LDSM.16.MT88.2": 213909504
+    },
+    "OutResidual": {
+      "LDGSTS.E.BYPASS.128": 25165824,
+      "LDSM.16.M88.2": 50331648,
+      "LDSM.16.M88.4": 25165824
+    },
+    "Ln2Forward": {},
+    "MlpUpGelu": {
+      "LDGSTS.E.BYPASS.128": 100663296,
+      "LDSM.16.M88.4": 100663296,
+      "LDSM.16.M88.2": 201326592
+    },
+    "MlpDownResidual": {
+      "LDGSTS.E.BYPASS.128": 100663296,
+      "LDSM.16.M88.2": 201326592,
+      "LDSM.16.M88.4": 100663296
+    },
+    "Head": {
+      "STS.128": 524288,
+      "LDGSTS.E.BYPASS.128": 8388608,
+      "LDSM.16.M88.2": 16777216,
+      "LDSM.16.M88.4": 2097152,
+      "STS.64": 2097152,
+      "LDS.128": 3149824,
+      "LDS": 16384,
+      "STS": 16384
+    },
+    "HeadDx": {
+      "LDGSTS.E.BYPASS.128": 4194304,
+      "LDSM.16.MT88.2": 8388608,
+      "LDSM.16.M88.4": 4194304
+    },
+    "HeadDw": {
+      "LDGSTS.E.BYPASS.128": 4194304,
+      "LDSM.16.MT88.4": 4194304,
+      "LDSM.16.MT88.2": 8388608
+    },
+    "HeadLnBwd": {},
+    "MlpBwdRing2": {
+      "LDGSTS.E.BYPASS.128": 202899456,
+      "STS": 100663296,
+      "LDSM.16.MT88.2": 704643072,
+      "LDSM.16.M88.4": 402653184,
+      "LDSM.16.MT88.4": 150994944
+    },
+    "MlpDxOwner": {
+      "LDGSTS.E.BYPASS.128": 100663296,
+      "LDSM.16.MT88.2": 201326592,
+      "LDSM.16.M88.4": 100663296
+    },
+    "Ln2Bwd": {},
+    "OutBwd": {
+      "LDGSTS.E.BYPASS.128": 25165824,
+      "LDSM.16.MT88.2": 50331648,
+      "LDSM.16.M88.4": 25165824,
+      "STS": 786432,
+      "LDS.64": 393216
+    },
+    "OutDw": {
+      "LDGSTS.E.BYPASS.128": 25165824,
+      "LDSM.16.MT88.4": 25165824,
+      "LDSM.16.MT88.2": 50331648
+    },
+    "BalancedAttnBwdKV": {
+      "LDGSTS.E.BYPASS.128": 59768832,
+      "STS": 6684672,
+      "LDSM.16.M88.2": 427819008,
+      "LDSM.16.M88.4": 53477376,
+      "LDS.64": 106954752,
+      "LDSM.16.MT88.2": 427819008
+    },
+    "BalancedAttnBwdQ": {
+      "LDGSTS.E.BYPASS.128": 59768832,
+      "LDSM.16.M88.4": 6291456,
+      "LDSM.16.M88.2": 427819008,
+      "LDSM.16.MT88.2": 213909504
+    },
+    "QkvDx": {
+      "LDGSTS.E.BYPASS.128": 75497472,
+      "LDSM.16.MT88.2": 150994944,
+      "LDSM.16.M88.4": 75497472
+    },
+    "QkvDw": {
+      "LDGSTS.E.BYPASS.128": 75497472,
+      "LDSM.16.MT88.4": 75497472,
+      "LDSM.16.MT88.2": 150994944
+    },
+    "Ln1Bwd": {},
+    "EmbedBwd": {
+      "STS.U8": 4194304,
+      "LDS.U8": 16777216
+    },
+    "MeanLoss": {}
+  },
+  "other_logical_payload_bytes": {
+    "global_load_bytes": 2028224512,
+    "global_store_bytes": 1794113540,
+    "global_atomic_reduction_operand_bytes": 168040448,
+    "local_store_bytes": 81428480,
+    "local_load_bytes": 625201152,
+    "LDGSTS_conditional_source_max_requested_bytes": 11475615744,
+    "LDGSTS_unconditional_source_requested_bytes": 4219469824,
+    "global_atomic_returning_operand_bytes": 4552
+  },
+  "other_payload_per_stage": {
+    "Init": {
+      "global_load_bytes": 13107200,
+      "global_store_bytes": 19267584,
+      "global_atomic_reduction_operand_bytes": 2048
+    },
+    "Embed": {
+      "global_load_bytes": 20971520,
+      "global_store_bytes": 16777216
+    },
+    "Ln1": {
+      "global_load_bytes": 114622464,
+      "global_store_bytes": 51118080
+    },
+    "Qkv": {
+      "local_store_bytes": 5234688,
+      "local_load_bytes": 872448,
+      "LDGSTS_conditional_source_max_requested_bytes": 301989888,
+      "LDGSTS_unconditional_source_requested_bytes": 603979776,
+      "global_load_bytes": 276824064,
+      "global_store_bytes": 150994944
+    },
+    "BalancedAttention": {
+      "local_store_bytes": 6979584,
+      "LDGSTS_conditional_source_max_requested_bytes": 905969664,
+      "local_load_bytes": 100663296,
+      "global_store_bytes": 51904512
+    },
+    "OutResidual": {
+      "local_store_bytes": 5234688,
+      "local_load_bytes": 872448,
+      "LDGSTS_conditional_source_max_requested_bytes": 201326592,
+      "LDGSTS_unconditional_source_requested_bytes": 201326592,
+      "global_load_bytes": 125829120,
+      "global_store_bytes": 100663296
+    },
+    "Ln2Forward": {
+      "global_load_bytes": 114622464,
+      "global_store_bytes": 51118080
+    },
+    "MlpUpGelu": {
+      "local_store_bytes": 5234688,
+      "local_load_bytes": 872448,
+      "LDGSTS_conditional_source_max_requested_bytes": 805306368,
+      "LDGSTS_unconditional_source_requested_bytes": 805306368,
+      "global_load_bytes": 100663296,
+      "global_store_bytes": 402653184
+    },
+    "MlpDownResidual": {
+      "local_store_bytes": 5234688,
+      "local_load_bytes": 872448,
+      "LDGSTS_conditional_source_max_requested_bytes": 805306368,
+      "LDGSTS_unconditional_source_requested_bytes": 805306368,
+      "global_load_bytes": 125829120,
+      "global_store_bytes": 100663296
+    },
+    "Head": {
+      "global_atomic_returning_operand_bytes": 4544,
+      "global_load_bytes": 20152320,
+      "global_store_bytes": 16908288,
+      "LDGSTS_unconditional_source_requested_bytes": 134217728,
+      "global_atomic_reduction_operand_bytes": 4096
+    },
+    "HeadDx": {
+      "LDGSTS_conditional_source_max_requested_bytes": 33554432,
+      "LDGSTS_unconditional_source_requested_bytes": 33554432,
+      "global_store_bytes": 8388608
+    },
+    "HeadDw": {
+      "local_store_bytes": 1163264,
+      "LDGSTS_conditional_source_max_requested_bytes": 67108864,
+      "local_load_bytes": 16515072,
+      "global_atomic_reduction_operand_bytes": 4194304
+    },
+    "HeadLnBwd": {
+      "global_load_bytes": 30523392,
+      "global_store_bytes": 25165824
+    },
+    "MlpBwdRing2": {
+      "local_store_bytes": 5234688,
+      "local_load_bytes": 786432,
+      "LDGSTS_unconditional_source_requested_bytes": 25165824,
+      "LDGSTS_conditional_source_max_requested_bytes": 3221225472,
+      "global_load_bytes": 201326592,
+      "global_store_bytes": 201326592,
+      "global_atomic_reduction_operand_bytes": 100663296
+    },
+    "MlpDxOwner": {
+      "local_store_bytes": 5234688,
+      "local_load_bytes": 872448,
+      "LDGSTS_conditional_source_max_requested_bytes": 805306368,
+      "LDGSTS_unconditional_source_requested_bytes": 805306368,
+      "global_store_bytes": 50331648
+    },
+    "Ln2Bwd": {
+      "global_load_bytes": 283803648,
+      "global_store_bytes": 150994944
+    },
+    "OutBwd": {
+      "local_store_bytes": 5234688,
+      "local_load_bytes": 872448,
+      "LDGSTS_conditional_source_max_requested_bytes": 201326592,
+      "LDGSTS_unconditional_source_requested_bytes": 201326592,
+      "global_store_bytes": 51904512,
+      "global_load_bytes": 50331648
+    },
+    "OutDw": {
+      "local_store_bytes": 12214272,
+      "local_load_bytes": 99962880,
+      "LDGSTS_conditional_source_max_requested_bytes": 402653184,
+      "global_atomic_reduction_operand_bytes": 25165824
+    },
+    "BalancedAttnBwdKV": {
+      "LDGSTS_conditional_source_max_requested_bytes": 956301312,
+      "global_load_bytes": 127401984,
+      "global_store_bytes": 100663296
+    },
+    "BalancedAttnBwdQ": {
+      "local_store_bytes": 6979584,
+      "LDGSTS_conditional_source_max_requested_bytes": 956301312,
+      "global_load_bytes": 113246208,
+      "local_load_bytes": 100663296,
+      "global_store_bytes": 50331648
+    },
+    "QkvDx": {
+      "local_store_bytes": 5234688,
+      "local_load_bytes": 872448,
+      "LDGSTS_conditional_source_max_requested_bytes": 603979776,
+      "LDGSTS_unconditional_source_requested_bytes": 603979776,
+      "global_store_bytes": 50331648
+    },
+    "QkvDw": {
+      "local_store_bytes": 12214272,
+      "local_load_bytes": 300503040,
+      "LDGSTS_conditional_source_max_requested_bytes": 1207959552,
+      "global_atomic_reduction_operand_bytes": 37748736
+    },
+    "Ln1Bwd": {
+      "global_load_bytes": 283803648,
+      "global_store_bytes": 142606336
+    },
+    "EmbedBwd": {
+      "global_load_bytes": 25165824,
+      "global_atomic_reduction_operand_bytes": 262144
+    },
+    "MeanLoss": {
+      "global_atomic_returning_operand_bytes": 8,
+      "global_store_bytes": 4
+    }
+  },
+  "global_logical_notes": "Global explicit LDG and STG and local LDL and STL separated from async source. LDGSTS source-zero-fill depends on an inner predicate different from instruction predicate; conditional max bytes is an upper bound. Explicit atomic and reduction operands reported once; these do not imply physical read+write at DRAM. Each launched transfer at this aligned shape has valid token rows. Combining this source condition with the instruction counts resolves the conditional-copy bound in global_and_local. SM89 groups do not access distributed shared memory.",
+  "global_local_op_lane_executions": {
+    "LDG.E.STRONG.GPU": 190251008,
+    "STG.E.U16.STRONG.GPU": 3211264,
+    "STG.E.STRONG.GPU": 337870849,
+    "LDG.E.64.STRONG.GPU": 688128,
+    "RED.E.ADD.STRONG.GPU": 512,
+    "LDG.E.CONSTANT": 168628224,
+    "STG.E.128.STRONG.GPU": 27262976,
+    "STL.64": 5670912,
+    "LDL": 156300288,
+    "STL.128": 2253824,
+    "ATOMG.E.ADD.STRONG.GPU": 1137,
+    "RED.E.ADD.F32.FTZ.RN.STRONG.GPU": 42009600,
+    "LDG.E.128.STRONG.GPU": 33030144,
+    "LDG.E.U16.STRONG.GPU": 29360128,
+    "ATOMG.E.ADD.F32.FTZ.RN.STRONG.GPU": 1
+  },
+  "all_executed_base_opcodes": [
+    "ATOMG",
+    "BAR",
+    "BRA",
+    "BREV",
+    "BSSY",
+    "BSYNC",
+    "CALL",
+    "CS2R",
+    "DEPBAR",
+    "EXIT",
+    "F2FP",
+    "F2I",
+    "FADD",
+    "FFMA",
+    "FLO",
+    "FMNMX",
+    "FMUL",
+    "FSEL",
+    "FSETP",
+    "HMMA",
+    "I2F",
+    "I2FP",
+    "IABS",
+    "IADD3",
+    "IMAD",
+    "IMNMX",
+    "ISETP",
+    "LDC",
+    "LDG",
+    "LDGDEPBAR",
+    "LDGSTS",
+    "LDL",
+    "LDS",
+    "LDSM",
+    "LEA",
+    "LOP3",
+    "MATCH",
+    "MOV",
+    "MUFU",
+    "NOP",
+    "P2R",
+    "PLOP3",
+    "PRMT",
+    "RED",
+    "REDUX",
+    "S2R",
+    "S2UR",
+    "SEL",
+    "SHF",
+    "SHFL",
+    "STG",
+    "STL",
+    "STS",
+    "UFLO",
+    "UIADD3",
+    "UIMAD",
+    "UISETP",
+    "ULDC",
+    "ULEA",
+    "UMOV",
+    "USEL",
+    "USHF",
+    "VOTE",
+    "VOTEU",
+    "WARPSYNC",
+    "YIELD"
+  ],
+  "missing_count": 0,
+  "undecoded_shared": {},
+  "checks": {
+    "duplicated_cli_tables_removed": 110,
+    "custom_launches": 110,
+    "standalone_dx_read_bytes": 3221225472,
+    "standalone_dx_write_bytes": 1610612736
+  },
+  "global_and_local": {
+    "shape": [
+      16,
+      1024,
+      256,
+      1024
+    ],
+    "summary": {
+      "global_ordinary_load_bytes": 2028224512,
+      "global_ordinary_store_bytes": 1794113540,
+      "global_reduction_operand_bytes": 168040448,
+      "explicit_ldc_constant_lane_bytes": 105234432,
+      "local_store_bytes": 81428480,
+      "local_load_bytes": 625201152,
+      "global_to_shared_copy_bytes": 15695085568,
+      "global_atomic_operand_bytes": 4552
+    },
+    "stage_bytes": {
+      "Init": {
+        "global_ordinary_load_bytes": 13107200,
+        "global_ordinary_store_bytes": 19267584,
+        "global_reduction_operand_bytes": 2048
+      },
+      "Embed": {
+        "global_ordinary_load_bytes": 20971520,
+        "global_ordinary_store_bytes": 16777216
+      },
+      "Ln1": {
+        "explicit_ldc_constant_lane_bytes": 10469376,
+        "global_ordinary_load_bytes": 114622464,
+        "global_ordinary_store_bytes": 51118080
+      },
+      "Qkv": {
+        "local_store_bytes": 5234688,
+        "local_load_bytes": 872448,
+        "explicit_ldc_constant_lane_bytes": 10469376,
+        "global_to_shared_copy_bytes": 905969664,
+        "global_ordinary_load_bytes": 276824064,
+        "global_ordinary_store_bytes": 150994944
+      },
+      "BalancedAttention": {
+        "local_store_bytes": 6979584,
+        "explicit_ldc_constant_lane_bytes": 8724480,
+        "global_to_shared_copy_bytes": 905969664,
+        "local_load_bytes": 100663296,
+        "global_ordinary_store_bytes": 51904512
+      },
+      "OutResidual": {
+        "local_store_bytes": 5234688,
+        "local_load_bytes": 872448,
+        "explicit_ldc_constant_lane_bytes": 8724480,
+        "global_to_shared_copy_bytes": 402653184,
+        "global_ordinary_load_bytes": 125829120,
+        "global_ordinary_store_bytes": 100663296
+      },
+      "Ln2Forward": {
+        "explicit_ldc_constant_lane_bytes": 10469376,
+        "global_ordinary_load_bytes": 114622464,
+        "global_ordinary_store_bytes": 51118080
+      },
+      "MlpUpGelu": {
+        "local_store_bytes": 5234688,
+        "local_load_bytes": 872448,
+        "explicit_ldc_constant_lane_bytes": 6979584,
+        "global_to_shared_copy_bytes": 1610612736,
+        "global_ordinary_load_bytes": 100663296,
+        "global_ordinary_store_bytes": 402653184
+      },
+      "MlpDownResidual": {
+        "local_store_bytes": 5234688,
+        "local_load_bytes": 872448,
+        "explicit_ldc_constant_lane_bytes": 6979584,
+        "global_to_shared_copy_bytes": 1610612736,
+        "global_ordinary_load_bytes": 125829120,
+        "global_ordinary_store_bytes": 100663296
+      },
+      "Head": {
+        "global_atomic_operand_bytes": 4544,
+        "global_ordinary_load_bytes": 20152320,
+        "global_ordinary_store_bytes": 16908288,
+        "global_to_shared_copy_bytes": 134217728,
+        "global_reduction_operand_bytes": 4096
+      },
+      "HeadDx": {
+        "global_to_shared_copy_bytes": 67108864,
+        "global_ordinary_store_bytes": 8388608
+      },
+      "HeadDw": {
+        "local_store_bytes": 1163264,
+        "global_to_shared_copy_bytes": 67108864,
+        "local_load_bytes": 16515072,
+        "global_reduction_operand_bytes": 4194304
+      },
+      "HeadLnBwd": {
+        "global_ordinary_load_bytes": 30523392,
+        "global_ordinary_store_bytes": 25165824
+      },
+      "MlpBwdRing2": {
+        "local_store_bytes": 5234688,
+        "local_load_bytes": 786432,
+        "explicit_ldc_constant_lane_bytes": 7864320,
+        "global_to_shared_copy_bytes": 3246391296,
+        "global_ordinary_load_bytes": 201326592,
+        "global_ordinary_store_bytes": 201326592,
+        "global_reduction_operand_bytes": 100663296
+      },
+      "MlpDxOwner": {
+        "local_store_bytes": 5234688,
+        "local_load_bytes": 872448,
+        "explicit_ldc_constant_lane_bytes": 1744896,
+        "global_to_shared_copy_bytes": 1610612736,
+        "global_ordinary_store_bytes": 50331648
+      },
+      "Ln2Bwd": {
+        "explicit_ldc_constant_lane_bytes": 6979584,
+        "global_ordinary_load_bytes": 283803648,
+        "global_ordinary_store_bytes": 150994944
+      },
+      "OutBwd": {
+        "local_store_bytes": 5234688,
+        "local_load_bytes": 872448,
+        "explicit_ldc_constant_lane_bytes": 3489792,
+        "global_to_shared_copy_bytes": 402653184,
+        "global_ordinary_store_bytes": 51904512,
+        "global_ordinary_load_bytes": 50331648
+      },
+      "OutDw": {
+        "local_store_bytes": 12214272,
+        "local_load_bytes": 99962880,
+        "explicit_ldc_constant_lane_bytes": 3145728,
+        "global_to_shared_copy_bytes": 402653184,
+        "global_reduction_operand_bytes": 25165824
+      },
+      "BalancedAttnBwdKV": {
+        "global_to_shared_copy_bytes": 956301312,
+        "global_ordinary_load_bytes": 127401984,
+        "global_ordinary_store_bytes": 100663296
+      },
+      "BalancedAttnBwdQ": {
+        "local_store_bytes": 6979584,
+        "explicit_ldc_constant_lane_bytes": 6979584,
+        "global_to_shared_copy_bytes": 956301312,
+        "global_ordinary_load_bytes": 113246208,
+        "local_load_bytes": 100663296,
+        "global_ordinary_store_bytes": 50331648
+      },
+      "QkvDx": {
+        "local_store_bytes": 5234688,
+        "local_load_bytes": 872448,
+        "explicit_ldc_constant_lane_bytes": 1744896,
+        "global_to_shared_copy_bytes": 1207959552,
+        "global_ordinary_store_bytes": 50331648
+      },
+      "QkvDw": {
+        "local_store_bytes": 12214272,
+        "local_load_bytes": 300503040,
+        "explicit_ldc_constant_lane_bytes": 3489792,
+        "global_to_shared_copy_bytes": 1207959552,
+        "global_reduction_operand_bytes": 37748736
+      },
+      "Ln1Bwd": {
+        "explicit_ldc_constant_lane_bytes": 6979584,
+        "global_ordinary_load_bytes": 283803648,
+        "global_ordinary_store_bytes": 142606336
+      },
+      "EmbedBwd": {
+        "global_ordinary_load_bytes": 25165824,
+        "global_reduction_operand_bytes": 262144
+      },
+      "MeanLoss": {
+        "global_atomic_operand_bytes": 8,
+        "global_ordinary_store_bytes": 4
+      }
+    },
+    "opcode_predicated_on_thread_counts": {
+      "ULDC.64": 21946369,
+      "LDG.E.STRONG.GPU": 190251008,
+      "STG.E.U16.STRONG.GPU": 3211264,
+      "STG.E.STRONG.GPU": 337870849,
+      "LDG.E.64.STRONG.GPU": 688128,
+      "RED.E.ADD.STRONG.GPU": 512,
+      "ULDC": 7591936,
+      "LDC.64": 13154304,
+      "LDG.E.CONSTANT": 168628224,
+      "STG.E.128.STRONG.GPU": 27262976,
+      "STL.64": 5670912,
+      "LDL": 156300288,
+      "LDGSTS.E.BYPASS.128": 980942848,
+      "STL.128": 2253824,
+      "ATOMG.E.ADD.STRONG.GPU": 1137,
+      "RED.E.ADD.F32.FTZ.RN.STRONG.GPU": 42009600,
+      "LDG.E.128.STRONG.GPU": 33030144,
+      "LDG.E.U16.STRONG.GPU": 29360128,
+      "ATOMG.E.ADD.F32.FTZ.RN.STRONG.GPU": 1
+    },
+    "opcode_counts_by_stage": {
+      "Init": {
+        "ULDC.64": 36352,
+        "LDG.E.STRONG.GPU": 3211264,
+        "STG.E.U16.STRONG.GPU": 3211264,
+        "STG.E.STRONG.GPU": 3211264,
+        "LDG.E.64.STRONG.GPU": 32768,
+        "RED.E.ADD.STRONG.GPU": 512
+      },
+      "Embed": {
+        "ULDC.64": 36352,
+        "LDG.E.64.STRONG.GPU": 524288,
+        "LDG.E.STRONG.GPU": 4194304,
+        "STG.E.STRONG.GPU": 4194304
+      },
+      "Ln1": {
+        "ULDC": 436224,
+        "ULDC.64": 218112,
+        "LDC.64": 1308672,
+        "LDG.E.CONSTANT": 3489792,
+        "LDG.E.STRONG.GPU": 25165824,
+        "STG.E.STRONG.GPU": 196608,
+        "STG.E.128.STRONG.GPU": 3145728
+      },
+      "Qkv": {
+        "STL.64": 654336,
+        "LDL": 218112,
+        "ULDC": 436224,
+        "ULDC.64": 218112,
+        "LDC.64": 1308672,
+        "LDGSTS.E.BYPASS.128": 56623104,
+        "LDG.E.CONSTANT": 69206016,
+        "STG.E.STRONG.GPU": 37748736
+      },
+      "BalancedAttention": {
+        "ULDC.64": 436224,
+        "STL.128": 436224,
+        "ULDC": 218112,
+        "LDC.64": 1090560,
+        "LDGSTS.E.BYPASS.128": 56623104,
+        "LDL": 25165824,
+        "STG.E.STRONG.GPU": 12976128
+      },
+      "OutResidual": {
+        "STL.64": 654336,
+        "LDL": 218112,
+        "ULDC": 436224,
+        "ULDC.64": 218112,
+        "LDC.64": 1090560,
+        "LDGSTS.E.BYPASS.128": 25165824,
+        "LDG.E.CONSTANT": 6291456,
+        "LDG.E.STRONG.GPU": 25165824,
+        "STG.E.STRONG.GPU": 25165824
+      },
+      "Ln2Forward": {
+        "ULDC": 436224,
+        "ULDC.64": 218112,
+        "LDC.64": 1308672,
+        "LDG.E.CONSTANT": 3489792,
+        "LDG.E.STRONG.GPU": 25165824,
+        "STG.E.STRONG.GPU": 196608,
+        "STG.E.128.STRONG.GPU": 3145728
+      },
+      "MlpUpGelu": {
+        "STL.64": 654336,
+        "LDL": 218112,
+        "ULDC": 436224,
+        "ULDC.64": 218112,
+        "LDC.64": 872448,
+        "LDGSTS.E.BYPASS.128": 100663296,
+        "LDG.E.CONSTANT": 25165824,
+        "STG.E.STRONG.GPU": 100663296
+      },
+      "MlpDownResidual": {
+        "STL.64": 654336,
+        "LDL": 218112,
+        "ULDC": 436224,
+        "ULDC.64": 218112,
+        "LDC.64": 872448,
+        "LDGSTS.E.BYPASS.128": 100663296,
+        "LDG.E.CONSTANT": 6291456,
+        "LDG.E.STRONG.GPU": 25165824,
+        "STG.E.STRONG.GPU": 25165824
+      },
+      "Head": {
+        "ULDC.64": 36352,
+        "ATOMG.E.ADD.STRONG.GPU": 1136,
+        "ULDC": 72704,
+        "LDG.E.CONSTANT": 581632,
+        "LDG.E.STRONG.GPU": 4194304,
+        "STG.E.STRONG.GPU": 32768,
+        "STG.E.128.STRONG.GPU": 1048576,
+        "LDGSTS.E.BYPASS.128": 8388608,
+        "LDG.E.64.STRONG.GPU": 131072,
+        "RED.E.ADD.F32.FTZ.RN.STRONG.GPU": 1024
+      },
+      "HeadDx": {
+        "ULDC": 72704,
+        "ULDC.64": 36352,
+        "LDGSTS.E.BYPASS.128": 4194304,
+        "STG.E.STRONG.GPU": 2097152
+      },
+      "HeadDw": {
+        "ULDC.64": 69120,
+        "STL.128": 72704,
+        "ULDC": 65536,
+        "LDGSTS.E.BYPASS.128": 4194304,
+        "LDL": 4128768,
+        "RED.E.ADD.F32.FTZ.RN.STRONG.GPU": 1048576
+      },
+      "HeadLnBwd": {
+        "ULDC": 72704,
+        "ULDC.64": 1084928,
+        "LDG.E.CONSTANT": 290816,
+        "LDG.E.STRONG.GPU": 1048576,
+        "LDG.E.128.STRONG.GPU": 1572864,
+        "STG.E.128.STRONG.GPU": 1572864
+      },
+      "MlpBwdRing2": {
+        "ULDC": 436224,
+        "STL.64": 654336,
+        "LDL": 196608,
+        "ULDC.64": 196608,
+        "LDC.64": 983040,
+        "LDGSTS.E.BYPASS.128": 202899456,
+        "LDG.E.STRONG.GPU": 50331648,
+        "STG.E.STRONG.GPU": 50331648,
+        "RED.E.ADD.F32.FTZ.RN.STRONG.GPU": 25165824
+      },
+      "MlpDxOwner": {
+        "STL.64": 654336,
+        "LDL": 218112,
+        "ULDC": 436224,
+        "ULDC.64": 218112,
+        "LDC.64": 218112,
+        "LDGSTS.E.BYPASS.128": 100663296,
+        "STG.E.STRONG.GPU": 12582912
+      },
+      "Ln2Bwd": {
+        "ULDC": 436224,
+        "LDC.64": 872448,
+        "ULDC.64": 6509568,
+        "LDG.E.CONSTANT": 1744896,
+        "LDG.E.STRONG.GPU": 6291456,
+        "LDG.E.128.STRONG.GPU": 15728640,
+        "STG.E.128.STRONG.GPU": 9437184
+      },
+      "OutBwd": {
+        "STL.64": 654336,
+        "LDL": 218112,
+        "ULDC": 436224,
+        "ULDC.64": 218112,
+        "LDC.64": 436224,
+        "LDGSTS.E.BYPASS.128": 25165824,
+        "STG.E.STRONG.GPU": 12976128,
+        "LDG.E.U16.STRONG.GPU": 25165824
+      },
+      "OutDw": {
+        "ULDC.64": 414720,
+        "STL.128": 654336,
+        "STL.64": 218112,
+        "LDL": 24990720,
+        "LDC.64": 393216,
+        "ULDC": 393216,
+        "LDGSTS.E.BYPASS.128": 25165824,
+        "RED.E.ADD.F32.FTZ.RN.STRONG.GPU": 6291456
+      },
+      "BalancedAttnBwdKV": {
+        "ULDC": 872448,
+        "ULDC.64": 1090560,
+        "LDGSTS.E.BYPASS.128": 59768832,
+        "LDG.E.STRONG.GPU": 6684672,
+        "LDG.E.CONSTANT": 25165824,
+        "STG.E.STRONG.GPU": 25165824
+      },
+      "BalancedAttnBwdQ": {
+        "ULDC.64": 436224,
+        "STL.128": 436224,
+        "LDC.64": 872448,
+        "LDGSTS.E.BYPASS.128": 59768832,
+        "LDG.E.STRONG.GPU": 3145728,
+        "LDL": 25165824,
+        "LDG.E.CONSTANT": 25165824,
+        "STG.E.STRONG.GPU": 12582912
+      },
+      "QkvDx": {
+        "STL.64": 654336,
+        "LDL": 218112,
+        "ULDC": 436224,
+        "ULDC.64": 218112,
+        "LDC.64": 218112,
+        "LDGSTS.E.BYPASS.128": 75497472,
+        "STG.E.STRONG.GPU": 12582912
+      },
+      "QkvDw": {
+        "ULDC.64": 436224,
+        "STL.128": 654336,
+        "STL.64": 218112,
+        "LDL": 75125760,
+        "LDC.64": 436224,
+        "ULDC": 589824,
+        "LDGSTS.E.BYPASS.128": 75497472,
+        "RED.E.ADD.F32.FTZ.RN.STRONG.GPU": 9437184
+      },
+      "Ln1Bwd": {
+        "ULDC": 436224,
+        "LDC.64": 872448,
+        "ULDC.64": 9131008,
+        "LDG.E.CONSTANT": 1744896,
+        "LDG.E.STRONG.GPU": 6291456,
+        "LDG.E.128.STRONG.GPU": 15728640,
+        "STG.E.128.STRONG.GPU": 8912896
+      },
+      "EmbedBwd": {
+        "ULDC.64": 32768,
+        "LDG.E.U16.STRONG.GPU": 4194304,
+        "LDG.E.STRONG.GPU": 4194304,
+        "RED.E.ADD.F32.FTZ.RN.STRONG.GPU": 65536
+      },
+      "MeanLoss": {
+        "ULDC.64": 1,
+        "ATOMG.E.ADD.STRONG.GPU": 1,
+        "ATOMG.E.ADD.F32.FTZ.RN.STRONG.GPU": 1,
+        "STG.E.STRONG.GPU": 1
+      }
+    },
+    "copy_lane_counts_by_stage": {
+      "Init": {},
+      "Embed": {},
+      "Ln1": {},
+      "Qkv": {
+        "source_mask_operand_lanes": 18874368,
+        "unconditional_lanes": 37748736
+      },
+      "BalancedAttention": {
+        "source_mask_operand_lanes": 56623104
+      },
+      "OutResidual": {
+        "source_mask_operand_lanes": 12582912,
+        "unconditional_lanes": 12582912
+      },
+      "Ln2Forward": {},
+      "MlpUpGelu": {
+        "source_mask_operand_lanes": 50331648,
+        "unconditional_lanes": 50331648
+      },
+      "MlpDownResidual": {
+        "source_mask_operand_lanes": 50331648,
+        "unconditional_lanes": 50331648
+      },
+      "Head": {
+        "unconditional_lanes": 8388608
+      },
+      "HeadDx": {
+        "source_mask_operand_lanes": 2097152,
+        "unconditional_lanes": 2097152
+      },
+      "HeadDw": {
+        "source_mask_operand_lanes": 4194304
+      },
+      "HeadLnBwd": {},
+      "MlpBwdRing2": {
+        "unconditional_lanes": 1572864,
+        "source_mask_operand_lanes": 201326592
+      },
+      "MlpDxOwner": {
+        "source_mask_operand_lanes": 50331648,
+        "unconditional_lanes": 50331648
+      },
+      "Ln2Bwd": {},
+      "OutBwd": {
+        "source_mask_operand_lanes": 12582912,
+        "unconditional_lanes": 12582912
+      },
+      "OutDw": {
+        "source_mask_operand_lanes": 25165824
+      },
+      "BalancedAttnBwdKV": {
+        "source_mask_operand_lanes": 59768832
+      },
+      "BalancedAttnBwdQ": {
+        "source_mask_operand_lanes": 59768832
+      },
+      "QkvDx": {
+        "source_mask_operand_lanes": 37748736,
+        "unconditional_lanes": 37748736
+      },
+      "QkvDw": {
+        "source_mask_operand_lanes": 75497472
+      },
+      "Ln1Bwd": {},
+      "EmbedBwd": {},
+      "MeanLoss": {}
+    },
+    "copy_lane_counts": {
+      "source_mask_operand_lanes": 717225984,
+      "unconditional_lanes": 263716864
+    },
+    "counts": {
+      "Init": 1,
+      "Embed": 1,
+      "Ln1": 6,
+      "Qkv": 6,
+      "BalancedAttention": 6,
+      "OutResidual": 6,
+      "Ln2Forward": 6,
+      "MlpUpGelu": 6,
+      "MlpDownResidual": 6,
+      "Head": 1,
+      "HeadDx": 1,
+      "HeadDw": 1,
+      "HeadLnBwd": 1,
+      "MlpBwdRing2": 6,
+      "MlpDxOwner": 6,
+      "Ln2Bwd": 6,
+      "OutBwd": 6,
+      "OutDw": 6,
+      "BalancedAttnBwdKV": 6,
+      "BalancedAttnBwdQ": 6,
+      "QkvDx": 6,
+      "QkvDw": 6,
+      "Ln1Bwd": 6,
+      "EmbedBwd": 1,
+      "MeanLoss": 1
+    },
+    "duplicate_pairs_verified": 110,
+    "reference_dx_validated": true,
+    "source_csv_sha256": "de626e91cfd2d88f023ce9c4924e47e1c16d0ac9d65cac749fc4659ccd47211e",
+    "scope": "One full forward/backward, 110 custom kernels. Logical lane payload. LDG incl .CONSTANT, STG, ATOMG/RED (one 32-bit logical operand per invocation); atom/reduction operations may be viewed as logical word read/modify/write, actual sector traffic requires physical counters. Local LDL/STL distinct. Explicit per-lane LDC only; uniform ULDC count and instructions with embedded constant operands do not specify physical constant cache traffic. LDGSTS counts source copies; at this shape every source-size predicate is an in-range token/sequence/reduction row so no tail zero fill. Operand-pred counts included for transparency. Excludes nonkernel memset."
+  },
+  "full_step_hardware_range_bytes": {
+    "dram__bytes_read.sum": 1279648256,
+    "dram__bytes_write.sum": 2208193280,
+    "lts__t_bytes.sum": 39477943616
+  },
+  "isolated_prefetch_test": {
+    "1": {
+      "median_us": {
+        "early_two": 106.62399292,
+        "late_two": 109.762664795,
+        "late_one": 109.973335265
+      },
+      "deltas": {
+        "late_two_vs_early_two": {
+          "paired_median_pct": 2.9672073461975867,
+          "faster": 0,
+          "rounds": 24
+        },
+        "late_one_vs_early_two": {
+          "paired_median_pct": 3.201284829542095,
+          "faster": 0,
+          "rounds": 24
+        },
+        "late_one_vs_late_two": {
+          "paired_median_pct": 0.2301001093321875,
+          "faster": 2,
+          "rounds": 24
+        }
+      }
+    },
+    "8": {
+      "median_us": {
+        "early_two": 115.38933181499999,
+        "late_two": 119.87200165,
+        "late_one": 120.0
+      },
+      "deltas": {
+        "late_two_vs_early_two": {
+          "paired_median_pct": 3.852790120973615,
+          "faster": 0,
+          "rounds": 24
+        },
+        "late_one_vs_early_two": {
+          "paired_median_pct": 3.9386855659937603,
+          "faster": 0,
+          "rounds": 24
+        },
+        "late_one_vs_late_two": {
+          "paired_median_pct": 0.059673060340170725,
+          "faster": 6,
+          "rounds": 24
+        }
+      }
+    }
+  },
+  "step_profile_job": "https://modal.com/apps/zhaleon/main/ap-9YgyRiub2cN4c0xBQd8xMN",
+  "instruction_profile_job": "https://modal.com/apps/zhaleon/main/ap-roEsJuP5jMkKhYcQVbiGwe"
+}

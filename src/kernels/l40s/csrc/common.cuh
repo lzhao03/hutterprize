@@ -92,6 +92,20 @@ __device__ __forceinline__ void stcg_f32(float* p, float val) {
     asm volatile("st.global.cg.f32 [%0], %1;\n" :: "l"(p), "f"(val) : "memory");
 }
 
+__device__ __forceinline__ float2 load_residual_pair(const float* residual) {
+    float2 pair;
+    asm volatile("ld.global.cg.v2.f32 {%0, %1}, [%2];" : "=f"(pair.x), "=f"(pair.y) : "l"(residual) : "memory");
+    return pair;
+}
+
+__device__ __forceinline__ void store_residual_sum(float* output, float2 pair, float y0, float y1) {
+    asm volatile("st.global.cg.v2.f32 [%0], {%1, %2};" :: "l"(output), "f"(pair.x + y0), "f"(pair.y + y1) : "memory");
+}
+
+__device__ __forceinline__ void add_residual_pair(const float* residual, float* output, float y0, float y1) {
+    store_residual_sum(output, load_residual_pair(residual), y0, y1);
+}
+
 __device__ __forceinline__ void stcg_bf16(__nv_bfloat16* p, __nv_bfloat16 val) {
     uint16_t raw = bf16_to_u16(val);
     asm volatile("st.global.cg.u16 [%0], %1;\n" :: "l"(p), "h"(raw) : "memory");
@@ -99,6 +113,61 @@ __device__ __forceinline__ void stcg_bf16(__nv_bfloat16* p, __nv_bfloat16 val) {
 
 __device__ __forceinline__ void stcg_u32(void* p, uint32_t val) {
     asm volatile("st.global.cg.u32 [%0], %1;\n" :: "l"(p), "r"(val) : "memory");
+}
+
+// Four MMA lanes own BF16 pairs in each of two adjacent 8-column fragments.
+// Exchange one word per adjacent lane pair to form four aligned 8-byte stores.
+template <class Transform>
+__device__ __forceinline__ void store_mma_bf16_sector(
+    __nv_bfloat16* row16, int t_in_g, uint32_t low, uint32_t high, Transform transform
+) {
+    const bool odd = t_in_g & 1;
+    const unsigned group = 0xfu << (threadIdx.x & 28);
+    const uint32_t neighbor = __shfl_xor_sync(group, odd ? low : high, 1, 4);
+    const int col = (t_in_g & 2) * 2 + (t_in_g & 1) * 8;
+    const uint2 words = transform(make_uint2(odd ? neighbor : low, odd ? high : neighbor), col);
+    asm volatile("st.global.cg.v2.u32 [%0], {%1, %2};"
+                 :: "l"(row16 + col), "r"(words.x), "r"(words.y)
+                 : "memory");
+}
+
+__device__ __forceinline__ void store_mma_bf16_sector(
+    __nv_bfloat16* row16, int t_in_g, uint32_t low, uint32_t high
+) {
+    store_mma_bf16_sector(row16, t_in_g, low, high, [](uint2 words, int) { return words; });
+}
+
+__device__ __forceinline__ float2 load_readonly_f32_pair(const float* p) {
+    if (reinterpret_cast<uintptr_t>(p) % alignof(float2) == 0) {
+        return __ldg(reinterpret_cast<const float2*>(p));
+    }
+    // Contiguous user tensors can have an odd FP32 storage offset.
+    return make_float2(__ldg(p), __ldg(p + 1));
+}
+
+template <bool Inverse>
+__device__ __forceinline__ uint32_t rotate_bf16_pair(uint32_t pair, float cs, float sn) {
+    const float e = bf16_to_f32(u16_to_bf16(static_cast<uint16_t>(pair)));
+    const float o = bf16_to_f32(u16_to_bf16(static_cast<uint16_t>(pair >> 16)));
+    cs = round_bf16_to_f32(cs);
+    sn = round_bf16_to_f32(sn);
+    if constexpr (Inverse) return inv_rope_pair(e, o, cs, sn);
+    return pack_bf16x2(round_bf16_to_f32(e * cs) - round_bf16_to_f32(o * sn),
+                       round_bf16_to_f32(e * sn) + round_bf16_to_f32(o * cs));
+}
+
+template <bool Inverse>
+__device__ __forceinline__ void store_mma_rope_sector(
+    __nv_bfloat16* row16, int t_in_g, uint32_t low, uint32_t high, const float* cos8, const float* sin8
+) {
+    // Rotate after the exchange: each lane now owns two adjacent pairs and
+    // loads their two adjacent coefficients from each eight-float table segment.
+    store_mma_bf16_sector(row16, t_in_g, low, high, [&](uint2 words, int col) {
+        const float2 cs = load_readonly_f32_pair(cos8 + col / 2);
+        const float2 sn = load_readonly_f32_pair(sin8 + col / 2);
+        return make_uint2(rotate_bf16_pair<Inverse>(words.x, cs.x, sn.x),
+                          rotate_bf16_pair<Inverse>(words.y, cs.y, sn.y));
+    });
 }
 
 __device__ __forceinline__ void stcg_u4(void* p, uint4 val) {

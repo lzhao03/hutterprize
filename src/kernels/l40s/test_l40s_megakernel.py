@@ -325,44 +325,95 @@ class TestL40SMegakernel(unittest.TestCase):
         fake_ext.forward_backward.assert_called_once()
         self.assertIs(fake_ext.forward_backward.call_args.args[-1], True)
 
-    def test_direct_staged_dispatch_and_invalid_execution(self) -> None:
+    def test_direct_execution_dispatch_and_invalid_execution(self) -> None:
         model = _make_looped_model(seed=93, freeze_1d=True)
-        model.zero_grad(set_to_none=True)
         _, _, _, _, _, trainable = extract_model_tensors(model)
         x = torch.randint(0, 256, (1, 16), dtype=torch.int64)
         y = torch.randint(0, 256, (1, 16), dtype=torch.int64)
-        fake_ext = Mock()
-        fake_ext.forward_backward_staged.return_value = (
-            torch.tensor(1.25),
-            None,
-            [torch.ones_like(param) for param in trainable],
-        )
-        fake_ext.forward_backward_staged_owner.return_value = (
-            torch.tensor(1.5),
-            None,
-            [torch.full_like(param, 2.0) for param in trainable],
-        )
+        cases = [
+            ("staged", "forward_backward_staged", 1.25),
+            ("staged_owner", "forward_backward_staged_owner", 1.5),
+            ("staged_combined", "forward_backward_staged_combined", 1.75),
+            ("persistent_combined", "forward_backward_persistent_combined", 2.0),
+            ("staged_split", "forward_backward_staged_split", 2.25),
+            ("persistent_split", "forward_backward_persistent_split", 2.5),
+            ("staged_paired", "forward_backward_staged_paired", 2.5625),
+            ("staged_paired_ring2", "forward_backward_staged_paired_ring2", 2.5625),
+            ("staged_paired_ring2_lnqkv", "forward_backward_staged_paired_ring2_lnqkv", 2.5625),
+            ("staged_paired_ring2_lnqkv_reuse", "forward_backward_staged_paired_ring2_lnqkv_reuse", 2.5625),
+            ("staged_loop_stagger_separate", "forward_backward_staged_loop_stagger_separate", 2.5625),
+            ("staged_loop_stagger_shared", "forward_backward_staged_loop_stagger_shared", 2.5625),
+            ("staged_loop_same_visit_shared", "forward_backward_staged_loop_same_visit_shared", 2.5625),
+            ("staged_loop_all_visits_shared", "forward_backward_staged_loop_all_visits_shared", 2.5625),
+            ("staged_loop_all_visits_dx64", "forward_backward_staged_loop_all_visits_dx64", 2.5625),
+            ("staged_loop_all_visits_dx128", "forward_backward_staged_loop_all_visits_dx128", 2.5625),
+            ("staged_loop_wide_qkv", "forward_backward_staged_loop_wide_qkv", 2.5625),
+            ("staged_loop_wide_forward", "forward_backward_staged_loop_wide_forward", 2.5625),
+            ("staged_loop_wide_dw", "forward_backward_staged_loop_wide_dw", 2.5625),
+            ("staged_loop_wide_qkv_forward", "forward_backward_staged_loop_wide_qkv_forward", 2.5625),
+            ("staged_loop_wide_all", "forward_backward_staged_loop_wide_all", 2.5625),
+            ("staged_loop_wide_qkv_out", "forward_backward_staged_loop_wide_qkv_out", 2.5625),
+            ("staged_loop_wide_qkv_dw_dz", "forward_backward_staged_loop_wide_qkv_dw_dz", 2.5625),
+            ("staged_loop_wide_qkv_out_dw_dz", "forward_backward_staged_loop_wide_qkv_out_dw_dz", 2.5625),
+            ("staged_loop_onchip_mlp32", "forward_backward_staged_loop_onchip_mlp32", 2.5625),
+            ("staged_loop_onchip_mlp64", "forward_backward_staged_loop_onchip_mlp64", 2.5625),
+            ("staged_loop_onchip_mlp128", "forward_backward_staged_loop_onchip_mlp128", 2.5625),
+            ("staged_loop_onchip_mlp128_full_sectors", "forward_backward_staged_loop_onchip_mlp128_full_sectors", 2.5625),
+            ("staged_loop_dense_full_sectors", "forward_backward_staged_loop_dense_full_sectors", 2.5625),
+            ("staged_loop_attention_full_sectors", "forward_backward_staged_loop_attention_full_sectors", 2.5625),
+            ("staged_loop_packed_norm_rope", "forward_backward_staged_loop_packed_norm_rope", 2.5625),
+            ("staged_loop_fused_dx_norm", "forward_backward_staged_loop_fused_dx_norm", 2.5625),
+            ("staged_loop_byte_qkv", "forward_backward_staged_loop_byte_qkv", 2.5625),
+            ("staged_loop_byte_qkv_one_launch", "forward_backward_staged_loop_byte_qkv_one_launch", 2.5625),
+            ("staged_loop_ln2_mlp", "forward_backward_staged_loop_ln2_mlp", 2.5625),
+            ("staged_loop_gelu_dw", "forward_backward_staged_loop_gelu_dw", 2.5625),
+            ("staged_loop_kv_prefetch", "forward_backward_staged_loop_kv_prefetch", 2.5625),
+            ("staged_loop_all_visits_queue64", "forward_backward_staged_loop_all_visits_queue64", 2.5625),
+            ("staged_loop_all_visits_queue64_cutlass", "forward_backward_staged_loop_all_visits_queue64_cutlass", 2.5625),
+            ("staged_paired_panel_dx", "forward_backward_staged_paired_panel_dx", 2.5625),
+            ("staged_paired_dw_ready", "forward_backward_staged_paired_dw_ready", 2.5625),
+            ("staged_paired_dw_late", "forward_backward_staged_paired_dw_late", 2.5625),
+            ("staged_paired_panel_split", "forward_backward_staged_paired_panel_split", 2.5625),
+            ("staged_paired_ready64", "forward_backward_staged_paired_ready64", 2.5625),
+            ("staged_paired_late64", "forward_backward_staged_paired_late64", 2.5625),
+            ("staged_paired_queue64", "forward_backward_staged_paired_queue64", 2.5625),
+            ("staged_paired_queue64_late", "forward_backward_staged_paired_queue64_late", 2.5625),
+            ("staged_paired_ring3", "forward_backward_staged_paired_ring3", 2.5625),
+            ("staged_paired_ring4", "forward_backward_staged_paired_ring4", 2.5625),
+            ("staged_paired_park2", "forward_backward_staged_paired_park2", 2.5625),
+            ("staged_paired_warp2", "forward_backward_staged_paired_warp2", 2.5625),
+            ("staged_paired_warp2_occ2", "forward_backward_staged_paired_warp2_occ2", 2.5625),
+            ("staged_paired_warp3", "forward_backward_staged_paired_warp3", 2.5625),
+            ("staged_paired_park2_three", "forward_backward_staged_paired_park2_three", 2.5625),
+            ("staged_paired_warp2_three", "forward_backward_staged_paired_warp2_three", 2.5625),
+            ("persistent_paired", "forward_backward_persistent_paired", 2.625),
+            ("staged_retiled", "forward_backward_staged_retiled", 2.75),
+            ("persistent_retiled", "forward_backward_persistent_retiled", 3.0),
+        ]
 
-        with patch("src.kernels.l40s.wrapper.load_extension", return_value=fake_ext) as loader:
-            loss, logits = megakernel_loss_and_grads(model, x, y, wave_size=1, execution="staged")
+        for execution, method_name, loss_value in cases:
+            with self.subTest(execution=execution):
+                model.zero_grad(set_to_none=True)
+                fake_ext = Mock(spec=[method_name])
+                getattr(fake_ext, method_name).return_value = (
+                    torch.tensor(loss_value),
+                    None,
+                    [torch.full_like(param, loss_value) for param in trainable],
+                )
 
-        self.assertEqual(loss.item(), 1.25)
-        self.assertIsNone(logits)
-        fake_ext.forward_backward_staged.assert_called_once()
-        fake_ext.forward_backward.assert_not_called()
-        for param in trainable:
-            torch.testing.assert_close(param.grad, torch.ones_like(param))
+                with patch("src.kernels.l40s.wrapper.load_extension", return_value=fake_ext) as loader:
+                    loss, logits = megakernel_loss_and_grads(model, x, y, wave_size=1, execution=execution)
 
-        model.zero_grad(set_to_none=True)
-        with patch("src.kernels.l40s.wrapper.load_extension", return_value=fake_ext):
-            loss, logits = megakernel_loss_and_grads(model, x, y, wave_size=1, execution="staged_owner")
-
-        self.assertEqual(loss.item(), 1.5)
-        self.assertIsNone(logits)
-        fake_ext.forward_backward_staged_owner.assert_called_once()
-        fake_ext.forward_backward.assert_not_called()
-        for param in trainable:
-            torch.testing.assert_close(param.grad, torch.full_like(param, 2.0))
+                loader.assert_called_once()
+                self.assertEqual(loss.item(), loss_value)
+                self.assertIsNone(logits)
+                selected = getattr(fake_ext, method_name)
+                selected.assert_called_once()
+                self.assertIs(selected.call_args.args[-1], False)
+                for param in trainable:
+                    self.assertIsNotNone(param.grad)
+                    assert param.grad is not None
+                    torch.testing.assert_close(param.grad, torch.full_like(param, loss_value))
 
         with patch("src.kernels.l40s.wrapper.load_extension", side_effect=AssertionError("loaded")) as loader:
             with self.assertRaisesRegex(ValueError, "execution"):

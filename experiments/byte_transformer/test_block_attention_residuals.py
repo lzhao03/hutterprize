@@ -126,6 +126,35 @@ class TestInklingLoopMessageGate(unittest.TestCase):
         self.assertTrue(all(g.isfinite().all() and g.norm() > 0 for g in grads))
 
 
+class TestInklingAttentionOutputGate(unittest.TestCase):
+    def test_output_gate_uses_query_input_and_precedes_output_projection(self) -> None:
+        config = dict(width=32, context=8, heads=4, layers=1, position_encoding="rope")
+        torch.manual_seed(42)
+        baseline = ByteTransformer(**config)
+        next_random = torch.rand(3)
+        torch.manual_seed(42)
+        model = ByteTransformer(**config, inkling_attention_output_gate=True)
+        torch.testing.assert_close(torch.rand(3), next_random)
+        for name, value in baseline.state_dict().items():
+            torch.testing.assert_close(value, model.state_dict()[name])
+
+        block = model.blocks[0]
+        x = torch.randn(2, 8, 32)
+        mix = torch.randn(2, 4, 8, 8)
+        inputs = (x, torch.randn_like(x), torch.randn_like(x))
+        reshaped = mix.transpose(1, 2).reshape_as(x)
+        with patch.object(block, "_causal_attention", return_value=mix):
+            initial = block.attention(x, model.rope_cos, model.rope_sin, inputs)
+            torch.testing.assert_close(initial, block.out(0.5 * reshaped))
+            with torch.no_grad():
+                block.attention_output_gate.weight.normal_(std=0.2)
+            actual = block.attention(x, model.rope_cos, model.rope_sin, inputs)
+        gates = (block.n1(x) @ block.attention_output_gate.weight.T).sigmoid()
+        torch.testing.assert_close(actual, block.out(reshaped * gates))
+        grad, = torch.autograd.grad(actual.square().mean(), block.attention_output_gate.parameters())
+        self.assertTrue(grad.isfinite().all() and grad.norm() > 0)
+
+
 class TestInklingAttentionSink(unittest.TestCase):
     def test_attention_matches_a_zero_value_sink(self) -> None:
         for position_encoding, window in (("rope", 0), ("inkling_relative", 3)):

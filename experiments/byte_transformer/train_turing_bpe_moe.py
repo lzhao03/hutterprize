@@ -223,6 +223,7 @@ def train(data: Path, output: Path, seed: int | None, *, resume_from: Path | Non
           inkling_relative_position: bool = False, inkling_qk_clip: bool | None = None,
           inkling_value_rms: bool = False, inkling_capped_swiglu: bool = False,
           inkling_attention_sink: bool = False, inkling_loop_message_gates: bool = False,
+          inkling_attention_output_gate: bool = False,
           bookend_passes: int | None = None, untie_bookend: bool = False, checkpoint_interval: int = 0) -> None:
     if checkpoint_interval < 0:
         raise ValueError("Checkpoint interval must be nonnegative")
@@ -276,6 +277,8 @@ def train(data: Path, output: Path, seed: int | None, *, resume_from: Path | Non
         attention_config["value_rms_norm"] = True
     if inkling_attention_sink:
         attention_config["inkling_attention_sink"] = True
+    if inkling_attention_output_gate:
+        attention_config["inkling_attention_output_gate"] = True
     if inkling_loop_message_gates:
         attention_config["inkling_loop_message_gates"] = True
     if saved is not None:
@@ -473,6 +476,8 @@ def main() -> None:
                         help="Use a fifth stored block for the final visit, initialized from the first block")
     parser.add_argument("--inkling-attention-sink", action="store_true",
                         help="Include an input-dependent sink logit in each attention head's softmax")
+    parser.add_argument("--inkling-attention-output-gate", action="store_true",
+                        help="Gate each attention output channel before the output projection")
     parser.add_argument("--inkling-loop-message-gates", action="store_true",
                         help="Restart each repeated bookend pass and mix in gated messages from the preceding pass")
     parser.add_argument("--inkling-relative-position", action="store_true",
@@ -497,6 +502,7 @@ def main() -> None:
           inkling_relative_position=args.inkling_relative_position,
           inkling_qk_clip=args.inkling_qk_clip, inkling_value_rms=args.inkling_value_rms,
           inkling_capped_swiglu=args.inkling_capped_swiglu, inkling_attention_sink=args.inkling_attention_sink,
+          inkling_attention_output_gate=args.inkling_attention_output_gate,
           inkling_loop_message_gates=args.inkling_loop_message_gates,
           bookend_passes=args.bookend_passes, untie_bookend=args.untie_bookend,
           checkpoint_interval=args.checkpoint_interval)

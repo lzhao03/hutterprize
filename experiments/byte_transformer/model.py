@@ -203,6 +203,13 @@ class RotaryBlock(Block):
             q, k = apply_rope(q, cos, sin), apply_rope(k, cos, sin)
         return q, k, scale
 
+    def _project_attention_output(self, attention: torch.Tensor, query_input: torch.Tensor) -> torch.Tensor:
+        output = attention.transpose(1, 2).reshape_as(query_input)
+        if hasattr(self, "attention_output_gate"):
+            gate = self.attention_output_gate(query_input).float().sigmoid()
+            output = (output.float() * gate).to(output.dtype)
+        return self.out(output)
+
     def attention(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor,
                   inputs: tuple[torch.Tensor, ...] | None = None) -> torch.Tensor:
         b, t, _ = x.shape
@@ -236,7 +243,7 @@ class RotaryBlock(Block):
             a = self._relative_attention(q, k, v, bias, scale)
         else:
             a = self._causal_attention(q, k, v, scale)
-        return self.out(a.transpose(1, 2).reshape(b, t, self.width))
+        return self._project_attention_output(a, h)
 
     def forward(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:
         x = x + self.attention(x, cos, sin)
@@ -365,6 +372,7 @@ class ByteTransformer(nn.Module):
         bookend_loop: bool = False, bookend_window: int = 0, vocab_size: int = 256,
         attn_res_window_query: bool = False, value_rms_norm: bool = False,
         inkling_attention_sink: bool = False, inkling_loop_message_gates: bool = False, bookend_passes: int = 2,
+        inkling_attention_output_gate: bool = False,
     ):
         super().__init__()
         self.context = context
@@ -407,6 +415,8 @@ class ByteTransformer(nn.Module):
             raise ValueError("Value RMS normalization requires RoPE or Inkling relative attention")
         if inkling_attention_sink and (mixer != "attention" or not rotary_block):
             raise ValueError("Inkling attention sinks require RoPE or Inkling relative attention")
+        if inkling_attention_output_gate and (mixer != "attention" or not rotary_block):
+            raise ValueError("Inkling attention output gates require RoPE or Inkling relative attention")
         if block_attention_residuals and (not loop_middle or attn_res_block_size < 1):
             raise ValueError("Block attention residuals require the shared RoPE loop and a positive block size")
         if mixer not in ("attention", "gdn2", "qkda"):
@@ -527,12 +537,16 @@ class ByteTransformer(nn.Module):
                     block.attn_res_mlp = BlockAttentionResidual(width)
             self.final_attn_res = BlockAttentionResidual(width)
 
-        if inkling_attention_sink:
+        if inkling_attention_sink or inkling_attention_output_gate:
             # Keep all shared weights and subsequent expert initialization matched by seed.
             with torch.random.fork_rng(devices=[]):
                 for block in self.blocks:
-                    block.attention_sink = nn.Linear(width, heads, bias=False)
-                    nn.init.zeros_(block.attention_sink.weight)
+                    if inkling_attention_sink:
+                        block.attention_sink = nn.Linear(width, heads, bias=False)
+                        nn.init.zeros_(block.attention_sink.weight)
+                    if inkling_attention_output_gate:
+                        block.attention_output_gate = nn.Linear(width, width, bias=False)
+                        nn.init.zeros_(block.attention_output_gate.weight)
 
         if inkling_loop_message_gates:
             with torch.random.fork_rng(devices=[]):

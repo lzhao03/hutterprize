@@ -537,7 +537,7 @@ def _attention_already_normed(block, x: torch.Tensor, cos: torch.Tensor, sin: to
         a = block._relative_attention(q, k, v, bias, scale)
     else:
         a = block._causal_attention(q, k, v, scale)
-    return block.out(a.transpose(1, 2).reshape(b, t, block.width))
+    return block._project_attention_output(a, h)
 
 
 def _loop_attn_res_with_norm_state(model: ByteTransformer, h: torch.Tensor) -> tuple[torch.Tensor, bool]:

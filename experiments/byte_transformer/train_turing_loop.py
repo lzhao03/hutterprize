@@ -131,6 +131,8 @@ def model_flops_per_byte(model: ByteTransformer) -> float:
             flops += 6 * model.heads * relative.rank * (width + min(relative.extent, context))
         if hasattr(block, "attention_sink"):
             flops += 6 * block.attention_sink.weight.numel()
+        if hasattr(block, "attention_output_gate"):
+            flops += 6 * block.attention_output_gate.weight.numel()
     flops += 12 * width * attention_pairs / context + 6 * model.emb.num_embeddings * width
     if model.block_attention_residuals:
         sources = completed = 0

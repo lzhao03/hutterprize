@@ -342,7 +342,7 @@ class _TuringRotaryBlock(RotaryBlock):
             a = self._relative_attention(q, k, v, bias, scale)
         else:
             a = self._causal_attention(q, k, v, scale)
-        return self.out(a.transpose(1, 2).reshape(b, t, self.width))
+        return self._project_attention_output(a, h)
 
     def _attention_with_sink(self, q, k, v, sink, scale, bias=None):
         if q.is_cuda and q.dtype == torch.float16:

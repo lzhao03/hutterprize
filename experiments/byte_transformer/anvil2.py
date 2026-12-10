@@ -69,46 +69,14 @@ def _addmm_portable(input_tensor, mat1, mat2, *, beta, alpha):
     return torch.baddbmm(input_tensor, mat1, mat2, beta=beta, alpha=alpha)
 
 
-def spectral_equalized_update(g, lane):
-    rows, cols = g.shape[-2:]
-    if min(rows, cols) == 1:
-        # A row or column has a single singular value, its Frobenius norm.
-        # BF16 rounding near 1/1.05 can push it outside the polynomial's
-        # stable interval. Evaluate the same polynomial on that scalar in FP32.
-        x = g.bfloat16().float()
-        norm = torch.linalg.vector_norm(x, dim=(-2, -1), keepdim=True)
-        denominator = norm * 1.05 + 1e-6
-        sigma = norm / denominator
-        scale = torch.ones_like(sigma)
-        for a, b, c in MAPS:
-            square = sigma.square()
-            factor = a + square * (b + c * square)
-            sigma = sigma * factor
-            scale = scale * factor
-        x = ((x / denominator) * scale).bfloat16()
-    else:
-        transposed = rows > cols
-        x = (g.mT if transposed else g).to(torch.bfloat16).contiguous()
-        A = x @ x.mT
-        d = (
-            A.diagonal(dim1=-2, dim2=-1)
-            .float()
-            .sum(-1, keepdim=True)
-            .unsqueeze(-1)
-            .sqrt()
-            * 1.05
-            + 1e-6
-        )
-        x = (x.float() / d).bfloat16()
-        A = (A.float() / d.square()).bfloat16()
-        for k, (a, b, c) in enumerate(MAPS):
-            if k:
-                A = x @ x.mT
-            B = _addmm_portable(A, A, A, beta=b, alpha=c)
-            x = _addmm_portable(x, B, x, beta=a, alpha=1.0)
-        if transposed:
-            x = x.mT
+def _normalize_spectral_fp16(x):
+    # Normalize in FP32 before narrowing to protect small gradients.
+    d = torch.linalg.vector_norm(x, dim=(-2, -1), keepdim=True) * 1.05 + 1e-6
+    return (x / d).half().contiguous()
 
+
+def _equalize_lanes(x, lane, fp16):
+    rows, cols = x.shape[-2:]
     red = -1 if rows >= cols else -2
     lp = x.float().square().mean(dim=red, keepdim=True)
     lane.lerp_(lp, 0.1)
@@ -121,31 +89,90 @@ def spectral_equalized_update(g, lane):
         .sqrt()
         .clamp_min(1e-10)
     )
-    update = (x * (gain * pre / post).bfloat16()).float()
-    return update
+    scale = gain * pre / post
+    if fp16:
+        return x.float() * scale
+    return (x * scale.bfloat16()).float()
+
+
+def spectral_equalized_update(g, lane, spectral_precision="bf16"):
+    rows, cols = g.shape[-2:]
+    fp16 = spectral_precision == "fp16"
+    if min(rows, cols) == 1:
+        # A row or column has a single singular value, its Frobenius norm.
+        # BF16 rounding near 1/1.05 can push it outside the polynomial's
+        # stable interval. Evaluate the same polynomial on that scalar in FP32.
+        x = g if fp16 else g.bfloat16().float()
+        norm = torch.linalg.vector_norm(x, dim=(-2, -1), keepdim=True)
+        denominator = norm * 1.05 + 1e-6
+        sigma = norm / denominator
+        scale = torch.ones_like(sigma)
+        for a, b, c in MAPS:
+            square = sigma.square()
+            factor = a + square * (b + c * square)
+            sigma = sigma * factor
+            scale = scale * factor
+        x = (x / denominator) * scale
+        if not fp16:
+            x = x.bfloat16()
+    else:
+        transposed = rows > cols
+        x = g.mT if transposed else g
+        if fp16:
+            x = _normalize_spectral_fp16(x)
+            A = x @ x.mT
+        else:
+            x = x.bfloat16().contiguous()
+            A = x @ x.mT
+            d = (
+                A.diagonal(dim1=-2, dim2=-1)
+                .float()
+                .sum(-1, keepdim=True)
+                .unsqueeze(-1)
+                .sqrt()
+                * 1.05
+                + 1e-6
+            )
+            x = (x.float() / d).bfloat16()
+            A = (A.float() / d.square()).bfloat16()
+        for k, (a, b, c) in enumerate(MAPS):
+            if k:
+                A = x @ x.mT
+            B = _addmm_portable(A, A, A, beta=b, alpha=c)
+            x = _addmm_portable(x, B, x, beta=a, alpha=1.0)
+        if transposed:
+            x = x.mT
+
+    return _equalize_lanes(x, lane, fp16)
 
 
 class Anvil2(torch.optim.Optimizer):
     """Strict matrix-only portable ANVIL II optimizer.
 
     Parameters must be two-dimensional FP32 tensors. Weights and optimizer state
-    are FP32; spectral-map intermediates are BF16. The zero-based step is stored
-    in the parameter group so it is included in the serializable optimizer state.
+    are FP32. Spectral maps default to BF16 and support FP16 after FP32
+    normalization. The zero-based step is stored in the parameter group.
     """
 
-    def __init__(self, params, *, total_steps, lr=3e-4, weight_decay=0.01, cautious_decay=False):
+    def __init__(
+        self, params, *, total_steps, lr=3e-4, weight_decay=0.01,
+        cautious_decay=False, spectral_precision="bf16",
+    ):
         if total_steps <= 0:
             raise ValueError("total_steps must be positive")
         if lr <= 0:
             raise ValueError("lr must be positive")
         if weight_decay < 0:
             raise ValueError("weight_decay must be nonnegative")
+        if spectral_precision not in ("bf16", "fp16"):
+            raise ValueError("spectral_precision must be bf16 or fp16")
         defaults = {
             "lr": lr,
             "weight_decay": weight_decay,
             "cautious_decay": cautious_decay,
             "total_steps": int(total_steps),
             "step": 0,
+            "spectral_precision": spectral_precision,
         }
         super().__init__(params, defaults)
         for group in self.param_groups:
@@ -179,6 +206,7 @@ class Anvil2(torch.optim.Optimizer):
             observe = getattr(self, "_direction_observer", None)
             shrink = lr * group["weight_decay"] * (lr / DECAY_REFERENCE_LR)
             momentum, fast_beta, blend_weight = schedule(t, group["total_steps"])
+            spectral_precision = group.get("spectral_precision", "bf16")
             entries_by_shape = defaultdict(list)
             for parameter in group["params"]:
                 if parameter.grad is None:
@@ -220,7 +248,7 @@ class Anvil2(torch.optim.Optimizer):
                     blend_weight * fast + (1.0 - blend_weight) * slow,
                     momentum,
                 )
-                update = spectral_equalized_update(g, lane)
+                update = spectral_equalized_update(g, lane, spectral_precision)
 
                 weights = torch.stack([parameter.detach() for parameter, _ in entries])
                 # The optimizer subtracts update. Match decay to that direction

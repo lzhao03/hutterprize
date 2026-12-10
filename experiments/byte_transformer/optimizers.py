@@ -5,7 +5,7 @@ import torch
 from .anvil2 import DECAY_REFERENCE_LR, Anvil2
 
 
-def optimizer_details(optimizer_name, *, cautious_decay=False):
+def optimizer_details(optimizer_name, *, cautious_decay=False, anvil_spectral_precision="bf16"):
     if cautious_decay and optimizer_name not in ("anvil2-only", "shampoo-only"):
         raise ValueError("update-aligned cautious decay requires anvil2-only or shampoo-only")
     if optimizer_name == "shampoo-only":
@@ -32,7 +32,7 @@ def optimizer_details(optimizer_name, *, cautious_decay=False):
             "weight_decay_reference_lr": DECAY_REFERENCE_LR,
             "weight_decay_formula": "shrink = lr * weight_decay * (lr / 3e-4)",
             "weight_decay_gate": "update * weight > 0" if cautious_decay else "slow rail sign",
-            "precision": "fp32 weights/state; bf16 spectral maps",
+            "precision": f"fp32 weights/state; {anvil_spectral_precision} spectral maps",
             "shape_batching": "same-shaped matrices",
             "excluded": "CUDA graph/sharding recipe, per-bank multipliers, weight EMA",
         }
@@ -71,7 +71,9 @@ def matrix_parameters_and_freeze(model):
     return matrices
 
 
-def make_optimizer(model, name, *, total_steps=None, cautious_decay=False):
+def make_optimizer(
+    model, name, *, total_steps=None, cautious_decay=False, anvil_spectral_precision="bf16",
+):
     if cautious_decay and name not in ("anvil2-only", "shampoo-only"):
         raise ValueError("update-aligned cautious decay requires anvil2-only or shampoo-only")
     if name == "shampoo-only":
@@ -96,5 +98,6 @@ def make_optimizer(model, name, *, total_steps=None, cautious_decay=False):
             lr=3e-4,
             weight_decay=0.01,
             cautious_decay=cautious_decay,
+            spectral_precision=anvil_spectral_precision,
         )
     raise ValueError(f"unknown optimizer: {name}")

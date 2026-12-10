@@ -10,10 +10,10 @@ from .model import ByteTransformer
 from .train import make_optimizer
 
 
-def reference_spectral_update(g, lane):
+def reference_spectral_update(g, lane, dtype=torch.bfloat16):
     rows, cols = g.shape
     transposed = rows > cols
-    x = (g.mT if transposed else g).to(torch.bfloat16).contiguous()
+    x = (g.mT if transposed else g).to(dtype).contiguous()
     A = x @ x.mT
     d = (
         A.diagonal(dim1=-2, dim2=-1)
@@ -24,8 +24,8 @@ def reference_spectral_update(g, lane):
         * 1.05
         + 1e-6
     )
-    x = (x.float() / d).bfloat16()
-    A = (A.float() / d.square()).bfloat16()
+    x = (x.float() / d).to(dtype)
+    A = (A.float() / d.square()).to(dtype)
     for k, (a, b, c) in enumerate(MAPS):
         if k:
             A = x @ x.mT
@@ -45,7 +45,7 @@ def reference_spectral_update(g, lane):
         .sqrt()
         .clamp_min(1e-10)
     )
-    return (x * (gain * pre / post).bfloat16()).float()
+    return (x * (gain * pre / post).to(dtype)).float()
 
 
 def initialize_reference_state(parameter):
@@ -122,6 +122,25 @@ class TestAnvil2(unittest.TestCase):
                     expected = (w - lr**2 / DECAY_REFERENCE_LR * wd * w * torch.tensor(mask)
                                 - lr * 0.2 * math.sqrt(w.shape[1]) * direction)
                     torch.testing.assert_close(p, expected, atol=1e-6, rtol=0)
+
+    def test_fp16_map_normalizes_small_gradients_before_gram(self):
+        grad = torch.zeros(2, 8, 4)
+        grad[1] = torch.arange(32).reshape(8, 4) * 1e-7
+        lane = torch.zeros(2, 8, 1)
+        update = spectral_equalized_update(grad, lane, spectral_precision="fp16")
+        reference = reference_spectral_update(
+            grad[1], torch.zeros_like(lane[1]), dtype=torch.float32
+        )
+
+        self.assertEqual(update.dtype, torch.float32)
+        self.assertTrue(torch.isfinite(update).all())
+        self.assertTrue(torch.equal(update[0], torch.zeros_like(update[0])))
+        self.assertTrue(torch.equal(lane[0], torch.zeros_like(lane[0])))
+        self.assertGreater(update[1].norm().item(), 0.1)
+        cosine = torch.nn.functional.cosine_similarity(
+            update[1].flatten(), reference.flatten(), dim=0
+        )
+        self.assertGreater(cosine.item(), 0.99)
 
     def test_batched_optimizer_matches_textbook_reference_tall_wide_square(self):
         torch.manual_seed(123)

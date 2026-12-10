@@ -10,6 +10,7 @@ import triton
 import triton.language as tl
 
 from .anvil2 import DECAY_REFERENCE_LR, Anvil2, schedule, spectral_equalized_update
+from .turing_anvil import BatchedSpectralUpdate
 
 
 @triton.jit
@@ -61,6 +62,15 @@ def _apply_kernel(weights, lanes, direction, packed_lane, shrink, alpha,
             tl.store(lanes[i] + offset, lane, mask=offset < lanes_per_matrix)
 
 
+def _apply_batch(batch, direction, shrink, lr):
+    params, lanes, lane, grid, versioned = batch
+    rows, cols = params[0].shape
+    _apply_kernel[grid](params, lanes, direction, lane, -shrink,
+                        -lr * 0.2 * math.sqrt(max(rows, cols)), rows, cols,
+                        direction.stride(1), direction.stride(2), 256, enable_fp_fusion=False)
+    torch.autograd.graph.increment_version(versioned)
+
+
 @torch.no_grad()
 def _step(opt: Anvil2, closure: Callable[[], torch.Tensor] | None = None) -> torch.Tensor | None:
     loss = None
@@ -76,6 +86,8 @@ def _step(opt: Anvil2, closure: Callable[[], torch.Tensor] | None = None) -> tor
             if p.grad is not None:
                 by_shape[p.shape].append(p)
 
+        batched_spectral = opt._batched_spectral if group["spectral_precision"] == "fp16" else None
+        pending, packed, packed_lanes = [], [], []
         for (rows, cols), params in by_shape.items():
             states = [opt._initialize_state(p) for p in params]
             fast = tuple(state["fast"] for state in states)
@@ -87,16 +99,22 @@ def _step(opt: Anvil2, closure: Callable[[], torch.Tensor] | None = None) -> tor
             _blend_kernel[grid](grads, fast, slow, g, 1. - fast_beta, momentum,
                                 blend, 1. - blend, rows * cols, 256, enable_fp_fusion=False)
             lane = torch.stack(lanes)
-            direction = spectral_equalized_update(g, lane)
-            _apply_kernel[grid](tuple(params), lanes, direction, lane, -shrink,
-                                -lr * 0.2 * math.sqrt(max(rows, cols)), rows, cols,
-                                direction.stride(1), direction.stride(2), 256, enable_fp_fusion=False)
-            torch.autograd.graph.increment_version((*params, *fast, *slow, *lanes))
+            batch = (tuple(params), lanes, lane, grid, (*params, *fast, *slow, *lanes))
+            if batched_spectral is not None and batched_spectral.supports(g):
+                pending.append(batch)
+                packed.append(g)
+                packed_lanes.append(lane)
+                continue
+            direction = opt._fused_spectral_update(g, lane, group["spectral_precision"])
+            _apply_batch(batch, direction, shrink, lr)
+        if pending:
+            for batch, direction in zip(pending, batched_spectral(packed, packed_lanes), strict=True):
+                _apply_batch(batch, direction, shrink, lr)
         group["step"] += 1
     return loss
 
 
-def enable_fused_anvil(optimizer: Anvil2) -> None:
+def enable_fused_anvil(optimizer: Anvil2, *, compile_spectral: bool = False) -> None:
     """Enable the pilot kernels on a matrix-only, cautious-decay CUDA optimizer."""
     if not isinstance(optimizer, Anvil2):
         raise TypeError("The fused pilot needs an ANVIL II optimizer")
@@ -106,4 +124,13 @@ def enable_fused_anvil(optimizer: Anvil2) -> None:
             for p in group["params"]
         ):
             raise ValueError("The pilot needs cautious decay and contiguous FP32 matrices on CUDA")
+    optimizer._fused_spectral_update = (
+        torch.compile(spectral_equalized_update, fullgraph=True, dynamic=False)
+        if compile_spectral else spectral_equalized_update
+    )
+    optimizer._batched_spectral = None
+    if compile_spectral:
+        parameter = next((p for group in optimizer.param_groups for p in group["params"]), None)
+        if parameter is not None:
+            optimizer._batched_spectral = BatchedSpectralUpdate.from_library(parameter.device)
     optimizer.step = MethodType(torch.optim.Optimizer.profile_hook_step(_step), optimizer)

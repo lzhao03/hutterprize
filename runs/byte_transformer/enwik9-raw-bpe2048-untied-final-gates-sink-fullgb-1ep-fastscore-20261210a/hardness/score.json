@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "checkpoint": "/home/leon/Projects/hutterprize/runs/byte_transformer/enwik9-raw-bpe2048-untied-final-gates-sink-fullgb-1ep-fastscore-20261210a/epoch-01/latest.pt",
+  "checkpoint_sha256": "6a76119c380e5439dee44a5510f601313d4bae60cd01da128855186c77932f26",
+  "raw_sha256": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc",
+  "tokenizer_sha256": "bae3f67c8300201aa43592ec61f0c2bf506385b0fc6586d373f2d55ef8151efb",
+  "tokens": 394377352,
+  "raw_bytes": 1000000000,
+  "batches": 24071,
+  "context": 1024,
+  "subwindow": 128,
+  "reference_bpb": 1.0445134479206624,
+  "batches_done": 24071,
+  "tokens_done": 394377352,
+  "seconds": 838.1104821040062,
+  "bpb": 1.0445134488083185
+}

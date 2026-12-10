@@ -85,17 +85,23 @@ def parse_args():
     parser.add_argument(
         "--optimizer", choices=("adamw", "muon-only", "anvil2-only"), default="adamw"
     )
+    parser.add_argument(
+        "--anvil-spectral-precision", choices=("bf16", "fp16"), default="bf16",
+        help="Use normalized FP16 spectral maps for ANVIL II on CUDA",
+    )
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--eval-every", type=int, default=200)
     parser.add_argument("--probe-blocks", type=int, default=64)
     parser.add_argument("--train-log-every", type=int, default=10)
-    parser.add_argument("--precision", choices=("fp32", "bf16"), default="fp32")
+    parser.add_argument("--precision", choices=("fp32", "fp16", "bf16"), default="fp32")
     parser.add_argument(
         "--trackio", action=argparse.BooleanOptionalAction, default=True
     )
     args = parser.parse_args()
     if args.cautious_decay and args.optimizer != "anvil2-only":
         parser.error("--cautious-decay requires --optimizer anvil2-only")
+    if args.anvil_spectral_precision == "fp16" and args.optimizer != "anvil2-only":
+        parser.error("--anvil-spectral-precision fp16 requires --optimizer anvil2-only")
     if args.offset < 0:
         parser.error("--offset must be nonnegative")
     for name in ("nbytes", "context", "layers", "batch_size", "epochs", "eval_every"):
@@ -114,7 +120,8 @@ def diagnostic_step(step, steps, eval_every):
     return step == 0 or step == 1 or step % eval_every == 0 or step == steps
 
 
-def update_lr(schedule: str, step: int, total_steps: int) -> float:
+def update_lr(schedule: str, step: int, total_steps: int, *,
+              start_lr: float = 1e-3, end_lr: float = 5e-5) -> float:
     """Base LR for a one-based optimizer update, not a diagnostic or epoch."""
     if not 1 <= step <= total_steps:
         raise ValueError("optimizer step outside training run")
@@ -123,19 +130,24 @@ def update_lr(schedule: str, step: int, total_steps: int) -> float:
     if schedule not in ("exp", "cosine"):
         raise ValueError(f"unknown LR schedule: {schedule}")
     if step == 1:
-        return 1e-3
+        return start_lr
     if step == total_steps:
-        return 5e-5
+        return end_lr
     progress = (step - 1) / (total_steps - 1)
     if schedule == "cosine":
-        return 5e-5 + (1e-3 - 5e-5) * (1 + math.cos(math.pi * progress)) / 2
-    return 1e-3 * (5e-5 / 1e-3) ** progress
+        return end_lr + (start_lr - end_lr) * (1 + math.cos(math.pi * progress)) / 2
+    return start_lr * (end_lr / start_lr) ** progress
 
 
-def lr_metadata(optimizer, schedule, steps, *, cautious_decay=False):
+def lr_metadata(
+    optimizer, schedule, steps, *, cautious_decay=False, anvil_spectral_precision="bf16",
+):
     start = update_lr(schedule, 1, steps)
     end = update_lr(schedule, steps, steps)
-    details = optimizer_details(optimizer, cautious_decay=cautious_decay)
+    details = optimizer_details(
+        optimizer, cautious_decay=cautious_decay,
+        anvil_spectral_precision=anvil_spectral_precision,
+    )
     if schedule != "flat":
         details.pop("flat_lr", None)
     return dict(nominal_lr=start, lr_schedule=dict(name=schedule, first_update_lr=start,
@@ -160,6 +172,10 @@ def batch_metrics_for_step(enabled, every, step, ce):
 def run(args, log_diagnostic):
     device = resolve_device("auto")
     amp = train_autocast(device, args.precision)
+    anvil_spectral_precision = getattr(args, "anvil_spectral_precision", "bf16")
+    if anvil_spectral_precision == "fp16" and device.type != "cuda":
+        raise RuntimeError("FP16 ANVIL II spectral maps require a CUDA GPU")
+    scaler = torch.amp.GradScaler("cuda", enabled=args.precision == "fp16")
     overall_start = perf_counter()
     with open("data/enwik9", "rb") as corpus:
         corpus.seek(args.offset)
@@ -208,8 +224,12 @@ def run(args, log_diagnostic):
     ) // args.batch_size
     initial_total_steps = args.epochs * initial_steps_per_epoch
     cautious_decay = getattr(args, "cautious_decay", False)
-    opt = make_optimizer(model, args.optimizer, total_steps=initial_total_steps, cautious_decay=cautious_decay)
     schedule = getattr(args, "lr_schedule", "flat")
+    opt = make_optimizer(
+        model, args.optimizer, total_steps=initial_total_steps,
+        cautious_decay=cautious_decay,
+        anvil_spectral_precision=anvil_spectral_precision,
+    )
     train_forward = torch.compile(model, fullgraph=True, dynamic=False) if args.compile_model else model
     parameter_count = sum(parameter.numel() for parameter in model.parameters())
     group_counts = optimizer_group_counts(model, args.optimizer)
@@ -383,13 +403,15 @@ def run(args, log_diagnostic):
                 args.trackio, args.train_log_every, step, ce
             )
             opt.zero_grad(set_to_none=True)
-            ce.backward()
+            scaler.scale(ce).backward()
+            scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1)
             if schedule != "flat":
                 lr = update_lr(schedule, step, total_steps)
                 for group in opt.param_groups:
                     group["lr"] = lr
-            opt.step()
+            scaler.step(opt)
+            scaler.update()
 
             is_epoch_boundary = step % steps_per_epoch == 0
             if diagnostic_step(step, total_steps, args.eval_every) or is_epoch_boundary:
@@ -461,7 +483,10 @@ def run(args, log_diagnostic):
         "optimizer": args.optimizer,
         "train_precision": args.precision,
         "eval_precision": "fp32",
-        **lr_metadata(args.optimizer, schedule, total_steps, cautious_decay=cautious_decay),
+        **lr_metadata(
+            args.optimizer, schedule, total_steps, cautious_decay=cautious_decay,
+            anvil_spectral_precision=anvil_spectral_precision,
+        ),
         "adjust_lr_fn": "match_rms_adamw" if args.optimizer == "muon-only" else None,
         **group_counts,
         "device": str(device),
@@ -529,8 +554,11 @@ def main():
         "context": args.context,
         "batch_size": args.batch_size,
         "lr": update_lr(args.lr_schedule, 1, args.epochs * steps_per_epoch),
-        **lr_metadata(args.optimizer, args.lr_schedule, args.epochs * steps_per_epoch,
-                      cautious_decay=args.cautious_decay),
+        **lr_metadata(
+            args.optimizer, args.lr_schedule, args.epochs * steps_per_epoch,
+            cautious_decay=args.cautious_decay,
+            anvil_spectral_precision=args.anvil_spectral_precision,
+        ),
         "optimizer": args.optimizer,
         "train_precision": args.precision,
         "eval_precision": "fp32",

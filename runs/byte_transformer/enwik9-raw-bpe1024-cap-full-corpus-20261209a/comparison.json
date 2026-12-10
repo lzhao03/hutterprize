@@ -1,0 +1,303 @@
+{
+  "raw_sha256": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc",
+  "verified_roundtrip_raw_bytes": 1000000000,
+  "baseline_tokenizer_sha256": "1b8abcffedacb3d195d3a4c24eff654cab4cb3fb397c80861c59e6681a251e76",
+  "marker_tokenizer_sha256": "83be3ec05ffced135589d5039ff2074ce509ee12eaeab40a2a0913b063dfb858",
+  "vocabulary_entries": 1024,
+  "capitalization_marker_id": 1,
+  "text_transform": "ascii-titlecase-v1",
+  "full_comparison": {
+    "scope": "Full raw enwik9",
+    "raw_bytes": 1000000000,
+    "baseline_tokens": 453145684,
+    "capitalization_tokens_inclusive": 473806760,
+    "markers": 32294201,
+    "ordinary_pieces": 441512559,
+    "change_in_tokens_percent": 4.559477609412694,
+    "baseline_bytes_per_token": 2.20679581712622,
+    "capitalization_bytes_per_token": 2.1105650750951717
+  },
+  "prefix_comparison": {
+    "scope": "First 10 MB",
+    "raw_bytes": 10000000,
+    "baseline_tokens": 4595455,
+    "capitalization_tokens_inclusive": 4767121,
+    "markers": 305395,
+    "ordinary_pieces": 4461726,
+    "change_in_tokens_percent": 3.735560461368896,
+    "baseline_bytes_per_token": 2.1760630884210594,
+    "capitalization_bytes_per_token": 2.097702156081207
+  },
+  "hard_article_bodies": [
+    {
+      "scope": "List of Biblical names",
+      "raw_bytes": 100258,
+      "baseline_tokens": 47858,
+      "capitalization_tokens_inclusive": 50088,
+      "markers": 3609,
+      "ordinary_pieces": 46479,
+      "change_in_tokens_percent": 4.65961803669188,
+      "baseline_bytes_per_token": 2.094905762881859,
+      "capitalization_bytes_per_token": 2.001637118671139
+    },
+    {
+      "scope": "List of Finnish municipalities by population",
+      "raw_bytes": 10873,
+      "baseline_tokens": 7254,
+      "capitalization_tokens_inclusive": 7734,
+      "markers": 562,
+      "ordinary_pieces": 7172,
+      "change_in_tokens_percent": 6.6170388751033915,
+      "baseline_bytes_per_token": 1.4988971601874828,
+      "capitalization_bytes_per_token": 1.4058701836048617
+    },
+    {
+      "scope": "Seiyū",
+      "raw_bytes": 8742,
+      "baseline_tokens": 6471,
+      "capitalization_tokens_inclusive": 6505,
+      "markers": 79,
+      "ordinary_pieces": 6426,
+      "change_in_tokens_percent": 0.5254211095657549,
+      "baseline_bytes_per_token": 1.3509503940658323,
+      "capitalization_bytes_per_token": 1.3438893159108378
+    },
+    {
+      "scope": "Finlandia Prize",
+      "raw_bytes": 4288,
+      "baseline_tokens": 2363,
+      "capitalization_tokens_inclusive": 2563,
+      "markers": 247,
+      "ordinary_pieces": 2316,
+      "change_in_tokens_percent": 8.463817181548878,
+      "baseline_bytes_per_token": 1.8146424037240796,
+      "capitalization_bytes_per_token": 1.6730394069449863
+    },
+    {
+      "scope": "List of postal codes in Belgium",
+      "raw_bytes": 44262,
+      "baseline_tokens": 29895,
+      "capitalization_tokens_inclusive": 32760,
+      "markers": 3801,
+      "ordinary_pieces": 28959,
+      "change_in_tokens_percent": 9.58354239839438,
+      "baseline_bytes_per_token": 1.4805820371299547,
+      "capitalization_bytes_per_token": 1.3510989010989012
+    },
+    {
+      "scope": "List of Albanian films",
+      "raw_bytes": 4706,
+      "baseline_tokens": 3033,
+      "capitalization_tokens_inclusive": 3347,
+      "markers": 359,
+      "ordinary_pieces": 2988,
+      "change_in_tokens_percent": 10.352786020441807,
+      "baseline_bytes_per_token": 1.5515990768216288,
+      "capitalization_bytes_per_token": 1.406035255452644
+    }
+  ],
+  "municipality_names": {
+    "scope": "443 Finnish municipality names",
+    "raw_bytes": 3828,
+    "baseline_tokens": 2830,
+    "capitalization_tokens_inclusive": 3211,
+    "markers": 439,
+    "ordinary_pieces": 2772,
+    "change_in_tokens_percent": 13.462897526501767,
+    "baseline_bytes_per_token": 1.3526501766784453,
+    "capitalization_bytes_per_token": 1.1921519775770788
+  },
+  "surface_examples": [
+    {
+      "text": "Helsinki",
+      "original_pieces": [
+        "H",
+        "el",
+        "s",
+        "in",
+        "k",
+        "i"
+      ],
+      "marker_pieces": [
+        "<Cap>",
+        "he",
+        "l",
+        "s",
+        "in",
+        "k",
+        "i"
+      ]
+    },
+    {
+      "text": "helsinki",
+      "original_pieces": [
+        "he",
+        "l",
+        "s",
+        "in",
+        "k",
+        "i"
+      ],
+      "marker_pieces": [
+        "he",
+        "l",
+        "s",
+        "in",
+        "k",
+        "i"
+      ]
+    },
+    {
+      "text": " Helsinki",
+      "original_pieces": [
+        "ĠH",
+        "el",
+        "s",
+        "in",
+        "k",
+        "i"
+      ],
+      "marker_pieces": [
+        "<Cap>",
+        "Ġhe",
+        "l",
+        "s",
+        "in",
+        "k",
+        "i"
+      ]
+    },
+    {
+      "text": " helsinki",
+      "original_pieces": [
+        "Ġhe",
+        "l",
+        "s",
+        "in",
+        "k",
+        "i"
+      ],
+      "marker_pieces": [
+        "Ġhe",
+        "l",
+        "s",
+        "in",
+        "k",
+        "i"
+      ]
+    },
+    {
+      "text": "Vantaa",
+      "original_pieces": [
+        "V",
+        "ant",
+        "a",
+        "a"
+      ],
+      "marker_pieces": [
+        "<Cap>",
+        "v",
+        "ant",
+        "a",
+        "a"
+      ]
+    },
+    {
+      "text": "vantaa",
+      "original_pieces": [
+        "v",
+        "ant",
+        "a",
+        "a"
+      ],
+      "marker_pieces": [
+        "v",
+        "ant",
+        "a",
+        "a"
+      ]
+    },
+    {
+      "text": "Pertteli",
+      "original_pieces": [
+        "P",
+        "er",
+        "t",
+        "t",
+        "el",
+        "i"
+      ],
+      "marker_pieces": [
+        "<Cap>",
+        "per",
+        "t",
+        "t",
+        "el",
+        "i"
+      ]
+    },
+    {
+      "text": "pertteli",
+      "original_pieces": [
+        "per",
+        "t",
+        "t",
+        "el",
+        "i"
+      ],
+      "marker_pieces": [
+        "per",
+        "t",
+        "t",
+        "el",
+        "i"
+      ]
+    },
+    {
+      "text": "NASA",
+      "original_pieces": [
+        "N",
+        "A",
+        "S",
+        "A"
+      ],
+      "marker_pieces": [
+        "N",
+        "A",
+        "S",
+        "A"
+      ]
+    },
+    {
+      "text": "Åbo",
+      "original_pieces": [
+        "Ã",
+        "ħ",
+        "b",
+        "o"
+      ],
+      "marker_pieces": [
+        "Ã",
+        "ħ",
+        "bo"
+      ]
+    },
+    {
+      "text": "<Cap>",
+      "original_pieces": [
+        "<",
+        "C",
+        "ap",
+        ">"
+      ],
+      "marker_pieces": [
+        "<",
+        "<Cap>",
+        "c",
+        "ap",
+        ">"
+      ]
+    }
+  ],
+  "elapsed_seconds": 289.6588204190193
+}

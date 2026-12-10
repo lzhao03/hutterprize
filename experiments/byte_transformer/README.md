@@ -187,6 +187,223 @@ by this command.
 
 `--variant rope-gdn2` replaces all six causal softmax attention mixers with a locally specified Gated DeltaNet-2-style chunkwise recurrence. It is a reference-rule ablation against full softmax attention, not KDA, not an upstream pretrained model, and not an optimized kernel. Q/K use RoPE; V is unrotated. Each block adds one bias-free `width -> 4*width` gate projection (decay, erase, write, output gate), initialized after all shared baseline weights. Short convolution and architecture-size matching are omitted. The portable FP32 chunkwise implementation uses zero initial state per row/layer and no per-token GPU recurrence; CPU recurrence is validation-only. Full width-256/context-1024 parameter count is 6,377,472.
 
+## CUDA FP16 training
+
+Use `--precision fp16` for mixed-precision training on CUDA GPUs such as the
+RTX 2060 Max-Q. This uses PyTorch's default FP32 GEMM accumulation. The trainer
+unscales gradients before clipping and skips updates with nonfinite gradients.
+Checkpoint weights and evaluation stay in FP32. The default is
+`--precision fp32`.
+
+With ANVIL II, `--anvil-spectral-precision fp16` normalizes the gradients in
+FP32 before running the spectral maps on the FP16 Tensor Cores. The optimizer
+state and lane equalization stay in FP32. The default spectral precision is
+BF16.
+
+For the byte-only RoPE loop, pass `fp16_residual=True` to `ByteTransformer` to
+keep residual activations in FP16 during CUDA FP16 autocast training. Layer
+norm reduces in FP32, and GEMMs use the configured accumulation precision.
+Training retains FP32 parameter storage, and evaluation outside autocast uses
+FP32 activations.
+
+On the RTX 2060 Max-Q, the width-256 loop with 1,024 MLP features can also
+use split-K weight gradients. Call `enable_turing_split_weight_grad(model)`
+from `experiments.byte_transformer.turing_weight_grad` after creating the
+FP16 residual model and before compiling it. This applies the batch-64 tuning
+to the attention output projection and both MLP projections. Each split's
+matrix product and the reduction across splits use FP32 before the gradient
+is rounded to FP16 for AMP. The benchmark disables FP16 GEMM accumulation and
+reduced-precision reductions.
+
+```sh
+.venv/bin/python -u -m experiments.byte_transformer.train \
+  --variant rope --optimizer anvil2-only --precision fp16 \
+  --anvil-spectral-precision fp16 --compile-model \
+  --bytes 1000000 --batch-size 16 --epochs 10 --no-trackio \
+  --output-dir runs/byte_transformer/rope-fp16-1mb
+```
+
+### Attention backward counters
+
+The counter probe reproduces the batch-64 attention kernel and tensor strides
+from the training trace. Run it with Nsight Compute and a CUDA-enabled Python
+environment. On drivers that restrict profiling to administrators, use an
+elevated invocation of this command with the same Python environment.
+
+```sh
+ncu --clock-control none --cache-control none \
+  --section SpeedOfLight --section MemoryWorkloadAnalysis \
+  --section SchedulerStats --section WarpStateStats \
+  --kernel-name 'regex:.*fmha_cutlassB.*' --launch-skip 1 --launch-count 1 \
+  --export /tmp/hutter-attention-backward \
+  python -m experiments.byte_transformer.probe_turing_attention_backward
+```
+
+### Optional Turing attention backward
+
+The fixed causal backward uses PyTorch’s regular efficient-attention forward
+and accepts aligned strided inputs. It is available for the FP16 residual
+loop at width 256, four heads, and context 1,024 on SM75. The kernel uses FP32
+accumulators and omits per-element masking on fully visible tiles.
+
+Build the patched FlashAttention Legacy extension in the CUDA Python
+environment used for training. The laptop benchmark used CUDA 12.6.
+
+```sh
+legacy_src=$(mktemp -d)
+git clone --depth 1 --branch v1.1.0 https://github.com/sirCamp/flash-attention-legacy.git "$legacy_src"
+git -C "$legacy_src" apply "$PWD/experiments/byte_transformer/turing_attention_legacy.patch"
+FLASH_ATTN_LEGACY_ARCHS=7.5 python -m pip install --no-build-isolation "$legacy_src"
+```
+
+After moving the model to CUDA, call `enable_turing_attention_backward(model)`
+from `experiments.byte_transformer.turing_attention` before compiling.
+FP32 scoring uses PyTorch’s regular attention path.
+Full FP32 scores on slices of at least 10 MB compile the forward and loss
+at batch 16. Padding targets in the last batch are excluded from the score.
+Short probes use eager scoring to avoid compilation setup.
+Use `--score-precision fp16` for faster epoch-end scores or pass
+`precision="fp16"` to `probe_bpb` for a full-slice score. This uses FP16
+autocast for the forward pass with FP32 matrix accumulation and loss.
+FP16 scores are labeled separately from the default FP32 scores.
+
+`experiments.byte_transformer.train_turing_loop` accepts `--compile-loss` to
+compile cross-entropy with the model. This lets Inductor fuse the FP32 logits
+cast and loss normalization. Pass the same flag when resuming that run.
+
+Use `--fixed-lr 1e-3` to ramp linearly from 0.0001 on update 1 to 0.001 on
+update 50, then hold 0.001. Set `--warmup-steps` or `--warmup-start-lr` to
+override the ramp. Use `--warmup-steps 0` to start at the fixed rate. Resume
+uses the saved warmup settings when the warmup flags are omitted.
+Use `--exp-lr 1e-2 1e-3` to decay exponentially between those rates across
+the run. Pass the same endpoints when resuming that schedule.
+
+Use `--six-block-pairs --boundary-attention-residuals --batch-size 16` on the
+same trainer for the six-block byte-only loop with learned depth reads.
+Every two visits, a query mixes the RMS-normalized completed residual
+blocks and the current partial block. A separate query mixes them again at
+the output. Repeated boundary visits to the same stored block share its
+query. The depth logits, softmax, and weighted sum use FP32 arithmetic
+with FP16 activation storage. Token attention and the MLP retain their
+usual fused projections and optimized backward kernels.
+
+Use `--bookend-loop --bookend-window 256 --batch-size 16` for the schedule
+`1, X, 2, 3, 2, 3, 1` with four stored blocks. Block 1 shares its weights
+across both visits. X attends to the current token and up to 255 previous
+tokens. The other visits use full causal attention. With `--bookend-loop`
+alone, X also uses full causal attention.
+
+Pass `--heldout-data path/to/raw-slice` to score that full slice in FP32
+after each epoch. The trainer records held-out bpb and training throughput
+in the epoch history.
+
+### Top-1 MoE throughput on Turing
+
+The MoE benchmark loads the byte-only bookend checkpoint and replaces each
+stored MLP with four experts of the same width. Each token goes to one
+expert at every visit. Routing and expert GEMM scheduling stay on the GPU.
+The Tensor Core kernels use FP16 inputs and FP32 accumulation. The
+`cutlass_gelu` backend applies the GELU derivative in the expert backward
+GEMM using an FP32 normal-CDF approximation. The benchmark compares outputs
+and gradients with the unfused PyTorch MLP before timing.
+
+Build the SM75 library from the repository root with CUDA 12.6 and CUTLASS
+3.8.0. The Python environment also needs the patched attention extension
+described above.
+
+```sh
+cutlass_src=$(mktemp -d)
+git clone --depth 1 --branch v3.8.0 https://github.com/NVIDIA/cutlass.git "$cutlass_src"
+nvcc -O3 -std=c++17 --expt-relaxed-constexpr -shared -Xcompiler -fPIC \
+  -arch=sm_75 -I "$cutlass_src/include" \
+  experiments/byte_transformer/turing_grouped_gemm.cu -o "$cutlass_src/hutter_grouped.so"
+export HUTTER_TURING_GROUPED_LIB="$cutlass_src/hutter_grouped.so"
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+```
+
+To measure compiled training with fused ANVIL II, GPU-resident training
+rows, and CUDA graph replay for forward and backward, run the benchmark
+with the original dense checkpoint and its processed 30 MB training slice.
+The benchmark defaults to two batch-16 microbatches for an effective batch
+of 32. `--accumulation` sets how many microbatches contribute to each
+optimizer update. Throughput includes the optimizer, gradient clipping, and
+dynamic loss scaling. The FLOP calculation counts one expert per token.
+
+```sh
+python -m experiments.byte_transformer.bench_turing_moe_accumulation \
+  --data path/to/train-30mb.bin --checkpoint path/to/latest.pt \
+  --backend cutlass_gelu \
+  --windows 18 --updates-per-window 48 \
+  --out runs/byte_transformer/moe-turing-accumulation.json
+```
+
+Pass `--stats-every 1` to log every successful update to
+`tensor_stats.jsonl`, or use a larger interval to sample updates. For each
+trainable tensor the log includes sign counts, distribution summaries for
+the FP32 weights and unscaled pre-clip gradients, and the actual net update.
+The ANVIL fields record how many entries passed the optimizer's decay
+gate, how many changed after the FP32 decay operation, and the L2 norms
+of the decay and gradient steps. Log records are flushed before each
+checkpoint and rewound to the checkpoint step when resuming.
+
+### Raw enwik9 BPE with top-1 MoE
+
+With Hugging Face `tokenizers` installed, prepare a 1,024-entry byte-level
+BPE vocabulary from the first 20 MB of raw enwik9. The tokenizer encodes the
+first 100 MB for training and the following 1 MB for held-out scoring. The
+preparation command verifies both slices by decoding them back to the source.
+
+```sh
+run_dir=runs/byte_transformer/enwik9-raw-bpe1024-100mb
+python -m experiments.byte_transformer.prepare_bpe_slice \
+  --data data/enwik9 --out "$run_dir/data"
+python -m experiments.byte_transformer.train_turing_bpe_moe \
+  --data "$run_dir/data" --out "$run_dir/result"
+```
+
+The second command uses the SM75 library above. It initializes a fresh
+four-expert model, trains one epoch with two batch-16 microbatches per
+ANVIL II update, and scores the held-out slice with FP16 autocast. It writes
+the online training loss and held-out loss in bits per token and bits per
+original byte to `result/progress.json`.
+
+To continue for another pass, use the same data and pass the previous
+`latest.pt` with `--resume-from`. The trainer restores the model, ANVIL II,
+and AMP state, continues at the saved peak learning rate, and reshuffles
+the rows for the next epoch. Pass `--score-train` to score the complete
+training slice at the end of the epoch with fixed weights.
+
+Pass `--boundary-attention-residuals` for learned depth reads at the
+two-visit boundaries and the final readout of the BPE MoE.
+Pass `--inkling-attention-residuals` for depth reads before each attention
+and MoE sublayer and at the final readout. The first attention uses the
+embedding directly. Full attention gets separate reads for Q, K, and V,
+and the windowed visit shares one read. Both variants group visits in pairs.
+On SM75, the per-sublayer training path uses fused Triton depth reads and
+gradients. The kernel keeps RMS, softmax, and the weighted sums in FP32.
+Use `--overlap-microbatches` to run both batch-16 graphs on separate CUDA
+streams and combine their gradients before ANVIL II. Each graph needs its
+own activation and gradient buffers, so this uses more VRAM.
+Use `--inkling-relative-position` to replace RoPE with learned relative scores.
+Each normalized query input produces 16 coefficients per head to mix learned
+profiles of backward distance. The global layers use a 1,024-token extent, and
+the sliding layer uses its configured window as the extent.
+Fresh RoPE runs with `--inkling-attention-residuals` use learned query gain
+and per-head Q/K clipping at RMS 2 by default. Use `--no-inkling-qk-clip`
+to reproduce the unclipped control, or `--inkling-qk-clip` to enable clipping
+with another residual design. Resumed runs use the saved attention settings.
+To test unweighted per-head value normalization on its own, use
+`--inkling-value-rms --no-inkling-qk-clip`.
+Pass `--inkling-capped-swiglu` to use Inkling's capped expert activation.
+The gate and up projections use tanh soft caps of 4 and 25, with the sigmoid
+computed from the original gate. The paired projections use 680 features
+each, close to the weight count of the 1,024-feature GELU experts.
+
+Use `--tokenizer-only` with `prepare_bpe_slice` to stream the entire input
+file into the same BPE trainer. It writes `tokenizer.json` and elapsed
+fit time in `fit.json`. Pass that JSON with `--tokenizer` to encode new
+slices with the saved vocabulary and merge rules.
+
 ## Commands
 
 Run the plain control first:

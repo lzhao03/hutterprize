@@ -25,11 +25,18 @@ WINDOWS = 3
 STEPS = 10
 
 
-def measure(batch, x, y, order, mixer, precision, width, compile_model=False, audit=None):
+def measure(
+    batch, x, y, order, mixer, precision, width, compile_model=False, audit=None,
+    *, anvil_spectral_precision="bf16",
+):
     torch.manual_seed(42)
     model = ByteTransformer(width=width, heads=width // 64, position_encoding="rope", mixer=mixer).cuda().train()
-    opt = make_optimizer(model, "anvil2-only", total_steps=math.ceil(len(y) / batch))
+    opt = make_optimizer(
+        model, "anvil2-only", total_steps=math.ceil(len(y) / batch),
+        anvil_spectral_precision=anvil_spectral_precision,
+    )
     amp = train_autocast(torch.device("cuda"), precision)
+    scaler = torch.amp.GradScaler("cuda", enabled=precision == "fp16")
     torch.cuda.synchronize()
     cold_start = perf_counter()
     forward = torch.compile(model, backend="inductor", fullgraph=True, dynamic=False) if compile_model else model
@@ -42,9 +49,11 @@ def measure(batch, x, y, order, mixer, precision, width, compile_model=False, au
                 logits.float().flatten(0, 1), y[idx].flatten(), ignore_index=-100
             )
         opt.zero_grad(set_to_none=True)
-        ce.backward()
+        scaler.scale(ce).backward()
+        scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1)
-        opt.step()
+        scaler.step(opt)
+        scaler.update()
         return ce.detach()
 
     first_loss = step(0)

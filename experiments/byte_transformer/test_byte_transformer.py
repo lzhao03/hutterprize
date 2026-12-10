@@ -1,3 +1,4 @@
+import io
 import tempfile
 import unittest
 from types import SimpleNamespace
@@ -123,7 +124,7 @@ class TestOptimizers(unittest.TestCase):
             args = SimpleNamespace(
                 variant="plain",
                 output_dir=output_dir,
-                offset=990_000_000,
+                offset=0,
                 nbytes=67,
                 context=32,
                 layers=1,
@@ -143,7 +144,13 @@ class TestOptimizers(unittest.TestCase):
             def log(metrics, step):
                 logs.append((step, dict(metrics)))
 
-            with patch.object(train_module, "resolve_device", return_value=torch.device("cpu")):
+            with (
+                patch.object(train_module, "resolve_device", return_value=torch.device("cpu")),
+                patch.object(
+                    train_module, "open",
+                    return_value=io.BytesIO(bytes(range(67))), create=True,
+                ),
+            ):
                 train_module.run(args, log)
 
             by_step = {step: metrics for step, metrics in logs}
@@ -162,6 +169,70 @@ class TestOptimizers(unittest.TestCase):
         opt = make_optimizer(model, "adamw")
         self.assertIsInstance(opt, torch.optim.AdamW)
         self.assertTrue(all(parameter.requires_grad for parameter in model.parameters()))
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA unavailable")
+    def test_fp16_training_skips_overflow_and_resumes(self):
+        updates = []
+        gradient_calls = 0
+
+        def overflow_first_gradient(grad):
+            nonlocal gradient_calls
+            gradient_calls += 1
+            if gradient_calls == 1:
+                return torch.full_like(grad, torch.inf)
+            return grad
+
+        def make_optimizer_with_overflow(model, name, **kwargs):
+            opt = make_optimizer(model, name, **kwargs)
+            model.emb.weight.register_hook(overflow_first_gradient)
+            opt.register_step_post_hook(
+                lambda opt, args, kwargs: updates.append(gradient_calls)
+            )
+            return opt
+
+        with tempfile.TemporaryDirectory() as directory:
+            output_dir = Path(directory)
+            args = SimpleNamespace(
+                variant="rope",
+                output_dir=output_dir,
+                offset=0,
+                nbytes=67,
+                context=32,
+                batch_size=1,
+                layers=1,
+                compile_model=False,
+                defer_mixer=False,
+                optimizer="anvil2-only",
+                anvil_spectral_precision="fp16",
+                cautious_decay=True,
+                lr_schedule="cosine",
+                epochs=1,
+                eval_every=200,
+                probe_blocks=1,
+                train_log_every=0,
+                trackio=False,
+                precision="fp16",
+            )
+            with (
+                patch.object(
+                    train_module, "make_optimizer",
+                    side_effect=make_optimizer_with_overflow,
+                ),
+                patch.object(
+                    train_module, "open",
+                    return_value=io.BytesIO(bytes(range(67))), create=True,
+                ),
+            ):
+                train_module.run(args, lambda *args, **kwargs: None)
+            checkpoint = torch.load(
+                output_dir / "trained.pt", map_location="cpu", weights_only=True
+            )
+
+        self.assertEqual(gradient_calls, 3)
+        self.assertEqual(updates, [2, 3])
+        for tensor in checkpoint["model"].values():
+            self.assertEqual(tensor.dtype, torch.float32)
+            self.assertTrue(torch.isfinite(tensor).all())
 
 
 class TestPPMFeatures(unittest.TestCase):

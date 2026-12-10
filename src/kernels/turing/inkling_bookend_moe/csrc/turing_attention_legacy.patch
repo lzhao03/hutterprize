@@ -1,0 +1,529 @@
+--- a/csrc/kernels/flash_attn_bwd.cu
++++ b/csrc/kernels/flash_attn_bwd.cu
+@@ -617,6 +617,44 @@
+ // the fp32 dQ buffer with atomics straight from the accumulators. Two block
+ // barriers per query block (+1 band barrier with kSplitD > 1).
+ // ---------------------------------------------------------------------------
++
++template <int Rows, int Keys, bool CacheValue = false>
++struct CompactBwdTile : BwdTileMma<Rows, Keys, 64, 1> {
++    static constexpr int kLdH = 64;
++    static constexpr int kLdS = Rows;
++    static constexpr int smem_bytes() {
++        return (2 * (Keys + Rows) - (CacheValue ? Keys : 0)) * kLdH * sizeof(half)
++            + Keys * kLdS * sizeof(half);
++    }
++};
++
++template <bool Compact, int Stride>
++__device__ __forceinline__ int smem_index(int row, int col) {
++    if constexpr (Compact) return row * Stride + (col ^ ((row & (Stride / 8 - 1)) * 8));
++    return row * Stride + col;
++}
++
++template <bool Compact, int Rows, int D, int Threads, int Stride>
++__device__ __forceinline__ void bwd_load(
++    const half* source, index_t source_stride, half* dest, int valid_rows, int valid_width
++) {
++    if constexpr (!Compact) {
++        load_tile_g2s<Rows, D, Threads, Stride>(source, source_stride, dest, valid_rows, valid_width);
++    } else {
++        static_assert(D == 64);
++        static_assert(Threads % 8 == 0);
++        const int col = (threadIdx.x % 8) * 8;
++        #pragma unroll
++        for (int row = threadIdx.x / 8; row < Rows; row += Threads / 8) {
++            // Compact launch guarantees aligned full rows.
++            auto val = *reinterpret_cast<const uint4*>(source + row * source_stride + col);
++            *reinterpret_cast<uint4*>(dest + smem_index<true, Stride>(row, col)) = val;
++        }
++    }
++}
++
++template <bool DenseCausal = false, bool Compact = false, bool Local = false,
++          bool WideDense = false>
+ struct BwdMma {
+ template <typename Tile>
+ static __device__ __forceinline__ void run(const BwdBlockArgs& a) {
+@@ -630,7 +668,9 @@
+     constexpr int LDS = Tile::kLdS;
+     constexpr int QN = Br / 8;     // query n-tiles of the block (k-steps of dV / dK)
+     constexpr int QW = Br / SPLIT; // queries of this warp's S^T / dP^T
+-    constexpr int QWN = QW / 8;    // ... as n-tiles
++    constexpr int QueryChunk = WideDense ? 32 : QW;
++    constexpr int QWN = QueryChunk / 8;
++    static_assert(!WideDense || (DenseCausal && Compact && !Local && SPLIT == 1 && Br == 64 && Bc == 128));
+     constexpr int DP = D / SPLIT;  // dK / dV columns of a warp
+     constexpr int DN = DP / 8;     // dK / dV n-tiles of a warp
+     static_assert(Br % SPLIT == 0 && QW % 8 == 0 && (QWN % 2 == 0 || QWN == 1), "query slice of a warp");
+@@ -643,21 +683,21 @@
+     const int lr = lane & 7, lm = lane >> 3;  // ldmatrix: row within matrix lm
+     const int band = warp_id / SPLIT;
+     const int part = warp_id % SPLIT;
+-    const int qw0 = part * QW;  // first query of this warp's S^T / dP^T
++    const int query_base = part * QW;
+ 
+     const int kv_start = a.kv_start;
+-    const int valid_kv = min(Bc, a.seq_len_k - kv_start);
++    const int valid_kv = DenseCausal ? Bc : min(Bc, a.seq_len_k - kv_start);
+     const KeyWindow w = a.window();
+-    const ScoreMap score_map = a.score_map();
++    const ScoreMap score_map = DenseCausal ? ScoreMap(a.softmax_scale, 0.0f) : a.score_map();
+ 
+     extern __shared__ __align__(128) char smem_raw[];
+     half*  smem_K  = reinterpret_cast<half*>(smem_raw);
+     half*  smem_V  = smem_K + Bc * LDH;
+-    half*  smem_Q  = smem_V + Bc * LDH;
++    half*  smem_Q  = smem_V + (WideDense ? 0 : Bc * LDH);
+     half*  smem_dO = smem_Q + Br * LDH;
+     float* smem_L  = reinterpret_cast<float*>(smem_dO + Br * LDH);  // L * log2(e)
+     float* smem_D  = smem_L + Br;
+-    half*  smem_dSt = reinterpret_cast<half*>(smem_D + Br);           // dS^T [Bc, LDS]
++    half*  smem_dSt = Compact ? smem_dO + Br * LDH : reinterpret_cast<half*>(smem_D + Br);           // dS^T [Bc, LDS]
+     half*  smem_Pt  = smem_dSt + Bc * LDS;                            // P^T [Bc, LDS] (kSplitD > 1)
+ 
+     float dK[DN][4], dV[DN][4];
+@@ -667,130 +707,186 @@
+         for (int e = 0; e < 4; e++) { dK[n][e] = 0.0f; dV[n][e] = 0.0f; }
+     }
+ 
+-    load_tile_g2s<Bc, D, NUM_THREADS, LDH>(a.K + kv_start * a.k_stride, a.k_stride, smem_K, valid_kv, a.head_dim);
+-    load_tile_g2s<Bc, D, NUM_THREADS, LDH>(a.V + kv_start * a.v_stride, a.v_stride, smem_V, valid_kv, a.head_dim);
++    bwd_load<Compact, Bc, D, NUM_THREADS, LDH>(a.K + kv_start * a.k_stride, a.k_stride, smem_K, valid_kv, a.head_dim);
++    // Cache each warp's V fragment across query tiles. K remains in shared
++    // memory for the score and transposed dQ loads.
++    uint32_t value_fragments[D / 16][4];
++    if constexpr (WideDense) {
++        const half* v0 = a.V + (kv_start + band * 16 + g) * a.v_stride + t * 2;
++        const half* v1 = v0 + 8 * a.v_stride;
++        #pragma unroll
++        for (int k = 0; k < D; k += 16) {
++            value_fragments[k / 16][0] = *reinterpret_cast<const uint32_t*>(v0 + k);
++            value_fragments[k / 16][1] = *reinterpret_cast<const uint32_t*>(v1 + k);
++            value_fragments[k / 16][2] = *reinterpret_cast<const uint32_t*>(v0 + k + 8);
++            value_fragments[k / 16][3] = *reinterpret_cast<const uint32_t*>(v1 + k + 8);
++        }
++    } else {
++        bwd_load<Compact, Bc, D, NUM_THREADS, LDH>(a.V + kv_start * a.v_stride, a.v_stride, smem_V, valid_kv, a.head_dim);
++    }
+ 
+     // A operand rows of the band (ldmatrix x4: rows 0-7 / 8-15, k and k + 8)
+-    const half* K_rows = smem_K + (band * 16 + (lm & 1) * 8 + lr) * LDH + (lm >> 1) * 8;
+-    const half* V_rows = smem_V + (band * 16 + (lm & 1) * 8 + lr) * LDH + (lm >> 1) * 8;
+-
+-    bwd_q_loop<Br, Bc, D, NUM_THREADS, LDH>(a, smem_Q, smem_dO, smem_L, smem_D, [&](int qh, int q_start, int valid_q) {
+-        // S^T and dP^T for the band and this warp's queries: n-tile j = queries
+-        // qw0 + 8j..+7. B = Q^T / dO^T from query rows (ldmatrix, no trans).
+-        float S[QWN][4], dP[QWN][4];
+-        #pragma unroll
+-        for (int j = 0; j < QWN; j++) {
+-            #pragma unroll
+-            for (int e = 0; e < 4; e++) { S[j][e] = 0.0f; dP[j][e] = 0.0f; }
+-        }
+-        if constexpr (QWN % 2 == 0) {
+-            #pragma unroll
+-            for (int k = 0; k < D; k += 16) {
+-                uint32_t ka[4], va[4];  // {rows 0-7, 8-15} x {k, k + 8}
+-                ldmatrix_x4(ka, K_rows + k);
+-                ldmatrix_x4(va, V_rows + k);
+-                #pragma unroll
+-                for (int j = 0; j < QWN; j += 2) {
+-                    // matrices (j, k), (j, k + 8), (j + 1, k), (j + 1, k + 8)
+-                    const int row = qw0 + (j + (lm >> 1)) * 8 + lr, col = k + (lm & 1) * 8;
+-                    uint32_t qb[4], ob[4];
+-                    ldmatrix_x4(qb, smem_Q + row * LDH + col);
+-                    ldmatrix_x4(ob, smem_dO + row * LDH + col);
+-                    mma_m16n8k8(S[j], ka[0], ka[1], qb[0]);
+-                    mma_m16n8k8(S[j], ka[2], ka[3], qb[1]);
+-                    mma_m16n8k8(S[j + 1], ka[0], ka[1], qb[2]);
+-                    mma_m16n8k8(S[j + 1], ka[2], ka[3], qb[3]);
+-                    mma_m16n8k8(dP[j], va[0], va[1], ob[0]);
+-                    mma_m16n8k8(dP[j], va[2], va[3], ob[1]);
+-                    mma_m16n8k8(dP[j + 1], va[0], va[1], ob[2]);
+-                    mma_m16n8k8(dP[j + 1], va[2], va[3], ob[3]);
+-                }
+-            }
+-        } else {  // one n-tile: B matrices (k, k + 8, k + 16, k + 24) of the 8 queries
+-            #pragma unroll
+-            for (int k = 0; k < D; k += 32) {
+-                uint32_t ka[4], kb2[4], va[4], vb2[4];
+-                ldmatrix_x4(ka, K_rows + k);
+-                ldmatrix_x4(kb2, K_rows + k + 16);
+-                ldmatrix_x4(va, V_rows + k);
+-                ldmatrix_x4(vb2, V_rows + k + 16);
+-                const int row = qw0 + lr, col = k + lm * 8;
+-                uint32_t qb[4], ob[4];
+-                ldmatrix_x4(qb, smem_Q + row * LDH + col);
+-                ldmatrix_x4(ob, smem_dO + row * LDH + col);
+-                mma_m16n8k8(S[0], ka[0], ka[1], qb[0]);
+-                mma_m16n8k8(S[0], ka[2], ka[3], qb[1]);
+-                mma_m16n8k8(S[0], kb2[0], kb2[1], qb[2]);
+-                mma_m16n8k8(S[0], kb2[2], kb2[3], qb[3]);
+-                mma_m16n8k8(dP[0], va[0], va[1], ob[0]);
+-                mma_m16n8k8(dP[0], va[2], va[3], ob[1]);
+-                mma_m16n8k8(dP[0], vb2[0], vb2[1], ob[2]);
+-                mma_m16n8k8(dP[0], vb2[2], vb2[3], ob[3]);
+-            }
+-        }
+-
+-        // P^T (in S) and dS^T (in dP), element-wise: e = 0, 1 key g, e = 2, 3 key g + 8;
+-        // query qw0 + 8j + 2t + (e & 1)
+-        score_map.dispatch([&](auto softcap) {
++    const int key_row = band * 16 + (lm & 1) * 8 + lr;
++    const int key_col = (lm >> 1) * 8;
++
++    auto step = [&](int qh, int q_start, int valid_q) {
++        const int visible_keys = WideDense ? min(Bc, q_start + Br - kv_start) : Bc;
++        auto update_key_gradients = [&](int qw0) {
++            // S^T and dP^T for the band and this warp's queries: n-tile j = queries
++            // qw0 + 8j..+7. B = Q^T / dO^T from query rows (ldmatrix, no trans).
++            float S[QWN][4], dP[QWN][4];
+             #pragma unroll
+             for (int j = 0; j < QWN; j++) {
+                 #pragma unroll
+-                for (int e = 0; e < 4; e++) {
+-                    const int key = kv_start + band * 16 + g + (e >> 1) * 8;
+-                    const int q = qw0 + j * 8 + 2 * t + (e & 1);  // row within the query block
+-                    const bool masked = q >= valid_q || w.masked(q_start + q, key);
+-                    bwd_p_ds<decltype(softcap)::value>(score_map, masked, smem_L[q], smem_D[q], S[j][e], dP[j][e]);
+-                }
+-            }
+-        });
+-
+-        // dS^T (and P^T with kSplitD > 1) to shared memory, key-major: half2 of
+-        // queries 2t, 2t + 1 of each n-tile
+-        #pragma unroll
+-        for (int j = 0; j < QWN; j++) {
+-            const int qcol = qw0 + j * 8 + 2 * t;
+-            const int r0 = (band * 16 + g) * LDS + qcol, r1 = r0 + 8 * LDS;
+-            *reinterpret_cast<uint32_t*>(smem_dSt + r0) = pack_half2(dP[j][0], dP[j][1]);
+-            *reinterpret_cast<uint32_t*>(smem_dSt + r1) = pack_half2(dP[j][2], dP[j][3]);
+-            if constexpr (SPLIT > 1) {
+-                *reinterpret_cast<uint32_t*>(smem_Pt + r0) = pack_half2(S[j][0], S[j][1]);
+-                *reinterpret_cast<uint32_t*>(smem_Pt + r1) = pack_half2(S[j][2], S[j][3]);
+-            }
+-        }
+-        if constexpr (SPLIT > 1) band_barrier(band, SPLIT * 32);  // the band's P^T / dS^T complete
+-
+-        // dV += P^T dO and dK += dS^T Q over this warp's columns and all queries:
+-        // k-step j = queries 8j..8j+7; B = dO / Q [query, column] with
+-        // ldmatrix.trans: matrices (j, c), (j, c + 8), (j + 1, c), (j + 1, c + 8)
+-        #pragma unroll
+-        for (int j = 0; j < QN; j += 2) {
+-            uint32_t pa[4], sa[4];  // A of k-steps j ({0, 1}) and j + 1 ({2, 3})
+-            if constexpr (SPLIT > 1) {
+-                // key-major rows of the band: matrices (keys 0-7, j), (8-15, j), (0-7, j + 1), (8-15, j + 1)
+-                const int off = (band * 16 + (lm & 1) * 8 + lr) * LDS + (j + (lm >> 1)) * 8;
+-                ldmatrix_x4(pa, smem_Pt + off);
+-                ldmatrix_x4(sa, smem_dSt + off);
++                for (int e = 0; e < 4; e++) { S[j][e] = 0.0f; dP[j][e] = 0.0f; }
++            }
++            if constexpr (QWN % 2 == 0) {
++                #pragma unroll
++                for (int k = 0; k < D; k += 16) {
++                    uint32_t ka[4], va[4];  // {rows 0-7, 8-15} x {k, k + 8}
++                    ldmatrix_x4(ka, smem_K + smem_index<Compact, LDH>(key_row, key_col + k));
++                    if constexpr (WideDense) {
++                        #pragma unroll
++                        for (int i = 0; i < 4; ++i) va[i] = value_fragments[k / 16][i];
++                    } else {
++                        ldmatrix_x4(va, smem_V + smem_index<Compact, LDH>(key_row, key_col + k));
++                    }
++                    #pragma unroll
++                    for (int j = 0; j < QWN; j += 2) {
++                        // matrices (j, k), (j, k + 8), (j + 1, k), (j + 1, k + 8)
++                        const int row = qw0 + (j + (lm >> 1)) * 8 + lr, col = k + (lm & 1) * 8;
++                        uint32_t qb[4], ob[4];
++                        ldmatrix_x4(qb, smem_Q + smem_index<Compact, LDH>(row, col));
++                        ldmatrix_x4(ob, smem_dO + smem_index<Compact, LDH>(row, col));
++                        mma_m16n8k8(S[j], ka[0], ka[1], qb[0]);
++                        mma_m16n8k8(S[j], ka[2], ka[3], qb[1]);
++                        mma_m16n8k8(S[j + 1], ka[0], ka[1], qb[2]);
++                        mma_m16n8k8(S[j + 1], ka[2], ka[3], qb[3]);
++                        mma_m16n8k8(dP[j], va[0], va[1], ob[0]);
++                        mma_m16n8k8(dP[j], va[2], va[3], ob[1]);
++                        mma_m16n8k8(dP[j + 1], va[0], va[1], ob[2]);
++                        mma_m16n8k8(dP[j + 1], va[2], va[3], ob[3]);
++                    }
++                }
++            } else {  // one n-tile: B matrices (k, k + 8, k + 16, k + 24) of the 8 queries
++                #pragma unroll
++                for (int k = 0; k < D; k += 32) {
++                    uint32_t ka[4], kb2[4], va[4], vb2[4];
++                    ldmatrix_x4(ka, smem_K + smem_index<Compact, LDH>(key_row, key_col + k));
++                    ldmatrix_x4(kb2, smem_K + smem_index<Compact, LDH>(key_row, key_col + k + 16));
++                    ldmatrix_x4(va, smem_V + smem_index<Compact, LDH>(key_row, key_col + k));
++                    ldmatrix_x4(vb2, smem_V + smem_index<Compact, LDH>(key_row, key_col + k + 16));
++                    const int row = qw0 + lr, col = k + lm * 8;
++                    uint32_t qb[4], ob[4];
++                    ldmatrix_x4(qb, smem_Q + smem_index<Compact, LDH>(row, col));
++                    ldmatrix_x4(ob, smem_dO + smem_index<Compact, LDH>(row, col));
++                    mma_m16n8k8(S[0], ka[0], ka[1], qb[0]);
++                    mma_m16n8k8(S[0], ka[2], ka[3], qb[1]);
++                    mma_m16n8k8(S[0], kb2[0], kb2[1], qb[2]);
++                    mma_m16n8k8(S[0], kb2[2], kb2[3], qb[3]);
++                    mma_m16n8k8(dP[0], va[0], va[1], ob[0]);
++                    mma_m16n8k8(dP[0], va[2], va[3], ob[1]);
++                    mma_m16n8k8(dP[0], vb2[0], vb2[1], ob[2]);
++                    mma_m16n8k8(dP[0], vb2[2], vb2[3], ob[3]);
++                }
++            }
++
++            // P^T (in S) and dS^T (in dP), element-wise: e = 0, 1 key g, e = 2, 3 key g + 8;
++            // query qw0 + 8j + 2t + (e & 1)
++            if constexpr (DenseCausal) {
++                // Fully visible tiles use a branch-free probability and gradient update.
++                auto probability_gradients = [&](auto diagonal) {
++                    constexpr bool mask_diagonal = decltype(diagonal)::value;
++                    #pragma unroll
++                    for (int j = 0; j < QWN; j++) {
++                        #pragma unroll
++                        for (int e = 0; e < 4; e++) {
++                            const int key = kv_start + band * 16 + g + (e >> 1) * 8;
++                            const int q = qw0 + j * 8 + 2 * t + (e & 1);  // row within the query block
++                            const bool masked = mask_diagonal && (key > q_start + q || (Local && q_start + q - key > 255));
++                            const index_t row = (q_start + q) * a.l_stride;
++                            const float lse = Compact ? a.L[row] * kLog2e : smem_L[q];
++                            const float delta = Compact ? a.D[row] : smem_D[q];
++                            bwd_p_ds<false>(score_map, masked, lse, delta, S[j][e], dP[j][e]);
++                        }
++                    }
++                };
++                if (q_start < kv_start + Bc - 1 || (Local && q_start + Br - 1 > kv_start + 255)) {
++                    probability_gradients(std::true_type{});
++                }
++                else probability_gradients(std::false_type{});
+             } else {
+-                pa[0] = pack_half2(S[j][0], S[j][1]);         pa[1] = pack_half2(S[j][2], S[j][3]);
+-                pa[2] = pack_half2(S[j + 1][0], S[j + 1][1]); pa[3] = pack_half2(S[j + 1][2], S[j + 1][3]);
+-                sa[0] = pack_half2(dP[j][0], dP[j][1]);         sa[1] = pack_half2(dP[j][2], dP[j][3]);
+-                sa[2] = pack_half2(dP[j + 1][0], dP[j + 1][1]); sa[3] = pack_half2(dP[j + 1][2], dP[j + 1][3]);
+-            }
+-            const int row = (j + (lm >> 1)) * 8 + lr;
+-            #pragma unroll
+-            for (int n = 0; n < DN; n += 2) {
+-                const int col = part * DP + n * 8 + (lm & 1) * 8;
+-                uint32_t ob[4], qb[4];
+-                ldmatrix_x4_trans(ob, smem_dO + row * LDH + col);
+-                ldmatrix_x4_trans(qb, smem_Q + row * LDH + col);
+-                mma_m16n8k8(dV[n], pa[0], pa[1], ob[0]);
+-                mma_m16n8k8(dV[n + 1], pa[0], pa[1], ob[1]);
+-                mma_m16n8k8(dV[n], pa[2], pa[3], ob[2]);
+-                mma_m16n8k8(dV[n + 1], pa[2], pa[3], ob[3]);
+-                mma_m16n8k8(dK[n], sa[0], sa[1], qb[0]);
+-                mma_m16n8k8(dK[n + 1], sa[0], sa[1], qb[1]);
+-                mma_m16n8k8(dK[n], sa[2], sa[3], qb[2]);
+-                mma_m16n8k8(dK[n + 1], sa[2], sa[3], qb[3]);
++                score_map.dispatch([&](auto softcap) {
++                    #pragma unroll
++                    for (int j = 0; j < QWN; j++) {
++                        #pragma unroll
++                        for (int e = 0; e < 4; e++) {
++                            const int key = kv_start + band * 16 + g + (e >> 1) * 8;
++                            const int q = qw0 + j * 8 + 2 * t + (e & 1);  // row within the query block
++                            const bool masked = q >= valid_q || w.masked(q_start + q, key);
++                            bwd_p_ds<decltype(softcap)::value>(score_map, masked, smem_L[q], smem_D[q], S[j][e], dP[j][e]);
++                        }
++                    }
++                });
++            }
++
++            // dS^T (and P^T with kSplitD > 1) to shared memory, key-major: half2 of
++            // queries 2t, 2t + 1 of each n-tile
++            #pragma unroll
++            for (int j = 0; j < QWN; j++) {
++                const int qcol = qw0 + j * 8 + 2 * t;
++                const int r0 = smem_index<Compact, LDS>(band * 16 + g, qcol);
++                const int r1 = smem_index<Compact, LDS>(band * 16 + g + 8, qcol);
++                *reinterpret_cast<uint32_t*>(smem_dSt + r0) = pack_half2(dP[j][0], dP[j][1]);
++                *reinterpret_cast<uint32_t*>(smem_dSt + r1) = pack_half2(dP[j][2], dP[j][3]);
++                if constexpr (SPLIT > 1) {
++                    *reinterpret_cast<uint32_t*>(smem_Pt + r0) = pack_half2(S[j][0], S[j][1]);
++                    *reinterpret_cast<uint32_t*>(smem_Pt + r1) = pack_half2(S[j][2], S[j][3]);
++                }
++            }
++            if constexpr (SPLIT > 1) band_barrier(band, SPLIT * 32);  // the band's P^T / dS^T complete
++
++            // dV += P^T dO and dK += dS^T Q over this warp's columns and all queries:
++            // k-step j = queries 8j..8j+7; B = dO / Q [query, column] with
++            // ldmatrix.trans: matrices (j, c), (j, c + 8), (j + 1, c), (j + 1, c + 8)
++            #pragma unroll
++            for (int j = 0; j < (WideDense ? QWN : QN); j += 2) {
++                uint32_t pa[4], sa[4];  // A of k-steps j ({0, 1}) and j + 1 ({2, 3})
++                if constexpr (SPLIT > 1) {
++                    // key-major rows of the band: matrices (keys 0-7, j), (8-15, j), (0-7, j + 1), (8-15, j + 1)
++                    const int off = smem_index<Compact, LDS>(band * 16 + (lm & 1) * 8 + lr, (j + (lm >> 1)) * 8);
++                    ldmatrix_x4(pa, smem_Pt + off);
++                    ldmatrix_x4(sa, smem_dSt + off);
++                } else {
++                    pa[0] = pack_half2(S[j][0], S[j][1]);         pa[1] = pack_half2(S[j][2], S[j][3]);
++                    pa[2] = pack_half2(S[j + 1][0], S[j + 1][1]); pa[3] = pack_half2(S[j + 1][2], S[j + 1][3]);
++                    sa[0] = pack_half2(dP[j][0], dP[j][1]);         sa[1] = pack_half2(dP[j][2], dP[j][3]);
++                    sa[2] = pack_half2(dP[j + 1][0], dP[j + 1][1]); sa[3] = pack_half2(dP[j + 1][2], dP[j + 1][3]);
++                }
++                const int row = (WideDense ? qw0 : 0) + (j + (lm >> 1)) * 8 + lr;
++                #pragma unroll
++                for (int n = 0; n < DN; n += 2) {
++                    const int col = part * DP + n * 8 + (lm & 1) * 8;
++                    uint32_t ob[4], qb[4];
++                    ldmatrix_x4_trans(ob, smem_dO + smem_index<Compact, LDH>(row, col));
++                    ldmatrix_x4_trans(qb, smem_Q + smem_index<Compact, LDH>(row, col));
++                    mma_m16n8k8(dV[n], pa[0], pa[1], ob[0]);
++                    mma_m16n8k8(dV[n + 1], pa[0], pa[1], ob[1]);
++                    mma_m16n8k8(dV[n], pa[2], pa[3], ob[2]);
++                    mma_m16n8k8(dV[n + 1], pa[2], pa[3], ob[3]);
++                    mma_m16n8k8(dK[n], sa[0], sa[1], qb[0]);
++                    mma_m16n8k8(dK[n + 1], sa[0], sa[1], qb[1]);
++                    mma_m16n8k8(dK[n], sa[2], sa[3], qb[2]);
++                    mma_m16n8k8(dK[n + 1], sa[2], sa[3], qb[3]);
++                }
++            }
++        };
++
++        if (!WideDense || band * 16 < visible_keys) {
++            // Splitting the query work shortens the live range of S and dP.
++            #pragma unroll 1
++            for (int chunk = 0; chunk < QW / QueryChunk; ++chunk) {
++                update_key_gradients(query_base + chunk * QueryChunk);
+             }
+         }
+         __syncthreads();  // dS^T complete; P^T reads done
+@@ -805,11 +901,14 @@
+         for (int u = warp_id; u < UNITS; u += NUM_WARPS) {
+             const int q0 = (u / (D / 16)) * 16, c0 = (u % (D / 16)) * 16;
+             float acc[2][4] = {};
+-            #pragma unroll
++            #pragma unroll (WideDense ? 2 : Bc / 16)
+             for (int k = 0; k < Bc; k += 16) {
++                if constexpr (WideDense) {
++                    if (k >= visible_keys) break;
++                }
+                 uint32_t da[4], kb[4];
+-                ldmatrix_x4_trans(da, smem_dSt + (k + (lm >> 1) * 8 + lr) * LDS + q0 + (lm & 1) * 8);
+-                ldmatrix_x4_trans(kb, smem_K + (k + (lm & 1) * 8 + lr) * LDH + c0 + (lm >> 1) * 8);
++                ldmatrix_x4_trans(da, smem_dSt + smem_index<Compact, LDS>(k + (lm >> 1) * 8 + lr, q0 + (lm & 1) * 8));
++                ldmatrix_x4_trans(kb, smem_K + smem_index<Compact, LDH>(k + (lm & 1) * 8 + lr, c0 + (lm >> 1) * 8));
+                 mma_m16n8k8(acc[0], da[0], da[1], kb[0]);
+                 mma_m16n8k8(acc[0], da[2], da[3], kb[1]);
+                 mma_m16n8k8(acc[1], da[0], da[1], kb[2]);
+@@ -820,13 +919,34 @@
+                 #pragma unroll
+                 for (int e = 0; e < 4; e++) {
+                     const int row = q0 + g + (e >> 1) * 8, col = c0 + n * 8 + 2 * t + (e & 1);
+-                    if (row < valid_q && col < a.head_dim) ::atomicAdd(dQ_blk + row * a.dq_stride + col, acc[n][e]);
++                    if (DenseCausal || (row < valid_q && col < a.head_dim)) ::atomicAdd(dQ_blk + row * a.dq_stride + col, acc[n][e]);
+                 }
+             }
+         }
+         // No barrier here: the next query block first writes Q, dO, L, D (not
+         // read by the dQ step) and writes dS^T / P^T only after its first barrier.
+-    });
++    };
++
++    if constexpr (DenseCausal) {
++        // The launcher guarantees MHA, 1,024 rows, full tiles and no softcap.
++        const int query_limit = Local ? min(1024, kv_start + Bc + 255) : 1024;
++        for (int q_block = kv_start / Br; q_block * Br < query_limit; ++q_block) {
++            const int q_start = q_block * Br;
++            bwd_load<Compact, Br, D, NUM_THREADS, LDH>(a.Q + q_start * a.q_stride, a.q_stride, smem_Q, Br, D);
++            bwd_load<Compact, Br, D, NUM_THREADS, LDH>(a.dO + q_start * a.o_stride, a.o_stride, smem_dO, Br, D);
++            if constexpr (!Compact) {
++                for (int row = threadIdx.x; row < Br; row += NUM_THREADS) {
++                    const index_t row_offset = (q_start + row) * a.l_stride;
++                    smem_L[row] = a.L[row_offset] * kLog2e;
++                    smem_D[row] = a.D[row_offset];
++                }
++            }
++            __syncthreads();
++            step(0, q_start, Br);
++        }
++    } else {
++        bwd_q_loop<Br, Bc, D, NUM_THREADS, LDH>(a, smem_Q, smem_dO, smem_L, smem_D, step);
++    }
+ 
+     // dK, dV of the warp's band and slice: half2 at their accumulator positions
+     #pragma unroll
+@@ -835,7 +955,7 @@
+         #pragma unroll
+         for (int h = 0; h < 2; h++) {
+             const int key = band * 16 + g + h * 8;  // within the block
+-            if (key < valid_kv && col < a.head_dim) {
++            if (DenseCausal || (key < valid_kv && col < a.head_dim)) {
+                 *reinterpret_cast<half2*>(a.dK + (kv_start + key) * a.dk_stride + col) =
+                     __floats2half2_rn(dK[n][2 * h], dK[n][2 * h + 1]);
+                 *reinterpret_cast<half2*>(a.dV + (kv_start + key) * a.dv_stride + col) =
+@@ -849,6 +969,8 @@
+ #else  // __CUDA_ARCH__ < 750
+ // Stub body for older device code — never launched there: the host selects the
+ // family from the arch of the code that runs (compiled_arch_for).
++template <bool DenseCausal = false, bool Compact = false, bool Local = false,
++          bool WideDense = false>
+ struct BwdMma {
+     template <typename Tile>
+     static __device__ __forceinline__ void run(const BwdBlockArgs&) { __trap(); }
+@@ -961,12 +1083,32 @@
+ // FLASH_ATTN_LEGACY_FORCE_ARCH=volta), CUDA cores (sm 6.x or FORCE_ARCH=pascal).
+ template <typename F>
+ static void dispatch_bwd(int head_dim, int sm, F&& f) {
+-    if (sm >= 75)      dispatch_bwd_mma_tile(head_dim, [&](auto tile) { f(tile, BwdMma{}); });
++    if (sm >= 75)      dispatch_bwd_mma_tile(head_dim, [&](auto tile) { f(tile, BwdMma<>{}); });
+     else if (sm >= 70) dispatch_bwd_wmma_tile(head_dim, [&](auto tile) { f(tile, BwdWmma{}); });
+     else               dispatch_bwd_simt_tile(head_dim, [&](auto tile) { f(tile, BwdSimt{}); });
+ }
+ 
+ void flash_attn_bwd_launch(FlashAttnBwdParams& params, int sm, int total_k_blocks, cudaStream_t stream) {
++    // This specialization shares compact, swizzled tiles across the warp-level matrix loads.
++    if (sm == 75 && params.head_dim == 64 && params.seq_len_q == 1024 && params.seq_len_k == 1024 &&
++        params.cu_seqlens_q == nullptr && params.num_heads == params.num_heads_k && params.kv_group_splits == 1 &&
++        params.window_right == 0 && params.softcap == 0.0f) {
++        if (params.window_left < 0) {
++            // Wider key tiles reduce the number of partial dQ writes.
++            using WideTile = CompactBwdTile<64, 128, true>;
++            if (max_dynamic_smem_per_block() >= WideTile::smem_bytes()) {
++                launch_bwd<WideTile, BwdMma<true, true, false, true>>(params, total_k_blocks, stream);
++            } else {
++                launch_bwd<CompactBwdTile<32, 64>, BwdMma<true, true>>(params, total_k_blocks, stream);
++            }
++            return;
++        }
++        if (params.window_left == 255) {
++            // Keep two blocks resident while skipping invisible query tiles.
++            launch_bwd<CompactBwdTile<32, 64>, BwdMma<true, true, true>>(params, total_k_blocks, stream);
++            return;
++        }
++    }
+     dispatch_bwd(params.head_dim, sm, [&](auto tile, auto body) {
+         launch_bwd<decltype(tile), decltype(body)>(params, total_k_blocks, stream);
+     });
+--- a/csrc/flash_attn_legacy.cpp
++++ b/csrc/flash_attn_legacy.cpp
+@@ -425,9 +425,18 @@
+     double softmax_scale, bool is_causal, int64_t window_left, int64_t window_right, double softcap,
+     c10::optional<torch::Tensor> sinks
+ ) {
+-    dO = contiguous_aligned(dO);
+-    Q = contiguous_aligned(Q); K = contiguous_aligned(K); V = contiguous_aligned(V);
+-    O = contiguous_aligned(O);
++    auto aligned_rows = [](const torch::Tensor& t) {
++        if (t.dim() == 4 && t.stride(3) == 1 && t.stride(0) % 8 == 0 &&
++            t.stride(1) % 8 == 0 && t.stride(2) % 8 == 0 && t.stride(2) <= INT32_MAX &&
++            reinterpret_cast<uintptr_t>(t.data_ptr()) % 16 == 0) return t;
++        return contiguous_aligned(t);
++    };
++    dO = aligned_rows(dO); O = aligned_rows(O);
++    Q = aligned_rows(Q); K = aligned_rows(K); V = aligned_rows(V);
++    if (dO.strides() != O.strides()) {
++        dO = contiguous_aligned(dO);
++        O = contiguous_aligned(O);
++    }
+ 
+     for (const auto* t : {&dO, &Q, &K, &V, &O}) {
+         TORCH_CHECK(t->is_cuda() && t->dtype() == torch::kFloat16,
+@@ -1407,6 +1416,7 @@
+ 
+ // Helpers (host-side queries, not traced)
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
++    m.attr("hutter_sm75_causal_backward") = true;
+     m.def("compiled_archs", &flash_attn_legacy::compiled_archs,
+           "CUDA architectures this build contains, e.g. ['6.0', '7.0', '7.5+PTX']");
+     m.def("decode_max_rows", &flash_attn_legacy::flash_attn_decode_max_rows,

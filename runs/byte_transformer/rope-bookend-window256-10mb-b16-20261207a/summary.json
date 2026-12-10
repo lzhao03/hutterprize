@@ -1,0 +1,222 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "torch": "2.10.0+cu126",
+  "seeds": {
+    "model": 42,
+    "order": 42
+  },
+  "batch_size": 16,
+  "context": 1024,
+  "steps": 611,
+  "nominal_schedule_epochs": 5,
+  "schedule": "exp",
+  "optimizer": "cautious ANVIL II with normalized FP16 spectral maps",
+  "precision": "FP16 AMP, FP32 GEMM accumulation and reductions, FP32 evaluation",
+  "order_sha256": "c6422c4cd9ffc9fd93f91dfcaa1c181f42f22724f56e04ff75a3ed7efa51bf4f",
+  "method": "The arms used the same seven visits, four stored blocks, fresh shared seed-42 weights, batch size, shuffled targets and five-epoch optimizer schedule horizon. Block 1 shares weights between the first and final visit. Only token attention at X differs. The full arm reads all causal tokens. The windowed arm includes the current byte and the previous 255. Training uses the optimized Turing FP16 path with FP32 accumulation and split weight gradients. Both final checkpoints are scored in FP32 over the full train and held-out splits. Training times exclude compilation and scoring. TFLOP/s counts useful model matmuls with the window's number of causal query-key pairs.",
+  "splits": {
+    "train": {
+      "rows": 10000000,
+      "prior_bpb": 1.68099,
+      "prior_target_floor_count": 8,
+      "match_accuracy": 0.52419,
+      "raw_offset": 990000000,
+      "raw_bytes": 10000000,
+      "raw_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 60.86416554199968,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    },
+    "heldout": {
+      "rows": 1000000,
+      "prior_bpb": 1.94769,
+      "prior_target_floor_count": 1,
+      "match_accuracy": 0.455064,
+      "raw_offset": 989000000,
+      "raw_bytes": 1000000,
+      "raw_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 6.083549676004623,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    }
+  },
+  "arms": {
+    "full_at_x": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": true,
+        "bookend_loop": true
+      },
+      "optimized_attention": true,
+      "split_weight_gradients": true,
+      "parameters": 3225088,
+      "train_seconds": 48.792834362000576,
+      "train_bytes": 10000000,
+      "bytes_per_second": 204948.1267230483,
+      "warmup_seconds": 13.861352819003514,
+      "online_train_bpb": 3.251830885500796,
+      "updates": 611,
+      "overflow_retries": 0,
+      "peak_allocated_bytes": 1376032768,
+      "checkpoint": "full_at_x.pt",
+      "finite_weights_and_state": true,
+      "heldout_bpb": 2.138790475572669,
+      "heldout_eval_seconds": 6.130228110996541,
+      "train_bpb": 2.0138725022945314,
+      "train_eval_seconds": 62.816532451004605,
+      "checkpoint_sha256": "fb63dd4229280306b62a706d626b621d2f85bf2c93926aeee62c8ccbcda5f952",
+      "checkpoint_reloaded_and_verified": true,
+      "model_flops_per_byte": 44444160.0,
+      "model_tflops": 9.108747335779436,
+      "attention_window_at_x": 1024,
+      "causal_query_key_pairs_at_x_per_sequence": 524800
+    },
+    "window256_at_x": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": true,
+        "bookend_loop": true,
+        "bookend_window": 256
+      },
+      "optimized_attention": true,
+      "split_weight_gradients": true,
+      "parameters": 3225088,
+      "train_seconds": 50.91827672699583,
+      "train_bytes": 10000000,
+      "bytes_per_second": 196393.13509402814,
+      "warmup_seconds": 11.93072619799932,
+      "online_train_bpb": 3.2120849328199927,
+      "updates": 611,
+      "overflow_retries": 0,
+      "peak_allocated_bytes": 1376032768,
+      "checkpoint": "window256_at_x.pt",
+      "finite_weights_and_state": true,
+      "heldout_bpb": 2.1480360433616466,
+      "heldout_eval_seconds": 6.687203380002757,
+      "train_bpb": 2.014783087447226,
+      "train_eval_seconds": 66.84843010299664,
+      "checkpoint_sha256": "a804e9e896b81222642d105b1d0a013177c5c8993c4e4f5922dbeba942aa3a2d",
+      "checkpoint_reloaded_and_verified": true,
+      "model_flops_per_byte": 43558272.0,
+      "model_tflops": 8.554545597358423,
+      "attention_window_at_x": 256,
+      "causal_query_key_pairs_at_x_per_sequence": 229504
+    }
+  },
+  "complete": true,
+  "layer_visits": [
+    1,
+    "X",
+    2,
+    3,
+    2,
+    3,
+    1
+  ],
+  "stored_block_to_label": [
+    1,
+    2,
+    3,
+    "X"
+  ],
+  "isolated_attention_forward_and_backward": {
+    "batch": 16,
+    "context": 1024,
+    "heads": 4,
+    "head_dim": 64,
+    "full_x": {
+      "forward_ms": 1.055,
+      "backward_ms": 2.576
+    },
+    "window256_x": {
+      "forward_ms": 0.514,
+      "backward_ms": 1.786
+    },
+    "method": "One batch of generated FP16 tensors with CUDA events. PyTorch efficient forward and patched FlashAttention Legacy backward. The forward and gradients for a 256-token window matched dense FP32 masked attention to relative L2 within 0.00032."
+  },
+  "window256_minus_full_at_x": {
+    "train_bpb": 0.0009105851526944875,
+    "heldout_bpb": 0.00924556778897756,
+    "train_seconds": 2.1254423649952514,
+    "bytes_per_second_percent": -4.1742228952308285
+  },
+  "paired_full_training_steps": {
+    "method": "Five alternating pairs of complete training-step timings at batch 16, all started from the same epoch-one control checkpoint and optimizer state. Each timing starts after four untimed updates and includes sixteen updates on matched data already on the GPU.",
+    "timings": [
+      {
+        "order": [
+          "full_at_x",
+          "window256_at_x"
+        ],
+        "ms_per_step": {
+          "full_at_x": 81.29675674990722,
+          "window256_at_x": 80.1546096254242
+        },
+        "full_minus_window_ms": 1.1421471244830173
+      },
+      {
+        "order": [
+          "window256_at_x",
+          "full_at_x"
+        ],
+        "ms_per_step": {
+          "window256_at_x": 80.57985899995401,
+          "full_at_x": 81.81561606306786
+        },
+        "full_minus_window_ms": 1.2357570631138515
+      },
+      {
+        "order": [
+          "full_at_x",
+          "window256_at_x"
+        ],
+        "ms_per_step": {
+          "full_at_x": 82.02298687501752,
+          "window256_at_x": 80.75074062526255
+        },
+        "full_minus_window_ms": 1.2722462497549714
+      },
+      {
+        "order": [
+          "window256_at_x",
+          "full_at_x"
+        ],
+        "ms_per_step": {
+          "window256_at_x": 81.01418106252822,
+          "full_at_x": 82.25837131249136
+        },
+        "full_minus_window_ms": 1.2441902499631396
+      },
+      {
+        "order": [
+          "full_at_x",
+          "window256_at_x"
+        ],
+        "ms_per_step": {
+          "full_at_x": 82.36580806260463,
+          "window256_at_x": 81.27396181225777
+        },
+        "full_minus_window_ms": 1.0918462503468618
+      }
+    ],
+    "median_full_minus_window_ms": 1.2357570631138515,
+    "median_ms_per_step": {
+      "full_at_x": 82.02298687501752,
+      "window256_at_x": 80.75074062526255
+    },
+    "model_tflops_at_median_step": {
+      "full_at_x": 8.877671311208813,
+      "window256_at_x": 8.837797931289
+    }
+  }
+}

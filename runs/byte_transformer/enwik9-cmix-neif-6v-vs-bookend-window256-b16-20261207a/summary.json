@@ -1,0 +1,87 @@
+{
+  "complete": true,
+  "source_manifest": "data/enwik9-cmix-neif-2.0/manifest.json",
+  "stream_sha256": "c35d3073eeba70f22a2e08a50202b53eb95466e3e9f1f2702f6f9b3f96fd8718",
+  "target_bytes_per_arm": 501062281,
+  "batch_size": 16,
+  "epochs_per_arm": 1,
+  "sequence_length": 1024,
+  "hardware": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "method": "One fresh epoch over every byte of the reference cmix-neif coder stream per arm. Both arms use identical seed-42 starting weights, shuffled window targets, the same exponential schedule, and the optimized Turing FP16 training path with FP32 accumulation. The runs execute sequentially. Online bpb is measured over the full training pass. The endpoint metric is a fixed 1,024-window FP32 in-sample probe with the same sampling seed for both arms. Both are per transformed byte.",
+  "arms": {
+    "six_visit": {
+      "configuration": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": true
+      },
+      "layer_visits": [
+        1,
+        2,
+        3,
+        2,
+        3,
+        4
+      ],
+      "parameters": 3225088,
+      "fp32_in_sample_probe_bpb": 2.158689495179798,
+      "online_train_bpb": 2.2914710010792523,
+      "target_bytes": 501062281,
+      "optimizer_updates": 30583,
+      "loss_scaling_retries": 8,
+      "train_seconds": 2309.1878528480593,
+      "processed_bytes_per_second": 216986.36617285595,
+      "model_flops_per_byte": 38151168.0,
+      "model_tflops": 8.278283309570144,
+      "checkpoint": "six_visit/latest.pt",
+      "checkpoint_sha256": "5f3b601048023ae2c6928ec03ca670804bdb8a5e2f0a3190abb907d869956f67",
+      "checkpoint_reloaded_and_verified": true
+    },
+    "window256_at_x": {
+      "configuration": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": true,
+        "bookend_loop": true,
+        "bookend_window": 256
+      },
+      "layer_visits": [
+        1,
+        "X",
+        2,
+        3,
+        2,
+        3,
+        1
+      ],
+      "parameters": 3225088,
+      "fp32_in_sample_probe_bpb": 2.1558822989557886,
+      "online_train_bpb": 2.285461992360468,
+      "target_bytes": 501062281,
+      "optimizer_updates": 30583,
+      "loss_scaling_retries": 8,
+      "train_seconds": 2627.7121990200394,
+      "processed_bytes_per_second": 190683.8508368088,
+      "model_flops_per_byte": 43558272.0,
+      "model_tflops": 8.305859040757145,
+      "checkpoint": "window256_at_x/latest.pt",
+      "checkpoint_sha256": "0300cd6353e2949c1945b4ed73b679722fd92c1f9340a57ea3264caaf8a47e74",
+      "checkpoint_reloaded_and_verified": true
+    }
+  },
+  "window_minus_six_visit": {
+    "fp32_in_sample_probe_bpb": -0.0028071962240092674,
+    "online_train_bpb": -0.00600900871878407,
+    "train_seconds": 318.52434617198014,
+    "processed_bytes_per_second": -26302.51533604716,
+    "model_tflops": 0.027575731187001296
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "checkpoint_epochs": [
+    5,
+    8,
+    10
+  ],
+  "sample_contexts": 4096,
+  "tokens": 4194304,
+  "window_quintiles_by_epoch5_loss": [
+    {
+      "epoch5_bits_per_token": 0.7669064998626709,
+      "epoch8_bits_per_token": 0.7489963173866272,
+      "epoch10_bits_per_token": 0.7406846880912781,
+      "loss_share_epoch10": 0.07075284167514852
+    },
+    {
+      "epoch5_bits_per_token": 1.7580714225769043,
+      "epoch8_bits_per_token": 1.7192624807357788,
+      "epoch10_bits_per_token": 1.7015326023101807,
+      "loss_share_epoch10": 0.16233826884070157
+    },
+    {
+      "epoch5_bits_per_token": 2.3414716720581055,
+      "epoch8_bits_per_token": 2.2940878868103027,
+      "epoch10_bits_per_token": 2.2743310928344727,
+      "loss_share_epoch10": 0.21698728590385358
+    },
+    {
+      "epoch5_bits_per_token": 2.762022018432617,
+      "epoch8_bits_per_token": 2.71528959274292,
+      "epoch10_bits_per_token": 2.693965435028076,
+      "loss_share_epoch10": 0.2570232758864347
+    },
+    {
+      "epoch5_bits_per_token": 3.1459929943084717,
+      "epoch8_bits_per_token": 3.090445041656494,
+      "epoch10_bits_per_token": 3.0699853897094727,
+      "loss_share_epoch10": 0.29289832769386054
+    }
+  ],
+  "target_frequency_buckets": [
+    {
+      "rank": [
+        1,
+        32
+      ],
+      "token_share": 0.2889373302459717,
+      "epoch8_bits_per_token": 1.3556349277496338,
+      "epoch10_bits_per_token": 1.336429476737976
+    },
+    {
+      "rank": [
+        33,
+        128
+      ],
+      "token_share": 0.29997730255126953,
+      "epoch8_bits_per_token": 2.2389655113220215,
+      "epoch10_bits_per_token": 2.219970703125
+    },
+    {
+      "rank": [
+        129,
+        512
+      ],
+      "token_share": 0.31949591636657715,
+      "epoch8_bits_per_token": 2.4604101181030273,
+      "epoch10_bits_per_token": 2.447293758392334
+    },
+    {
+      "rank": [
+        513,
+        1024
+      ],
+      "token_share": 0.09158945083618164,
+      "epoch8_bits_per_token": 2.880894184112549,
+      "epoch10_bits_per_token": 2.858226776123047
+    }
+  ],
+  "epoch8_to_10_sample_improvement_bits_per_token": 0.01751398853957653,
+  "sample_context_standard_error": 0.0007646956364624202
+}

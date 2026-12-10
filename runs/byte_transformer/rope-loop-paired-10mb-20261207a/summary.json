@@ -1,0 +1,139 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "torch": "2.10.0+cu126",
+  "seeds": {
+    "model": 42,
+    "order": 42
+  },
+  "batch_size": 64,
+  "context": 1024,
+  "steps": 153,
+  "nominal_schedule_epochs": 5,
+  "schedule": "exp",
+  "optimizer": "cautious ANVIL II with normalized FP16 spectral maps",
+  "precision": "FP16 AMP, FP32 GEMM accumulation and reductions, FP32 evaluation",
+  "order_sha256": "c6422c4cd9ffc9fd93f91dfcaa1c181f42f22724f56e04ff75a3ed7efa51bf4f",
+  "method": "Fresh shared weights and common shuffled order. Zero-loss padded rows in the last batch. The common-path control shares the hybrid precision configuration. Hybrid compact feature prefetch depth 4.",
+  "splits": {
+    "train": {
+      "rows": 10000000,
+      "prior_bpb": 1.68099,
+      "prior_target_floor_count": 8,
+      "match_accuracy": 0.52419,
+      "raw_offset": 990000000,
+      "raw_bytes": 10000000,
+      "raw_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 60.86416554199968,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    },
+    "heldout": {
+      "rows": 1000000,
+      "prior_bpb": 1.94769,
+      "prior_target_floor_count": 1,
+      "match_accuracy": 0.455064,
+      "raw_offset": 989000000,
+      "raw_bytes": 1000000,
+      "raw_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 6.083549676004623,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    }
+  },
+  "arms": {
+    "byte_only": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": true
+      },
+      "optimized_attention": true,
+      "split_weight_gradients": true,
+      "parameters": 3225088,
+      "train_seconds": 37.792911756005196,
+      "train_bytes": 10000000,
+      "bytes_per_second": 264599.88223614515,
+      "warmup_seconds": 6.6637355250059045,
+      "online_train_bpb": 5.176496501087506,
+      "updates": 153,
+      "overflow_retries": 0,
+      "peak_allocated_bytes": 4179531776,
+      "checkpoint": "byte_only.pt",
+      "finite_weights_and_state": true,
+      "heldout_bpb": 4.01803730547589,
+      "heldout_eval_seconds": 5.20726062200265,
+      "train_bpb": 3.9922028571941746,
+      "train_eval_seconds": 53.191260354004044,
+      "checkpoint_sha256": "e439e7e401e782615ad7d919c968114ed63a44f031ef3e0ef9fa2e242bc3d1dd"
+    },
+    "ppmd_match": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": false,
+        "ppmd_match": true
+      },
+      "optimized_attention": false,
+      "split_weight_gradients": false,
+      "parameters": 3360768,
+      "train_seconds": 47.50872834100301,
+      "train_bytes": 10000000,
+      "bytes_per_second": 210487.63772886284,
+      "warmup_seconds": 3.7412589239975205,
+      "online_train_bpb": 1.8545736324069078,
+      "updates": 153,
+      "overflow_retries": 6,
+      "peak_allocated_bytes": 4826115072,
+      "checkpoint": "ppmd_match.pt",
+      "finite_weights_and_state": true,
+      "heldout_bpb": 1.8391193023627563,
+      "heldout_eval_seconds": 5.7681556879979325,
+      "train_bpb": 1.5564573418484247,
+      "train_eval_seconds": 57.59214441700169,
+      "feature_effects": {
+        "uniform_prior_max_logit_change": 12.470742225646973,
+        "no_match_max_logit_change": 1.4530010223388672
+      },
+      "checkpoint_sha256": "8bc85bb92a2048e5da9d174ceb2354f0a5a3bfe4dac6f23b410c6afc847556a3"
+    },
+    "byte_only_common_fp16": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": false
+      },
+      "optimized_attention": false,
+      "split_weight_gradients": false,
+      "parameters": 3225088,
+      "train_seconds": 44.97752293400117,
+      "train_bytes": 10000000,
+      "bytes_per_second": 222333.27554907228,
+      "warmup_seconds": 1.7556286730032298,
+      "online_train_bpb": 5.1764174746620855,
+      "updates": 153,
+      "overflow_retries": 0,
+      "peak_allocated_bytes": 4579305472,
+      "checkpoint": "byte_only_common_fp16.pt",
+      "finite_weights_and_state": true,
+      "heldout_bpb": 4.01789743987238,
+      "heldout_eval_seconds": 5.517228705000889,
+      "checkpoint_sha256": "ef1f6736cae2dd7d168adb20b46984bd3915ce59ddb0d7920f70b35f882f47b2"
+    }
+  },
+  "complete": true,
+  "heldout_cache_causality_probe_passed": true,
+  "heldout_bpb_gain_against_common_fp16": 2.1787781375096236,
+  "hybrid_training_overhead_percent_against_common_fp16": 5.62771189226241
+}

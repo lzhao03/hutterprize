@@ -1,0 +1,73 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "precision": "fp32",
+  "context_bytes": 1024,
+  "heldout_benchmark_bytes": 1000000,
+  "heldout_benchmark_order": [
+    "eager8",
+    "eager16",
+    "compiled16",
+    "compiled16",
+    "eager16",
+    "eager8"
+  ],
+  "heldout_benchmark": {
+    "first_batch_seconds": {
+      "eager8": 0.12456517899408937,
+      "eager16": 0.12643279701296706,
+      "compiled16": 7.2607221029902576
+    },
+    "measurements": {
+      "eager8": [
+        {
+          "bpb": 2.464777268410008,
+          "seconds": 6.269478961999994,
+          "peak_allocated_mib": 109.802734375
+        },
+        {
+          "bpb": 2.464777268410008,
+          "seconds": 6.377199497001129,
+          "peak_allocated_mib": 109.802734375
+        }
+      ],
+      "eager16": [
+        {
+          "bpb": 2.4647772754544173,
+          "seconds": 6.269760412003961,
+          "peak_allocated_mib": 197.927734375
+        },
+        {
+          "bpb": 2.4647772754544173,
+          "seconds": 6.339913147996413,
+          "peak_allocated_mib": 197.927734375
+        }
+      ],
+      "compiled16": [
+        {
+          "bpb": 2.464777272636654,
+          "seconds": 5.384678376998636,
+          "peak_allocated_mib": 137.927734375
+        },
+        {
+          "bpb": 2.464777272636654,
+          "seconds": 5.409444404998794,
+          "peak_allocated_mib": 137.927734375
+        }
+      ]
+    }
+  },
+  "full_train_score": {
+    "checkpoint": "runs/byte_transformer/enwik9-cmix-neif-30mb-bookend-window256-b16-3ep-exp5e-2-to-5e-4-20261207a/result/latest.pt",
+    "data_bytes": 30000000,
+    "bpb": 2.1533722082158553,
+    "bpb_delta": 8.277180718607724e-09,
+    "seconds": 172.3811991900002,
+    "eager8_seconds": 204.17120657399937,
+    "eager8_bpb": 2.1533721999386746,
+    "peak_allocated_mib": 137.927734375,
+    "heldout_bpb": 2.464777268410008
+  },
+  "full_train_score_speedup": 1.1844169058654705,
+  "compiled_full_score_min_bytes": 10000000,
+  "method": "The 1 MB passes used the same checkpoint and held-out split. Batch 16 pads the last batch with ignored targets. The full-score eager result comes from the earlier run of the same checkpoint and slice. The compiled full-score timing includes its setup."
+}

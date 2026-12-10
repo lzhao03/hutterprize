@@ -1,0 +1,160 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "model": "Seven-visit RoPE loop with a 256-token window at X",
+  "batch_size": 16,
+  "context": 1024,
+  "experts": 4,
+  "routed_experts_per_token": 1,
+  "comparisons": {
+    "triton": {
+      "run": "ragged-triton.json",
+      "arms": {
+        "dense": {
+          "parameters": 3225088,
+          "step_ms": 78.33086566643033,
+          "active_model_tflops": 9.110835702797317,
+          "batch_forward_backward_active_model_tflops": 10.039742773716466,
+          "phase_ms": {
+            "batch_and_forward": 22.656936168670654,
+            "backward": 48.42643165588379,
+            "optimizer": 7.19926393032074
+          }
+        },
+        "moe": {
+          "parameters": 9520640,
+          "step_ms": 375.63773895817576,
+          "active_model_tflops": 1.9017486947173023,
+          "batch_forward_backward_active_model_tflops": 1.998495271963207,
+          "phase_ms": {
+            "batch_and_forward": 143.2189178466797,
+            "backward": 214.2317008972168,
+            "optimizer": 17.948392391204834
+          }
+        }
+      }
+    },
+    "cublas": {
+      "run": "cublas-final.json",
+      "arms": {
+        "dense": {
+          "parameters": 3225088,
+          "step_ms": 78.16287874993577,
+          "active_model_tflops": 9.130415091920145,
+          "batch_forward_backward_active_model_tflops": 10.066689923537053,
+          "phase_ms": {
+            "batch_and_forward": 22.63107967376709,
+            "backward": 48.26200771331787,
+            "optimizer": 7.208855986595154
+          }
+        },
+        "moe": {
+          "parameters": 9520640,
+          "step_ms": 101.21309691688415,
+          "active_model_tflops": 7.058068158809403,
+          "batch_forward_backward_active_model_tflops": 8.535429837722878,
+          "phase_ms": {
+            "batch_and_forward": 25.51035213470459,
+            "backward": 58.18354320526123,
+            "optimizer": 17.53538417816162
+          }
+        }
+      }
+    },
+    "cublas_splitk": {
+      "run": "ragged-cublas-splitk.json",
+      "arms": {
+        "dense": {
+          "parameters": 3225088,
+          "step_ms": 78.26270679106528,
+          "active_model_tflops": 9.118795420087196,
+          "batch_forward_backward_active_model_tflops": 10.045384114040301,
+          "phase_ms": {
+            "batch_and_forward": 22.65173625946045,
+            "backward": 48.3917121887207,
+            "optimizer": 7.1751039028167725
+          }
+        },
+        "moe": {
+          "parameters": 9520640,
+          "step_ms": 105.27875745841204,
+          "active_model_tflops": 6.785446655619602,
+          "batch_forward_backward_active_model_tflops": 8.152961138680835,
+          "phase_ms": {
+            "batch_and_forward": 25.687928199768066,
+            "backward": 61.93218421936035,
+            "optimizer": 17.541576385498047
+          }
+        }
+      }
+    }
+  },
+  "cublas_routing_counts_by_visit": [
+    [
+      0,
+      122,
+      37,
+      16225
+    ],
+    [
+      6674,
+      2348,
+      5909,
+      1453
+    ],
+    [
+      3226,
+      0,
+      6275,
+      6883
+    ],
+    [
+      3468,
+      4663,
+      4147,
+      4106
+    ],
+    [
+      3562,
+      10,
+      8143,
+      4669
+    ],
+    [
+      3687,
+      4633,
+      3586,
+      4478
+    ],
+    [
+      1928,
+      5167,
+      2679,
+      6610
+    ]
+  ],
+  "cublas_numerical_checks": {
+    "triton_linear": {
+      "256_to_1024": {
+        "forward": 1.3744346688326914e-05,
+        "input_grad": 1.4889536032569595e-05,
+        "weight_grad": 1.0026968993770424e-05
+      },
+      "1024_to_256": {
+        "forward": 1.844814687501639e-05,
+        "input_grad": 1.2429698472260498e-05,
+        "weight_grad": 1.1226047718082555e-05
+      }
+    },
+    "cublas_mlp": {
+      "output": 0.0,
+      "dx": 0.0,
+      "d_up": 0.0,
+      "d_down": 0.0
+    }
+  },
+  "triton_ptx": {
+    "expert_specializations_examined": 12,
+    "emitted_scalar_fp32_fma": true,
+    "emitted_tensor_core_mma": false
+  }
+}

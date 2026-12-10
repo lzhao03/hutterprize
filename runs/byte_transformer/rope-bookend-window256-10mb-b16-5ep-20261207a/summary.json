@@ -1,0 +1,205 @@
+{
+  "complete": true,
+  "source_epoch_one": "runs/byte_transformer/rope-bookend-window256-10mb-b16-20261207a/summary.json",
+  "splits": {
+    "train": {
+      "raw_offset": 990000000,
+      "raw_bytes": 10000000,
+      "raw_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d"
+    },
+    "heldout": {
+      "raw_offset": 989000000,
+      "raw_bytes": 1000000,
+      "raw_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f"
+    }
+  },
+  "layer_visits": [
+    1,
+    "X",
+    2,
+    3,
+    2,
+    3,
+    1
+  ],
+  "epochs": 5,
+  "batch_size": 16,
+  "steps_per_epoch": 611,
+  "initial_checkpoint_epoch": 1,
+  "arms": {
+    "full_at_x": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": true,
+        "bookend_loop": true
+      },
+      "parameters": 3225088,
+      "updates": 3055,
+      "overflow_retries": 0,
+      "model_flops_per_byte": 44444160.0,
+      "train_seconds_all_epochs": 261.6323289050051,
+      "train_seconds_epochs_2_to_5": 212.83949454300455,
+      "model_tflops_epochs_2_to_5": 8.352615212778563,
+      "bytes_per_second_epochs_2_to_5": 187935.04507180615,
+      "final_fp32_train_bpb": 1.4526316444394354,
+      "final_fp32_train_score_seconds": 65.52414102900366,
+      "final_fp32_heldout_bpb": 1.7276080022981493,
+      "best_fp32_heldout_bpb": 1.7276080022981493,
+      "best_heldout_epoch": 5,
+      "history": [
+        {
+          "epoch": 1,
+          "step": 611,
+          "target_bytes": 10000000,
+          "train_seconds": 48.792834362000576,
+          "model_tflops": 9.108747335779436,
+          "online_train_bpb": 3.251830885500796,
+          "fp32_train_bpb": 2.0138725022945314,
+          "fp32_heldout_bpb": 2.138790475572669
+        },
+        {
+          "epoch": 2,
+          "step": 1222,
+          "target_bytes": 10000000,
+          "train_seconds": 55.60856285400223,
+          "model_tflops": 7.992323073819788,
+          "online_train_bpb": 1.8628321452012389,
+          "fp32_in_sample_probe_bpb": 1.7255283643311774,
+          "fp32_heldout_bpb": 1.9011778694995436
+        },
+        {
+          "epoch": 3,
+          "step": 1833,
+          "target_bytes": 10000000,
+          "train_seconds": 51.88839455199195,
+          "model_tflops": 8.565337275075477,
+          "online_train_bpb": 1.6656626865305522,
+          "fp32_in_sample_probe_bpb": 1.590847426980269,
+          "fp32_heldout_bpb": 1.8112171360999387
+        },
+        {
+          "epoch": 4,
+          "step": 2444,
+          "target_bytes": 10000000,
+          "train_seconds": 52.4497967010102,
+          "model_tflops": 8.473657248540677,
+          "online_train_bpb": 1.5570091449047656,
+          "fp32_in_sample_probe_bpb": 1.5107141806488187,
+          "fp32_heldout_bpb": 1.7537505534890758
+        },
+        {
+          "epoch": 5,
+          "step": 3055,
+          "target_bytes": 10000000,
+          "train_seconds": 52.89274043600017,
+          "model_tflops": 8.402695650412955,
+          "online_train_bpb": 1.4914259329961626,
+          "fp32_in_sample_probe_bpb": 1.4669110607309301,
+          "fp32_heldout_bpb": 1.7276080022981493
+        }
+      ],
+      "checkpoint": "full_at_x/latest.pt",
+      "checkpoint_sha256": "cdb9787923100d7adf4645a26610f3ab66a61bb75aaecc23d22162d560f43593",
+      "checkpoint_reloaded_and_verified": true
+    },
+    "window256_at_x": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 4,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": true,
+        "bookend_loop": true,
+        "bookend_window": 256
+      },
+      "parameters": 3225088,
+      "updates": 3055,
+      "overflow_retries": 0,
+      "model_flops_per_byte": 43558272.0,
+      "train_seconds_all_epochs": 265.16193361897604,
+      "train_seconds_epochs_2_to_5": 214.2436568919802,
+      "model_tflops_epochs_2_to_5": 8.132473583003057,
+      "bytes_per_second_epochs_2_to_5": 186703.31052166296,
+      "final_fp32_train_bpb": 1.428648926361379,
+      "final_fp32_train_score_seconds": 68.85111930599669,
+      "final_fp32_heldout_bpb": 1.6924369597431164,
+      "best_fp32_heldout_bpb": 1.6924369597431164,
+      "best_heldout_epoch": 5,
+      "history": [
+        {
+          "epoch": 1,
+          "step": 611,
+          "target_bytes": 10000000,
+          "train_seconds": 50.91827672699583,
+          "model_tflops": 8.554545597358423,
+          "online_train_bpb": 3.2120849328199927,
+          "fp32_train_bpb": 2.014783087447226,
+          "fp32_heldout_bpb": 2.1480360433616466
+        },
+        {
+          "epoch": 2,
+          "step": 1222,
+          "target_bytes": 10000000,
+          "train_seconds": 58.23739265398763,
+          "model_tflops": 7.479433747798028,
+          "online_train_bpb": 1.8618493376640473,
+          "fp32_in_sample_probe_bpb": 1.717775108302089,
+          "fp32_heldout_bpb": 1.9041665183391339
+        },
+        {
+          "epoch": 3,
+          "step": 1833,
+          "target_bytes": 10000000,
+          "train_seconds": 52.07329184800619,
+          "model_tflops": 8.364800928495129,
+          "online_train_bpb": 1.6509049459523826,
+          "fp32_in_sample_probe_bpb": 1.5640211075362778,
+          "fp32_heldout_bpb": 1.7804505706203704
+        },
+        {
+          "epoch": 4,
+          "step": 2444,
+          "target_bytes": 10000000,
+          "train_seconds": 51.95174151399988,
+          "model_tflops": 8.384371867160985,
+          "online_train_bpb": 1.5308009814728967,
+          "fp32_in_sample_probe_bpb": 1.4835661972159067,
+          "fp32_heldout_bpb": 1.7117413526595695
+        },
+        {
+          "epoch": 5,
+          "step": 3055,
+          "target_bytes": 10000000,
+          "train_seconds": 51.98123087598651,
+          "model_tflops": 8.379615346915992,
+          "online_train_bpb": 1.4666155025682341,
+          "fp32_in_sample_probe_bpb": 1.4421338924023306,
+          "fp32_heldout_bpb": 1.6924369597431164
+        }
+      ],
+      "checkpoint": "window256_at_x/latest.pt",
+      "checkpoint_sha256": "854680cc1bed1016ac59f0d9547357ef3b9ba99426093458591797ede5488e79",
+      "checkpoint_reloaded_and_verified": true
+    }
+  },
+  "method": "Each run resumed its own epoch-one checkpoint with the saved optimizer and loss scaler. Both arms use the original exponential five-epoch schedule. From epoch two onward, both use the resumable local trainer with the same seed for the shuffle in each epoch. The 10 MB training and 1 MB held-out data are the same raw slices used in epoch one. Held-out is scored over the entire 1 MB in FP32 each epoch. The final checkpoint is also scored on the full 10 MB.",
+  "window_minus_full": {
+    "heldout_bpb_by_epoch": [
+      0.00924556778897756,
+      0.002988648839590269,
+      -0.030766565479568353,
+      -0.04200920082950632,
+      -0.035171042555032894
+    ],
+    "final_train_bpb": -0.023982718078056298,
+    "final_heldout_bpb": -0.035171042555032894,
+    "train_bytes_per_second_pct_epochs_2_to_5": -0.6554043976590762
+  }
+}

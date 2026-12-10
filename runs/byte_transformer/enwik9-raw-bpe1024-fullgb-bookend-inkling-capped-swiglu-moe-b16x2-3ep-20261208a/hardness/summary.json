@@ -1,0 +1,1845 @@
+{
+  "raw_bytes": 1000000000,
+  "tokens": 453145684,
+  "pages": 243426,
+  "complete_pages": 243425,
+  "comparison_epochs": [
+    1,
+    3
+  ],
+  "scores": {
+    "1": 1.0484863375246853,
+    "3": 0.9861433970425899
+  },
+  "byte_attribution": "A BPE token's loss is allocated uniformly across the bytes it spans.",
+  "body_patterns": [
+    {
+      "region": "External URLs",
+      "bytes": 19496666,
+      "token_equivalent_count": 11315087.499999993,
+      "byte_share": 0.019496666,
+      "tokens_per_byte": 0.5803601241360955,
+      "epoch_1_bits": 29819201.91477028,
+      "epoch_1_bpb": 1.5294513387453157,
+      "epoch_1_bits_per_token": 2.6353487690457804,
+      "epoch_1_loss_share": 0.02844023889254372,
+      "epoch_3_bits": 27864712.87862939,
+      "epoch_3_bpb": 1.4292039920378894,
+      "epoch_3_bits_per_token": 2.4626157666592863,
+      "epoch_3_loss_share": 0.028256248495091795,
+      "bpb_improvement": 0.1002473467074263
+    },
+    {
+      "region": "Wiki table blocks",
+      "bytes": 26772734,
+      "token_equivalent_count": 14913669.0,
+      "byte_share": 0.026772734,
+      "tokens_per_byte": 0.5570469194517078,
+      "epoch_1_bits": 23930664.081846934,
+      "epoch_1_bpb": 0.8938446137718671,
+      "epoch_1_bits_per_token": 1.6046127939306507,
+      "epoch_1_loss_share": 0.022824011363222475,
+      "epoch_3_bits": 21911161.057152577,
+      "epoch_3_bpb": 0.8184132803602567,
+      "epoch_3_bits_per_token": 1.4691999036020296,
+      "epoch_3_loss_share": 0.022219041493218322,
+      "bpb_improvement": 0.07543133341161035
+    },
+    {
+      "region": "List and indentation lines",
+      "bytes": 188609819,
+      "token_equivalent_count": 93038524.0,
+      "byte_share": 0.188609819,
+      "tokens_per_byte": 0.4932856862558147,
+      "epoch_1_bits": 242963100.127544,
+      "epoch_1_bpb": 1.2881784279085915,
+      "epoch_1_bits_per_token": 2.6114247053999264,
+      "epoch_1_loss_share": 0.23172748316505717,
+      "epoch_3_bits": 227981585.78186807,
+      "epoch_3_bpb": 1.2087471744080729,
+      "epoch_3_bits_per_token": 2.45039985567557,
+      "epoch_3_loss_share": 0.23118502488134787,
+      "bpb_improvement": 0.0794312535005186
+    },
+    {
+      "region": "Math, code and preformatted blocks",
+      "bytes": 3372403,
+      "token_equivalent_count": 2267798.33333055,
+      "byte_share": 0.003372403,
+      "tokens_per_byte": 0.6724576906527927,
+      "epoch_1_bits": 3771638.635222898,
+      "epoch_1_bpb": 1.118383133695142,
+      "epoch_1_bits_per_token": 1.66312788037187,
+      "epoch_1_loss_share": 0.0035972224913556386,
+      "epoch_3_bits": 3478861.6061587483,
+      "epoch_3_bpb": 1.0315675813829925,
+      "epoch_3_bits_per_token": 1.5340260000321977,
+      "epoch_3_loss_share": 0.00352774415626747,
+      "bpb_improvement": 0.08681555231214944
+    },
+    {
+      "region": "Innermost wiki templates",
+      "bytes": 22992287,
+      "token_equivalent_count": 12940866.0,
+      "byte_share": 0.022992287,
+      "tokens_per_byte": 0.5628350933510877,
+      "epoch_1_bits": 21379429.32741028,
+      "epoch_1_bpb": 0.92985222946331,
+      "epoch_1_bits_per_token": 1.6520864467192753,
+      "epoch_1_loss_share": 0.020390756238067746,
+      "epoch_3_bits": 19139039.537086878,
+      "epoch_3_bpb": 0.8324113011066223,
+      "epoch_3_bits_per_token": 1.4789612640364933,
+      "epoch_3_loss_share": 0.019407968044489472,
+      "bpb_improvement": 0.09744092835668772
+    },
+    {
+      "region": "Runs of at least four digits",
+      "bytes": 11378652,
+      "token_equivalent_count": 7153850.753139628,
+      "byte_share": 0.011378652,
+      "tokens_per_byte": 0.6287081064733879,
+      "epoch_1_bits": 19577014.0729492,
+      "epoch_1_bpb": 1.7205038059823958,
+      "epoch_1_bits_per_token": 2.736570100285834,
+      "epoch_1_loss_share": 0.018671692107278683,
+      "epoch_3_bits": 18530063.57660617,
+      "epoch_3_bpb": 1.6284937421942571,
+      "epoch_3_bits_per_token": 2.5902222755309556,
+      "epoch_3_loss_share": 0.018790435176240284,
+      "bpb_improvement": 0.0920100637881387
+    },
+    {
+      "region": "Internal article link targets",
+      "bytes": 115485314,
+      "token_equivalent_count": 59157487.83333331,
+      "byte_share": 0.115485314,
+      "tokens_per_byte": 0.5122511753601269,
+      "epoch_1_bits": 152152957.06537992,
+      "epoch_1_bpb": 1.3175091428974244,
+      "epoch_1_bits_per_token": 2.5719982818412834,
+      "epoch_1_loss_share": 0.14511677607987683,
+      "epoch_3_bits": 139273382.96272945,
+      "epoch_3_bpb": 1.2059834981505047,
+      "epoch_3_bits_per_token": 2.3542815637322154,
+      "epoch_3_loss_share": 0.14123035593039057,
+      "bpb_improvement": 0.11152564474691973
+    },
+    {
+      "region": "Media, category and interlanguage link targets",
+      "bytes": 26982668,
+      "token_equivalent_count": 15055866.5,
+      "byte_share": 0.026982668,
+      "tokens_per_byte": 0.5579828688549257,
+      "epoch_1_bits": 25210803.306437686,
+      "epoch_1_bpb": 0.9343332285168274,
+      "epoch_1_bits_per_token": 1.674483717455763,
+      "epoch_1_loss_share": 0.02404495166427872,
+      "epoch_3_bits": 22755610.037582904,
+      "epoch_3_bpb": 0.8433417346862402,
+      "epoch_3_bits_per_token": 1.5114115177351568,
+      "epoch_3_loss_share": 0.023075356084952953,
+      "bpb_improvement": 0.09099149383058724
+    }
+  ],
+  "body_patterns_overlap": true,
+  "body_pattern_union_and_complement": [
+    {
+      "region": "Article body within any tracked pattern",
+      "bytes": 336433769,
+      "token_equivalent_count": 171896188.91844684,
+      "byte_share": 0.336433769,
+      "tokens_per_byte": 0.5109361923726713,
+      "epoch_1_bits": 402779580.6758979,
+      "epoch_1_bpb": 1.197203187638093,
+      "epoch_1_bits_per_token": 2.343155966459441,
+      "epoch_1_loss_share": 0.38415338975880065,
+      "epoch_3_bits": 373401483.9293256,
+      "epoch_3_bpb": 1.1098811068793917,
+      "epoch_3_bits_per_token": 2.1722499275797174,
+      "epoch_3_loss_share": 0.37864826256419076,
+      "bpb_improvement": 0.0873220807587014
+    },
+    {
+      "region": "Other article body text",
+      "bytes": 568928395,
+      "token_equivalent_count": 241586717.08155316,
+      "byte_share": 0.568928395,
+      "tokens_per_byte": 0.42463466264775407,
+      "epoch_1_bits": 612061427.1469212,
+      "epoch_1_bpb": 1.0758145181818903,
+      "epoch_1_bits_per_token": 2.5335061237671677,
+      "epoch_1_loss_share": 0.5837571795087991,
+      "epoch_3_bits": 581377154.7704092,
+      "epoch_3_bpb": 1.0218810660178232,
+      "epoch_3_bits_per_token": 2.4064947021658973,
+      "epoch_3_loss_share": 0.5895462632655041,
+      "bpb_improvement": 0.053933452164067086
+    }
+  ],
+  "structure": [
+    {
+      "region": "Other XML and document framing",
+      "bytes": 76491970,
+      "token_equivalent_count": 27851575.499999978,
+      "byte_share": 0.07649197,
+      "tokens_per_byte": 0.36411110211960784,
+      "epoch_1_bits": 7526819.615858778,
+      "epoch_1_bpb": 0.09840012769783257,
+      "epoch_1_bits_per_token": 0.27024753468107343,
+      "epoch_1_loss_share": 0.007178748398027236,
+      "epoch_3_bits": 6951413.739487382,
+      "epoch_3_bpb": 0.0908776926452199,
+      "epoch_3_bits_per_token": 0.24958781019362394,
+      "epoch_3_loss_share": 0.007049090183369308,
+      "bpb_improvement": 0.007522435052612672
+    },
+    {
+      "region": "Article titles",
+      "bytes": 4354599,
+      "token_equivalent_count": 2273888.0,
+      "byte_share": 0.004354599,
+      "tokens_per_byte": 0.5221808024114275,
+      "epoch_1_bits": 7527976.988602543,
+      "epoch_1_bpb": 1.7287417253810382,
+      "epoch_1_bits_per_token": 3.310619075610823,
+      "epoch_1_loss_share": 0.007179852249076451,
+      "epoch_3_bits": 7103709.697903907,
+      "epoch_3_bpb": 1.6313120215900263,
+      "epoch_3_bits_per_token": 3.12403675902415,
+      "epoch_3_loss_share": 0.007203526098950404,
+      "bpb_improvement": 0.0974297037910119
+    },
+    {
+      "region": "Page, revision and contributor IDs",
+      "bytes": 4369638,
+      "token_equivalent_count": 3303350.0,
+      "byte_share": 0.004369638,
+      "tokens_per_byte": 0.7559779551532644,
+      "epoch_1_bits": 9013171.411208905,
+      "epoch_1_bpb": 2.0626814878506883,
+      "epoch_1_bits_per_token": 2.7284942289520955,
+      "epoch_1_loss_share": 0.008596365149104007,
+      "epoch_3_bits": 8462568.18128594,
+      "epoch_3_bpb": 1.9366748873215447,
+      "epoch_3_bits_per_token": 2.5618139710554257,
+      "epoch_3_loss_share": 0.008581478319141913,
+      "bpb_improvement": 0.1260066005291436
+    },
+    {
+      "region": "Revision timestamps",
+      "bytes": 4868520,
+      "token_equivalent_count": 3472199.0,
+      "byte_share": 0.00486852,
+      "tokens_per_byte": 0.7131939480581367,
+      "epoch_1_bits": 4357766.640209497,
+      "epoch_1_bpb": 0.8950906312820933,
+      "epoch_1_bits_per_token": 1.25504518612254,
+      "epoch_1_loss_share": 0.004156245517225825,
+      "epoch_3_bits": 4095209.5363003737,
+      "epoch_3_bpb": 0.8411610789932821,
+      "epoch_3_bits_per_token": 1.1794282344705398,
+      "epoch_3_loss_share": 0.0041527525799815385,
+      "bpb_improvement": 0.053929552288811244
+    },
+    {
+      "region": "Contributor names and IPs",
+      "bytes": 2277996,
+      "token_equivalent_count": 1507393.0,
+      "byte_share": 0.002277996,
+      "tokens_per_byte": 0.6617188967847178,
+      "epoch_1_bits": 4320961.142979198,
+      "epoch_1_bpb": 1.8968256059181834,
+      "epoch_1_bits_per_token": 2.8665126765078504,
+      "epoch_1_loss_share": 0.004121142058160073,
+      "epoch_3_bits": 3957827.958061797,
+      "epoch_3_bpb": 1.7374165529973702,
+      "epoch_3_bits_per_token": 2.625611209592851,
+      "epoch_3_loss_share": 0.004013440611102996,
+      "bpb_improvement": 0.1594090529208132
+    },
+    {
+      "region": "Redirect text",
+      "bytes": 2275113,
+      "token_equivalent_count": 1254372.500000022,
+      "byte_share": 0.002275113,
+      "tokens_per_byte": 0.5513451419775729,
+      "epoch_1_bits": 898633.9030073086,
+      "epoch_1_bpb": 0.3949842944096881,
+      "epoch_1_bits_per_token": 0.7164011511790102,
+      "epoch_1_loss_share": 0.0008570773608064791,
+      "epoch_3_bits": 794029.2298157543,
+      "epoch_3_bpb": 0.34900650201363814,
+      "epoch_3_bits_per_token": 0.6330091179579754,
+      "epoch_3_loss_share": 0.0008051863777590771,
+      "bpb_improvement": 0.04597779239604993
+    },
+    {
+      "region": "Article body",
+      "bytes": 905362164,
+      "token_equivalent_count": 413482906.0,
+      "byte_share": 0.905362164,
+      "tokens_per_byte": 0.45670442441860204,
+      "epoch_1_bits": 1014841007.8228191,
+      "epoch_1_bpb": 1.1209227071508359,
+      "epoch_1_bits_per_token": 2.4543723406616937,
+      "epoch_1_loss_share": 0.9679105692675999,
+      "epoch_3_bits": 954778638.6997348,
+      "epoch_3_bpb": 1.0545819967574157,
+      "epoch_3_bits_per_token": 2.309112722303772,
+      "epoch_3_loss_share": 0.9681945258296948,
+      "bpb_improvement": 0.06634071039342015
+    }
+  ],
+  "character_types": [
+    {
+      "region": "ASCII letters",
+      "bytes": 686128101,
+      "token_equivalent_count": 283466791.1829722,
+      "byte_share": 0.686128101,
+      "tokens_per_byte": 0.4131397486414453,
+      "epoch_1_bits": 683117986.945287,
+      "epoch_1_bpb": 0.9956128978680134,
+      "epoch_1_bits_per_token": 2.4098695444869516,
+      "epoch_1_loss_share": 0.6515277905843039,
+      "epoch_3_bits": 639111734.9799985,
+      "epoch_3_bpb": 0.931475819236266,
+      "epoch_3_bits_per_token": 2.254626484862082,
+      "epoch_3_loss_share": 0.6480920897474673,
+      "bpb_improvement": 0.06413707863174745
+    },
+    {
+      "region": "ASCII digits",
+      "bytes": 34486315,
+      "token_equivalent_count": 23757703.583333332,
+      "byte_share": 0.034486315,
+      "tokens_per_byte": 0.6889023539723896,
+      "epoch_1_bits": 66492148.68434415,
+      "epoch_1_bpb": 1.9280734599896843,
+      "epoch_1_bits_per_token": 2.798761608044903,
+      "epoch_1_loss_share": 0.06341727717818609,
+      "epoch_3_bits": 63137321.49902694,
+      "epoch_3_bpb": 1.830793504583686,
+      "epoch_3_bits_per_token": 2.657551529657078,
+      "epoch_3_loss_share": 0.06402448334428197,
+      "bpb_improvement": 0.09727995540599821
+    },
+    {
+      "region": "ASCII punctuation and controls",
+      "bytes": 122688825,
+      "token_equivalent_count": 76641387.21666667,
+      "byte_share": 0.122688825,
+      "tokens_per_byte": 0.6246810760203031,
+      "epoch_1_bits": 92960753.54577188,
+      "epoch_1_bpb": 0.7576953609733558,
+      "epoch_1_bits_per_token": 1.2129315102683365,
+      "epoch_1_loss_share": 0.08866186445999658,
+      "epoch_3_bits": 86286864.44366153,
+      "epoch_3_bpb": 0.7032984825118468,
+      "epoch_3_bits_per_token": 1.1258520699752852,
+      "epoch_3_loss_share": 0.08749930760823717,
+      "bpb_improvement": 0.05439687846150898
+    },
+    {
+      "region": "ASCII whitespace",
+      "bytes": 152316328,
+      "token_equivalent_count": 65006531.017027386,
+      "byte_share": 0.152316328,
+      "tokens_per_byte": 0.4267863588270549,
+      "epoch_1_bits": 195883491.88385102,
+      "epoch_1_bpb": 1.2860308179425848,
+      "epoch_1_bits_per_token": 3.0132894159902577,
+      "epoch_1_loss_share": 0.18682503040173298,
+      "epoch_3_bits": 188574425.93343768,
+      "epoch_3_bpb": 1.2380447218596136,
+      "epoch_3_bits_per_token": 2.900853544762198,
+      "epoch_3_loss_share": 0.1912241429582816,
+      "bpb_improvement": 0.04798609608297122
+    },
+    {
+      "region": "Non-ASCII UTF-8 bytes",
+      "bytes": 4380431,
+      "token_equivalent_count": 4273271.0,
+      "byte_share": 0.004380431,
+      "tokens_per_byte": 0.9755366538132891,
+      "epoch_1_bits": 10031956.464923419,
+      "epoch_1_bpb": 2.2901756619208062,
+      "epoch_1_bits_per_token": 2.3476059592109695,
+      "epoch_1_loss_share": 0.009568037375296011,
+      "epoch_3_bits": 9033050.18558451,
+      "epoch_3_bpb": 2.0621373069418305,
+      "epoch_3_bits_per_token": 2.113849129995385,
+      "epoch_3_loss_share": 0.009159976340838783,
+      "bpb_improvement": 0.22803835497897573
+    }
+  ],
+  "token_groups": [
+    {
+      "region": "1 byte",
+      "bytes": 151510061,
+      "token_equivalent_count": 151510061.0,
+      "byte_share": 0.151510061,
+      "tokens_per_byte": 1.0,
+      "epoch_1_bits": 267160711.05457044,
+      "epoch_1_bpb": 1.7633199359253802,
+      "epoch_1_bits_per_token": 1.7633199359253802,
+      "epoch_1_loss_share": 0.2548060966490948,
+      "epoch_3_bits": 251482663.81245223,
+      "epoch_3_bpb": 1.6598413475158738,
+      "epoch_3_bits_per_token": 1.6598413475158738,
+      "epoch_3_loss_share": 0.25501632375843114,
+      "bpb_improvement": 0.10347858840950641
+    },
+    {
+      "region": "2 bytes",
+      "bytes": 314431000,
+      "token_equivalent_count": 157215500.0,
+      "byte_share": 0.314431,
+      "tokens_per_byte": 0.5,
+      "epoch_1_bits": 410573754.2037033,
+      "epoch_1_bpb": 1.3057674154383736,
+      "epoch_1_bits_per_token": 2.611534830876747,
+      "epoch_1_loss_share": 0.391587128519962,
+      "epoch_3_bits": 386142919.5470624,
+      "epoch_3_bpb": 1.22806885945426,
+      "epoch_3_bits_per_token": 2.45613771890852,
+      "epoch_3_loss_share": 0.3915687319968797,
+      "bpb_improvement": 0.07769855598411368
+    },
+    {
+      "region": "3 bytes",
+      "bytes": 263406687,
+      "token_equivalent_count": 87802229.0,
+      "byte_share": 0.263406687,
+      "tokens_per_byte": 0.3333333333333333,
+      "epoch_1_bits": 224310053.4013676,
+      "epoch_1_bpb": 0.8515731166740182,
+      "epoch_1_bits_per_token": 2.554719350022055,
+      "epoch_1_loss_share": 0.2139370303393071,
+      "epoch_3_bits": 209404812.50376335,
+      "epoch_3_bpb": 0.7949866986625261,
+      "epoch_3_bits_per_token": 2.3849600959875783,
+      "epoch_3_loss_share": 0.2123472236712847,
+      "bpb_improvement": 0.05658641801149211
+    },
+    {
+      "region": "4 or more bytes",
+      "bytes": 270652252,
+      "token_equivalent_count": 56617894.0,
+      "byte_share": 0.270652252,
+      "tokens_per_byte": 0.20919055201506323,
+      "epoch_1_bits": 146441818.86453792,
+      "epoch_1_bpb": 0.5410700180116659,
+      "epoch_1_bits_per_token": 2.5864935715294872,
+      "epoch_1_loss_share": 0.1396697444911533,
+      "epoch_3_bits": 139113001.17843115,
+      "epoch_3_bpb": 0.5139916632891388,
+      "epoch_3_bits_per_token": 2.457050083467095,
+      "epoch_3_loss_share": 0.14106772057251132,
+      "bpb_improvement": 0.027078354722527065
+    },
+    {
+      "region": "Vocab items under 100K occurrences",
+      "bytes": 13876543,
+      "token_equivalent_count": 6163014.0,
+      "byte_share": 0.013876543,
+      "tokens_per_byte": 0.4441317985322425,
+      "epoch_1_bits": 18336470.717814267,
+      "epoch_1_bpb": 1.3214004898636689,
+      "epoch_1_bits_per_token": 2.9752440474440376,
+      "epoch_1_loss_share": 0.017488516599180347,
+      "epoch_3_bits": 16504630.404530458,
+      "epoch_3_bpb": 1.1893906432265196,
+      "epoch_3_bits_per_token": 2.6780128042108062,
+      "epoch_3_loss_share": 0.016736542022212263,
+      "bpb_improvement": 0.13200984663714932
+    },
+    {
+      "region": "Vocab items 100K to under 1M occurrences",
+      "bytes": 559322539,
+      "token_equivalent_count": 196806488.0,
+      "byte_share": 0.559322539,
+      "tokens_per_byte": 0.3518658274559538,
+      "epoch_1_bits": 554142705.4423983,
+      "epoch_1_bpb": 0.9907390938207807,
+      "epoch_1_bits_per_token": 2.8156729540461,
+      "epoch_1_loss_share": 0.528516858646574,
+      "epoch_3_bits": 519926446.8029803,
+      "epoch_3_bpb": 0.9295646260430429,
+      "epoch_3_bits_per_token": 2.64181558284288,
+      "epoch_3_loss_share": 0.5272320925762134,
+      "bpb_improvement": 0.06117446777773783
+    },
+    {
+      "region": "Vocab items with at least 1M occurrences",
+      "bytes": 426800918,
+      "token_equivalent_count": 250176182.0,
+      "byte_share": 0.426800918,
+      "tokens_per_byte": 0.5861659885183284,
+      "epoch_1_bits": 476007161.36396646,
+      "epoch_1_bpb": 1.1152908564361768,
+      "epoch_1_bits_per_token": 1.9026877681104208,
+      "epoch_1_loss_share": 0.4539946247537626,
+      "epoch_3_bits": 449712319.83419836,
+      "epoch_3_bpb": 1.0536817070159121,
+      "epoch_3_bits_per_token": 1.7975824726360177,
+      "epoch_3_loss_share": 0.4560313654006812,
+      "bpb_improvement": 0.06160914942026463
+    }
+  ],
+  "context_positions": [
+    {
+      "region": "0",
+      "bytes": 975870,
+      "token_equivalent_count": 442526.0,
+      "byte_share": 0.00097587,
+      "tokens_per_byte": 0.45346818736102146,
+      "epoch_1_bits": 3870400.2967339214,
+      "epoch_1_bpb": 3.9661023463513803,
+      "epoch_1_bits_per_token": 8.746153438970639,
+      "epoch_1_loss_share": 0.003691417005844196,
+      "epoch_3_bits": 3864705.6401882707,
+      "epoch_3_bpb": 3.9602668800027367,
+      "epoch_3_bits_per_token": 8.733284914758162,
+      "epoch_3_loss_share": 0.003919009803014846,
+      "bpb_improvement": 0.005835466348643514
+    },
+    {
+      "region": "1–15",
+      "bytes": 14646461,
+      "token_equivalent_count": 6637890.0,
+      "byte_share": 0.014646461,
+      "tokens_per_byte": 0.4532077749020736,
+      "epoch_1_bits": 23595693.96872088,
+      "epoch_1_bpb": 1.6110167479175261,
+      "epoch_1_bits_per_token": 3.554697949005012,
+      "epoch_1_loss_share": 0.022504531651243713,
+      "epoch_3_bits": 22829923.639582466,
+      "epoch_3_bpb": 1.5587331055319416,
+      "epoch_3_bits_per_token": 3.43933443301749,
+      "epoch_3_loss_share": 0.023150713890138716,
+      "bpb_improvement": 0.05228364238558458
+    },
+    {
+      "region": "16–63",
+      "bytes": 46885274,
+      "token_equivalent_count": 21241248.0,
+      "byte_share": 0.046885274,
+      "tokens_per_byte": 0.4530473256912181,
+      "epoch_1_bits": 56356958.03747664,
+      "epoch_1_bpb": 1.2020183146946446,
+      "epoch_1_bits_per_token": 2.653184880543584,
+      "epoch_1_loss_share": 0.053750779595780646,
+      "epoch_3_bits": 53216312.72459195,
+      "epoch_3_bpb": 1.1350325632008027,
+      "epoch_3_bits_per_token": 2.5053289112104875,
+      "epoch_3_loss_share": 0.05396407143645218,
+      "bpb_improvement": 0.0669857514938419
+    },
+    {
+      "region": "64–255",
+      "bytes": 187518208,
+      "token_equivalent_count": 84964820.0,
+      "byte_share": 0.187518208,
+      "tokens_per_byte": 0.4531017062620394,
+      "epoch_1_bits": 201330670.1444811,
+      "epoch_1_bpb": 1.0736593117639066,
+      "epoch_1_bits_per_token": 2.3695768453870802,
+      "epoch_1_loss_share": 0.19202030864779007,
+      "epoch_3_bits": 189201882.36620015,
+      "epoch_3_bpb": 1.008978724701764,
+      "epoch_3_bits_per_token": 2.2268261424693203,
+      "epoch_3_loss_share": 0.19186041597358972,
+      "bpb_improvement": 0.06468058706214252
+    },
+    {
+      "region": "256–1023",
+      "bytes": 749974187,
+      "token_equivalent_count": 339859200.0,
+      "byte_share": 0.749974187,
+      "tokens_per_byte": 0.45316119659995713,
+      "epoch_1_bits": 763332615.0767645,
+      "epoch_1_bpb": 1.017811850472081,
+      "epoch_1_bits_per_token": 2.2460260457176515,
+      "epoch_1_loss_share": 0.7280329630988565,
+      "epoch_3_bits": 717030572.6711435,
+      "epoch_3_bpb": 0.9560736690676842,
+      "epoch_3_bits_per_token": 2.1097871491227647,
+      "epoch_3_loss_share": 0.7271057888959086,
+      "bpb_improvement": 0.0617381814043968
+    }
+  ],
+  "contiguous_100mb_blocks": [
+    {
+      "region": "0–100,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 45628897.25,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.4562889725,
+      "epoch_1_bits": 121992400.94413248,
+      "epoch_1_bpb": 1.2199240094413248,
+      "epoch_1_bits_per_token": 2.673577673283184,
+      "epoch_1_loss_share": 0.11635096860884017,
+      "epoch_3_bits": 114975328.89311516,
+      "epoch_3_bpb": 1.1497532889311517,
+      "epoch_3_bits_per_token": 2.5197919700572022,
+      "epoch_3_loss_share": 0.11659088245981489,
+      "bpb_improvement": 0.07017072051017315
+    },
+    {
+      "region": "100,000,000–200,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 45638365.75,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.4563836575,
+      "epoch_1_bits": 121526051.46717355,
+      "epoch_1_bpb": 1.2152605146717355,
+      "epoch_1_bits_per_token": 2.6628046265476444,
+      "epoch_1_loss_share": 0.11590618505728727,
+      "epoch_3_bits": 114387237.02258259,
+      "epoch_3_bpb": 1.143872370225826,
+      "epoch_3_bits_per_token": 2.5063832839497016,
+      "epoch_3_loss_share": 0.11599452713025912,
+      "bpb_improvement": 0.07138814444590946
+    },
+    {
+      "region": "200,000,000–300,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 45896673.0,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.45896673,
+      "epoch_1_bits": 117263363.91268039,
+      "epoch_1_bpb": 1.172633639126804,
+      "epoch_1_bits_per_token": 2.554942575307809,
+      "epoch_1_loss_share": 0.11184062177626569,
+      "epoch_3_bits": 110356316.80144668,
+      "epoch_3_bpb": 1.1035631680144669,
+      "epoch_3_bits_per_token": 2.4044513379313286,
+      "epoch_3_loss_share": 0.11190696721430318,
+      "bpb_improvement": 0.0690704711123371
+    },
+    {
+      "region": "300,000,000–400,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 46044977.0,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.46044977,
+      "epoch_1_bits": 115813879.32096809,
+      "epoch_1_bpb": 1.158138793209681,
+      "epoch_1_bits_per_token": 2.5152337315961324,
+      "epoch_1_loss_share": 0.11045816733710313,
+      "epoch_3_bits": 108941781.46975833,
+      "epoch_3_bpb": 1.0894178146975833,
+      "epoch_3_bits_per_token": 2.3659862284165833,
+      "epoch_3_loss_share": 0.11047255581335431,
+      "bpb_improvement": 0.06872097851209769
+    },
+    {
+      "region": "400,000,000–500,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 44223798.66666666,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.4422379866666666,
+      "epoch_1_bits": 80588243.45746392,
+      "epoch_1_bpb": 0.8058824345746392,
+      "epoch_1_bits_per_token": 1.82228225270496,
+      "epoch_1_loss_share": 0.07686151032518014,
+      "epoch_3_bits": 75648326.41635996,
+      "epoch_3_bpb": 0.7564832641635996,
+      "epoch_3_bits_per_token": 1.710579567950577,
+      "epoch_3_loss_share": 0.07671128422420785,
+      "bpb_improvement": 0.049399170411039584
+    },
+    {
+      "region": "500,000,000–600,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 41829305.33333334,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.41829305333333344,
+      "epoch_1_bits": 49518259.35554707,
+      "epoch_1_bpb": 0.49518259355547073,
+      "epoch_1_bits_per_token": 1.1838173969407635,
+      "epoch_1_loss_share": 0.047228330578395566,
+      "epoch_3_bits": 46359090.26705116,
+      "epoch_3_bpb": 0.4635909026705116,
+      "epoch_3_bits_per_token": 1.1082921386721687,
+      "epoch_3_loss_share": 0.04701049604558574,
+      "bpb_improvement": 0.03159169088495911
+    },
+    {
+      "region": "600,000,000–700,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 45692542.5,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.456925425,
+      "epoch_1_bits": 114011959.10180795,
+      "epoch_1_bpb": 1.1401195910180795,
+      "epoch_1_bits_per_token": 2.4951984035864925,
+      "epoch_1_loss_share": 0.10873957534913865,
+      "epoch_3_bits": 107263212.60033989,
+      "epoch_3_bpb": 1.0726321260033989,
+      "epoch_3_bits_per_token": 2.347499323337936,
+      "epoch_3_loss_share": 0.10877040085855523,
+      "bpb_improvement": 0.06748746501468061
+    },
+    {
+      "region": "700,000,000–800,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 46387831.0,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.46387831,
+      "epoch_1_bits": 112702882.95346665,
+      "epoch_1_bpb": 1.1270288295346664,
+      "epoch_1_bits_per_token": 2.4295786313756866,
+      "epoch_1_loss_share": 0.10749103628716879,
+      "epoch_3_bits": 105924887.11525357,
+      "epoch_3_bpb": 1.0592488711525356,
+      "epoch_3_bits_per_token": 2.2834628140999644,
+      "epoch_3_loss_share": 0.10741327015210836,
+      "bpb_improvement": 0.0677799583821308
+    },
+    {
+      "region": "800,000,000–900,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 45971384.83333331,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.4597138483333331,
+      "epoch_1_bits": 105372418.19494581,
+      "epoch_1_bpb": 1.053724181949458,
+      "epoch_1_bits_per_token": 2.292130606397167,
+      "epoch_1_loss_share": 0.10049956248711246,
+      "epoch_3_bits": 99024824.11458051,
+      "epoch_3_bpb": 0.9902482411458051,
+      "epoch_3_bits_per_token": 2.1540535372947645,
+      "epoch_3_loss_share": 0.10041625225251474,
+      "bpb_improvement": 0.06347594080365293
+    },
+    {
+      "region": "900,000,000–1,000,000,000 raw bytes",
+      "bytes": 100000000,
+      "token_equivalent_count": 45831908.66666669,
+      "byte_share": 0.1,
+      "tokens_per_byte": 0.4583190866666669,
+      "epoch_1_bits": 109696878.81649947,
+      "epoch_1_bpb": 1.0969687881649948,
+      "epoch_1_bits_per_token": 2.393460844371979,
+      "epoch_1_loss_share": 0.10462404219350811,
+      "epoch_3_bits": 103262392.34210205,
+      "epoch_3_bpb": 1.0326239234210206,
+      "epoch_3_bits_per_token": 2.2530676846370192,
+      "epoch_3_loss_share": 0.10471336384929657,
+      "bpb_improvement": 0.06434486474397416
+    }
+  ],
+  "body_cohorts": {
+    "All qualifying article bodies": {
+      "region": "All qualifying article bodies",
+      "bytes": 889086037,
+      "token_equivalent_count": 405655152.0,
+      "byte_share": 0.889086037,
+      "tokens_per_byte": 0.45626085116439635,
+      "epoch_1_bits": 999146857.9495244,
+      "epoch_1_bpb": 1.1237909677683133,
+      "epoch_1_bits_per_token": 2.4630449114806865,
+      "epoch_1_loss_share": 0.9529421816867506,
+      "epoch_3_bits": 940304482.8627203,
+      "epoch_3_bpb": 1.0576079746292544,
+      "epoch_3_bits_per_token": 2.317989746282626,
+      "epoch_3_loss_share": 0.9535169891951424,
+      "bpb_improvement": 0.06618299313905895,
+      "pages": 136392
+    },
+    "Hardest 10% at epoch 3": {
+      "region": "Hardest 10% at epoch 3",
+      "bytes": 120724758,
+      "token_equivalent_count": 55846915.5,
+      "byte_share": 0.120724758,
+      "tokens_per_byte": 0.46259703829764565,
+      "epoch_1_bits": 179231797.94170427,
+      "epoch_1_bpb": 1.4846316605720946,
+      "epoch_1_bits_per_token": 3.2093410412559717,
+      "epoch_1_loss_share": 0.17094337954354552,
+      "epoch_3_bits": 170556553.61109084,
+      "epoch_3_bpb": 1.4127719652259798,
+      "epoch_3_bits_per_token": 3.0540013192150397,
+      "epoch_3_loss_share": 0.17295309599251393,
+      "bpb_improvement": 0.0718596953461148,
+      "pages": 13640
+    },
+    "Other 90% at epoch 3": {
+      "region": "Other 90% at epoch 3",
+      "bytes": 768361279,
+      "token_equivalent_count": 349808236.5,
+      "byte_share": 0.768361279,
+      "tokens_per_byte": 0.4552653108122071,
+      "epoch_1_bits": 819915060.0078201,
+      "epoch_1_bpb": 1.0670957561460097,
+      "epoch_1_bits_per_token": 2.3438986692007755,
+      "epoch_1_loss_share": 0.781998802143205,
+      "epoch_3_bits": 769747929.2516295,
+      "epoch_3_bpb": 1.0018046852301488,
+      "epoch_3_bits_per_token": 2.2004854344006546,
+      "epoch_3_loss_share": 0.7805638932026285,
+      "bpb_improvement": 0.06529107091586095,
+      "pages": 122752
+    },
+    "Hardest 10% at epoch 1": {
+      "region": "Hardest 10% at epoch 1",
+      "bytes": 118392843,
+      "token_equivalent_count": 54995358.0,
+      "byte_share": 0.118392843,
+      "tokens_per_byte": 0.46451589983357355,
+      "epoch_1_bits": 176159544.65588188,
+      "epoch_1_bpb": 1.487923933509071,
+      "epoch_1_bits_per_token": 3.203171159570993,
+      "epoch_1_loss_share": 0.16801319993522035,
+      "epoch_3_bits": 167227958.97728127,
+      "epoch_3_bpb": 1.4124836834713166,
+      "epoch_3_bits_per_token": 3.0407649856062626,
+      "epoch_3_loss_share": 0.16957773025585546,
+      "bpb_improvement": 0.07544025003775445,
+      "pages": 13640
+    },
+    "Other 90% at epoch 1": {
+      "region": "Other 90% at epoch 1",
+      "bytes": 770693194,
+      "token_equivalent_count": 350659794.0,
+      "byte_share": 0.770693194,
+      "tokens_per_byte": 0.4549927217859926,
+      "epoch_1_bits": 822987313.2936425,
+      "epoch_1_bpb": 1.0678533555256005,
+      "epoch_1_bits_per_token": 2.3469679939800643,
+      "epoch_1_loss_share": 0.7849289817515303,
+      "epoch_3_bits": 773076523.8854389,
+      "epoch_3_bpb": 1.0030924496336462,
+      "epoch_3_bits_per_token": 2.204634055894754,
+      "epoch_3_loss_share": 0.783939258939287,
+      "bpb_improvement": 0.06476090589195427,
+      "pages": 122752
+    }
+  },
+  "body_cohort_rule": "Complete, non-redirect pages with at least 1024 body bytes.",
+  "ranked_example_min_body_bytes": 4096,
+  "hard_decile_overlap_page_count": 12377,
+  "highest_body_bpb": [
+    {
+      "title": "Tove Ditlevsen",
+      "raw_start": 956507754,
+      "body_bytes": 5098,
+      "epoch_3_bpb": 2.851734022315038,
+      "epoch_3_bits": 14538.140045762062,
+      "epoch_1_bpb": 3.0128117749250465
+    },
+    {
+      "title": "Wervershoof",
+      "raw_start": 516428354,
+      "body_bytes": 8938,
+      "epoch_3_bpb": 2.6872633107491697,
+      "epoch_3_bits": 24018.759471476078,
+      "epoch_1_bpb": 2.792778864899693
+    },
+    {
+      "title": "Parjanya",
+      "raw_start": 823456565,
+      "body_bytes": 5130,
+      "epoch_3_bpb": 2.344723913381439,
+      "epoch_3_bits": 12028.433675646782,
+      "epoch_1_bpb": 2.4534717087857207
+    },
+    {
+      "title": "List of postal codes in Belgium",
+      "raw_start": 889698474,
+      "body_bytes": 44262,
+      "epoch_3_bpb": 2.30383325314469,
+      "epoch_3_bits": 101972.26745069027,
+      "epoch_1_bpb": 2.410047757704223
+    },
+    {
+      "title": "Finlandia Prize",
+      "raw_start": 877186675,
+      "body_bytes": 4288,
+      "epoch_3_bpb": 2.254090888731515,
+      "epoch_3_bits": 9665.541730880737,
+      "epoch_1_bpb": 2.331909703090787
+    },
+    {
+      "title": "Ernesto Nazareth",
+      "raw_start": 707655564,
+      "body_bytes": 4754,
+      "epoch_3_bpb": 2.2349426245859907,
+      "epoch_3_bits": 10624.9172372818,
+      "epoch_1_bpb": 2.3191156632317482
+    },
+    {
+      "title": "List of Albanian films",
+      "raw_start": 964230202,
+      "body_bytes": 4706,
+      "epoch_3_bpb": 2.2198097694695273,
+      "epoch_3_bits": 10446.424775123596,
+      "epoch_1_bpb": 2.2989691512107444
+    },
+    {
+      "title": "NSAKEY",
+      "raw_start": 837872226,
+      "body_bytes": 8762,
+      "epoch_3_bpb": 2.183438265535881,
+      "epoch_3_bits": 19131.28608262539,
+      "epoch_1_bpb": 2.2656938742350508
+    },
+    {
+      "title": "Seiyū",
+      "raw_start": 855294611,
+      "body_bytes": 8742,
+      "epoch_3_bpb": 2.1787271338860794,
+      "epoch_3_bits": 19046.432604432106,
+      "epoch_1_bpb": 2.369960538898063
+    },
+    {
+      "title": "Illegal prime",
+      "raw_start": 644273990,
+      "body_bytes": 8343,
+      "epoch_3_bpb": 2.158536116096394,
+      "epoch_3_bits": 18008.666816592216,
+      "epoch_1_bpb": 2.217102522588842
+    },
+    {
+      "title": "Tu bandera es un lampo de cielo",
+      "raw_start": 913438032,
+      "body_bytes": 4713,
+      "epoch_3_bpb": 2.135942568628241,
+      "epoch_3_bits": 10066.6973259449,
+      "epoch_1_bpb": 2.218423896981176
+    },
+    {
+      "title": "Maggotron",
+      "raw_start": 336733005,
+      "body_bytes": 7550,
+      "epoch_3_bpb": 2.0917464347548833,
+      "epoch_3_bits": 15792.685582399368,
+      "epoch_1_bpb": 2.135700421151736
+    },
+    {
+      "title": "List of Finnish municipalities by population",
+      "raw_start": 814259807,
+      "body_bytes": 10873,
+      "epoch_3_bpb": 2.0899538760525997,
+      "epoch_3_bits": 22724.068494319916,
+      "epoch_1_bpb": 2.2233686438811073
+    },
+    {
+      "title": "List of tongue-twisters",
+      "raw_start": 731357929,
+      "body_bytes": 80226,
+      "epoch_3_bpb": 2.0807138671768133,
+      "epoch_3_bits": 166927.35070812702,
+      "epoch_1_bpb": 2.1866289607886498
+    },
+    {
+      "title": "Stabat Mater",
+      "raw_start": 979475630,
+      "body_bytes": 5384,
+      "epoch_3_bpb": 2.071007005217171,
+      "epoch_3_bits": 11150.301716089249,
+      "epoch_1_bpb": 2.137191689142855
+    },
+    {
+      "title": "Pangram",
+      "raw_start": 311347019,
+      "body_bytes": 19702,
+      "epoch_3_bpb": 2.0622957016705086,
+      "epoch_3_bits": 40631.34991431236,
+      "epoch_1_bpb": 2.141347712259609
+    },
+    {
+      "title": "Kikuko Inoue",
+      "raw_start": 899214046,
+      "body_bytes": 13505,
+      "epoch_3_bpb": 2.0537852303269437,
+      "epoch_3_bits": 27736.369535565376,
+      "epoch_1_bpb": 2.130566327618652
+    },
+    {
+      "title": "Jean-Jacques Lebel",
+      "raw_start": 960673238,
+      "body_bytes": 6666,
+      "epoch_3_bpb": 2.044937701544317,
+      "epoch_3_bits": 13631.554718494415,
+      "epoch_1_bpb": 2.118475425397173
+    },
+    {
+      "title": "Mangaka",
+      "raw_start": 901665755,
+      "body_bytes": 8692,
+      "epoch_3_bpb": 2.044176807696513,
+      "epoch_3_bits": 17767.984812498093,
+      "epoch_1_bpb": 2.162634335557711
+    },
+    {
+      "title": "Rock en español",
+      "raw_start": 170570441,
+      "body_bytes": 9420,
+      "epoch_3_bpb": 2.0375594231195255,
+      "epoch_3_bits": 19193.809765785933,
+      "epoch_1_bpb": 2.136092442331041
+    }
+  ],
+  "largest_body_loss": [
+    {
+      "title": "Wikipedia:Deletion log archive/November 2003",
+      "raw_start": 345030532,
+      "body_bytes": 900413,
+      "epoch_3_bpb": 0.7361839943097791,
+      "epoch_3_bits": 662869.6388684511,
+      "epoch_1_bpb": 0.7748529742187261
+    },
+    {
+      "title": "Skull and Bones",
+      "raw_start": 686413498,
+      "body_bytes": 285688,
+      "epoch_3_bpb": 1.4682374825189282,
+      "epoch_3_bits": 419457.8299058676,
+      "epoch_1_bpb": 1.5267085544555317
+    },
+    {
+      "title": "Wikipedia:Deletion log archive/July 2003",
+      "raw_start": 922340410,
+      "body_bytes": 361764,
+      "epoch_3_bpb": 0.8700315561853399,
+      "epoch_3_bits": 314746.0958918333,
+      "epoch_1_bpb": 0.9130088029602171
+    },
+    {
+      "title": "List of ethnic slurs",
+      "raw_start": 842372087,
+      "body_bytes": 219969,
+      "epoch_3_bpb": 1.4111687523067178,
+      "epoch_3_bits": 310413.3792761564,
+      "epoch_1_bpb": 1.5171974903633174
+    },
+    {
+      "title": "Wikipedia:Upload log archive/January 2004 (2)",
+      "raw_start": 915902108,
+      "body_bytes": 646127,
+      "epoch_3_bpb": 0.47510813963551485,
+      "epoch_3_bits": 306980.1969382763,
+      "epoch_1_bpb": 0.5085825229793773
+    },
+    {
+      "title": "List of songs with titles that do not appear in the lyrics",
+      "raw_start": 729130568,
+      "body_bytes": 208562,
+      "epoch_3_bpb": 1.3114876197136878,
+      "epoch_3_bits": 273526.48094272614,
+      "epoch_1_bpb": 1.3645516632244117
+    },
+    {
+      "title": "Wikipedia:Votes for undeletion/deleted",
+      "raw_start": 911255637,
+      "body_bytes": 201817,
+      "epoch_3_bpb": 1.3194946455974526,
+      "epoch_3_bits": 266296.4508905411,
+      "epoch_1_bpb": 1.3866493814240826
+    },
+    {
+      "title": "List of common phrases in various languages",
+      "raw_start": 41576383,
+      "body_bytes": 149031,
+      "epoch_3_bpb": 1.7585091190291968,
+      "epoch_3_bits": 262072.37251804024,
+      "epoch_1_bpb": 1.8714606589395322
+    },
+    {
+      "title": "Wikipedia:Deletion log archive/June 2003",
+      "raw_start": 884053008,
+      "body_bytes": 307975,
+      "epoch_3_bpb": 0.841131176157367,
+      "epoch_3_bits": 259047.3739770651,
+      "epoch_1_bpb": 0.8835425622529609
+    },
+    {
+      "title": "Wikipedia:Bad Jokes and Other Deleted Nonsense/ASCII cows",
+      "raw_start": 441296568,
+      "body_bytes": 196196,
+      "epoch_3_bpb": 1.295320888880247,
+      "epoch_3_bits": 254136.77711474895,
+      "epoch_1_bpb": 1.4040620657948122
+    }
+  ],
+  "largest_body_excess_vs_average": [
+    {
+      "title": "Skull and Bones",
+      "raw_start": 686413498,
+      "body_bytes": 285688,
+      "epoch_3_bpb": 1.4682374825189282,
+      "epoch_3_bits": 419457.8299058676,
+      "epoch_1_bpb": 1.5267085544555317
+    },
+    {
+      "title": "List of common phrases in various languages",
+      "raw_start": 41576383,
+      "body_bytes": 149031,
+      "epoch_3_bpb": 1.7585091190291968,
+      "epoch_3_bits": 262072.37251804024,
+      "epoch_1_bpb": 1.8714606589395322
+    },
+    {
+      "title": "List of tongue-twisters",
+      "raw_start": 731357929,
+      "body_bytes": 80226,
+      "epoch_3_bpb": 2.0807138671768133,
+      "epoch_3_bits": 166927.35070812702,
+      "epoch_1_bpb": 2.1866289607886498
+    },
+    {
+      "title": "List of ethnic slurs",
+      "raw_start": 842372087,
+      "body_bytes": 219969,
+      "epoch_3_bpb": 1.4111687523067178,
+      "epoch_3_bits": 310413.3792761564,
+      "epoch_1_bpb": 1.5171974903633174
+    },
+    {
+      "title": "List of Biblical names",
+      "raw_start": 368790681,
+      "body_bytes": 100258,
+      "epoch_3_bpb": 1.6340293729573274,
+      "epoch_3_bits": 163824.51687395573,
+      "epoch_1_bpb": 1.7096482340673225
+    },
+    {
+      "title": "List of postal codes in Belgium",
+      "raw_start": 889698474,
+      "body_bytes": 44262,
+      "epoch_3_bpb": 2.30383325314469,
+      "epoch_3_bits": 101972.26745069027,
+      "epoch_1_bpb": 2.410047757704223
+    },
+    {
+      "title": "List of songs with titles that do not appear in the lyrics",
+      "raw_start": 729130568,
+      "body_bytes": 208562,
+      "epoch_3_bpb": 1.3114876197136878,
+      "epoch_3_bits": 273526.48094272614,
+      "epoch_1_bpb": 1.3645516632244117
+    },
+    {
+      "title": "Wikipedia:Votes for undeletion/deleted",
+      "raw_start": 911255637,
+      "body_bytes": 201817,
+      "epoch_3_bpb": 1.3194946455974526,
+      "epoch_3_bits": 266296.4508905411,
+      "epoch_1_bpb": 1.3866493814240826
+    },
+    {
+      "title": "Wikipedia:Bad Jokes and Other Deleted Nonsense/ASCII cows",
+      "raw_start": 441296568,
+      "body_bytes": 196196,
+      "epoch_3_bpb": 1.295320888880247,
+      "epoch_3_bits": 254136.77711474895,
+      "epoch_1_bpb": 1.4040620657948122
+    },
+    {
+      "title": "List of compositions by Juan Maria Solare",
+      "raw_start": 795997564,
+      "body_bytes": 73240,
+      "epoch_3_bpb": 1.695185406630577,
+      "epoch_3_bits": 124155.37918162346,
+      "epoch_1_bpb": 1.7905920640000355
+    }
+  ],
+  "lowest_body_bpb": [
+    {
+      "title": "List of decades",
+      "raw_start": 49530198,
+      "body_bytes": 25890,
+      "epoch_3_bpb": 0.11223865592713382,
+      "epoch_3_bits": 2905.8588019534945,
+      "epoch_1_bpb": 0.11862533498467649
+    },
+    {
+      "title": "President of the Philippines",
+      "raw_start": 900886722,
+      "body_bytes": 59291,
+      "epoch_3_bpb": 0.12373413982672195,
+      "epoch_3_bits": 7336.320884466171,
+      "epoch_1_bpb": 0.13326048226326026
+    },
+    {
+      "title": "Waubun, Minnesota",
+      "raw_start": 517734764,
+      "body_bytes": 5014,
+      "epoch_3_bpb": 0.13324353526824492,
+      "epoch_3_bits": 668.08308583498,
+      "epoch_1_bpb": 0.14075753678826636
+    },
+    {
+      "title": "Wikipedia:TLAs from AAA to DZZ",
+      "raw_start": 822475465,
+      "body_bytes": 23448,
+      "epoch_3_bpb": 0.13943804558004302,
+      "epoch_3_bits": 3269.543292760849,
+      "epoch_1_bpb": 0.1748851619810832
+    },
+    {
+      "title": "Wikipedia:TLAs from EAA to HZZ",
+      "raw_start": 822503243,
+      "body_bytes": 23465,
+      "epoch_3_bpb": 0.14274389255587897,
+      "epoch_3_bits": 3349.4854388237,
+      "epoch_1_bpb": 0.18328247253203378
+    },
+    {
+      "title": "Wikipedia:TLAs from MAA to PZZ",
+      "raw_start": 822551010,
+      "body_bytes": 23458,
+      "epoch_3_bpb": 0.14384350244402733,
+      "epoch_3_bits": 3374.280880331993,
+      "epoch_1_bpb": 0.18096674344903296
+    },
+    {
+      "title": "Wikipedia:TLAs from IAA to LZZ",
+      "raw_start": 822527125,
+      "body_bytes": 23468,
+      "epoch_3_bpb": 0.14409077052710836,
+      "epoch_3_bits": 3381.522202730179,
+      "epoch_1_bpb": 0.2018216481317709
+    },
+    {
+      "title": "Wikipedia:TLAs from UAA to XZZ",
+      "raw_start": 822607568,
+      "body_bytes": 23405,
+      "epoch_3_bpb": 0.14473465034478344,
+      "epoch_3_bits": 3387.5144913196564,
+      "epoch_1_bpb": 0.21627101313988895
+    },
+    {
+      "title": "Wikipedia:TLAs from QAA to TZZ",
+      "raw_start": 822583384,
+      "body_bytes": 23447,
+      "epoch_3_bpb": 0.14698077684964495,
+      "epoch_3_bits": 3446.258274793625,
+      "epoch_1_bpb": 0.18679636036830605
+    },
+    {
+      "title": "Table of bases",
+      "raw_start": 800788724,
+      "body_bytes": 160381,
+      "epoch_3_bpb": 0.17687015763613861,
+      "epoch_3_bits": 28366.612751841545,
+      "epoch_1_bpb": 0.23261465382157814
+    }
+  ],
+  "examples": [
+    {
+      "title": "Tove Ditlevsen",
+      "page_raw_start": 956507754,
+      "body_bytes": 5098,
+      "body_bpb": 2.851734022315038,
+      "high_loss_windows": [
+        {
+          "raw_start": 956508706,
+          "raw_end": 956508806,
+          "bpb": 4.264255309320549,
+          "text": "ISH IS A LITTLE SKETCHY]]\n\nKom ind i kredsen omkring tidsskriftet Vild Hvede, hvis redaktør Viggo F"
+        },
+        {
+          "raw_start": 956512247,
+          "raw_end": 956512347,
+          "bpb": 4.183236429272511,
+          "text": "le tosomheds konsekvens. Samtidig udgør Tove Ditlevsens bøger et vigtigt bidrag til forståelsen a"
+        }
+      ]
+    },
+    {
+      "title": "Wervershoof",
+      "page_raw_start": 516428354,
+      "body_bytes": 8938,
+      "body_bpb": 2.6872633107491697,
+      "high_loss_windows": [
+        {
+          "raw_start": 516436717,
+          "raw_end": 516436817,
+          "bpb": 4.349317190954207,
+          "text": "voegd met Hoog- en Laag-Zwaagdijk, waardoor het inwonertal verdubbelde (van plm. 800 naar 1632). Het"
+        },
+        {
+          "raw_start": 516434796,
+          "raw_end": 516434897,
+          "bpb": 3.785720915867684,
+          "text": "or geschiedschrijvers uitvoerig gewag gemaakt. De nederzettingen ondervonden een grote en veelvuldige"
+        }
+      ]
+    },
+    {
+      "title": "Parjanya",
+      "page_raw_start": 823456565,
+      "body_bytes": 5130,
+      "body_bpb": 2.344723913381439,
+      "high_loss_windows": [
+        {
+          "raw_start": 823458497,
+          "raw_end": 823458597,
+          "bpb": 4.558928454308475,
+          "text": "3a ''{{IAST|rathîva káśayâśvāṁ abhikṣipánn āvír dūtân kṛṇute varṣyāaàṁ áha"
+        },
+        {
+          "raw_start": 823460067,
+          "raw_end": 823460167,
+          "bpb": 3.6705237680380467,
+          "text": " and Father.\n\n:7a ''{{IAST|abhí kranda stanáya gárbham â dhā udanvátā pári dīyā ráthena}}"
+        }
+      ]
+    },
+    {
+      "title": "List of postal codes in Belgium",
+      "page_raw_start": 889698474,
+      "body_bytes": 44262,
+      "body_bpb": 2.30383325314469,
+      "high_loss_windows": [
+        {
+          "raw_start": 889702090,
+          "raw_end": 889702190,
+          "bpb": 3.6651180318750995,
+          "text": "Biez\n**Bossut-Gottechain\n**Grez-Doiceau\n**Nethen\n*1400\n**Monstreux\n**Nivelles\n**» Petit-Roeulx-lez-"
+        },
+        {
+          "raw_start": 889711104,
+          "raw_end": 889711204,
+          "bpb": 3.46727728748072,
+          "text": "\n**Waltwilder\n*3742\tMartenslinde\n*3746\tHoelbeek\n*3770\n**Genoelselderen\n**Herderen\n**Kanne\n**Membrugg"
+        }
+      ]
+    },
+    {
+      "title": "Finlandia Prize",
+      "page_raw_start": 877186675,
+      "body_bytes": 4288,
+      "body_bpb": 2.254090888731515,
+      "high_loss_windows": [
+        {
+          "raw_start": 877190189,
+          "raw_end": 877190289,
+          "bpb": 3.632716308476911,
+          "text": "likangas]] (Tie Tampereelle. Dokumentoitu kuvaus Tampereen antautumiseen johtaneista sotatapahtumist"
+        },
+        {
+          "raw_start": 877189836,
+          "raw_end": 877189938,
+          "bpb": 3.356459701970772,
+          "text": "ed.) (Matka-arkku. Suomalaisia tutkimusmatkailijoita)\n* [[1991]] [[Olli Marttila]], [[Tari Haahtela]],"
+        }
+      ]
+    },
+    {
+      "title": "Ernesto Nazareth",
+      "page_raw_start": 707655564,
+      "body_bytes": 4754,
+      "body_bpb": 2.2349426245859907,
+      "high_loss_windows": [
+        {
+          "raw_start": 707656704,
+          "raw_end": 707656804,
+          "bpb": 3.5588868903944673,
+          "text": "ivo\n*Apanhei-te cavaquinho\n*Arreliado\n*Arrojado\n*Arrufos\n*As Gracinhas de Nhô-nhô\n*Até que enfim!"
+        },
+        {
+          "raw_start": 707659088,
+          "raw_end": 707659188,
+          "bpb": 3.5272533645095066,
+          "text": "os em Festa\n*Paulicéa como És Formosa!\n*Perigoso\n*Pierrot \n*Pingüim\n*Pipoca\n*Pirilampo\n*Plangente"
+        }
+      ]
+    },
+    {
+      "title": "List of Albanian films",
+      "page_raw_start": 964230202,
+      "body_bytes": 4706,
+      "body_bpb": 2.2198097694695273,
+      "high_loss_windows": [
+        {
+          "raw_start": 964232620,
+          "raw_end": 964232721,
+          "bpb": 3.436047747699881,
+          "text": "orit Popullor]]\n* [[Kur Hapen Dyert e Jetës]]\n* [[Kur Zbardhi nje Ditë]]\n* [[Kur xhirohej një film"
+        },
+        {
+          "raw_start": 964233138,
+          "raw_end": 964233238,
+          "bpb": 3.160411352592055,
+          "text": "Në Çdo Stinë]]\n* [[Ngadhnjim mbi vdekjen]]\n* [[Ngjyrat e Moshës]]\n* [[Nusja dhe Shtetrrethimi]]\n"
+        }
+      ]
+    },
+    {
+      "title": "NSAKEY",
+      "page_raw_start": 837872226,
+      "body_bytes": 8762,
+      "body_bpb": 2.183438265535881,
+      "high_loss_windows": [
+        {
+          "raw_start": 837878709,
+          "raw_end": 837878809,
+          "bpb": 6.929688929944314,
+          "text": "zfTc8YAAAEEALJz4nepw3XHC7dJPlKws2li6XZiatYJujG+asysEvHz2mwY\n 2WlRggxFfHtMSJO9FJ3ieaOfbskm01RNs0kfoum"
+        },
+        {
+          "raw_start": 837879691,
+          "raw_end": 837879791,
+          "bpb": 6.9265902841271965,
+          "text": "Jk2B7cNaJ9OqRQiQoi\n e1YdpAH/OQh3HSQ/butPnjUZdukPB/0izQmczXHoW5f1Q5rbFy0y1xy2bCbFsYij\n 4ReQ7QHrMb8nvG"
+        }
+      ]
+    },
+    {
+      "title": "Seiyū",
+      "page_raw_start": 855294611,
+      "body_bytes": 8742,
+      "body_bpb": 2.1787271338860794,
+      "high_loss_windows": [
+        {
+          "raw_start": 855300477,
+          "raw_end": 855300577,
+          "bpb": 3.999803372235856,
+          "text": "�役割を果たす。\n[編集]\n舞台活動\n新劇系や小劇場出身者が声優へ活動範囲�"
+        },
+        {
+          "raw_start": 855299304,
+          "raw_end": 855299404,
+          "bpb": 3.9532099975943127,
+          "text": "\n[編集]\nラジオドラマ・CDドラマ\n吹き替えの原語版での俳優や、アニメで描"
+        }
+      ]
+    },
+    {
+      "title": "Illegal prime",
+      "page_raw_start": 644273990,
+      "body_bytes": 8343,
+      "body_bpb": 2.158536116096394,
+      "high_loss_windows": [
+        {
+          "raw_start": 644277340,
+          "raw_end": 644277441,
+          "bpb": 3.71656937556623,
+          "text": ": 4 85650 78965 73978 29309 84189 46942 86137 70744 20873 51357 92401 96520 73668 69851 34010 47237 4"
+        },
+        {
+          "raw_start": 644280240,
+          "raw_end": 644280340,
+          "bpb": 3.6306182308502137,
+          "text": "9051 66351 87402 90181 97693 93767 78529 28722 10955 04129 25792 57381 86605 84501 50552 50274 99477"
+        }
+      ]
+    },
+    {
+      "title": "Tu bandera es un lampo de cielo",
+      "page_raw_start": 913438032,
+      "body_bytes": 4713,
+      "body_bpb": 2.135942568628241,
+      "high_loss_windows": [
+        {
+          "raw_start": 913440934,
+          "raw_end": 913441034,
+          "bpb": 3.516760058448499,
+          "text": "iosa razón.\n\n:Verse 6\n\n:Tú también, ¡oh mi patria!, te alzaste\n:De tu sueño servil y profundo;\n"
+        },
+        {
+          "raw_start": 913439299,
+          "raw_end": 913439399,
+          "bpb": 3.5132460537572685,
+          "text": "o\n:Por un bloque, de nieve cruzado;\n:Y se ven en su fondo sagrado\n:Cinco estrellas de pálido azul;\n"
+        }
+      ]
+    },
+    {
+      "title": "Maggotron",
+      "page_raw_start": 336733005,
+      "body_bytes": 7550,
+      "body_bpb": 2.0917464347548833,
+      "high_loss_windows": [
+        {
+          "raw_start": 336739037,
+          "raw_end": 336739137,
+          "bpb": 4.3584435493734786,
+          "text": "´s Rocking´ Baby (Miami Jams).  \nPD 068 - 1991.\nMARK THE 808 BASS QUEEN b/w KNOB SQUAD.\n900 Bass N"
+        },
+        {
+          "raw_start": 336740508,
+          "raw_end": 336740608,
+          "bpb": 3.954080337773812,
+          "text": "?).\n*LITTLE LISA RECORDS. (Dist By HOT).\n¨12¨Single\nTHE SHAFT.\nFunky Shaft Makossa b/w Funky Dub M"
+        }
+      ]
+    },
+    {
+      "title": "List of Finnish municipalities by population",
+      "page_raw_start": 814259807,
+      "body_bytes": 10873,
+      "body_bpb": 2.0899538760525997,
+      "high_loss_windows": [
+        {
+          "raw_start": 814266664,
+          "raw_end": 814266764,
+          "bpb": 3.186789613593319,
+          "text": "Sastmola), 3717\n#[[Pertteli]], 3713\n#[[Peräseinäjoki]], 3698\n#[[Veteli]] (Vetil), 3696\n#[[Pöytyä"
+        },
+        {
+          "raw_start": 814263643,
+          "raw_end": 814263743,
+          "bpb": 2.9603443817328845,
+          "text": "#[[Kauniainen]] (Grankulla), 8582\n#[[Kokemäki]] (Kumo), 8555\n#[[Muurame]], 8407\n#[[Oulainen]], 8219"
+        }
+      ]
+    },
+    {
+      "title": "List of tongue-twisters",
+      "page_raw_start": 731357929,
+      "body_bytes": 80226,
+      "body_bpb": 2.0807138671768133,
+      "high_loss_windows": [
+        {
+          "raw_start": 731424765,
+          "raw_end": 731424865,
+          "bpb": 4.470993723162101,
+          "text": "ă. \n* Rică nu reușea să zică râu, rățușcă, rămurică. Dar de când băiatu-nvață poezia"
+        },
+        {
+          "raw_start": 731420015,
+          "raw_end": 731420115,
+          "bpb": 4.351139295545145,
+          "text": "* Dirijabilul descreștea depărtându-se. Distanța dela depozitul de demaraj devenea deosebit de d"
+        }
+      ]
+    },
+    {
+      "title": "Stabat Mater",
+      "page_raw_start": 979475630,
+      "body_bytes": 5384,
+      "body_bpb": 2.071007005217171,
+      "high_loss_windows": [
+        {
+          "raw_start": 979479657,
+          "raw_end": 979479757,
+          "bpb": 3.418875667792463,
+          "text": "ay live:  \n\n\n:''Iuxta Crucem tecum stare,\n:''et me tibi sociare\n:''in planctu desidero.\n::By the Cro"
+        },
+        {
+          "raw_start": 979477705,
+          "raw_end": 979477805,
+          "bpb": 3.368277277964603,
+          "text": ".  \n\n\n:''O quam tristis et afflicta\n:''fuit illa benedicta,\n:''mater Unigeniti!\n::O how sad and sore"
+        }
+      ]
+    },
+    {
+      "title": "Skull and Bones",
+      "page_raw_start": 686413498,
+      "body_bytes": 285688,
+      "body_bpb": 1.4682374825189282,
+      "high_loss_windows": [
+        {
+          "raw_start": 686587217,
+          "raw_end": 686587317,
+          "bpb": 3.7083463204608416,
+          "text": "* (S&amp;B, 1931)  (*Chmn Bd HJ Heinz Co PA Pittsburg; Chmn Bd 59-, Pres 41-59, HJ Heinz; Dirs 41, M"
+        },
+        {
+          "raw_start": 686680770,
+          "raw_end": 686680870,
+          "bpb": 3.2608027633820895,
+          "text": "; Treas, Dir RTA; Capt 41-46, US Army\n\n6. Miller, Dudley Livingston (1921-69) S&amp;B, 1943; Sr Ptnr"
+        }
+      ]
+    },
+    {
+      "title": "List of common phrases in various languages",
+      "page_raw_start": 41576383,
+      "body_bytes": 149031,
+      "body_bpb": 1.7585091190291968,
+      "high_loss_windows": [
+        {
+          "raw_start": 41665706,
+          "raw_end": 41665806,
+          "bpb": 4.245369909596921,
+          "text": "� \n|gomapseupnida\n|{{IPA|[koːmaps͈ɯmnida]}}\n|go mahp s'm nee dah\n|\n|-\n|thanks\n|고마워\n|gomawo\n"
+        },
+        {
+          "raw_start": 41637752,
+          "raw_end": 41637852,
+          "bpb": 4.202709768656205,
+          "text": "ʁtslɪçə glykvʊn tsʊm gəbʊʁtstaːg/}} || (heyrz-lee-khen GLUEK-wunsch tsoom ger-BOORTS-tahg)"
+        }
+      ]
+    },
+    {
+      "title": "List of ethnic slurs",
+      "page_raw_start": 842372087,
+      "body_bytes": 219969,
+      "body_bpb": 1.4111687523067178,
+      "high_loss_windows": [
+        {
+          "raw_start": 842379653,
+          "raw_end": 842379753,
+          "bpb": 6.951165831013568,
+          "text": "cjrUvVGfVYv7phyiP-G5EqHNUtrw0GAJzjbRmQFfPl0KDvAFhLHZ43BDcAEOOrOojxjxTbTyi6QqdhdnxDhpqXmXZGxtk4-oETg3"
+        }
+      ]
+    },
+    {
+      "title": "List of Biblical names",
+      "page_raw_start": 368790681,
+      "body_bytes": 100258,
+      "body_bpb": 1.6340293729573274,
+      "high_loss_windows": [
+        {
+          "raw_start": 368855674,
+          "raw_end": 368855776,
+          "bpb": 2.6950249475663512,
+          "text": "yrrh of death\n*[[Meres]], defluxion; imposthume\n*[[Meribah]], dispute; quarrel\n*[[Meribbaal]], he that"
+        },
+        {
+          "raw_start": 368862089,
+          "raw_end": 368862189,
+          "bpb": 2.6628510642015315,
+          "text": "Zelophehad's daughter)\n*[[Nob (name)|Nob]], discourse; prophecy\n*[[Nobah]], that barks or yelps\n*[[L"
+        }
+      ]
+    },
+    {
+      "title": "List of songs with titles that do not appear in the lyrics",
+      "page_raw_start": 729130568,
+      "body_bytes": 208562,
+      "body_bpb": 1.3114876197136878,
+      "high_loss_windows": [
+        {
+          "raw_start": 729132847,
+          "raw_end": 729132947,
+          "bpb": 3.628410972278102,
+          "text": " (ex: I Want Candy, &quot;ydnac tnaw I&quot;)\n\n==0–9==\n\n=== [[2 Skinnee J's]] ===\n*&quot;Riot NRRR"
+        },
+        {
+          "raw_start": 729223706,
+          "raw_end": 729223806,
+          "bpb": 2.8567410077802196,
+          "text": "ita hatten (16 år senare)&quot;\n*&quot;Månadens erbjudande&quot;\n*&quot;Kräm&quot; (Så nära få"
+        }
+      ]
+    },
+    {
+      "title": "Wikipedia:Votes for undeletion/deleted",
+      "page_raw_start": 911255637,
+      "body_bytes": 201817,
+      "body_bpb": 1.3194946455974526,
+      "high_loss_windows": [
+        {
+          "raw_start": 911446888,
+          "raw_end": 911446989,
+          "bpb": 3.25022845563541,
+          "text": ".asp?TownName=Owen_%5C_SA TravelMate's desription.]')\n*'''Keep Deleted''' criterion #3 &quot;contents"
+        },
+        {
+          "raw_start": 911381305,
+          "raw_end": 911381406,
+          "bpb": 3.1067821365624946,
+          "text": "TC)\n*'''Undelete'''. The article should stay. Koovah:3M\n**YA-UselessAnonVote.\n*'''Undelete this artic"
+        }
+      ]
+    },
+    {
+      "title": "List of decades",
+      "page_raw_start": 49530198,
+      "body_bytes": 25890,
+      "body_bpb": 0.11223865592713382,
+      "high_loss_windows": [
+        {
+          "raw_start": 49556076,
+          "raw_end": 49556176,
+          "bpb": 2.072828934017666,
+          "text": "a:Årti]]\n[[de:Jahrzehnt]]\n[[et:Aastakümned]]\n[[es:Década]]\n[[eo:Jardekoj]]\n[[fr:Décennie]]\n[[id:"
+        },
+        {
+          "raw_start": 49530791,
+          "raw_end": 49530891,
+          "bpb": 1.3994224279923673,
+          "text": " look at that century's decades as historical entities in themselves. Particular trends, styles, and"
+        }
+      ]
+    },
+    {
+      "title": "President of the Philippines",
+      "page_raw_start": 900886722,
+      "body_bytes": 59291,
+      "body_bpb": 0.12373413982672195,
+      "high_loss_windows": [
+        {
+          "raw_start": 900887296,
+          "raw_end": 900887397,
+          "bpb": 2.220022477541196,
+          "text": " termed as '''Ang Pangulo''' or''' Pangulo''' for example '''Ang Pangulong Gloria Macapagal-Arroyo'''"
+        },
+        {
+          "raw_start": 900891769,
+          "raw_end": 900891870,
+          "bpb": 1.9474353425675692,
+          "text": " Tuberculosis) \n* [[Sergio Osmeña]] : [[1944]]&amp;ndash;[[1946]] (assumed presidency on Quezon's de"
+        }
+      ]
+    },
+    {
+      "title": "Waubun, Minnesota",
+      "page_raw_start": 517734764,
+      "body_bytes": 5014,
+      "body_bpb": 0.13324353526824492,
+      "high_loss_windows": [
+        {
+          "raw_start": 517737496,
+          "raw_end": 517737596,
+          "bpb": 0.9942118265442673,
+          "text": "         [[Mahnomen County, Minnesota]].  As of the [[2000]] census, the city had a total population"
+        },
+        {
+          "raw_start": 517736395,
+          "raw_end": 517736496,
+          "bpb": 0.6401959965934675,
+          "text": "         is a city located in                                                                        "
+        }
+      ]
+    }
+  ],
+  "hard_decile_overlap_fraction": 0.9074046920821114,
+  "corpus_bpb_savings_if_hard_decile_matched_other_bodies": 0.049613925423414945,
+  "context_probe": {
+    "epoch": 3,
+    "seed": 42,
+    "sampled_windows": 4096,
+    "added_left_context_tokens": 256,
+    "checked_same_targets": 1048576,
+    "original_scoring_batch_mean_absolute_token_difference": 5.10159403064333e-08,
+    "seconds": 35.75336040297407,
+    "original_context": 1024,
+    "intervals": [
+      {
+        "first_position": 0,
+        "last_position_exclusive": 1,
+        "original_bits_per_token": 8.75590146695659,
+        "with_prefix_bits_per_token": 2.209594308543496,
+        "saved_bits_per_token": 6.546307158413095,
+        "estimated_corpus_bpb_equivalent": 0.0028968980289695964,
+        "estimated_corpus_bpb_equivalent_ci95": [
+          0.00285453558323806,
+          0.0029392604747011334
+        ]
+      },
+      {
+        "first_position": 0,
+        "last_position_exclusive": 16,
+        "original_bits_per_token": 3.7560021427527555,
+        "with_prefix_bits_per_token": 2.171694488765969,
+        "saved_bits_per_token": 1.584307653986786,
+        "estimated_corpus_bpb_equivalent": 0.011217506564365575,
+        "estimated_corpus_bpb_equivalent_ci95": [
+          0.011029942310394784,
+          0.011405070818336367
+        ]
+      },
+      {
+        "first_position": 16,
+        "last_position_exclusive": 64,
+        "original_bits_per_token": 2.4797883628765915,
+        "with_prefix_bits_per_token": 2.1346675936459554,
+        "saved_bits_per_token": 0.3451207692306361,
+        "estimated_corpus_bpb_equivalent": 0.007330762717584865,
+        "estimated_corpus_bpb_equivalent_ci95": [
+          0.007088155116288587,
+          0.007573370318881142
+        ]
+      },
+      {
+        "first_position": 64,
+        "last_position_exclusive": 256,
+        "original_bits_per_token": 2.220221656564742,
+        "with_prefix_bits_per_token": 2.1225258128913786,
+        "saved_bits_per_token": 0.09769584367336381,
+        "estimated_corpus_bpb_equivalent": 0.008300689060936638,
+        "estimated_corpus_bpb_equivalent_ci95": [
+          0.00801079751230942,
+          0.008590580609563853
+        ]
+      },
+      {
+        "first_position": 0,
+        "last_position_exclusive": 64,
+        "original_bits_per_token": 2.798841807845633,
+        "with_prefix_bits_per_token": 2.1439243174259595,
+        "saved_bits_per_token": 0.6549174904196736,
+        "estimated_corpus_bpb_equivalent": 0.01854826928195044,
+        "estimated_corpus_bpb_equivalent_ci95": [
+          0.018216814634166585,
+          0.0188797239297343
+        ]
+      },
+      {
+        "first_position": 0,
+        "last_position_exclusive": 256,
+        "original_bits_per_token": 2.3648766943849653,
+        "with_prefix_bits_per_token": 2.127875439025024,
+        "saved_bits_per_token": 0.23700125535994124,
+        "estimated_corpus_bpb_equivalent": 0.026848958342887076,
+        "estimated_corpus_bpb_equivalent_ci95": [
+          0.02637647135352465,
+          0.027321445332249502
+        ]
+      }
+    ]
+  },
+  "copy_diagnostic": {
+    "preceding_match_tokens": 6,
+    "max_lookback_tokens": 4096,
+    "cue": "The next token after the most recent exact six-token match.",
+    "mixture_calibration": "Select weights on every fifth model context window, then measure on the other windows.",
+    "scope_stats": [
+      {
+        "scope": "No six-token match",
+        "tokens": 360203349,
+        "token_share": 0.7948952438880561,
+        "bytes": 794825154,
+        "corpus_loss_share": 0.9164980028588247,
+        "copy_accuracy": null,
+        "epoch1_bpb": 1.2070630230438217,
+        "epoch3_bpb": 1.1371034867579857,
+        "epoch3_bits_per_token": 2.5091339558210297
+      },
+      {
+        "scope": "Match within the scored context",
+        "tokens": 43375686,
+        "token_share": 0.09572128242978035,
+        "bytes": 87128141,
+        "corpus_loss_share": 0.03674217053909934,
+        "copy_accuracy": 0.7838676026933614,
+        "epoch1_bpb": 0.446555836724389,
+        "epoch3_bpb": 0.41585931315034674,
+        "epoch3_bits_per_token": 0.8353308549938914,
+        "epoch3_bits_per_token_when_copy_is_correct": 0.18155535162321815,
+        "selected_copy_weight": 0.05,
+        "eval_saved_bits": 146788.61857912238
+      },
+      {
+        "scope": "Match outside the scored context",
+        "tokens": 49566649,
+        "token_share": 0.10938347368216354,
+        "bytes": 118046705,
+        "corpus_loss_share": 0.046759826602075893,
+        "copy_accuracy": 0.8361111722521327,
+        "epoch1_bpb": 0.42504112671356037,
+        "epoch3_bpb": 0.39062415383190235,
+        "epoch3_bits_per_token": 0.9303008208860195,
+        "epoch3_bits_per_token_when_copy_is_correct": 0.516005419741079,
+        "selected_copy_weight": 0.35,
+        "eval_saved_bits": 7486767.741577506
+      }
+    ],
+    "evaluation_raw_bytes": 800030735,
+    "evaluation_baseline_bpb": 0.986309543642137,
+    "evaluation_with_copy_mixture_bpb": 0.9767679647674745,
+    "evaluation_bpb_improvement": 0.009541578874662395
+  }
+}

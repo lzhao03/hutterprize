@@ -1,0 +1,285 @@
+{
+  "complete": true,
+  "configuration": {
+    "data": "/home/leon/Projects/hutterprize/runs/byte_transformer/rope-loop-six-middle-pairs-boundary-attn-res-10mb-b16-10ep-20261207a/train.bin",
+    "data_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+    "train_bytes": 10000000,
+    "epochs": 10,
+    "steps_per_epoch": 611,
+    "total_steps": 6110,
+    "model": {
+      "context": 1024,
+      "width": 256,
+      "heads": 4,
+      "layers": 6,
+      "position_encoding": "rope",
+      "loop_middle": true,
+      "fp16_residual": true,
+      "loop_middle_pairs": true,
+      "block_attention_residuals": true,
+      "attn_res_boundary_only": true
+    },
+    "batch_size": 16,
+    "seed": 42,
+    "optimizer": "anvil2-only",
+    "cautious_decay": true,
+    "spectral_precision": "fp16",
+    "lr_schedule": "exp",
+    "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+    "torch": "2.10.0+cu126",
+    "heldout_data": "/home/leon/Projects/hutterprize/runs/byte_transformer/rope-loop-six-middle-pairs-boundary-attn-res-10mb-b16-10ep-20261207a/heldout.bin",
+    "heldout_data_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f",
+    "heldout_bytes": 1000000
+  },
+  "splits": {
+    "train": {
+      "raw_offset": 990000000,
+      "raw_bytes": 10000000,
+      "raw_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d"
+    },
+    "heldout": {
+      "raw_offset": 989000000,
+      "raw_bytes": 1000000,
+      "raw_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f"
+    }
+  },
+  "layer_visits": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    4,
+    5,
+    4,
+    5,
+    6
+  ],
+  "parameters": 4805376,
+  "model_flops_per_byte": 63384576,
+  "nominal_schedule_epochs": 10,
+  "method": "Fresh seed-42 run with the exponential learning-rate schedule spanning all ten epochs. A deterministic reshuffle changes order by epoch. The FP32 held-out score covers the full 1 MB after each epoch. Each in-sample probe covers a fixed sample of up to 1,024 windows. The final train bpb covers the full 10 MB. Training time includes one-time compilation but excludes checkpoint writes and evaluation.",
+  "epochs": 10,
+  "optimizer_updates": 6110,
+  "overflow_retries": 0,
+  "training_bytes": 100000000,
+  "train_seconds": 777.099810377018,
+  "model_tflops_all_epochs": 8.156555329649137,
+  "model_tflops_epochs_2_through_10": 8.203249304295564,
+  "final_fp32_train_bpb": 1.1723073194760756,
+  "final_fp32_train_eval_seconds": 97.03380914699665,
+  "final_fp32_heldout_bpb": 1.5792257815503754,
+  "best_fp32_heldout_bpb": 1.5605446032170116,
+  "best_heldout_epoch": 8,
+  "checkpoint": "results/latest.pt",
+  "checkpoint_sha256": "c31ef55a6569c6fa5132bf7698fd03352548adb5cad8a6d45924b47e0b1ce15c",
+  "checkpoint_reloaded_and_verified": true,
+  "history": [
+    {
+      "epoch": 1,
+      "step": 611,
+      "target_bytes": 10000000,
+      "train_seconds": 81.69099999101309,
+      "model_tflops": 7.759064769310328,
+      "online_train_bpb": 3.4399942520259486,
+      "fp32_in_sample_probe_bpb": 2.1000886641705883,
+      "fp32_heldout_bpb": 2.1868242711705075
+    },
+    {
+      "epoch": 2,
+      "step": 1222,
+      "target_bytes": 10000000,
+      "train_seconds": 76.33361604699894,
+      "model_tflops": 8.30362549063231,
+      "online_train_bpb": 1.8781131224436949,
+      "fp32_in_sample_probe_bpb": 1.6847293977219338,
+      "fp32_heldout_bpb": 1.8278681886478687
+    },
+    {
+      "epoch": 3,
+      "step": 1833,
+      "target_bytes": 10000000,
+      "train_seconds": 76.46441513900209,
+      "model_tflops": 8.289421410570567,
+      "online_train_bpb": 1.5964163555791138,
+      "fp32_in_sample_probe_bpb": 1.4960439093735944,
+      "fp32_heldout_bpb": 1.6551548270117789
+    },
+    {
+      "epoch": 4,
+      "step": 2444,
+      "target_bytes": 10000000,
+      "train_seconds": 76.64215096400585,
+      "model_tflops": 8.27019795279074,
+      "online_train_bpb": 1.4640035259347373,
+      "fp32_in_sample_probe_bpb": 1.4020166576312276,
+      "fp32_heldout_bpb": 1.5959818856142771
+    },
+    {
+      "epoch": 5,
+      "step": 3055,
+      "target_bytes": 10000000,
+      "train_seconds": 77.01113260999409,
+      "model_tflops": 8.230573145962833,
+      "online_train_bpb": 1.3849023175114688,
+      "fp32_in_sample_probe_bpb": 1.3373915316644631,
+      "fp32_heldout_bpb": 1.5704987682775395
+    },
+    {
+      "epoch": 6,
+      "step": 3666,
+      "target_bytes": 10000000,
+      "train_seconds": 77.33141611899919,
+      "model_tflops": 8.196484582987916,
+      "online_train_bpb": 1.3278270610808116,
+      "fp32_in_sample_probe_bpb": 1.2889827371824927,
+      "fp32_heldout_bpb": 1.5609304418969698
+    },
+    {
+      "epoch": 7,
+      "step": 4277,
+      "target_bytes": 10000000,
+      "train_seconds": 77.63915106000059,
+      "model_tflops": 8.163996531983658,
+      "online_train_bpb": 1.283575145904335,
+      "fp32_in_sample_probe_bpb": 1.2527577700982468,
+      "fp32_heldout_bpb": 1.5619550124529158
+    },
+    {
+      "epoch": 8,
+      "step": 4888,
+      "target_bytes": 10000000,
+      "train_seconds": 77.8879702330014,
+      "model_tflops": 8.13791601069914,
+      "online_train_bpb": 1.2487236850696626,
+      "fp32_in_sample_probe_bpb": 1.2253473280398772,
+      "fp32_heldout_bpb": 1.5605446032170116
+    },
+    {
+      "epoch": 9,
+      "step": 5499,
+      "target_bytes": 10000000,
+      "train_seconds": 77.95244204600749,
+      "model_tflops": 8.13118541720482,
+      "online_train_bpb": 1.221279536373173,
+      "fp32_in_sample_probe_bpb": 1.203472685045311,
+      "fp32_heldout_bpb": 1.5707438627840553
+    },
+    {
+      "epoch": 10,
+      "step": 6110,
+      "target_bytes": 10000000,
+      "train_seconds": 78.14651616799529,
+      "model_tflops": 8.110991904455364,
+      "online_train_bpb": 1.1996124632659997,
+      "fp32_in_sample_probe_bpb": 1.1861216892879556,
+      "fp32_heldout_bpb": 1.5792257815503754
+    }
+  ],
+  "frozen_checkpoint_depth_read_ablation": {
+    "checkpoint_sha256": "c31ef55a6569c6fa5132bf7698fd03352548adb5cad8a6d45924b47e0b1ce15c",
+    "heldout_bytes": 1000000,
+    "heldout_split_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f",
+    "method": "FP32 scoring of the same frozen epoch-10 checkpoint on the full 1 MB held-out split. Uniform reads zero selected query vectors, leaving the learned downstream weights intact. The fixed-weight arm replaces token-dependent coefficients with each read's mean coefficients over 1,024 deterministic windows sampled from training.",
+    "calibration_seed": 3117,
+    "heldout_bpb": {
+      "learned": 1.5792257815503754,
+      "fixed_per_read_train_mean": 1.6946223148128066,
+      "uniform_output_read": 1.9613537110446104,
+      "uniform_all_reads": 2.120232166620196
+    },
+    "heldout_bpb_change_from_learned": {
+      "learned": 0.0,
+      "fixed_per_read_train_mean": 0.11539653326243116,
+      "uniform_output_read": 0.382127929494235,
+      "uniform_all_reads": 0.5410063850698206
+    },
+    "train_calibration_weights": [
+      {
+        "module": "blocks.2.attn_res_boundary",
+        "completed_sources": 1,
+        "tokens": 1048576,
+        "mean": [
+          0.5149677395820618,
+          0.48503226041793823
+        ],
+        "token_std": [
+          0.0231264708099358,
+          0.02312647033770996
+        ]
+      },
+      {
+        "module": "blocks.2.attn_res_boundary",
+        "completed_sources": 2,
+        "tokens": 1048576,
+        "mean": [
+          0.36355626583099365,
+          0.342364102602005,
+          0.29407963156700134
+        ],
+        "token_std": [
+          0.02136414874195306,
+          0.02017972320396922,
+          0.02596720238225339
+        ]
+      },
+      {
+        "module": "blocks.4.attn_res_boundary",
+        "completed_sources": 3,
+        "tokens": 1048576,
+        "mean": [
+          0.24587872624397278,
+          0.24747082591056824,
+          0.20811045169830322,
+          0.29853999614715576
+        ],
+        "token_std": [
+          0.024121899396462684,
+          0.021818619028668534,
+          0.022166025970338222,
+          0.04029168319923202
+        ]
+      },
+      {
+        "module": "blocks.4.attn_res_boundary",
+        "completed_sources": 4,
+        "tokens": 1048576,
+        "mean": [
+          0.19208315014839172,
+          0.1929692178964615,
+          0.1625778079032898,
+          0.23330457508563995,
+          0.21906524896621704
+        ],
+        "token_std": [
+          0.022252369580201336,
+          0.016740778432377278,
+          0.020032553179948044,
+          0.03513123150048111,
+          0.04093813622622396
+        ]
+      },
+      {
+        "module": "final_attn_res",
+        "completed_sources": 5,
+        "tokens": 1048576,
+        "mean": [
+          0.15192155539989471,
+          0.1254604160785675,
+          0.1075638011097908,
+          0.10742134600877762,
+          0.14603792130947113,
+          0.36159494519233704
+        ],
+        "token_std": [
+          0.019089839304007965,
+          0.019476555731784133,
+          0.021436579612089005,
+          0.022472547280839347,
+          0.041111468376951586,
+          0.04626881564249359
+        ]
+      }
+    ]
+  }
+}

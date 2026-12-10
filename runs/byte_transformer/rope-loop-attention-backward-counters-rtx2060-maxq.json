@@ -1,0 +1,683 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "ncusource": "/tmp/hutter-attention-backward.ncu-rep",
+  "kernel": "fmha_cutlassB_f16_aligned_64x64_k64_sm75",
+  "grid": [
+    16,
+    4,
+    64
+  ],
+  "threads_per_block": 128,
+  "input": {
+    "batch": 64,
+    "context": 1024,
+    "heads": 4,
+    "head_dim": 64,
+    "dtype": "float16",
+    "is_causal": true
+  },
+  "source": "experiments/byte_transformer/probe_turing_attention_backward.py",
+  "roofline": "rope-loop-backward-roofline-rtx2060-maxq.json",
+  "metrics": {
+    "duration_ms": {
+      "metric": "gpu__time_duration.sum",
+      "value": 15.770944,
+      "unit": "ms"
+    },
+    "sm_clock_mhz": {
+      "metric": "gpc__cycles_elapsed.avg.per_second",
+      "value": 973.904712,
+      "unit": "Mhz"
+    },
+    "dram_clock_ghz": {
+      "metric": "dram__cycles_elapsed.avg.per_second",
+      "value": 5.504888,
+      "unit": "Ghz"
+    },
+    "dram_gbs": {
+      "metric": "dram__bytes.sum.per_second",
+      "value": 45.863291,
+      "unit": "Gbyte/s"
+    },
+    "dram_throughput_pct": {
+      "metric": "gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed",
+      "value": 17.357033,
+      "unit": "%"
+    },
+    "l1tex_hit_rate_pct": {
+      "metric": "l1tex__t_sector_hit_rate.pct",
+      "value": 7.202954,
+      "unit": "%"
+    },
+    "l2_hit_rate_pct": {
+      "metric": "lts__t_sector_hit_rate.pct",
+      "value": 92.114021,
+      "unit": "%"
+    },
+    "l2_throughput_pct": {
+      "metric": "lts__throughput.avg.pct_of_peak_sustained_elapsed",
+      "value": 38.745517,
+      "unit": "%"
+    },
+    "sm_throughput_pct": {
+      "metric": "sm__throughput.avg.pct_of_peak_sustained_elapsed",
+      "value": 21.111132,
+      "unit": "%"
+    },
+    "tensor_pipe_active_pct": {
+      "metric": "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+      "value": 18.518692,
+      "unit": "%"
+    },
+    "scheduler_cycles_without_issue_pct": {
+      "metric": "smsp__issue_inst0.avg.pct_of_peak_sustained_active",
+      "value": 78.5832,
+      "unit": "%"
+    },
+    "active_warps_per_scheduler": {
+      "metric": "smsp__warps_active.avg.per_cycle_active",
+      "value": 1.945736,
+      "unit": "warp"
+    },
+    "eligible_warps_per_scheduler": {
+      "metric": "smsp__warps_eligible.avg.per_cycle_active",
+      "value": 0.244694,
+      "unit": "warp"
+    },
+    "max_warps_per_scheduler": {
+      "metric": "smsp__warps_active.avg.peak_sustained",
+      "value": 8.0,
+      "unit": "warp"
+    },
+    "registers_per_thread": {
+      "metric": "launch__registers_per_thread",
+      "value": 213.0,
+      "unit": "register/thread"
+    },
+    "shared_mem_kb_per_block": {
+      "metric": "launch__shared_mem_per_block",
+      "value": 27.904,
+      "unit": "Kbyte/block"
+    },
+    "register_limit_blocks_per_sm": {
+      "metric": "launch__occupancy_limit_registers",
+      "value": 2.0,
+      "unit": "block"
+    },
+    "shared_mem_limit_blocks_per_sm": {
+      "metric": "launch__occupancy_limit_shared_mem",
+      "value": 2.0,
+      "unit": "block"
+    }
+  },
+  "warp_stall_cycles_per_issued_instruction": {
+    "barrier": 1.125305,
+    "branch_resolving": 0.056251,
+    "dispatch_stall": 0.046768,
+    "drain": 0.000641,
+    "imc_miss": 0.001055,
+    "lg_throttle": 0.242115,
+    "long_scoreboard": 2.342184,
+    "math_pipe_throttle": 1.203373,
+    "membar": 0.347883,
+    "mio_throttle": 0.12901,
+    "misc": 0.000795,
+    "no_instruction": 0.514454,
+    "not_selected": 0.142706,
+    "selected": 0.99998,
+    "short_scoreboard": 0.693642,
+    "sleeping": 0.006661,
+    "tex_throttle": 0.0,
+    "wait": 1.503179
+  },
+  "derived": {
+    "estimated_total_dram_bytes": 723307394.016704,
+    "model_flops": 68786585600,
+    "score_recompute_flops": 17196646400,
+    "hardware_profile_model_tflops": 4.361602298505403,
+    "hardware_profile_tflops_including_recompute": 5.452002873131754,
+    "model_flops_per_dram_byte": 95.10007248510368,
+    "flops_per_dram_byte_including_recompute": 118.87509060637962,
+    "measured_warp_occupancy_pct": 24.3217
+  },
+  "interpretation": [
+    "Registers and shared memory independently cap residency at two 128-thread blocks per SM. Scheduler slots are often empty, with long scoreboard the largest stall category.",
+    "Long scoreboard denotes waiting on an L1TEX memory dependency. The capture does not attribute stalls to particular instructions or distinguish cache level for the stalled requests.",
+    "The profile was captured without fixed GPU frequencies. Its duration is from an isolated launch and is not the training step timing.",
+    "The DRAM byte estimate multiplies observed aggregate throughput by kernel duration. The FLOP calculation counts causal pairs and excludes diagonal tile padding and scalar work.",
+    "Tile variants are from FlashAttention Legacy v1.1.0 with FP32 accumulators. They test a different implementation from PyTorch CUTLASS. Tile coordinates are query rows, key rows and splits per warp group."
+  ],
+  "legacy_source": "https://github.com/sirCamp/flash-attention-legacy/tree/v1.1.0",
+  "tile_sweep": {
+    "isolated_backward": [
+      {
+        "batch": 16,
+        "variant": "stock",
+        "tile": null,
+        "ms": 3.1281979084014893,
+        "samples_ms": [
+          3.9713680744171143,
+          3.0864479541778564,
+          3.147275924682617,
+          3.1091198921203613
+        ],
+        "max_grad_rel_l2": 0.0
+      },
+      {
+        "batch": 16,
+        "variant": "0",
+        "tile": [
+          64,
+          64,
+          2
+        ],
+        "ms": 3.331838011741638,
+        "samples_ms": [
+          4.188655853271484,
+          3.2795441150665283,
+          3.3492839336395264,
+          3.31439208984375
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 4,
+          "spill_loads": 4,
+          "stack_bytes": 8,
+          "threads": 256,
+          "shared_bytes": 55808
+        }
+      },
+      {
+        "batch": 16,
+        "variant": "1",
+        "tile": [
+          32,
+          32,
+          1
+        ],
+        "ms": 3.7492480278015137,
+        "samples_ms": [
+          4.731135845184326,
+          3.803647994995117,
+          3.688188076019287,
+          3.69484806060791
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 176,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "stack_bytes": 0,
+          "threads": 64,
+          "shared_bytes": 21248
+        }
+      },
+      {
+        "batch": 16,
+        "variant": "2",
+        "tile": [
+          32,
+          32,
+          2
+        ],
+        "ms": 3.4330320358276367,
+        "samples_ms": [
+          4.567808151245117,
+          3.2980759143829346,
+          3.5371320247650146,
+          3.328932046890259
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 16,
+          "spill_loads": 16,
+          "stack_bytes": 16,
+          "threads": 128,
+          "shared_bytes": 23808
+        }
+      },
+      {
+        "batch": 16,
+        "variant": "3",
+        "tile": [
+          32,
+          64,
+          1
+        ],
+        "ms": 4.0608919858932495,
+        "samples_ms": [
+          4.978003978729248,
+          3.9519999027252197,
+          4.169784069061279,
+          3.9326319694519043
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 179,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "stack_bytes": 0,
+          "threads": 128,
+          "shared_bytes": 33024
+        }
+      },
+      {
+        "batch": 16,
+        "variant": "4",
+        "tile": [
+          32,
+          64,
+          2
+        ],
+        "ms": 3.2858660221099854,
+        "samples_ms": [
+          3.189739942550659,
+          3.2864840030670166,
+          3.311716079711914,
+          3.285248041152954
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 12,
+          "spill_loads": 12,
+          "stack_bytes": 16,
+          "threads": 256,
+          "shared_bytes": 38144
+        }
+      },
+      {
+        "batch": 16,
+        "variant": "5",
+        "tile": [
+          64,
+          32,
+          1
+        ],
+        "ms": 4.5762457847595215,
+        "samples_ms": [
+          4.524931907653809,
+          4.5977959632873535,
+          4.568319797515869,
+          4.584171772003174
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 255,
+          "spill_stores": 20,
+          "spill_loads": 20,
+          "stack_bytes": 24,
+          "threads": 64,
+          "shared_bytes": 32768
+        }
+      },
+      {
+        "batch": 16,
+        "variant": "6",
+        "tile": [
+          64,
+          32,
+          2
+        ],
+        "ms": 4.892071962356567,
+        "samples_ms": [
+          4.784359931945801,
+          5.011744022369385,
+          4.815887928009033,
+          4.968255996704102
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 136,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "stack_bytes": 0,
+          "threads": 128,
+          "shared_bytes": 37376
+        }
+      },
+      {
+        "batch": 16,
+        "variant": "7",
+        "tile": [
+          16,
+          32,
+          2
+        ],
+        "ms": 3.7803419828414917,
+        "samples_ms": [
+          3.771388053894043,
+          3.7487199306488037,
+          3.7892959117889404,
+          3.809175968170166
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 4,
+          "spill_loads": 4,
+          "stack_bytes": 8,
+          "threads": 128,
+          "shared_bytes": 17024
+        }
+      },
+      {
+        "batch": 16,
+        "variant": "8",
+        "tile": [
+          64,
+          64,
+          1
+        ],
+        "ms": 3.722357988357544,
+        "samples_ms": [
+          3.787519931793213,
+          3.6291921138763428,
+          3.807231903076172,
+          3.657196044921875
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 252,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "stack_bytes": 0,
+          "threads": 128,
+          "shared_bytes": 46592
+        }
+      },
+      {
+        "batch": 16,
+        "variant": "9",
+        "tile": [
+          32,
+          16,
+          2
+        ],
+        "ms": 6.571369886398315,
+        "samples_ms": [
+          6.58535623550415,
+          6.561967849731445,
+          6.5807719230651855,
+          6.560244083404541
+        ],
+        "max_grad_rel_l2": 0.00044007311938973353,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 4,
+          "spill_loads": 4,
+          "stack_bytes": 8,
+          "threads": 64,
+          "shared_bytes": 16640
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "stock",
+        "tile": null,
+        "ms": 12.331281661987305,
+        "samples_ms": [
+          12.123392105102539,
+          12.33356761932373,
+          12.534600257873535,
+          12.328995704650879
+        ],
+        "max_grad_rel_l2": 0.0
+      },
+      {
+        "batch": 64,
+        "variant": "0",
+        "tile": [
+          64,
+          64,
+          2
+        ],
+        "ms": 12.742877960205078,
+        "samples_ms": [
+          12.778752326965332,
+          12.671232223510742,
+          12.872056007385254,
+          12.707003593444824
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 4,
+          "spill_loads": 4,
+          "stack_bytes": 8,
+          "threads": 256,
+          "shared_bytes": 55808
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "1",
+        "tile": [
+          32,
+          32,
+          1
+        ],
+        "ms": 14.552135944366455,
+        "samples_ms": [
+          14.365172386169434,
+          14.666168212890625,
+          14.438103675842285,
+          14.680959701538086
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 176,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "stack_bytes": 0,
+          "threads": 64,
+          "shared_bytes": 21248
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "2",
+        "tile": [
+          32,
+          32,
+          2
+        ],
+        "ms": 14.129610061645508,
+        "samples_ms": [
+          14.241683959960938,
+          13.989631652832031,
+          14.252927780151367,
+          14.017536163330078
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 16,
+          "spill_loads": 16,
+          "stack_bytes": 16,
+          "threads": 128,
+          "shared_bytes": 23808
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "3",
+        "tile": [
+          32,
+          64,
+          1
+        ],
+        "ms": 15.429791927337646,
+        "samples_ms": [
+          15.553024291992188,
+          15.285759925842285,
+          15.578324317932129,
+          15.306559562683105
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 179,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "stack_bytes": 0,
+          "threads": 128,
+          "shared_bytes": 33024
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "4",
+        "tile": [
+          32,
+          64,
+          2
+        ],
+        "ms": 13.07315444946289,
+        "samples_ms": [
+          13.012207984924316,
+          13.131784439086914,
+          13.014524459838867,
+          13.138216018676758
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 12,
+          "spill_loads": 12,
+          "stack_bytes": 16,
+          "threads": 256,
+          "shared_bytes": 38144
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "5",
+        "tile": [
+          64,
+          32,
+          1
+        ],
+        "ms": 18.087679862976074,
+        "samples_ms": [
+          18.15679931640625,
+          18.0185604095459,
+          18.17086410522461,
+          18.00014305114746
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 255,
+          "spill_stores": 20,
+          "spill_loads": 20,
+          "stack_bytes": 24,
+          "threads": 64,
+          "shared_bytes": 32768
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "6",
+        "tile": [
+          64,
+          32,
+          2
+        ],
+        "ms": 19.124978065490723,
+        "samples_ms": [
+          18.937332153320312,
+          19.275775909423828,
+          18.974180221557617,
+          19.307783126831055
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 136,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "stack_bytes": 0,
+          "threads": 128,
+          "shared_bytes": 37376
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "7",
+        "tile": [
+          16,
+          32,
+          2
+        ],
+        "ms": 15.62507438659668,
+        "samples_ms": [
+          15.562159538269043,
+          15.57603645324707,
+          15.674112319946289,
+          15.677907943725586
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 4,
+          "spill_loads": 4,
+          "stack_bytes": 8,
+          "threads": 128,
+          "shared_bytes": 17024
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "8",
+        "tile": [
+          64,
+          64,
+          1
+        ],
+        "ms": 14.441880226135254,
+        "samples_ms": [
+          14.58625602722168,
+          14.287639617919922,
+          14.636436462402344,
+          14.297504425048828
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 252,
+          "spill_stores": 0,
+          "spill_loads": 0,
+          "stack_bytes": 0,
+          "threads": 128,
+          "shared_bytes": 46592
+        }
+      },
+      {
+        "batch": 64,
+        "variant": "9",
+        "tile": [
+          32,
+          16,
+          2
+        ],
+        "ms": 26.129587173461914,
+        "samples_ms": [
+          25.905399322509766,
+          26.110647201538086,
+          26.148527145385742,
+          26.26789665222168
+        ],
+        "max_grad_rel_l2": 0.0004443063805875837,
+        "ptxas": {
+          "registers_per_thread": 128,
+          "spill_stores": 4,
+          "spill_loads": 4,
+          "stack_bytes": 8,
+          "threads": 64,
+          "shared_bytes": 16640
+        }
+      }
+    ],
+    "paired_steps": [],
+    "fastest_sm75_tile": "0"
+  }
+}

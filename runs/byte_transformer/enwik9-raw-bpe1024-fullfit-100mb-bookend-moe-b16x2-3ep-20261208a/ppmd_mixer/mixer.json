@@ -1,0 +1,73 @@
+{
+  "checkpoint": "runs/byte_transformer/enwik9-raw-bpe1024-fullfit-100mb-bookend-moe-b16x2-3ep-20261208a/result/latest.pt",
+  "raw_bytes": 100000000,
+  "raw_offset": 0,
+  "raw_sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+  "frames": 44560,
+  "tokens_per_neural_frame": 1024,
+  "last_frame_tokens": 482,
+  "length_header_bits_per_frame": 16,
+  "length_header_bpb": 0.0071296,
+  "nn_bpb": 1.298605990797034,
+  "ppmd": {
+    "upstream_revision": "35d1957a5074db802fc134126afc77b76d931761",
+    "start_max_order": 25,
+    "memory_mb": 14000,
+    "alphabet": 256,
+    "cold_raw": true,
+    "predictor": "cmix-neif adaptive-order PPMd in text mode"
+  },
+  "copy": {
+    "context_bytes": 8,
+    "max_entries_fifo": 131072,
+    "weight": 0.8,
+    "attempts": 39165837,
+    "hits": 27952721
+  },
+  "fixed_share": {
+    "initial_neural_weight": 0.5,
+    "uniform_share": 0.01,
+    "update_unit": "one BPE context row with explicit raw byte length"
+  },
+  "selector": {
+    "classical_raw_length_bits": 16,
+    "neural_raw_length_bits": 0,
+    "global_frame_count_and_last_token_count_bits": 48,
+    "adaptive_flag": "KT posterior on previous branch choices"
+  },
+  "results": {
+    "ppmd": {
+      "classical_bpb": 1.6616858737641624,
+      "fixed_share_payload_bpb": 1.2965174418724346,
+      "fixed_share_with_lengths_bpb": 1.3036470418724344,
+      "selector_with_flag_bpb": 1.2968922963864369,
+      "selector_with_flag_and_lengths_bpb": 1.3040218963864367,
+      "selector_with_lengths_on_classical_frames_bpb": 1.2969894059605873,
+      "adaptive_selector_with_conditional_lengths_bpb": 1.296588708001411,
+      "adaptive_selector_classical_frames": 577,
+      "adaptive_selector_classical_raw_bytes": 1181451,
+      "adaptive_selector_flag_bits": 4453.456357806906,
+      "frames_where_classical_wins": 621,
+      "raw_bytes_for_classical_frames": 1270394,
+      "mean_neural_posterior_with_share": 0.9814200211339855,
+      "final_neural_posterior_with_share": 0.995
+    },
+    "ppmd_copy": {
+      "classical_bpb": 1.813793721014524,
+      "fixed_share_payload_bpb": 1.2973896333691444,
+      "fixed_share_with_lengths_bpb": 1.3045192333691444,
+      "selector_with_flag_bpb": 1.2977975644077946,
+      "selector_with_flag_and_lengths_bpb": 1.3049271644077947,
+      "selector_with_lengths_on_classical_frames_bpb": 1.2978493041793426,
+      "adaptive_selector_with_conditional_lengths_bpb": 1.2974301835181303,
+      "adaptive_selector_classical_frames": 301,
+      "adaptive_selector_classical_raw_bytes": 595360,
+      "adaptive_selector_flag_bits": 2610.991329089638,
+      "frames_where_classical_wins": 332,
+      "raw_bytes_for_classical_frames": 654898,
+      "mean_neural_posterior_with_share": 0.9878100092585108,
+      "final_neural_posterior_with_share": 0.995
+    }
+  },
+  "ppmd_runtime_line": "Elapsed 603.29 s, peak RSS 4209852 KiB"
+}

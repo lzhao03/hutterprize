@@ -21,11 +21,21 @@ class TestTrainAutocast(unittest.TestCase):
             with context:
                 self.assertFalse(torch.is_autocast_enabled("cpu"))
 
-    def test_invalid_precision_and_noncuda_bf16_are_rejected(self):
+    def test_invalid_precision_and_noncuda_mixed_precision_are_rejected(self):
         with self.assertRaises(ValueError):
+            train_autocast(torch.device("cpu"), "fp8")
+        with self.assertRaisesRegex(RuntimeError, "fp16 training requires a CUDA GPU"):
             train_autocast(torch.device("cpu"), "fp16")
         with self.assertRaisesRegex(RuntimeError, "native BF16"):
             train_autocast(torch.device("cpu"), "bf16")
+
+    def test_cuda_fp16_autocast_does_not_require_bf16(self):
+        with patch.object(torch.cuda, "is_bf16_supported", return_value=False) as supported:
+            with patch.object(torch, "autocast") as autocast:
+                context = train_autocast(torch.device("cuda"), "fp16")
+        supported.assert_not_called()
+        autocast.assert_called_once_with(device_type="cuda", dtype=torch.float16)
+        self.assertIs(context, autocast.return_value)
 
     def test_cuda_bf16_requires_native_support(self):
         with patch.object(torch.cuda, "is_bf16_supported", return_value=False) as supported:

@@ -1,0 +1,23 @@
+{
+  "checkpoint": "runs/byte_transformer/enwik9-raw-bpe1024-fullfit-100mb-bookend-moe-b16x2-3ep-20261208a/result/latest.pt",
+  "complete_pages": 12346,
+  "hard_pages": 1235,
+  "embedding_fit_tokens": 2181766,
+  "gate_fit_tokens": 2384947,
+  "evaluation_raw_bytes": 4847376,
+  "evaluation_tokens": 2385574,
+  "baseline_bpb": 1.519177600501832,
+  "ungated_bpb": 1.5232329178762323,
+  "constant_gate": 0.30000001192092896,
+  "constant_gate_bpb": 1.5187820606593208,
+  "learned_gate_bpb": 1.5187512902170794,
+  "mean_gate": 0.29326683282852173,
+  "fraction_gate_below_005": 0.02062983624637127,
+  "gate_p10_p50_p90": [
+    0.11626661568880081,
+    0.2787066400051117,
+    0.4929666221141815
+  ],
+  "artifact_bytes": 201846,
+  "seconds": 42.545432137994794
+}

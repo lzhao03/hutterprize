@@ -1,0 +1,10 @@
+{
+  "source": "data/enwik9",
+  "source_sha256": "159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc",
+  "tokenizers_version": "0.21.0",
+  "vocab_size": 2048,
+  "bos_id": 0,
+  "tokenizer_training_offset": 0,
+  "tokenizer_training_bytes": 1000000000,
+  "fit_seconds": 60.624493072973564
+}

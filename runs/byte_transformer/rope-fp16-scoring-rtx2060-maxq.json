@@ -1,0 +1,170 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "context_bytes": 1024,
+  "pilot_bytes": 1000000,
+  "pilot": {
+    "first_batch_seconds": {
+      "fp32_16": 6.0964708929968765,
+      "fp32_32": 6.163477178008179,
+      "fp16_16": 7.0559023990063,
+      "fp16_32": 6.8065082969988,
+      "fp16_64": 7.148174792993814
+    },
+    "measurements": {
+      "fp32_16": [
+        {
+          "bpb": 2.464777272636654,
+          "seconds": 5.412786190994666,
+          "peak_allocated_mib": 137.927734375
+        },
+        {
+          "bpb": 2.464777272636654,
+          "seconds": 5.546998342004372,
+          "peak_allocated_mib": 137.927734375
+        }
+      ],
+      "fp32_32": [
+        {
+          "bpb": 2.4647772793288425,
+          "seconds": 5.400867716991343,
+          "peak_allocated_mib": 250.177734375
+        },
+        {
+          "bpb": 2.4647772793288425,
+          "seconds": 5.483329440001398,
+          "peak_allocated_mib": 250.177734375
+        }
+      ],
+      "fp16_16": [
+        {
+          "bpb": 2.4648071594239966,
+          "seconds": 1.5593083069979912,
+          "peak_allocated_mib": 89.4306640625
+        },
+        {
+          "bpb": 2.4648071594239966,
+          "seconds": 1.5593999970005825,
+          "peak_allocated_mib": 89.4306640625
+        }
+      ],
+      "fp16_32": [
+        {
+          "bpb": 2.4648071532601383,
+          "seconds": 1.5480047619930701,
+          "peak_allocated_mib": 153.6806640625
+        },
+        {
+          "bpb": 2.4648071532601383,
+          "seconds": 1.5517431750049582,
+          "peak_allocated_mib": 153.6806640625
+        }
+      ],
+      "fp16_64": [
+        {
+          "bpb": 2.464806753137686,
+          "seconds": 1.5794985440006712,
+          "peak_allocated_mib": 282.1806640625
+        },
+        {
+          "bpb": 2.464806753137686,
+          "seconds": 1.58322106700507,
+          "peak_allocated_mib": 282.1806640625
+        }
+      ]
+    },
+    "heldout_reference_fp32_bpb": 2.464777268410008
+  },
+  "validation": {
+    "enwik9-cmix-neif-30mb-bookend-window256-b16-3ep-exp5e-2-to-5e-4-20261207a": {
+      "checkpoint": "runs/byte_transformer/enwik9-cmix-neif-30mb-bookend-window256-b16-3ep-exp5e-2-to-5e-4-20261207a/result/latest.pt",
+      "heldout": {
+        "bpb": 2.4648096992857984,
+        "seconds": 2.3856934100040235,
+        "bytes": 1000000,
+        "peak_allocated_mib": 140.0703125,
+        "fp32_bpb": 2.464777268410008,
+        "bpb_delta": 3.243087579019033e-05
+      },
+      "full_train": {
+        "bpb": 2.1533762707560964,
+        "seconds": 49.590594900000724,
+        "bytes": 30000000,
+        "peak_allocated_mib": 89.4306640625,
+        "fp32_bpb": 2.1533722082158553,
+        "fp32_seconds": 172.3811991900002,
+        "bpb_delta": 4.062540241100976e-06,
+        "speedup": 3.4760865349086116
+      }
+    },
+    "enwik9-cmix-neif-30mb-bookend-window256-b16-1ep-exp1e-2-to-1e-3-20261207a": {
+      "checkpoint": "runs/byte_transformer/enwik9-cmix-neif-30mb-bookend-window256-b16-1ep-exp1e-2-to-1e-3-20261207a/result/latest.pt",
+      "heldout": {
+        "bpb": 2.582231737641386,
+        "seconds": 2.282619617995806,
+        "bytes": 1000000,
+        "peak_allocated_mib": 140.0703125,
+        "fp32_bpb": 2.582218810445734,
+        "bpb_delta": 1.2927195651712964e-05
+      }
+    },
+    "enwik9-cmix-neif-30mb-bookend-window256-b16-3ep-warmup50-20261207a": {
+      "checkpoint": "runs/byte_transformer/enwik9-cmix-neif-30mb-bookend-window256-b16-3ep-warmup50-20261207a/result/latest.pt",
+      "heldout": {
+        "bpb": 2.5500297814690143,
+        "seconds": 2.28142251400277,
+        "bytes": 1000000,
+        "peak_allocated_mib": 140.0703125,
+        "fp32_bpb": 2.550034372310607,
+        "bpb_delta": -4.590841592655437e-06
+      }
+    }
+  },
+  "method": "FP16 autocast is used for the evaluation forward with FP32 matrix accumulation and FP32 cross-entropy. The pilot compares warmed compiled graphs on the same checkpoint. The full-slice timing includes scoring setup and uses batch 16. The FP32 full-slice reference is the earlier compiled batch-16 pass.",
+  "profile": {
+    "batch_size": 16,
+    "timed_batches_per_trial": 48,
+    "profiled_batches": 12,
+    "regular_batch_ms": 25.01954338534536,
+    "gpu_preloaded_batch_ms": 24.5527523123504,
+    "preload_and_deferred_loss_readback_fraction_saved": 0.018657058036813504,
+    "device_ms_per_batch": {
+      "dense_gemms": 10.45920575,
+      "attention": 7.667741666666666,
+      "other_kernels": 5.861008,
+      "transfers": 0.02252275
+    },
+    "attention_ms_by_visit": [
+      0.8744595833333333,
+      2.3634371666666665,
+      0.8761982500000001,
+      0.88251575,
+      0.8827796666666666,
+      0.8932621666666667,
+      0.8950890833333333
+    ],
+    "timing_trials": {
+      "regular": [
+        {
+          "ms_per_batch": 25.171631249880495,
+          "total_loss": 1208112.04296875
+        },
+        {
+          "ms_per_batch": 24.86745552081023,
+          "total_loss": 1208112.04296875
+        }
+      ],
+      "gpu_preloaded": [
+        {
+          "ms_per_batch": 24.629274208261148,
+          "total_loss": 1208112.04296875
+        },
+        {
+          "ms_per_batch": 24.47623041643965,
+          "total_loss": 1208112.04296875
+        }
+      ]
+    },
+    "forward_model_flops_per_byte": 14519424,
+    "method": "Warmed compiled FP16 forward and loss on the same checkpoint. The preloaded arm keeps the same inputs and targets on the GPU and reads back the summed loss once per trial. The device breakdown uses the regular scoring path."
+  }
+}

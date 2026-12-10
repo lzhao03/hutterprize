@@ -1,0 +1,252 @@
+{
+  "complete": true,
+  "configuration": {
+    "data": "/home/leon/Projects/hutterprize/runs/byte_transformer/rope-loop-six-middle-pairs-boundary-attn-res-10mb-b16-10ep-20261207a/train.bin",
+    "data_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+    "train_bytes": 10000000,
+    "epochs": 10,
+    "steps_per_epoch": 611,
+    "total_steps": 6110,
+    "model": {
+      "context": 1024,
+      "width": 256,
+      "heads": 4,
+      "layers": 6,
+      "position_encoding": "rope",
+      "loop_middle": true,
+      "fp16_residual": true,
+      "loop_middle_pairs": true
+    },
+    "batch_size": 16,
+    "seed": 42,
+    "optimizer": "anvil2-only",
+    "cautious_decay": true,
+    "spectral_precision": "fp16",
+    "lr_schedule": "exp",
+    "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+    "torch": "2.10.0+cu126",
+    "heldout_data": "/home/leon/Projects/hutterprize/runs/byte_transformer/rope-loop-six-middle-pairs-boundary-attn-res-10mb-b16-10ep-20261207a/heldout.bin",
+    "heldout_data_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f",
+    "heldout_bytes": 1000000
+  },
+  "splits": {
+    "train": {
+      "raw_offset": 990000000,
+      "raw_bytes": 10000000,
+      "raw_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d"
+    },
+    "heldout": {
+      "raw_offset": 989000000,
+      "raw_bytes": 1000000,
+      "raw_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f"
+    }
+  },
+  "layer_visits": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    4,
+    5,
+    4,
+    5,
+    6
+  ],
+  "parameters": 4804608,
+  "model_flops_per_byte": 63323136,
+  "method": "Both runs use the same raw enwik9 inputs, seed, shared initial weights, epoch shuffles, ten-epoch exponential learning-rate schedule, Turing kernels and FP32 scoring. The train throughput warm comparison excludes epoch one. These are sequential laptop runs. The residual mode is the only model configuration change.",
+  "epochs": 10,
+  "optimizer_updates": 6110,
+  "overflow_retries": 0,
+  "training_bytes": 100000000,
+  "train_seconds": 751.3636316179909,
+  "model_tflops_all_epochs": 8.427761650326298,
+  "model_tflops_epochs_2_through_10": 8.479324504364145,
+  "final_fp32_train_bpb": 1.0779765810120252,
+  "final_fp32_train_eval_seconds": 93.29095095700177,
+  "final_fp32_heldout_bpb": 1.6111493079043182,
+  "best_fp32_heldout_bpb": 1.552298116008779,
+  "best_heldout_epoch": 5,
+  "checkpoint": "results/latest.pt",
+  "checkpoint_sha256": "a1834dcd6a2d43853bd359e143ca16d7df4bcf430ceeaf334cf8b4cf5ccbc6fb",
+  "checkpoint_reloaded_and_verified": true,
+  "history": [
+    {
+      "epoch": 1,
+      "step": 611,
+      "target_bytes": 10000000,
+      "train_seconds": 79.24850769900513,
+      "model_tflops": 7.990451535126503,
+      "online_train_bpb": 3.1207204876236805,
+      "fp32_in_sample_probe_bpb": 1.946995203755657,
+      "fp32_heldout_bpb": 2.06419003979754
+    },
+    {
+      "epoch": 2,
+      "step": 1222,
+      "target_bytes": 10000000,
+      "train_seconds": 73.83938376799051,
+      "model_tflops": 8.575794212877854,
+      "online_train_bpb": 1.7895008487554938,
+      "fp32_in_sample_probe_bpb": 1.6229653966327542,
+      "fp32_heldout_bpb": 1.7978398662203379
+    },
+    {
+      "epoch": 3,
+      "step": 1833,
+      "target_bytes": 10000000,
+      "train_seconds": 74.1114596020052,
+      "model_tflops": 8.544311006699791,
+      "online_train_bpb": 1.5360046099501865,
+      "fp32_in_sample_probe_bpb": 1.432759214172233,
+      "fp32_heldout_bpb": 1.6221377366941394
+    },
+    {
+      "epoch": 4,
+      "step": 2444,
+      "target_bytes": 10000000,
+      "train_seconds": 74.51700453800004,
+      "model_tflops": 8.497810183406969,
+      "online_train_bpb": 1.4039266722629642,
+      "fp32_in_sample_probe_bpb": 1.3346277845730496,
+      "fp32_heldout_bpb": 1.569694443536313
+    },
+    {
+      "epoch": 5,
+      "step": 3055,
+      "target_bytes": 10000000,
+      "train_seconds": 74.68884847799927,
+      "model_tflops": 8.478258440234594,
+      "online_train_bpb": 1.3209035747032445,
+      "fp32_in_sample_probe_bpb": 1.265477996940157,
+      "fp32_heldout_bpb": 1.552298116008779
+    },
+    {
+      "epoch": 6,
+      "step": 3666,
+      "target_bytes": 10000000,
+      "train_seconds": 74.7631982410021,
+      "model_tflops": 8.469827065968392,
+      "online_train_bpb": 1.2584291676175974,
+      "fp32_in_sample_probe_bpb": 1.2118578970353564,
+      "fp32_heldout_bpb": 1.5526073947708035
+    },
+    {
+      "epoch": 7,
+      "step": 4277,
+      "target_bytes": 10000000,
+      "train_seconds": 74.97619470098289,
+      "model_tflops": 8.445765519648315,
+      "online_train_bpb": 1.2085357905741911,
+      "fp32_in_sample_probe_bpb": 1.1686871354909554,
+      "fp32_heldout_bpb": 1.5615755480388671
+    },
+    {
+      "epoch": 8,
+      "step": 4888,
+      "target_bytes": 10000000,
+      "train_seconds": 74.98043520699866,
+      "model_tflops": 8.44528787078705,
+      "online_train_bpb": 1.1682998629357426,
+      "fp32_in_sample_probe_bpb": 1.137202503706899,
+      "fp32_heldout_bpb": 1.5752678801846203
+    },
+    {
+      "epoch": 9,
+      "step": 5499,
+      "target_bytes": 10000000,
+      "train_seconds": 75.09778652600653,
+      "model_tflops": 8.432090868360156,
+      "online_train_bpb": 1.1361955200137326,
+      "fp32_in_sample_probe_bpb": 1.1110558442475513,
+      "fp32_heldout_bpb": 1.5956089222655068
+    },
+    {
+      "epoch": 10,
+      "step": 6110,
+      "target_bytes": 10000000,
+      "train_seconds": 75.14081285800057,
+      "model_tflops": 8.427262574290571,
+      "online_train_bpb": 1.1106461237311354,
+      "fp32_in_sample_probe_bpb": 1.0912720403583196,
+      "fp32_heldout_bpb": 1.6111493079043182
+    }
+  ],
+  "matched_boundary_attention_residuals": {
+    "source": "runs/byte_transformer/rope-loop-six-middle-pairs-boundary-attn-res-10mb-b16-10ep-20261207a/summary.json",
+    "train_seconds": 777.099810377018,
+    "model_tflops_epochs_2_through_10": 8.203249304295564,
+    "final_fp32_train_bpb": 1.1723073194760756,
+    "final_fp32_heldout_bpb": 1.5792257815503754,
+    "best_fp32_heldout_bpb": 1.5605446032170116,
+    "best_heldout_epoch": 8,
+    "standard_minus_boundary_final_train_bpb": -0.09433073846405038,
+    "standard_minus_boundary_final_heldout_bpb": 0.0319235263539428,
+    "standard_minus_boundary_best_heldout_bpb": -0.008246487208232622,
+    "standard_minus_boundary_train_seconds": -25.736178759027098,
+    "standard_relative_throughput_change_percent": 3.3654371557867435,
+    "heldout_bpb_by_epoch": [
+      {
+        "epoch": 1,
+        "standard": 2.06419003979754,
+        "boundary": 2.1868242711705075,
+        "standard_minus_boundary": -0.12263423137296758
+      },
+      {
+        "epoch": 2,
+        "standard": 1.7978398662203379,
+        "boundary": 1.8278681886478687,
+        "standard_minus_boundary": -0.03002832242753084
+      },
+      {
+        "epoch": 3,
+        "standard": 1.6221377366941394,
+        "boundary": 1.6551548270117789,
+        "standard_minus_boundary": -0.03301709031763944
+      },
+      {
+        "epoch": 4,
+        "standard": 1.569694443536313,
+        "boundary": 1.5959818856142771,
+        "standard_minus_boundary": -0.026287442077964185
+      },
+      {
+        "epoch": 5,
+        "standard": 1.552298116008779,
+        "boundary": 1.5704987682775395,
+        "standard_minus_boundary": -0.018200652268760553
+      },
+      {
+        "epoch": 6,
+        "standard": 1.5526073947708035,
+        "boundary": 1.5609304418969698,
+        "standard_minus_boundary": -0.008323047126166383
+      },
+      {
+        "epoch": 7,
+        "standard": 1.5615755480388671,
+        "boundary": 1.5619550124529158,
+        "standard_minus_boundary": -0.00037946441404868025
+      },
+      {
+        "epoch": 8,
+        "standard": 1.5752678801846203,
+        "boundary": 1.5605446032170116,
+        "standard_minus_boundary": 0.014723276967608667
+      },
+      {
+        "epoch": 9,
+        "standard": 1.5956089222655068,
+        "boundary": 1.5707438627840553,
+        "standard_minus_boundary": 0.024865059481451457
+      },
+      {
+        "epoch": 10,
+        "standard": 1.6111493079043182,
+        "boundary": 1.5792257815503754,
+        "standard_minus_boundary": 0.0319235263539428
+      }
+    ]
+  }
+}

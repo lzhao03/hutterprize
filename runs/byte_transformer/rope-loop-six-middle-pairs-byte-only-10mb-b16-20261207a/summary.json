@@ -1,0 +1,102 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "torch": "2.10.0+cu126",
+  "seeds": {
+    "model": 42,
+    "order": 42
+  },
+  "batch_size": 16,
+  "context": 1024,
+  "steps": 611,
+  "nominal_schedule_epochs": 5,
+  "schedule": "exp",
+  "optimizer": "cautious ANVIL II with normalized FP16 spectral maps",
+  "precision": "FP16 AMP, FP32 GEMM accumulation and reductions, FP32 evaluation",
+  "order_sha256": "c6422c4cd9ffc9fd93f91dfcaa1c181f42f22724f56e04ff75a3ed7efa51bf4f",
+  "method": "One fresh seed-42 epoch on the same 10 MB suffix with the preceding 1 MB held out. Both batch-16 reference runs used the same target order and five-epoch schedule horizon. The byte-only variant uses FP16 residuals, patched Turing attention backward, and split-K FP32 weight gradients. Training time includes updates and overflow retries. Compilation and FP32 scoring are timed separately.",
+  "splits": {
+    "train": {
+      "rows": 10000000,
+      "prior_bpb": 1.68099,
+      "prior_target_floor_count": 8,
+      "match_accuracy": 0.52419,
+      "raw_offset": 990000000,
+      "raw_bytes": 10000000,
+      "raw_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 60.86416554199968,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    },
+    "heldout": {
+      "rows": 1000000,
+      "prior_bpb": 1.94769,
+      "prior_target_floor_count": 1,
+      "match_accuracy": 0.455064,
+      "raw_offset": 989000000,
+      "raw_bytes": 1000000,
+      "raw_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 6.083549676004623,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    }
+  },
+  "arms": {
+    "byte_only": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 6,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": true,
+        "ffn_width": 1024,
+        "loop_middle_pairs": true
+      },
+      "optimized_attention": true,
+      "split_weight_gradients": true,
+      "parameters": 4804608,
+      "train_seconds": 69.06318323600135,
+      "train_bytes": 10000000,
+      "bytes_per_second": 144794.94763263658,
+      "warmup_seconds": 17.291220608000003,
+      "online_train_bpb": 3.160370143543065,
+      "updates": 611,
+      "overflow_retries": 0,
+      "peak_allocated_bytes": 1852661760,
+      "checkpoint": "byte_only.pt",
+      "finite_weights_and_state": true,
+      "heldout_bpb": 2.089581103918465,
+      "heldout_eval_seconds": 8.793159740998817,
+      "train_bpb": 1.9585990776431013,
+      "train_eval_seconds": 90.68645643700438,
+      "checkpoint_sha256": "35b01ad5b981848ce0b3a60d2dad6006bb10f130069590bc06df3e48ef36db35",
+      "checkpoint_reloaded_and_verified": true,
+      "flop_terms_per_byte": {
+        "dense_blocks": 47185920,
+        "causal_attention": 15744000,
+        "output_projection": 393216
+      },
+      "model_flops_per_byte": 63323136,
+      "model_tflops": 9.168870161054324,
+      "model_tflops_method": "Useful model matmul FLOPs per raw target byte divided by full training time, using the same convention as the earlier local RTX 2060 Max-Q benches. Padding, score recomputation, elementwise work, and optimizer arithmetic are excluded from the FLOP numerator."
+    }
+  },
+  "complete": true,
+  "layer_visits": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    4,
+    5,
+    4,
+    5,
+    6
+  ],
+  "reference_runs": {
+    "four_block_byte_only": "rope-loop-byte-only-10mb-b16-20261207a/summary.json",
+    "six_block_ppmd_match": "rope-loop-six-middle-pairs-10mb-b16-20261207a/summary.json"
+  }
+}

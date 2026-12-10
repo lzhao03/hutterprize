@@ -1,0 +1,213 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "torch": "2.10.0+cu126",
+  "seeds": {
+    "model": 42,
+    "order": 42
+  },
+  "batch_size": 16,
+  "context": 1024,
+  "steps": 611,
+  "nominal_schedule_epochs": 5,
+  "schedule": "exp",
+  "optimizer": "cautious ANVIL II with normalized FP16 spectral maps",
+  "precision": "FP16 AMP, FP32 GEMM accumulation and reductions, FP32 evaluation",
+  "order_sha256": "c6422c4cd9ffc9fd93f91dfcaa1c181f42f22724f56e04ff75a3ed7efa51bf4f",
+  "method": "One fresh seed-42 epoch on the same final 10 MB of enwik9 and the preceding 1 MB for held-out scoring. Uses the earlier batch-16 order and five-epoch schedule horizon. This variant reads over completed residual blocks and the current partial block before visits 3, 5, 7 and 9 and before the output. Matmul accumulation and depth score, softmax and weighted-sum reductions use FP32. Activation storage uses FP16. TFLOP/s uses useful model work and full training time, with compilation and evaluation timed separately.",
+  "splits": {
+    "train": {
+      "rows": 10000000,
+      "prior_bpb": 1.68099,
+      "prior_target_floor_count": 8,
+      "match_accuracy": 0.52419,
+      "raw_offset": 990000000,
+      "raw_bytes": 10000000,
+      "raw_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 60.86416554199968,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    },
+    "heldout": {
+      "rows": 1000000,
+      "prior_bpb": 1.94769,
+      "prior_target_floor_count": 1,
+      "match_accuracy": 0.455064,
+      "raw_offset": 989000000,
+      "raw_bytes": 1000000,
+      "raw_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 6.083549676004623,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    }
+  },
+  "arms": {
+    "byte_only": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 6,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": true,
+        "ffn_width": 1024,
+        "loop_middle_pairs": true,
+        "block_attention_residuals": true,
+        "attn_res_boundary_only": true,
+        "attn_res_block_size": 2
+      },
+      "optimized_attention": true,
+      "split_weight_gradients": true,
+      "parameters": 4805376,
+      "train_seconds": 75.61856654999428,
+      "train_bytes": 10000000,
+      "bytes_per_second": 132242.6548959854,
+      "warmup_seconds": 30.46959254000103,
+      "online_train_bpb": 3.5045629051529783,
+      "updates": 611,
+      "overflow_retries": 0,
+      "peak_allocated_bytes": 1913098240,
+      "checkpoint": "byte_only.pt",
+      "finite_weights_and_state": true,
+      "heldout_bpb": 2.2498848821848862,
+      "heldout_eval_seconds": 9.612168634004775,
+      "train_bpb": 2.1539035895477503,
+      "train_eval_seconds": 96.30123222700058,
+      "checkpoint_sha256": "e4816caf1eed083e07ec79764770fc72e78de1668246a6a922a5387235fdbd7f",
+      "checkpoint_reloaded_and_verified": true,
+      "model_flops_per_byte": 63384576,
+      "attention_residual_flops_per_byte": 61440,
+      "model_tflops": 8.38214460969636,
+      "backbone_model_tflops": 8.37401962097955,
+      "depth_query_l2_norms": {
+        "blocks.2.attn_res_boundary.query": 0.43398797512054443,
+        "blocks.4.attn_res_boundary.query": 0.5622346997261047,
+        "final_attn_res.query": 0.8381097316741943
+      }
+    }
+  },
+  "complete": true,
+  "layer_visits": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    4,
+    5,
+    4,
+    5,
+    6
+  ],
+  "matched_standard_residual_epoch": {
+    "source": "rope-loop-six-middle-pairs-byte-only-10mb-b16-20261207a/summary.json",
+    "train_seconds": 69.06318323600135,
+    "train_bpb": 1.9585990776431013,
+    "heldout_bpb": 2.089581103918465,
+    "model_tflops": 9.168870161054324,
+    "relative_throughput_change_percent": -8.580397993851607
+  },
+  "short_training_step_screen": {
+    "method": "Three windows of 16 complete updates after five warmup steps in each arm. Batch 16 at context 1024 with a common set of batches sampled from the last 10 MB, optimized Turing token attention, split weight gradients, and cross-entropy compiled with the model in every arm.",
+    "mode_definitions": {
+      "baseline": "Standard residuals",
+      "boundary": "One query at residual block boundaries and another at the output",
+      "full_stack": "Separate Q, K, V, MLP and output reads with stacked FP32 depth activations",
+      "full": "Same per-sublayer depth reads with separate FP16 depth states and FP32 reductions"
+    },
+    "results": [
+      {
+        "mode": "baseline",
+        "group": 2,
+        "step_ms": [
+          110.38645493772492,
+          110.79564887495508,
+          111.11413693743089
+        ],
+        "model_tflops": [
+          9.39867360365276,
+          9.36396212991104,
+          9.337122069428622
+        ],
+        "peak_allocated_bytes": 1641050624,
+        "losses": [
+          4.337009906768799,
+          3.900520086288452,
+          3.6398372650146484
+        ],
+        "parameters": 4804608,
+        "median_step_ms": 110.79564887495508,
+        "median_model_tflops": 9.36396212991104
+      },
+      {
+        "mode": "boundary",
+        "group": 2,
+        "step_ms": [
+          116.87512518756193,
+          117.26575456259525,
+          117.72661331224299
+        ],
+        "model_tflops": [
+          8.885491172885763,
+          8.855892302553372,
+          8.821224563978873
+        ],
+        "peak_allocated_bytes": 1710269952,
+        "losses": [
+          4.46856689453125,
+          4.203421592712402,
+          3.881643295288086
+        ],
+        "parameters": 4805376,
+        "median_step_ms": 117.26575456259525,
+        "median_model_tflops": 8.855892302553372
+      },
+      {
+        "mode": "full_stack",
+        "group": 2,
+        "step_ms": [
+          223.8564701251562,
+          224.64903506215705,
+          225.21920899998804
+        ],
+        "model_tflops": [
+          4.667880912907211,
+          4.651412563774787,
+          4.6396368620940125
+        ],
+        "peak_allocated_bytes": 3231539200,
+        "losses": [
+          4.116366386413574,
+          3.783975124359131,
+          3.5977065563201904
+        ],
+        "parameters": 4810240,
+        "median_step_ms": 224.64903506215705,
+        "median_model_tflops": 4.651412563774787
+      },
+      {
+        "mode": "full",
+        "group": 2,
+        "step_ms": [
+          159.9140850621552,
+          160.31250193782398,
+          160.58418374996108
+        ],
+        "model_tflops": [
+          6.534354642506043,
+          6.518115128246644,
+          6.5070875582306735
+        ],
+        "peak_allocated_bytes": 2008789504,
+        "losses": [
+          4.1163105964660645,
+          3.783848285675049,
+          3.5976431369781494
+        ],
+        "parameters": 4810240,
+        "median_step_ms": 160.31250193782398,
+        "median_model_tflops": 6.518115128246644
+      }
+    ]
+  }
+}

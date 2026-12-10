@@ -1,0 +1,172 @@
+[
+  {
+    "epoch": 1,
+    "global_updates": 13829,
+    "train_bpb": 1.2002135206017084,
+    "train_seconds": 2956.1980330389924,
+    "train_model_tflops": 7.370532119987023,
+    "loss_scaling_retries": 2,
+    "fixed_checkpoint_train": {
+      "bpb": 1.062932519271677,
+      "bits_per_token": 2.345675037416172,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 945.061077766004,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  },
+  {
+    "epoch": 2,
+    "global_updates": 27658,
+    "train_bpb": 1.0489720154058433,
+    "train_seconds": 2976.075692918035,
+    "train_model_tflops": 7.321303220682715,
+    "loss_scaling_retries": 8,
+    "fixed_checkpoint_train": {
+      "bpb": 1.0215985844472362,
+      "bits_per_token": 2.2544594829402285,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 946.6163586739567,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  },
+  {
+    "epoch": 3,
+    "global_updates": 41487,
+    "train_bpb": 1.01819730705185,
+    "train_seconds": 2970.662341839983,
+    "train_model_tflops": 7.334644617355176,
+    "loss_scaling_retries": 4,
+    "fixed_checkpoint_train": {
+      "bpb": 0.998416878333718,
+      "bits_per_token": 2.203302190855067,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 945.5880222439882,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  },
+  {
+    "epoch": 4,
+    "global_updates": 55316,
+    "train_bpb": 0.9994098784687547,
+    "train_seconds": 2970.5270511549897,
+    "train_model_tflops": 7.334978668881177,
+    "loss_scaling_retries": 7,
+    "fixed_checkpoint_train": {
+      "bpb": 0.9823006364927896,
+      "bits_per_token": 2.167736935772712,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 946.2551750870189,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  },
+  {
+    "epoch": 5,
+    "global_updates": 69145,
+    "train_bpb": 0.9869657141075319,
+    "train_seconds": 2971.569039177033,
+    "train_model_tflops": 7.332406640496793,
+    "loss_scaling_retries": 6,
+    "fixed_checkpoint_train": {
+      "bpb": 0.9728511126756217,
+      "bits_per_token": 2.146883766139151,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 944.7145621549571,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  },
+  {
+    "epoch": 6,
+    "global_updates": 82974,
+    "train_bpb": 0.9779381362367215,
+    "train_seconds": 2970.868678729981,
+    "train_model_tflops": 7.3341352014491745,
+    "loss_scaling_retries": 6,
+    "fixed_checkpoint_train": {
+      "bpb": 0.9646063021727785,
+      "bits_per_token": 2.1286891528084784,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 944.6953661520383,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  },
+  {
+    "epoch": 7,
+    "global_updates": 96803,
+    "train_bpb": 0.9709813714208085,
+    "train_seconds": 2976.2606496199733,
+    "train_model_tflops": 7.3208482457134485,
+    "loss_scaling_retries": 5,
+    "fixed_checkpoint_train": {
+      "bpb": 0.9592383041400167,
+      "bits_per_token": 2.116843077203438,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 950.3089215880027,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  },
+  {
+    "epoch": 8,
+    "global_updates": 110632,
+    "train_bpb": 0.9654680033534915,
+    "train_seconds": 2979.230275482987,
+    "train_model_tflops": 7.313550998344363,
+    "loss_scaling_retries": 6,
+    "fixed_checkpoint_train": {
+      "bpb": 0.9548452694677727,
+      "bits_per_token": 2.1071485466642397,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 947.8009198369691,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  },
+  {
+    "epoch": 9,
+    "global_updates": 124461,
+    "train_bpb": 0.9609357615764461,
+    "train_seconds": 2978.29837484,
+    "train_model_tflops": 7.315839386551351,
+    "loss_scaling_retries": 6,
+    "fixed_checkpoint_train": {
+      "bpb": 0.9499061844787071,
+      "bits_per_token": 2.0962489945699385,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 949.551421183045,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  },
+  {
+    "epoch": 10,
+    "global_updates": 138290,
+    "train_bpb": 0.9570805783121968,
+    "train_seconds": 2996.4306708189542,
+    "train_model_tflops": 7.27156905973108,
+    "loss_scaling_retries": 6,
+    "fixed_checkpoint_train": {
+      "bpb": 0.9465085001653357,
+      "bits_per_token": 2.0887509990392754,
+      "tokens": 453145684,
+      "raw_bytes": 1000000000,
+      "seconds": 954.3281182509963,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "epochs": 10,
+  "tokens_per_epoch": 453145684,
+  "updates_per_epoch": 13829,
+  "source": "/home/leon/Projects/hutterprize/forks/pre-output-gate",
+  "commit": "6a777f3f51d8b92be2890911a59021b5fb746109",
+  "data": "/home/leon/Projects/hutterprize/runs/byte_transformer/enwik9-raw-bpe1024-fullgb-bookend-inkling-capped-swiglu-moe-b16x2-3ep-20261208a/data",
+  "seed": 42,
+  "score_full_slice_each_epoch": true,
+  "fixed_lr_after_first_warmup": 0.001
+}

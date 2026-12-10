@@ -1,0 +1,123 @@
+{
+  "complete": true,
+  "configuration": {
+    "data": "/home/leon/Projects/hutterprize/data/enwik9-cmix-neif-2.0/train-30mb.bin",
+    "data_sha256": "60f32e167b13da0a42c8c184df211ff910f52772264e7f7a346f341f9576653b",
+    "train_bytes": 30000000,
+    "epochs": 3,
+    "steps_per_epoch": 1832,
+    "total_steps": 5496,
+    "model": {
+      "context": 1024,
+      "width": 256,
+      "heads": 4,
+      "layers": 4,
+      "position_encoding": "rope",
+      "loop_middle": true,
+      "fp16_residual": true,
+      "bookend_loop": true,
+      "bookend_window": 256
+    },
+    "batch_size": 16,
+    "seed": 42,
+    "optimizer": "anvil2-only",
+    "cautious_decay": true,
+    "spectral_precision": "fp16",
+    "lr_schedule": "fixed",
+    "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+    "torch": "2.10.0+cu126",
+    "fixed_lr": 0.0001,
+    "stats_every": 25,
+    "heldout_data": "/home/leon/Projects/hutterprize/data/enwik9-cmix-neif-2.0/heldout-1mb.bin",
+    "heldout_data_sha256": "a63d637286adf5d8636d583d0a336f980c64abee4c57bd22b5318f72438d6815",
+    "heldout_bytes": 1000000
+  },
+  "train_slice": {
+    "file": "train-30mb.bin",
+    "offset": 50000000,
+    "end_offset_exclusive": 80000000,
+    "bytes": 30000000,
+    "sha256": "60f32e167b13da0a42c8c184df211ff910f52772264e7f7a346f341f9576653b",
+    "distinct_byte_values": 207
+  },
+  "heldout_slice": {
+    "file": "heldout-1mb.bin",
+    "offset": 49000000,
+    "end_offset_exclusive": 50000000,
+    "bytes": 1000000,
+    "sha256": "a63d637286adf5d8636d583d0a336f980c64abee4c57bd22b5318f72438d6815",
+    "distinct_byte_values": 206
+  },
+  "parameters": 3225088,
+  "layer_visits": [
+    1,
+    "X",
+    2,
+    3,
+    2,
+    3,
+    1
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "step": 1832,
+      "target_bytes": 30000000,
+      "train_seconds": 154.75242450396763,
+      "model_tflops": 8.444120757322914,
+      "online_train_bpb": 4.7561056631862995,
+      "fp32_in_sample_probe_bpb": 3.5753989316438743,
+      "fp32_heldout_bpb": 3.7300950035925826
+    },
+    {
+      "epoch": 2,
+      "step": 3664,
+      "target_bytes": 30000000,
+      "train_seconds": 153.9457860669936,
+      "model_tflops": 8.488365894155322,
+      "online_train_bpb": 3.2540243935130744,
+      "fp32_in_sample_probe_bpb": 2.997873481730407,
+      "fp32_heldout_bpb": 3.2418978224968944
+    },
+    {
+      "epoch": 3,
+      "step": 5496,
+      "target_bytes": 30000000,
+      "train_seconds": 154.96035594704153,
+      "model_tflops": 8.432790128893274,
+      "online_train_bpb": 2.8604141169797743,
+      "fp32_in_sample_probe_bpb": 2.7150403564713255,
+      "fp32_heldout_bpb": 3.0259611615782136
+    }
+  ],
+  "final_fp32_full_train_bpb": 2.7305652386668586,
+  "final_fp32_heldout_bpb": 3.0259611615782136,
+  "best_fp32_heldout_bpb": 3.0259611615782136,
+  "best_heldout_epoch": 3,
+  "optimizer_updates": 5496,
+  "loss_scaling_retries": 0,
+  "train_seconds": 463.6585665180028,
+  "full_train_score_seconds": 204.68913541198708,
+  "model_flops_per_byte": 43558272.0,
+  "model_tflops": 8.455024371576636,
+  "warm_model_tflops": 8.46048674513327,
+  "processed_bytes_per_second": 194108.3514877871,
+  "tensor_stats": "result/tensor_stats.jsonl",
+  "tensor_stats_samples": 223,
+  "checkpoint": "result/latest.pt",
+  "checkpoint_sha256": "5b130ac21457757c4b1616f2b3962cf58916355ffb797dd79cbd39e1a47cd61a",
+  "checkpoint_reloaded_and_verified": true,
+  "baseline": "../enwik9-cmix-neif-30mb-bookend-window256-b16-3ep-warmup50-20261207a/summary.json",
+  "heldout_bpb_delta_by_epoch": [
+    0.9823920813491815,
+    0.6318860714911056,
+    0.4759267892676067
+  ],
+  "fixed_1e_4_minus_warmup_to_1e_3": {
+    "final_fp32_full_train_bpb": 0.49430885078398346,
+    "final_fp32_heldout_bpb": 0.4759267892676067,
+    "best_fp32_heldout_bpb": 0.4759267892676067,
+    "train_seconds": -0.15391002704564016,
+    "model_tflops": 0.0028056878490954062
+  }
+}

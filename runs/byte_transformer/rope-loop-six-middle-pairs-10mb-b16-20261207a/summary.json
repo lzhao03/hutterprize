@@ -1,0 +1,105 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+  "torch": "2.10.0+cu126",
+  "seeds": {
+    "model": 42,
+    "order": 42
+  },
+  "batch_size": 16,
+  "context": 1024,
+  "steps": 611,
+  "nominal_schedule_epochs": 5,
+  "schedule": "exp",
+  "optimizer": "cautious ANVIL II with normalized FP16 spectral maps",
+  "precision": "FP16 AMP, FP32 GEMM accumulation and reductions, FP32 evaluation",
+  "order_sha256": "c6422c4cd9ffc9fd93f91dfcaa1c181f42f22724f56e04ff75a3ed7efa51bf4f",
+  "method": "One fresh seed-42 epoch using the matched 10 MB suffix and the preceding 1 MB for held-out scoring. Shuffled targets and the five-epoch schedule horizon match the earlier batch-16 run. Zero-loss padding on the final batch. Compact feature prefetch depth 4. Compilation and evaluation are timed separately.",
+  "splits": {
+    "train": {
+      "rows": 10000000,
+      "prior_bpb": 1.68099,
+      "prior_target_floor_count": 8,
+      "match_accuracy": 0.52419,
+      "raw_offset": 990000000,
+      "raw_bytes": 10000000,
+      "raw_sha256": "6193a971367fc3eb0c80cfc78a81b63ce80a7bf628e265a4e7d9ab4b2635fa5d",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 60.86416554199968,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    },
+    "heldout": {
+      "rows": 1000000,
+      "prior_bpb": 1.94769,
+      "prior_target_floor_count": 1,
+      "match_accuracy": 0.455064,
+      "raw_offset": 989000000,
+      "raw_bytes": 1000000,
+      "raw_sha256": "d54226931a18a501b3a085a45763e7502d1697fb9a7be29944fdb54ea2dbfd2f",
+      "cmix_revision": "35d1957a5074db802fc134126afc77b76d931761",
+      "generation_seconds": 6.083549676004623,
+      "alignment": "features emitted before observing target bytes; predictor history starts at the split boundary"
+    }
+  },
+  "arms": {
+    "ppmd_match": {
+      "config": {
+        "context": 1024,
+        "width": 256,
+        "heads": 4,
+        "layers": 6,
+        "position_encoding": "rope",
+        "loop_middle": true,
+        "fp16_residual": false,
+        "ppmd_match": true,
+        "ffn_width": 1024,
+        "loop_middle_pairs": true
+      },
+      "optimized_attention": false,
+      "split_weight_gradients": false,
+      "parameters": 4940288,
+      "train_seconds": 79.10523649099923,
+      "train_bytes": 10000000,
+      "bytes_per_second": 126413.88160362585,
+      "warmup_seconds": 17.479314255993813,
+      "online_train_bpb": 1.6135944412370784,
+      "updates": 611,
+      "overflow_retries": 6,
+      "peak_allocated_bytes": 2082124800,
+      "checkpoint": "ppmd_match.pt",
+      "finite_weights_and_state": true,
+      "heldout_bpb": 1.743638829954358,
+      "heldout_eval_seconds": 9.19124576899776,
+      "train_bpb": 1.4646101032981214,
+      "train_eval_seconds": 93.60040020199813,
+      "feature_effects": {
+        "uniform_prior_max_logit_change": 14.05284595489502,
+        "no_match_max_logit_change": 4.732683181762695
+      },
+      "checkpoint_sha256": "12b45515db68cc49ec3049af64d784c7bb344763e6b4b867411ad24442f6605d",
+      "checkpoint_reloaded_and_verified": true,
+      "flop_terms_per_byte": {
+        "dense_blocks": 47185920,
+        "causal_attention": 15744000,
+        "output_projection": 393216,
+        "fixed_input_prior_projection": 262144,
+        "prior_gate": 1536
+      },
+      "model_flops_per_byte": 63586816,
+      "model_tflops": 8.038256229375541,
+      "model_tflops_method": "Useful model matmul FLOPs per raw target byte, using the same formula as rope-loop-rtx2060-maxq-fp16-1mib.json. Divided by full measured training time. Padding, score recomputation, elementwise work, and optimizer arithmetic are excluded from the FLOP numerator."
+    }
+  },
+  "complete": true,
+  "layer_visits": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    4,
+    5,
+    4,
+    5,
+    6
+  ]
+}

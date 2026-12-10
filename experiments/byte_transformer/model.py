@@ -1,4 +1,5 @@
 import math
+from copy import deepcopy
 
 import torch
 import torch.nn as nn
@@ -69,6 +70,18 @@ def apply_rope(x, cos, sin):
     return torch.stack((even * cos - odd * sin, even * sin + odd * cos), dim=-1).flatten(-2)
 
 
+class _FP16ResidualLayerNorm(nn.LayerNorm):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if x.is_cuda and x.dtype == torch.float16 and torch.is_autocast_enabled("cuda"):
+            # CUDA LayerNorm accumulates half inputs in FP32. Bypass autocast's
+            # FP32 output so the next projection can read the half activation.
+            with torch.autocast("cuda", enabled=False):
+                weight = self.weight.half() if self.weight is not None else None
+                bias = self.bias.half() if self.bias is not None else None
+                return F.layer_norm(x, self.normalized_shape, weight, bias, self.eps)
+        return super().forward(x)
+
+
 class BlockAttentionResidual(nn.Module):
     """Inkling2 depth attention with RMS-normalized keys and values."""
 
@@ -81,14 +94,114 @@ class BlockAttentionResidual(nn.Module):
         with torch.autocast(device_type=partial.device.type, enabled=False):
             # Completed block values are already normalized; the partial block still changes.
             current = F.rms_norm(partial.float(), (partial.size(-1),), eps=1e-6)
+            if partial.is_cuda and partial.dtype == torch.float16:
+                # Keep the width-sized states separate so Inductor can fuse the
+                # weighted sum without materializing a stack of FP32 activations.
+                values = (*completed, current.to(partial.dtype))
+                query = self.query.float()
+                scores = torch.stack(
+                    [(value.float().unsqueeze(-1) * query).sum(dim=-2) for value in values], dim=-1
+                ) * partial.size(-1) ** -0.5
+                probabilities = scores.softmax(dim=-1)
+                mixed = sum(value.float().unsqueeze(-2) * probabilities[..., i, None]
+                            for i, value in enumerate(values))
+                return mixed.to(partial.dtype).unbind(dim=-2)
             values = torch.stack((*completed, current), dim=-2)
             scores = (values @ self.query.float()) * partial.size(-1) ** -0.5
             mixed = scores.transpose(-1, -2).softmax(-1) @ values
         return mixed.unbind(-2)
 
 
+class InklingRelativePositionBias(nn.Module):
+    """Each normalized query input mixes 16 learned profiles of backward distance."""
+
+    rank = 16
+
+    def __init__(self, width: int, heads: int, window: int) -> None:
+        super().__init__()
+        self.heads = heads
+        self.extent = window or 1024
+        self.log_scaling = not window
+        self.project = nn.Linear(width, heads * self.rank, bias=False)
+        self.gain = nn.Parameter(torch.ones(heads, self.rank))
+        self.basis = nn.Parameter(torch.empty(self.rank, self.extent))
+        nn.init.normal_(self.project.weight, std=0.02)
+        nn.init.normal_(self.basis, std=0.02)
+
+    def forward(self, query_input: torch.Tensor) -> torch.Tensor:
+        length = query_input.size(1)
+        position = torch.arange(length, device=query_input.device)
+        coefficients = self.project(query_input).unflatten(-1, (self.heads, self.rank))
+        scaled = coefficients.float() * self.gain.float()
+        magnitude = torch.linalg.vector_norm(scaled, dim=-1, keepdim=True)
+        coefficients = (scaled * (8.0 / (magnitude + 1e-6)).clamp(max=1)).to(coefficients.dtype)
+        if self.log_scaling and length > 8192:
+            factor = 1.0 + 0.1 * ((position + 1).float() / 8192).clamp(min=1).log()
+            coefficients = (coefficients.float() * factor[:, None, None]).to(coefficients.dtype)
+        by_distance = (coefficients @ self.basis[:, :length]).transpose(1, 2)
+        if self.extent < length:
+            by_distance = F.pad(by_distance, (0, length - self.extent))
+        distance = position[:, None] - position[None, :]
+        # Each row is a permutation of its distances, including the masked future positions.
+        index = distance.remainder(length).expand(*by_distance.shape[:2], -1, -1)
+        return by_distance.gather(-1, index).masked_fill(distance < 0, 0)
+
+
 class RotaryBlock(Block):
     qk_l2_mode = "none"
+    value_rms_norm = False
+    attention_window = 0
+
+    def _causal_attention(self, q, k, v, scale):
+        if 0 < self.attention_window < q.size(-2):
+            position = torch.arange(q.size(-2), device=q.device)
+            distance = position[:, None] - position[None, :]
+            mask = (distance >= 0) & (distance < self.attention_window)
+            return F.scaled_dot_product_attention(q, k, v, attn_mask=mask, scale=scale)
+        return F.scaled_dot_product_attention(q, k, v, is_causal=True, scale=scale)
+
+    def _relative_attention(self, q, k, v, bias, scale):
+        position = torch.arange(q.size(-2), device=q.device)
+        distance = position[:, None] - position[None, :]
+        masked = distance < 0
+        if self.attention_window:
+            masked = masked | (distance >= self.attention_window)
+        return F.scaled_dot_product_attention(q, k, v, attn_mask=bias.masked_fill(masked, -torch.inf), scale=scale)
+
+    def _attention_with_sink(self, q, k, v, sink, scale, bias=None):
+        position = torch.arange(q.size(-2), device=q.device)
+        distance = position[:, None] - position[None, :]
+        masked = distance < 0
+        if self.attention_window:
+            masked = masked | (distance >= self.attention_window)
+        if scale is None:
+            scale = q.size(-1) ** -0.5
+        with torch.autocast(q.device.type, enabled=False):
+            logits = (q.float() @ k.float().transpose(-1, -2)) * scale
+            if bias is not None:
+                logits = logits + bias.float()
+            logits = logits.masked_fill(masked, -torch.inf)
+            # The final logit participates in softmax and has zero value.
+            weights = torch.cat((logits, sink.float().unsqueeze(-1)), dim=-1).softmax(-1)
+            return (weights[..., :-1] @ v.float()).to(v.dtype)
+
+    def _prepare_qk(self, q, k, cos, sin):
+        scale = None
+        if self.qk_l2_mode == "inkling_clip":
+            # Match Inkling 2's per-head RMS ceiling of two and its learned query gain.
+            threshold = 2 * math.sqrt(q.size(-1))
+            q_float = q.float() * self.qk_query_scale[:, None, :].float()
+            k_float = k.float()
+            q = (q_float * (threshold / (q_float.norm(dim=-1, keepdim=True) + 1e-6)).clamp(max=1)).to(q.dtype)
+            k = (k_float * (threshold / (k_float.norm(dim=-1, keepdim=True) + 1e-6)).clamp(max=1)).to(k.dtype)
+        elif self.qk_l2_mode == "unit":
+            q = F.normalize(q.float(), dim=-1, eps=1e-6).to(q.dtype)
+            k = F.normalize(k.float(), dim=-1, eps=1e-6).to(k.dtype)
+            # A random cosine has variance 1/head_dim; this gives logits unit variance.
+            scale = math.sqrt(q.size(-1))
+        if cos is not None:
+            q, k = apply_rope(q, cos, sin), apply_rope(k, cos, sin)
+        return q, k, scale
 
     def attention(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor,
                   inputs: tuple[torch.Tensor, ...] | None = None) -> torch.Tensor:
@@ -105,31 +218,25 @@ class RotaryBlock(Block):
                 k = self.k_mix(h, k.transpose(1, 2)).transpose(1, 2)
                 v = self.v_mix(h, v.transpose(1, 2)).transpose(1, 2)
         else:
+            h, key_input, value_input = (self.n1(source) for source in inputs)
             q, k, v = (
-                F.linear(self.n1(source), weight, bias).reshape(b, t, self.heads, -1).transpose(1, 2)
-                for source, weight, bias in zip(inputs, self.qkv.weight.chunk(3), self.qkv.bias.chunk(3), strict=True)
+                F.linear(source, weight, bias).reshape(b, t, self.heads, -1).transpose(1, 2)
+                for source, weight, bias in zip((h, key_input, value_input), self.qkv.weight.chunk(3),
+                                                self.qkv.bias.chunk(3), strict=True)
             )
-        scale = None
-        if self.qk_l2_mode == "inkling_clip":
-            # Match Inkling 2's per-head RMS ceiling of two and its learned query gain.
-            threshold = 2 * math.sqrt(q.size(-1))
-            q_float = q.float() * self.qk_query_scale[:, None, :].float()
-            k_float = k.float()
-            q = (q_float * (threshold / (q_float.norm(dim=-1, keepdim=True) + 1e-6)).clamp(max=1)).to(q.dtype)
-            k = (k_float * (threshold / (k_float.norm(dim=-1, keepdim=True) + 1e-6)).clamp(max=1)).to(k.dtype)
-        elif self.qk_l2_mode == "unit":
-            q = F.normalize(q.float(), dim=-1, eps=1e-6).to(q.dtype)
-            k = F.normalize(k.float(), dim=-1, eps=1e-6).to(k.dtype)
-            # A random cosine has variance 1/head_dim; this gives logits unit variance.
-            scale = math.sqrt(q.size(-1))
-        q = apply_rope(q, cos[:t], sin[:t])
-        k = apply_rope(k, cos[:t], sin[:t])
-        a = (
-            F.scaled_dot_product_attention(q, k, v, is_causal=True, scale=scale)
-            .transpose(1, 2)
-            .reshape(b, t, self.width)
-        )
-        return self.out(a)
+        relative = hasattr(self, "relative_position_bias")
+        q, k, scale = self._prepare_qk(q, k, None if relative else cos[:t], None if relative else sin[:t])
+        if self.value_rms_norm:
+            v = F.rms_norm(v.float(), (v.size(-1),), eps=1e-6).to(v.dtype)
+        bias = self.relative_position_bias(h) if relative else None
+        if hasattr(self, "attention_sink"):
+            sink = self.attention_sink(h).transpose(1, 2)
+            a = self._attention_with_sink(q, k, v, sink, scale, bias)
+        elif relative:
+            a = self._relative_attention(q, k, v, bias, scale)
+        else:
+            a = self._causal_attention(q, k, v, scale)
+        return self.out(a.transpose(1, 2).reshape(b, t, self.width))
 
     def forward(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:
         x = x + self.attention(x, cos, sin)
@@ -226,12 +333,38 @@ class KDABlock(Block):
         return x + self.ff(self.n2(x))
 
 
+class InklingLoopMessageGate(nn.Module):
+    """Mix one branch input with its previous-pass message."""
+
+    def __init__(self, width: int, rank: int = 64):
+        super().__init__()
+        self.down = nn.Linear(2 * width, rank, bias=False)
+        # Two independent rank-to-width projections in one GEMM.
+        self.out = nn.Linear(rank, 2 * width, bias=False)
+        nn.init.normal_(self.down.weight, std=0.02)
+        nn.init.normal_(self.out.weight, std=0.02)
+
+    def forward(self, current: torch.Tensor, message: torch.Tensor) -> torch.Tensor:
+        current, message = current.float(), message.float()
+        shape = (current.size(-1),)
+        gate_input = torch.cat((F.rms_norm(current, shape, eps=1e-6),
+                                F.rms_norm(message, shape, eps=1e-6)), dim=-1)
+        hidden = self.down(gate_input.to(self.down.weight.dtype))
+        with torch.autocast(current.device.type, enabled=False):
+            forget, receive = F.linear(hidden.float(), self.out.weight.float()).tanh().chunk(2, dim=-1)
+            return (1 - forget) * current + receive * message
+
+
 class ByteTransformer(nn.Module):
     def __init__(
         self, context=1024, width=256, heads=4, layers=6, ppm_input=False, kv_taps=0, position_encoding="learned", mixer="attention",
         kda_bf16=False, kda_kernel="portable", loop_middle=False, ppmd_match: bool = False,
         block_attention_residuals: bool = False, attn_res_block_size: int = 2, qk_l2_mode: str = "none",
         ffn_width: int | None = None, loop_middle_pairs: bool = False,
+        fp16_residual: bool = False, attn_res_boundary_only: bool = False,
+        bookend_loop: bool = False, bookend_window: int = 0, vocab_size: int = 256,
+        attn_res_window_query: bool = False, value_rms_norm: bool = False,
+        inkling_attention_sink: bool = False, inkling_loop_message_gates: bool = False, bookend_passes: int = 2,
     ):
         super().__init__()
         self.context = context
@@ -242,16 +375,38 @@ class ByteTransformer(nn.Module):
         self.ppmd_match = ppmd_match
         if ppm_input and ppmd_match:
             raise ValueError("Select one PPM feature encoding")
+        if vocab_size < 1 or (vocab_size != 256 and (ppm_input or ppmd_match)):
+            raise ValueError("A positive vocabulary is required, and PPM features require byte targets")
         self.kv_taps = kv_taps
         self.position_encoding = position_encoding
+        relative_position = position_encoding == "inkling_relative"
+        rotary_block = position_encoding == "rope" or relative_position
         self.mixer = mixer
         self.loop_middle = loop_middle
+        self.fp16_residual = fp16_residual
+        if fp16_residual and (not loop_middle or ppmd_match):
+            raise ValueError("FP16 residual storage requires the byte-only RoPE loop")
+        if attn_res_boundary_only and not block_attention_residuals:
+            raise ValueError("Boundary-only reads require block attention residuals")
+        if attn_res_window_query and (not block_attention_residuals or attn_res_boundary_only):
+            raise ValueError("A shared windowed query requires per-sublayer depth reads")
         self.block_attention_residuals = block_attention_residuals
+        self.attn_res_boundary_only = attn_res_boundary_only
         self.attn_res_block_size = attn_res_block_size
+        self.inkling_loop_message_gates = inkling_loop_message_gates
+        if inkling_loop_message_gates and (
+            not bookend_loop or bookend_passes < 2 or not block_attention_residuals
+            or attn_res_boundary_only or attn_res_block_size != 2
+        ):
+            raise ValueError("Inkling loop messages require repeated bookend passes with per-sublayer two-visit residual blocks")
         if qk_l2_mode not in ("none", "inkling_clip", "unit"):
             raise ValueError("Unknown Q/K L2 mode")
-        if qk_l2_mode != "none" and (mixer != "attention" or position_encoding != "rope"):
-            raise ValueError("Q/K L2 modes require full attention with RoPE")
+        if qk_l2_mode != "none" and (mixer != "attention" or not rotary_block):
+            raise ValueError("Q/K L2 modes require RoPE or Inkling relative attention")
+        if value_rms_norm and (mixer != "attention" or not rotary_block):
+            raise ValueError("Value RMS normalization requires RoPE or Inkling relative attention")
+        if inkling_attention_sink and (mixer != "attention" or not rotary_block):
+            raise ValueError("Inkling attention sinks require RoPE or Inkling relative attention")
         if block_attention_residuals and (not loop_middle or attn_res_block_size < 1):
             raise ValueError("Block attention residuals require the shared RoPE loop and a positive block size")
         if mixer not in ("attention", "gdn2", "qkda"):
@@ -262,33 +417,54 @@ class ByteTransformer(nn.Module):
             raise ValueError("FLA requires the BF16 KDA mixer")
         if loop_middle_pairs and not loop_middle:
             raise ValueError("loop_middle_pairs requires a shared middle loop")
+        if bookend_loop and (not loop_middle or layers not in (4, 5) or loop_middle_pairs):
+            raise ValueError("The bookend loop requires four or five stored blocks and its own visit order")
+        untied_bookend = bookend_loop and layers == 5
+        if bookend_passes < 1 or (bookend_passes != 2 and not bookend_loop):
+            raise ValueError("A custom pass count requires a bookend loop and at least one pass")
+        if bookend_window < 0 or (bookend_window and not bookend_loop):
+            raise ValueError("A nonzero bookend window requires the bookend loop")
         if loop_middle:
-            if layers < 3 or mixer != "attention" or position_encoding != "rope" or kv_taps or ppm_input:
-                raise ValueError("loop_middle requires at least three plain quadratic RoPE layers")
-            group_size = 2 if loop_middle_pairs else layers - 2
-            visits = [0]
-            for start in range(1, layers - 1, group_size):
-                group = tuple(range(start, min(start + group_size, layers - 1)))
-                visits.extend(group * 2)
-            self.loop_order = (*visits, layers - 1)
+            if layers < 3 or mixer != "attention" or not rotary_block or kv_taps or ppm_input:
+                raise ValueError("loop_middle requires at least three quadratic attention layers with relative positions")
+            if bookend_loop:
+                final_index = 4 if untied_bookend else 0
+                self.loop_order = (0, 3, *((1, 2) * bookend_passes), final_index)
+            else:
+                group_size = 2 if loop_middle_pairs else layers - 2
+                visits = [0]
+                for start in range(1, layers - 1, group_size):
+                    group = tuple(range(start, min(start + group_size, layers - 1)))
+                    visits.extend(group * 2)
+                self.loop_order = (*visits, layers - 1)
+        self.loop_message_starts = range(4, len(self.loop_order) - 1, 2) if inkling_loop_message_gates else ()
         if mixer == "qkda" and (layers != 4 or ppm_input or kv_taps or position_encoding != "rope"):
             raise ValueError("qkda requires four layers, RoPE, and no PPM or K/V taps")
         if mixer == "gdn2" and (
             ppm_input or kv_taps or position_encoding != "rope"
         ):
             raise ValueError("gdn2 requires rope without ppm/kv taps")
-        if position_encoding not in ("learned", "rope"):
-            raise ValueError("position_encoding must be learned or rope")
+        if position_encoding not in ("learned", "rope", "inkling_relative"):
+            raise ValueError("position_encoding must be learned, rope, or inkling_relative")
         if position_encoding == "rope" and (width // heads) % 2:
             raise ValueError("rope requires even head dimension")
-        self.emb = nn.Embedding(256, width)
+        self.emb = nn.Embedding(vocab_size, width)
         self.pos = nn.Embedding(context, width)
         nn.init.normal_(self.emb.weight, std=0.02)
         nn.init.normal_(self.pos.weight, std=0.02)
-        block_type = GDN2Block if mixer=="gdn2" else RotaryBlock if position_encoding == "rope" else LocalKVBlock if kv_taps else Block
-        types = (RotaryBlock, KDABlock, RotaryBlock, KDABlock) if mixer == "qkda" else (block_type,) * layers
+        block_type = GDN2Block if mixer=="gdn2" else RotaryBlock if rotary_block else LocalKVBlock if kv_taps else Block
+        core_layers = 4 if untied_bookend else layers
+        types = (RotaryBlock, KDABlock, RotaryBlock, KDABlock) if mixer == "qkda" else (block_type,) * core_layers
         self.blocks = nn.Sequential(*(cls(width, heads, ffn_width=ffn_width) for cls in types))
-        self.norm = nn.LayerNorm(width)
+        if untied_bookend:
+            self.blocks.append(deepcopy(self.blocks[0]))
+        if bookend_window:
+            self.blocks[self.loop_order[1]].attention_window = bookend_window
+        if fp16_residual:
+            for block in self.blocks:
+                block.n1 = _FP16ResidualLayerNorm(width)
+                block.n2 = _FP16ResidualLayerNorm(width)
+        self.norm = _FP16ResidualLayerNorm(width) if fp16_residual else nn.LayerNorm(width)
         self.ppm_proj = nn.Linear(256, width, bias=False) if ppm_input else None
         if kv_taps:
             for block in self.blocks:
@@ -314,6 +490,12 @@ class ByteTransformer(nn.Module):
             self.register_buffer("rope_sin", phase.sin(), persistent=False)
             # Preserve RNG compatibility, then discard the table.
             self.pos = None
+        elif relative_position:
+            self.rope_cos = self.rope_sin = self.pos = None
+            # Keep initialization of the shared model and of the subsequent MoE routers matched.
+            with torch.random.fork_rng(devices=[]):
+                for block in self.blocks:
+                    block.relative_position_bias = InklingRelativePositionBias(width, heads, block.attention_window)
 
         if ppmd_match:
             self.ppmd_proj = nn.Linear(256, width, bias=False)
@@ -329,27 +511,91 @@ class ByteTransformer(nn.Module):
                 block.qk_l2_mode = qk_l2_mode
                 if qk_l2_mode == "inkling_clip":
                     block.qk_query_scale = nn.Parameter(torch.ones(heads, width // heads))
+        if value_rms_norm:
+            for block in self.blocks:
+                block.value_rms_norm = True
 
         if block_attention_residuals:
-            for i, block in enumerate(self.blocks):
-                if i:
-                    block.attn_res_qkv = BlockAttentionResidual(width, 3)
-                block.attn_res_mlp = BlockAttentionResidual(width)
+            if attn_res_boundary_only:
+                for index in dict.fromkeys(self.loop_order[attn_res_block_size::attn_res_block_size]):
+                    self.blocks[index].attn_res_boundary = BlockAttentionResidual(width)
+            else:
+                for i, block in enumerate(self.blocks):
+                    if i in self.loop_order[1:]:
+                        queries = 1 if attn_res_window_query and block.attention_window else 3
+                        block.attn_res_qkv = BlockAttentionResidual(width, queries)
+                    block.attn_res_mlp = BlockAttentionResidual(width)
             self.final_attn_res = BlockAttentionResidual(width)
 
-    def _loop_attn_res(self, h: torch.Tensor) -> torch.Tensor:
+        if inkling_attention_sink:
+            # Keep all shared weights and subsequent expert initialization matched by seed.
+            with torch.random.fork_rng(devices=[]):
+                for block in self.blocks:
+                    block.attention_sink = nn.Linear(width, heads, bias=False)
+                    nn.init.zeros_(block.attention_sink.weight)
+
+        if inkling_loop_message_gates:
+            with torch.random.fork_rng(devices=[]):
+                for index in self.loop_order[2:4]:
+                    self.blocks[index].loop_message_gates = nn.ModuleList(
+                        InklingLoopMessageGate(width) for _ in range(4)
+                    )
+
+    def _loop_boundary_attn_res(self, h: torch.Tensor) -> torch.Tensor:
         completed: tuple[torch.Tensor, ...] = ()
         for visit, index in enumerate(self.loop_order):
             block = self.blocks[index]
+            if visit % self.attn_res_block_size:
+                h = block(h, self.rope_cos, self.rope_sin)
+                continue
+
+            # Close the previous residual block and start a fresh partial
+            # residual. The embedding is the first completed source.
+            incoming = h
+            if visit:
+                h, = block.attn_res_boundary(completed, incoming)
+            completed = (*completed, F.rms_norm(incoming.float(), (self.width,), eps=1e-6).to(incoming.dtype))
+            partial = block.attention(h, self.rope_cos, self.rope_sin)
+            h = partial + block.ff(block.n2(partial))
+        result, = self.final_attn_res(completed, h)
+        return result
+
+    def _loop_attn_res(self, h: torch.Tensor) -> torch.Tensor:
+        completed: tuple[torch.Tensor, ...] = ()
+        message = None
+        for visit, index in enumerate(self.loop_order):
+            if self.inkling_loop_message_gates:
+                if visit == 2:
+                    loop_entry = completed, h
+                elif visit in self.loop_message_starts:
+                    # The two-visit pass has no interior boundary. Attention over
+                    # its sole message source returns the normalized final state.
+                    message = F.rms_norm(h.float(), (self.width,), eps=1e-6)
+                    completed, h = loop_entry
+                elif visit == len(self.loop_order) - 1:
+                    message = None
+            block = self.blocks[index]
             inputs = block.attn_res_qkv(completed, h) if visit else None
-            update = block.attention(h, self.rope_cos, self.rope_sin, inputs)
+            if message is not None:
+                *attention_gates, mlp_gate = block.loop_message_gates
+                inputs = tuple(gate(current, message) for gate, current in
+                               zip(attention_gates, inputs, strict=True))
+            if inputs is not None and len(inputs) == 1:
+                h_for_attention, = inputs
+                inputs = None
+            else:
+                h_for_attention = h
+            update = block.attention(h_for_attention, self.rope_cos, self.rope_sin, inputs)
             if visit % self.attn_res_block_size == 0:
                 # At visit zero the feature-enriched embedding is the first completed source.
-                completed = (*completed, F.rms_norm(h.float(), (self.width,), eps=1e-6))
-                partial = update.float()
+                storage_dtype = h.dtype if self.fp16_residual else torch.float32
+                completed = (*completed, F.rms_norm(h.float(), (self.width,), eps=1e-6).to(storage_dtype))
+                partial = update.to(storage_dtype)
             else:
                 partial = h + update
             mlp_input, = block.attn_res_mlp(completed, partial)
+            if message is not None:
+                mlp_input = mlp_gate(mlp_input, message)
             h = partial + block.ff(block.n2(mlp_input))
         result, = self.final_attn_res(completed, h)
         return result
@@ -357,10 +603,15 @@ class ByteTransformer(nn.Module):
     def forward(
         self, x: torch.Tensor, ppm_q: torch.Tensor | None = None, *,
         ppmd_log_probs: torch.Tensor | None = None, match_byte: torch.Tensor | None = None,
-        match_length: torch.Tensor | None = None,
+        match_length: torch.Tensor | None = None, return_hidden: bool = False,
     ) -> torch.Tensor:
         """Each side-feature row describes the target at the same output position."""
         h = self.emb(x)
+        if (
+            self.fp16_residual and self.training and h.is_cuda
+            and torch.is_autocast_enabled("cuda") and torch.get_autocast_dtype("cuda") == torch.float16
+        ):
+            h = h.half()
         if self.pos is not None:
             h = h + self.pos(torch.arange(x.size(1), device=x.device))
         if self.ppm_input:
@@ -382,17 +633,21 @@ class ByteTransformer(nn.Module):
             h = h + self.match_byte_emb(match_byte) + self.match_length_emb(match_length)
         elif ppmd_log_probs is not None or match_byte is not None or match_length is not None:
             raise ValueError("Set ppmd_match=True to use PPMd and match features")
-        if self.block_attention_residuals:
+        if self.attn_res_boundary_only:
+            h = self._loop_boundary_attn_res(h)
+        elif self.block_attention_residuals:
             h = self._loop_attn_res(h)
         elif self.loop_middle:
             for index in self.loop_order:
                 h = self.blocks[index](h, self.rope_cos, self.rope_sin)
-        elif self.position_encoding == "rope":
+        elif self.position_encoding in ("rope", "inkling_relative"):
             for block in self.blocks:
                 h = block(h, self.rope_cos, self.rope_sin)
         else:
             h = self.blocks(h)
         h = self.norm(h)
+        if return_hidden:
+            return h
         logits = F.linear(h, self.emb.weight)
         if self.ppmd_match:
             logits = (logits + self.ppmd_gate(h) * centered).to(logits.dtype)

@@ -1,0 +1,36 @@
+{
+  "qat": [
+    {
+      "step": 400,
+      "float_payload": 1156,
+      "four_bit_payload": 1165
+    },
+    {
+      "step": 1200,
+      "float_payload": 1155,
+      "four_bit_payload": 1177
+    },
+    {
+      "step": 2400,
+      "float_payload": 1157,
+      "four_bit_payload": 1160
+    }
+  ],
+  "float": [
+    {
+      "step": 400,
+      "float_payload": 1156,
+      "four_bit_payload": 1165
+    },
+    {
+      "step": 1200,
+      "float_payload": 1133,
+      "four_bit_payload": 1157
+    },
+    {
+      "step": 2400,
+      "float_payload": 1126,
+      "four_bit_payload": 1165
+    }
+  ]
+}

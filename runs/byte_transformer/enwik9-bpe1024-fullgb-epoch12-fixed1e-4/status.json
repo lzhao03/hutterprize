@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "epoch": 12,
+  "lr": 0.0001,
+  "time": "2026-12-11T13:08:22.325692-05:00",
+  "checkpoint": "/home/leon/Projects/hutterprize/runs/byte_transformer/enwik9-bpe1024-fullgb-epoch12-fixed1e-4/result/latest.pt",
+  "train_bpb": 0.9042212056782009,
+  "score_bpb": 0.8981713585540431,
+  "parent_score_bpb": 0.9032025209268809,
+  "bpb_change": -0.00503116237283785
+}

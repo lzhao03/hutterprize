@@ -1,0 +1,100 @@
+{
+  "parameters": 400,
+  "history": [
+    {
+      "stage": "full_batch_adam",
+      "step": 1,
+      "nats": 4.030328273773193,
+      "correct": 77
+    },
+    {
+      "stage": "full_batch_adam",
+      "step": 400,
+      "nats": 2.9602737426757812,
+      "correct": 340
+    },
+    {
+      "stage": "full_batch_adam",
+      "step": 2400,
+      "nats": 2.89658522605896,
+      "correct": 375
+    },
+    {
+      "stage": "full_batch_adam",
+      "step": 5000,
+      "nats": 2.890387535095215,
+      "correct": 387
+    },
+    {
+      "stage": "full_batch_adam",
+      "step": 10000,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 10,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 20,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 30,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 40,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 50,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 60,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 70,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 80,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 90,
+      "nats": 2.887300491333008,
+      "correct": 389
+    },
+    {
+      "stage": "lbfgs",
+      "step": 100,
+      "nats": 2.887300491333008,
+      "correct": 389
+    }
+  ],
+  "best_nats": 2.887300491333008,
+  "teacher_correct": 389,
+  "from_masks_correct": 286,
+  "total": 2129,
+  "payload_bytes": 1112
+}

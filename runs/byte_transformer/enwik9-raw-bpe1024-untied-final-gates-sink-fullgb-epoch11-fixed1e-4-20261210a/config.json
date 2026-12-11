@@ -1,0 +1,9 @@
+{
+  "parent_checkpoint": "/home/leon/Projects/hutterprize/runs/byte_transformer/enwik9-raw-bpe1024-untied-final-gates-sink-fullgb-10ep-fastscore-20261209a/epoch-10/latest.pt",
+  "source_commit": "6a777f3",
+  "epoch": 11,
+  "lr": 0.0001,
+  "parent_fixed_bpb": 0.9465085001653357,
+  "original_dataset": "/home/leon/Projects/hutterprize/runs/byte_transformer/enwik9-raw-bpe1024-fullgb-bookend-inkling-capped-swiglu-moe-b16x2-3ep-20261208a/data/dataset.json",
+  "fast_score_full_slice": true
+}

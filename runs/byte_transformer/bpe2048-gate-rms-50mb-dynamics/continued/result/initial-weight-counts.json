@@ -1,0 +1,956 @@
+{
+  "emb.weight": {
+    "elements": 524288,
+    "nonzero": 524288,
+    "positive": 252491,
+    "rms": 0.14141947031021118
+  },
+  "blocks.0.qk_query_scale": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 0.6189858913421631
+  },
+  "blocks.0.n1.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.0.n1.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.0.n2.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.0.n2.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.0.qkv.weight": {
+    "elements": 196608,
+    "nonzero": 196608,
+    "positive": 98381,
+    "rms": 0.07897215336561203
+  },
+  "blocks.0.qkv.bias": {
+    "elements": 768,
+    "nonzero": 768,
+    "positive": 386,
+    "rms": 0.0353979766368866
+  },
+  "blocks.0.out.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32741,
+    "rms": 0.07367664575576782
+  },
+  "blocks.0.out.bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 140,
+    "rms": 0.03401118516921997
+  },
+  "blocks.0.ff.up_bias": {
+    "elements": 1360,
+    "nonzero": 680,
+    "positive": 328,
+    "rms": 0.024625301361083984
+  },
+  "blocks.0.ff.down_bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 126,
+    "rms": 0.018904460594058037
+  },
+  "blocks.0.ff.router.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 519,
+    "rms": 0.02138882875442505
+  },
+  "blocks.0.ff.up.0": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174374,
+    "rms": 0.09031109511852264
+  },
+  "blocks.0.ff.up.1": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174117,
+    "rms": 0.09161889553070068
+  },
+  "blocks.0.ff.up.2": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174326,
+    "rms": 0.09657326340675354
+  },
+  "blocks.0.ff.up.3": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 173881,
+    "rms": 0.09250831604003906
+  },
+  "blocks.0.ff.down.0": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87000,
+    "rms": 0.07277191430330276
+  },
+  "blocks.0.ff.down.1": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 86760,
+    "rms": 0.07986503839492798
+  },
+  "blocks.0.ff.down.2": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 86770,
+    "rms": 0.08664257824420929
+  },
+  "blocks.0.ff.down.3": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 86981,
+    "rms": 0.07946304976940155
+  },
+  "blocks.0.attn_res_mlp.query": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 146,
+    "rms": 0.20363803207874298
+  },
+  "blocks.0.attn_res_mlp._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.0.attn_res_mlp._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.0.attention_sink.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 494,
+    "rms": 0.091262087225914
+  },
+  "blocks.0.attention_output_gate.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32814,
+    "rms": 0.09097836166620255
+  },
+  "blocks.1.qk_query_scale": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 0.7044582962989807
+  },
+  "blocks.1.n1.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.1.n1.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.1.n2.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.1.n2.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.1.qkv.weight": {
+    "elements": 196608,
+    "nonzero": 196608,
+    "positive": 98220,
+    "rms": 0.08441391587257385
+  },
+  "blocks.1.qkv.bias": {
+    "elements": 768,
+    "nonzero": 768,
+    "positive": 393,
+    "rms": 0.036850497126579285
+  },
+  "blocks.1.out.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32707,
+    "rms": 0.0861133560538292
+  },
+  "blocks.1.out.bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 125,
+    "rms": 0.03821953013539314
+  },
+  "blocks.1.ff.up_bias": {
+    "elements": 1360,
+    "nonzero": 680,
+    "positive": 323,
+    "rms": 0.02570919506251812
+  },
+  "blocks.1.ff.down_bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 124,
+    "rms": 0.018199589103460312
+  },
+  "blocks.1.ff.router.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 498,
+    "rms": 0.016075540333986282
+  },
+  "blocks.1.ff.up.0": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174071,
+    "rms": 0.10256287455558777
+  },
+  "blocks.1.ff.up.1": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174065,
+    "rms": 0.09889248013496399
+  },
+  "blocks.1.ff.up.2": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174255,
+    "rms": 0.09720555692911148
+  },
+  "blocks.1.ff.up.3": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 173960,
+    "rms": 0.09802025556564331
+  },
+  "blocks.1.ff.down.0": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87251,
+    "rms": 0.08628839254379272
+  },
+  "blocks.1.ff.down.1": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87368,
+    "rms": 0.08609452098608017
+  },
+  "blocks.1.ff.down.2": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87190,
+    "rms": 0.08361892402172089
+  },
+  "blocks.1.ff.down.3": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87271,
+    "rms": 0.08521679043769836
+  },
+  "blocks.1.attn_res_qkv.query": {
+    "elements": 768,
+    "nonzero": 768,
+    "positive": 396,
+    "rms": 0.13130894303321838
+  },
+  "blocks.1.attn_res_qkv._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.1.attn_res_qkv._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.1.attn_res_mlp.query": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 99,
+    "rms": 0.1880919635295868
+  },
+  "blocks.1.attn_res_mlp._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.1.attn_res_mlp._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.1.attention_sink.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 526,
+    "rms": 0.058938197791576385
+  },
+  "blocks.1.attention_output_gate.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32802,
+    "rms": 0.0788579136133194
+  },
+  "blocks.1.loop_message_gates.0.down.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16574,
+    "rms": 0.09235548973083496
+  },
+  "blocks.1.loop_message_gates.0.out.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16410,
+    "rms": 0.08419512212276459
+  },
+  "blocks.1.loop_message_gates.1.down.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16338,
+    "rms": 0.09236490726470947
+  },
+  "blocks.1.loop_message_gates.1.out.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16443,
+    "rms": 0.0850740596652031
+  },
+  "blocks.1.loop_message_gates.2.down.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16219,
+    "rms": 0.0855296179652214
+  },
+  "blocks.1.loop_message_gates.2.out.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16368,
+    "rms": 0.07390167564153671
+  },
+  "blocks.1.loop_message_gates.3.down.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16626,
+    "rms": 0.05810581520199776
+  },
+  "blocks.1.loop_message_gates.3.out.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16337,
+    "rms": 0.06650926172733307
+  },
+  "blocks.2.qk_query_scale": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 0.7455200552940369
+  },
+  "blocks.2.n1.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.2.n1.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.2.n2.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.2.n2.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.2.qkv.weight": {
+    "elements": 196608,
+    "nonzero": 196608,
+    "positive": 98376,
+    "rms": 0.08638690412044525
+  },
+  "blocks.2.qkv.bias": {
+    "elements": 768,
+    "nonzero": 768,
+    "positive": 376,
+    "rms": 0.03573472052812576
+  },
+  "blocks.2.out.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32891,
+    "rms": 0.12761084735393524
+  },
+  "blocks.2.out.bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 129,
+    "rms": 0.03607598692178726
+  },
+  "blocks.2.ff.up_bias": {
+    "elements": 1360,
+    "nonzero": 680,
+    "positive": 339,
+    "rms": 0.024928197264671326
+  },
+  "blocks.2.ff.down_bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 129,
+    "rms": 0.018483966588974
+  },
+  "blocks.2.ff.router.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 508,
+    "rms": 0.026611201465129852
+  },
+  "blocks.2.ff.up.0": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174112,
+    "rms": 0.09583304077386856
+  },
+  "blocks.2.ff.up.1": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 173561,
+    "rms": 0.10141748934984207
+  },
+  "blocks.2.ff.up.2": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174288,
+    "rms": 0.09469805657863617
+  },
+  "blocks.2.ff.up.3": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 173889,
+    "rms": 0.1012844368815422
+  },
+  "blocks.2.ff.down.0": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87122,
+    "rms": 0.08711037784814835
+  },
+  "blocks.2.ff.down.1": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 86980,
+    "rms": 0.08958657830953598
+  },
+  "blocks.2.ff.down.2": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87319,
+    "rms": 0.08518514782190323
+  },
+  "blocks.2.ff.down.3": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87718,
+    "rms": 0.08696319162845612
+  },
+  "blocks.2.attn_res_qkv.query": {
+    "elements": 768,
+    "nonzero": 768,
+    "positive": 386,
+    "rms": 0.24143478274345398
+  },
+  "blocks.2.attn_res_qkv._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.2.attn_res_qkv._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.2.attn_res_mlp.query": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 129,
+    "rms": 0.20536938309669495
+  },
+  "blocks.2.attn_res_mlp._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.2.attn_res_mlp._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.2.attention_sink.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 528,
+    "rms": 0.11642894148826599
+  },
+  "blocks.2.attention_output_gate.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32750,
+    "rms": 0.10373347997665405
+  },
+  "blocks.2.loop_message_gates.0.down.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16370,
+    "rms": 0.08329983055591583
+  },
+  "blocks.2.loop_message_gates.0.out.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16364,
+    "rms": 0.07865971326828003
+  },
+  "blocks.2.loop_message_gates.1.down.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16265,
+    "rms": 0.07899587601423264
+  },
+  "blocks.2.loop_message_gates.1.out.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16114,
+    "rms": 0.07659047096967697
+  },
+  "blocks.2.loop_message_gates.2.down.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16310,
+    "rms": 0.08576581627130508
+  },
+  "blocks.2.loop_message_gates.2.out.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16661,
+    "rms": 0.07833494246006012
+  },
+  "blocks.2.loop_message_gates.3.down.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16241,
+    "rms": 0.06177089735865593
+  },
+  "blocks.2.loop_message_gates.3.out.weight": {
+    "elements": 32768,
+    "nonzero": 32768,
+    "positive": 16847,
+    "rms": 0.06393913179636002
+  },
+  "blocks.3.qk_query_scale": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 0.7487733960151672
+  },
+  "blocks.3.n1.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.3.n1.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.3.n2.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.3.n2.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.3.qkv.weight": {
+    "elements": 196608,
+    "nonzero": 196608,
+    "positive": 98212,
+    "rms": 0.09252855181694031
+  },
+  "blocks.3.qkv.bias": {
+    "elements": 768,
+    "nonzero": 768,
+    "positive": 380,
+    "rms": 0.035589080303907394
+  },
+  "blocks.3.out.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32859,
+    "rms": 0.12230979651212692
+  },
+  "blocks.3.out.bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 121,
+    "rms": 0.03746325150132179
+  },
+  "blocks.3.ff.up_bias": {
+    "elements": 1360,
+    "nonzero": 680,
+    "positive": 344,
+    "rms": 0.024786151945590973
+  },
+  "blocks.3.ff.down_bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 130,
+    "rms": 0.017826620489358902
+  },
+  "blocks.3.ff.router.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 526,
+    "rms": 0.02349870651960373
+  },
+  "blocks.3.ff.up.0": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174107,
+    "rms": 0.10176780819892883
+  },
+  "blocks.3.ff.up.1": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174047,
+    "rms": 0.09621957689523697
+  },
+  "blocks.3.ff.up.2": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174034,
+    "rms": 0.09783263504505157
+  },
+  "blocks.3.ff.up.3": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 173935,
+    "rms": 0.09966465830802917
+  },
+  "blocks.3.ff.down.0": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 86819,
+    "rms": 0.09308074414730072
+  },
+  "blocks.3.ff.down.1": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87146,
+    "rms": 0.08636322617530823
+  },
+  "blocks.3.ff.down.2": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87095,
+    "rms": 0.08594449609518051
+  },
+  "blocks.3.ff.down.3": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 86894,
+    "rms": 0.08637964725494385
+  },
+  "blocks.3.attn_res_qkv.query": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 107,
+    "rms": 0.11272186040878296
+  },
+  "blocks.3.attn_res_qkv._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.3.attn_res_qkv._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.3.attn_res_mlp.query": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 139,
+    "rms": 0.10421334207057953
+  },
+  "blocks.3.attn_res_mlp._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.3.attn_res_mlp._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.3.attention_sink.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 508,
+    "rms": 0.09740324318408966
+  },
+  "blocks.3.attention_output_gate.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32808,
+    "rms": 0.12260828912258148
+  },
+  "blocks.4.qk_query_scale": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 0.7364857196807861
+  },
+  "blocks.4.n1.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.4.n1.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.4.n2.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.4.n2.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.4.qkv.weight": {
+    "elements": 196608,
+    "nonzero": 196608,
+    "positive": 98322,
+    "rms": 0.08891402930021286
+  },
+  "blocks.4.qkv.bias": {
+    "elements": 768,
+    "nonzero": 768,
+    "positive": 386,
+    "rms": 0.0353979766368866
+  },
+  "blocks.4.out.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32640,
+    "rms": 0.13281475007534027
+  },
+  "blocks.4.out.bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 140,
+    "rms": 0.03401118516921997
+  },
+  "blocks.4.ff.up_bias": {
+    "elements": 1360,
+    "nonzero": 680,
+    "positive": 328,
+    "rms": 0.024625301361083984
+  },
+  "blocks.4.ff.down_bias": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 126,
+    "rms": 0.018904460594058037
+  },
+  "blocks.4.ff.router.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 489,
+    "rms": 0.009713212959468365
+  },
+  "blocks.4.ff.up.0": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174075,
+    "rms": 0.07849594950675964
+  },
+  "blocks.4.ff.up.1": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174389,
+    "rms": 0.08390817791223526
+  },
+  "blocks.4.ff.up.2": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174286,
+    "rms": 0.0817667618393898
+  },
+  "blocks.4.ff.up.3": {
+    "elements": 348160,
+    "nonzero": 348160,
+    "positive": 174163,
+    "rms": 0.09173980355262756
+  },
+  "blocks.4.ff.down.0": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87063,
+    "rms": 0.07681598514318466
+  },
+  "blocks.4.ff.down.1": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87251,
+    "rms": 0.08010376989841461
+  },
+  "blocks.4.ff.down.2": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 86776,
+    "rms": 0.0810411348938942
+  },
+  "blocks.4.ff.down.3": {
+    "elements": 174080,
+    "nonzero": 174080,
+    "positive": 87024,
+    "rms": 0.08653740584850311
+  },
+  "blocks.4.attn_res_qkv.query": {
+    "elements": 768,
+    "nonzero": 768,
+    "positive": 405,
+    "rms": 0.28076082468032837
+  },
+  "blocks.4.attn_res_qkv._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.4.attn_res_qkv._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.4.attn_res_mlp.query": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 156,
+    "rms": 0.23660500347614288
+  },
+  "blocks.4.attn_res_mlp._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "blocks.4.attn_res_mlp._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "blocks.4.attention_sink.weight": {
+    "elements": 1024,
+    "nonzero": 1024,
+    "positive": 512,
+    "rms": 0.106606125831604
+  },
+  "blocks.4.attention_output_gate.weight": {
+    "elements": 65536,
+    "nonzero": 65536,
+    "positive": 32833,
+    "rms": 0.10913819819688797
+  },
+  "norm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "norm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  },
+  "final_attn_res.query": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 211,
+    "rms": 0.3374021649360657
+  },
+  "final_attn_res._turing_layernorm.weight": {
+    "elements": 256,
+    "nonzero": 256,
+    "positive": 256,
+    "rms": 1.0
+  },
+  "final_attn_res._turing_layernorm.bias": {
+    "elements": 256,
+    "nonzero": 0,
+    "positive": 0,
+    "rms": 0.0
+  }
+}

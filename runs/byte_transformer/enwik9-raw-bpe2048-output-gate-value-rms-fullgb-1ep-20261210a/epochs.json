@@ -1,0 +1,19 @@
+[
+  {
+    "epoch": 1,
+    "global_updates": 12036,
+    "train_bpb": 1.189062603905335,
+    "train_seconds": 2830.2413838520297,
+    "train_model_tflops": 7.302842090854118,
+    "loss_scaling_retries": 0,
+    "fixed_checkpoint_train": {
+      "bpb": 1.040704108522654,
+      "bits_per_token": 2.638853634076467,
+      "tokens": 394377352,
+      "raw_bytes": 1000000000,
+      "seconds": 924.3612283190014,
+      "fp16_residual_scoring": true
+    },
+    "overlap_microbatches": true
+  }
+]

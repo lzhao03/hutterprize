@@ -1,0 +1,7 @@
+{
+  "status": "complete",
+  "epoch": 1,
+  "epochs": 1,
+  "time": "2026-12-10T16:26:18.460544-05:00",
+  "checkpoint": "/home/leon/Projects/hutterprize/runs/byte_transformer/enwik9-raw-bpe2048-output-gate-value-rms-fullgb-1ep-20261210a/epoch-01/latest.pt"
+}

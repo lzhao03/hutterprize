@@ -1,0 +1,76 @@
+[
+  {
+    "method": "trained",
+    "order": 0,
+    "total": 1361,
+    "model": 128,
+    "ideal_payload": 1224.4803892463863
+  },
+  {
+    "method": "trained",
+    "order": 1,
+    "total": 1658,
+    "model": 748,
+    "ideal_payload": 901.5575279409911
+  },
+  {
+    "method": "trained",
+    "order": 2,
+    "total": 3439,
+    "model": 2909,
+    "ideal_payload": 521.6118533197987
+  },
+  {
+    "method": "trained",
+    "order": 3,
+    "total": 7057,
+    "model": 6810,
+    "ideal_payload": 238.34976977772718
+  },
+  {
+    "method": "trained",
+    "order": 5,
+    "total": 16986,
+    "model": 16915,
+    "ideal_payload": 61.56478503805691
+  },
+  {
+    "method": "adaptive",
+    "order": 0,
+    "total": 1277,
+    "model": 0,
+    "ideal_payload": 1269.1216002219528
+  },
+  {
+    "method": "adaptive",
+    "order": 1,
+    "total": 1145,
+    "model": 0,
+    "ideal_payload": 1137.2020405537985
+  },
+  {
+    "method": "adaptive",
+    "order": 2,
+    "total": 1157,
+    "model": 0,
+    "ideal_payload": 1149.2939623232767
+  },
+  {
+    "method": "adaptive",
+    "order": 3,
+    "total": 1194,
+    "model": 0,
+    "ideal_payload": 1186.960439122962
+  },
+  {
+    "method": "adaptive",
+    "order": 5,
+    "total": 1240,
+    "model": 0,
+    "ideal_payload": 1231.91222998141
+  },
+  {
+    "method": "Brotli",
+    "total": 1018
+  }
+]

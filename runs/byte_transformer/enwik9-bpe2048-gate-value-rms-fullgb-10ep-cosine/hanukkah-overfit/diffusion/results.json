@@ -1,0 +1,34 @@
+[
+  {
+    "width": 2,
+    "parameters": 260,
+    "weights_and_scales": 154,
+    "alphabet_and_header": 62,
+    "payload": 1178,
+    "total": 1394
+  },
+  {
+    "width": 6,
+    "parameters": 904,
+    "weights_and_scales": 476,
+    "alphabet_and_header": 62,
+    "payload": 1084,
+    "total": 1622
+  },
+  {
+    "width": 16,
+    "parameters": 4490,
+    "weights_and_scales": 2269,
+    "alphabet_and_header": 62,
+    "payload": 662,
+    "total": 2993
+  },
+  {
+    "width": 32,
+    "parameters": 23258,
+    "weights_and_scales": 11653,
+    "alphabet_and_header": 62,
+    "payload": 6,
+    "total": 11721
+  }
+]

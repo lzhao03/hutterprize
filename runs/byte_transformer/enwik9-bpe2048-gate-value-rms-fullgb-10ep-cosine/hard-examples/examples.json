@@ -1,0 +1,3289 @@
+{
+  "checkpoint": "/home/leon/Projects/hutterprize/runs/byte_transformer/enwik9-bpe2048-gate-value-rms-fullgb-10ep-cosine/epoch-10/latest.pt",
+  "sample_windows": 4096,
+  "seed": 42,
+  "p90": 1.2676892637689017,
+  "sample_bpb": 0.8860042209764568,
+  "examples": [
+    {
+      "rank": 1,
+      "title": "Hanukkah",
+      "bpb": 2.3955999429315615,
+      "start": 45547145,
+      "hot_offset": 45547145,
+      "excerpt": "im.''\n\n:''Chasof z'roa kodshecha v'karev keitz hayeshu-a. Nekom nikmat dam avadecha me-uma haresha-a. Ki archa lanu hasha-a ve-ein keitz limei hara-ah. Dechei admon b'tzeil tzalmon hakeim lanu ro'im shiv'ah.''\n\nMany Jews"
+    },
+    {
+      "rank": 2,
+      "title": "List of punk cities",
+      "bpb": 2.3393249282991575,
+      "start": 636248776,
+      "hot_offset": 636248776,
+      "excerpt": " Kishut]], [[D9]], [[Neged Ha'Kibush 2-5]], [[Zman Ptziot]])     \n*[[Kfar Saba]] ([[Soon In Here]], [[Kafa La'Panim Shel Limor Livnat]], [[Nikmat Olalim]], [[Smartut Kahol Lavan]],[[Hazirim Be'Tshuva]] , [[Melachechei Ha"
+    },
+    {
+      "rank": 3,
+      "title": "List of common phrases in various languages",
+      "bpb": 2.2468161683840804,
+      "start": 41722306,
+      "hot_offset": 41723711,
+      "excerpt": " boch chi!'' ''(da BO-khi)''\n*Cheerio!: ''Hwyl fawr!'' ''(hooil vowR)''\n*Good night!: ''Nos da!'' ''(noss da)\n*Please: ''Os gwelwch chi'n dda'' ''(oss GWEL-oo-khin dha)''\n*Thank you: ''Diolch'' ''(DEE-olkh)\n*Thank you ve"
+    },
+    {
+      "rank": 4,
+      "title": "List of postal codes in Belgium",
+      "bpb": 2.0302003603612935,
+      "start": 889723243,
+      "hot_offset": 889723243,
+      "excerpt": "**Petite-Chapelle\n**Presgaux\n*5670\n**Dourbes\n**Le Mesnil\n**Mazée\n**Nismes\n**Oignies-en-Thiérache\n**Olloy-sur-Viroin\n**Treignes\n**Vierves-sur-Viroin\n**Viroinval\n*5680\n**Doische\n**Gimnée\n**Gochenée\n**Matagne-la-Grande\n"
+    },
+    {
+      "rank": 5,
+      "title": "Byggvir",
+      "bpb": 2.0099831795610577,
+      "start": 416617392,
+      "hot_offset": 416617392,
+      "excerpt": "áco \n:oc lemþa alla i liþo.» [http://www.home.no/norron-mytologi/sgndok/edda/06lokas.htm])\n|\n:Byggvir spake:\n:Had I birth so famous\n:as Ingunar-[[Freyr]],\n:And sat in so lofty a seat,\n:I would crush to marrow\n:this c"
+    },
+    {
+      "rank": 6,
+      "title": "List of Stage 1 Pokémon",
+      "bpb": 1.9855325604227767,
+      "start": 982891569,
+      "hot_offset": 982892472,
+      "excerpt": "Magcargo]]\n* [[Piloswine]]\n* [[Octillery]]\n* [[Houndoom]]\n* [[Donphan]]\n* [[Porygon2]]\n* [[Blissey]]\n* [[Pupitar]]\n* [[Grovyle]]\n* [[Combusken]]\n|||\n* [[Marshtomp]]\n* [[Mightyena]]\n* [[Linoone]]\n* [[Silcoon]]\n* [[Cascoon"
+    },
+    {
+      "rank": 7,
+      "title": "Flag of Greece",
+      "bpb": 1.940586609335337,
+      "start": 800989548,
+      "hot_offset": 800990473,
+      "excerpt": "�υ προβλέπονται (πχ 432:648 ή 90:135). Στο άρθρο 9, καταργούνται οι διατάξεις των προηγούμενων ετών ([[1967]], [[1969]], [[1971]], [[1973]], [[1975]]). Η"
+    },
+    {
+      "rank": 8,
+      "title": "Ad hoc routing protocol list",
+      "bpb": 1.8654161875432258,
+      "start": 591905759,
+      "hot_offset": 591905759,
+      "excerpt": "R]] (Clusterhead Gateway Switch Routing protocol) - ''CHING-CHUAN CHIANG, HSIAO-KUANG WU, WINSTON LIU, MARIO GERLA Routing in Clustered Multihop, Mobile Wireless Networks with Fading Channel, IEEE Singapore International"
+    },
+    {
+      "rank": 9,
+      "title": "Tokyo Ska Paradise Orchestra",
+      "bpb": 1.846356584545516,
+      "start": 812496998,
+      "hot_offset": 812497449,
+      "excerpt": " Famous Remix (1991)\n*Pioneers (1993)\n*FANTASIA (1994)\n*JUST A LITTLE BIT OF TOKYO SKA PARADISE ORCHESTRA (vinyl) (rare) (1994)\n*WATERMELON/高橋幸宏 (featuring 東京スカパラダイスオーケストラ) (1995)\n*G"
+    },
+    {
+      "rank": 10,
+      "title": "Goths",
+      "bpb": 1.8303823273480684,
+      "start": 79926002,
+      "hot_offset": 79926524,
+      "excerpt": "indblom, V. - Klang, K.: ''Gudaträd och västgötska skottkungar - Sveriges bysantiska arv'', Göteborg: Tre böcker, 1994.\n\n*''Schaetze der Ostgoten'', Stuttgart: Theiss, 1995. Studia Gotica - Die eisenzeitlichen Verbi"
+    },
+    {
+      "rank": 11,
+      "title": "University of Trinity College",
+      "bpb": 1.7953609059472984,
+      "start": 633088452,
+      "hot_offset": 633089185,
+      "excerpt": " exibimus&lt;br&gt;\nDoctae atque bellae.&lt;br&gt;\n\nAchilles no podarkes,&lt;br&gt;\nHo Ares to theon&lt;br&gt;\nKronon kai Harakles&lt;br&gt;\nHessuointh’ huph’hemon.&lt;br&gt;\n\nChairomen gethosune,&lt;br&gt;\nKleontes "
+    },
+    {
+      "rank": 12,
+      "title": "Race",
+      "bpb": 1.7702203633559739,
+      "start": 165362659,
+      "hot_offset": 165362659,
+      "excerpt": " W, Alderman MH (1998) Residential segregation and mortality in New York City. Soc Sci Med 47:469–476\n* Fernandez JR, Shriver MD, Beasley TM, Rafla-Demetrious N, Parra E, Albu J, Nicklas B, Ryan AS, McKeigue PM, Hoggar"
+    },
+    {
+      "rank": 13,
+      "title": "Iterative and incremental development",
+      "bpb": 1.762753471628203,
+      "start": 654670674,
+      "hot_offset": 654672080,
+      "excerpt": "ruchten]], ''[[Un Processus de DúBloppement de Logiciel Itöâtif et Centrîdur l?Architecture]]'' 4×_ CongrÙrde Gõme Logiciel, Toulouse, France, Dï€mbre 1991, EC2, Paris \n:Iterative approach  the &quot;Rational w"
+    },
+    {
+      "rank": 14,
+      "title": "Vingólf",
+      "bpb": 1.7236059945714177,
+      "start": 733131453,
+      "hot_offset": 733131453,
+      "excerpt": "|\nÓðinn heitir Allföðr, þvíat hann er faðir allra goða. Hann heitir ok Valföðr, þvíat hans óskasynir eru allir þeir er í val falla.  Þ[eim ski]par hann Valhöll ok Vingólf, ok heita þeir þá Einherjar."
+    },
+    {
+      "rank": 15,
+      "title": "Rutaceae",
+      "bpb": 1.6859965749247054,
+      "start": 396687810,
+      "hot_offset": 396687810,
+      "excerpt": " - Bonewoods\n*''[[Bouchardatia]]'' Baill. \n*''[[Brombya]]'' F.Muell. \n*''[[Burkillanthus]]'' Swingle \n*''[[Calodendrum]]'' Thunb. \n*''[[Casimiroa]]'' La Llave \n*''[[Chloroxylon]]'' DC Ceylon Satinwood\n*''[[Choisya]]'' Ku"
+    },
+    {
+      "rank": 16,
+      "title": "Maya mythology",
+      "bpb": 1.646919739537668,
+      "start": 327498116,
+      "hot_offset": 327498730,
+      "excerpt": ":An earth and drum god (originally a human hero who was deified), married to Ixchel.\n;Vucub Caquix\n:A powerful ruling demon in the underworld, Xibalba, and, by Chimalmat, the father of the demonic giants Cabrakan and Zip"
+    },
+    {
+      "rank": 17,
+      "title": "Gao Xingjian",
+      "bpb": 1.606827958022604,
+      "start": 726225636,
+      "hot_offset": 726226492,
+      "excerpt": "�叫红唇儿 (&quot;Such a Pigeon called Red Lips&quot;, 1984) - a collection of novellas\n* 彼岸 (''The Other Shore: Plays by Gao Xingjian '', 1986)\n* 给我老爷买鱼竿 (&quot;[[A Fishing Rod for my Grandpa]]&quot"
+    },
+    {
+      "rank": 18,
+      "title": "Scryed",
+      "bpb": 1.6052450044509332,
+      "start": 928955670,
+      "hot_offset": 928955670,
+      "excerpt": "/''Kigetsuki Sou''; Sou Kigetsuki\n#寺田あやせ/''Terada Ayase''; Ayase Terada\n#ストレイト・クーガー/''Sutoreito Kūgā''; Straight Cougar\n#常夏３姉妹/''Tokonatsu san shimai''; The Three Tokonatsu Siste"
+    },
+    {
+      "rank": 19,
+      "title": "Academy Award for Best Foreign Language Film",
+      "bpb": 1.6034903438937977,
+      "start": 340732640,
+      "hot_offset": 340732640,
+      "excerpt": "rimages, European Script Fund, La Sept Cinema, Le Studio Canal+, Les Films du Rivage, Procirep, Sotra, Studio 1+1, Studio Babelsberg - [[Marc Ruscart]] producer - [[Nana Dzhordzhadze]] director\n**''[[Ridicule]]'' ([[Fran"
+    },
+    {
+      "rank": 20,
+      "title": "Vishnu",
+      "bpb": 1.5836725014095623,
+      "start": 255594140,
+      "hot_offset": 255594140,
+      "excerpt": "ird is in the heights of heaven (sky). This last place is described as Vishnu's supreme abode in RV 1.22.20:\n:''The princes evermore behold  / that loftiest place where Visnu is / Laid as it were an eye in heaven.'' (tra"
+    },
+    {
+      "rank": 21,
+      "title": "Anatta",
+      "bpb": 1.5757775483170904,
+      "start": 752390297,
+      "hot_offset": 752390650,
+      "excerpt": "-Nature, the Soul, to any one of a conglomeration of corporeal and empirical phenomena which were by their very transitory nature, “impermanent (anicca), suffering (dukkha), and Selfless (anatta)”. The only noun in s"
+    },
+    {
+      "rank": 22,
+      "title": "Philosophy of perception",
+      "bpb": 1.575059566712831,
+      "start": 151619080,
+      "hot_offset": 151620922,
+      "excerpt": "/colorphys.htm Dreaming in Color. Physiological Issues Related to Color in Dreams. Czerne Read.]\n*[http://juno.ingentaselect.com/vl=6492085/cl=26/nw=1/rpsv/cgi-bin/cgi?body=linker&amp;ini=nlm&amp;reqidx=issn=0962-8452vl="
+    },
+    {
+      "rank": 23,
+      "title": "Ido",
+      "bpb": 1.5635818879609167,
+      "start": 96607035,
+      "hot_offset": 96608988,
+      "excerpt": "is la serpento.\n\n:La princeto sideskis sur stono e levis lua okuli a la cielo.\n\n:&amp;ndash;Me questionas a me &amp;ndash;lu dicis- ka la steli intence brilas por ke uladie singlu povez trovar sua stelo. Videz mea planet"
+    },
+    {
+      "rank": 24,
+      "title": "Oaths of Strasbourg",
+      "bpb": 1.5563020975228148,
+      "start": 145557160,
+      "hot_offset": 145557160,
+      "excerpt": " pel pòble crestian e nòstre comun&lt;br/&gt;\nsalvament, d'aquest jorn en davant, mentre que Dieus&lt;br/&gt;\nme dòne saber e poder, atal salvarai ieu&lt;br/&gt;\naquest mon fraire Carles que vaquí, e en ajuda&lt;br/&"
+    },
+    {
+      "rank": 25,
+      "title": "List of U.S. Army acronyms and expressions",
+      "bpb": 1.551089170533958,
+      "start": 408403521,
+      "hot_offset": 408403521,
+      "excerpt": "ially meaning the same thing.\n* '''[[Klick]]s''' - kilometers; .6214 mi each\n* '''John Wayne''' - (1) the act of improperly wearing a helmet with the chinstrap unfastened, (2) a can opener\n* '''John Wayne Bar - Chocolate"
+    },
+    {
+      "rank": 26,
+      "title": "List of Biblical names",
+      "bpb": 1.5398341122593584,
+      "start": 368830376,
+      "hot_offset": 368830376,
+      "excerpt": "riendship\n*[[Hegai]], or Hege, meditation; word; groaning; separation\n*[[Helam]], their army; their trouble\n*[[Helbah]], Helbon, milk, fatness\n*[[Heldai]], Heleb, Heled, the world; rustiness\n*[[Helek]], part; portion\n*[["
+    },
+    {
+      "rank": 27,
+      "title": "List of deities",
+      "bpb": 1.5347851630585339,
+      "start": 56310538,
+      "hot_offset": 56311546,
+      "excerpt": "ovelicus]] \n*[[Mars Cariocecus]] \n*[[Nabia]] \n*[[Nantosvelta]] \n*[[Runesocesius]] \n*[[Sucellus]] \n*[[Tongoenabiagus]] \n*[[Trebaruna]] \n*[[Turiacus]]\n\n== [[Maya mythology|Mayan]] ==\n*[[Ahaw Kin]] - Sun God \n*[[Chaac]] - R"
+    },
+    {
+      "rank": 28,
+      "title": "Force (Star Wars)",
+      "bpb": 1.5308925089361265,
+      "start": 363114054,
+      "hot_offset": 363115117,
+      "excerpt": " Aing-Tii Monks\n*The Ancient Order of the Whills\n*The Baran Do\n*The Blackguard\n*The Bladeborn\n*The Chatos Academy Paladins\n*The Disciples of [[Marka Ragnos|Ragnos]]\n*The Ee Worms\n*The [[Ewok]] shamans\n*The Fallannassi\n*T"
+    },
+    {
+      "rank": 29,
+      "title": "Barcode",
+      "bpb": 1.52949409790394,
+      "start": 336482100,
+      "hot_offset": 336482100,
+      "excerpt": "{| class=&quot;wikitable&quot;\n!Symbology!!Notes\n|-\n|[[3-DI]]||Developed by Lynn Ltd.\n|-\n|[[Adobe LiveCycle]]||From [[Adobe Systems]].\n|-\n|ArrayTag||From ArrayTech Systems.\n|-\n|[[Aztec Code]]||Designed by Andrew Longacre"
+    },
+    {
+      "rank": 30,
+      "title": "PDP-11",
+      "bpb": 1.5246288599206161,
+      "start": 158170722,
+      "hot_offset": 158170722,
+      "excerpt": " VT173 -- A high-end typseset terminal containing an 11/-3\n* [[MINC-11]] -- Laboratory system based on 11/03 or 11/23.\n* [[C.mmp]] -- Multiprocessor system from [[Carnegie Mellon University]].\n\n=== Clandestine clones ==="
+    },
+    {
+      "rank": 31,
+      "title": "North West Company",
+      "bpb": 1.5234149607229956,
+      "start": 755966835,
+      "hot_offset": 755966835,
+      "excerpt": " Falcon, Francois Mallette, William Munro, Andre Poitvin;\n\n'''Lower Red River:'''\n*Charles Chaboillez (proprietor), Alexander Henry, J. B. Desmarais, Francois Coleret, Antoine Dejarlet, Louis Giboche;\n\n'''Lac Winipic:'''"
+    },
+    {
+      "rank": 32,
+      "title": "Arthur Gould",
+      "bpb": 1.5209746360187988,
+      "start": 843300180,
+      "hot_offset": 843301165,
+      "excerpt": ";th&lt;/sup&gt; time Gould had captained Wales. This record stood until 1994 (Ieuan Evans).\n\nNo accurate records until 1886 but from 1887-1898 he [[score]]d 136 [[tries]] and dropped 42 goals.\n\n        1891/2 : 7 dg / 31"
+    },
+    {
+      "rank": 33,
+      "title": "Control-Alt-Delete",
+      "bpb": 1.5201472194981354,
+      "start": 960236804,
+      "hot_offset": 960238477,
+      "excerpt": " 7|accessyear=2005}}\n* Linux manual pages for kill(2) and reboot(2).\n* {{newsgroup reference Google|Title=Lost Ctrl-Alt-Del function on W98, 2nd|Author=Gary S. Terhune|Newsgroup=microsoft.public.win98.gen_discussion|ID=u"
+    },
+    {
+      "rank": 34,
+      "title": "Mysticism",
+      "bpb": 1.5146618406141643,
+      "start": 233310080,
+      "hot_offset": 233311423,
+      "excerpt": "ir Gilani]]\n:[[Abu Yazid Bistami]] aka ''Bayazid of Bistam''\n:[[Abusaeid Abolkheyr]]\n:[[Attar|Farid al-Din Attar]]\n:[[Jami]]\n:[[Mahmud Shabistari]]\n\n'''Afghan''':\n:[[Mawlana Faizani]], (20th Century)\n\n'''Turkish''':\n:[[Y"
+    },
+    {
+      "rank": 35,
+      "title": "Onam",
+      "bpb": 1.5118656188995516,
+      "start": 926779589,
+      "hot_offset": 926779965,
+      "excerpt": " bad thoughts and feelings. People forgetting their sectarian outlooks, join together to welcome the auspicious 'Thiruvonam' day.\n\n==Atham pathinu ponnonam==\n[[Image:Sadhya.jpg|thumb|right|250px|[[Sadhya]]]]\nThe ten-day "
+    },
+    {
+      "rank": 36,
+      "title": "Carniola",
+      "bpb": 1.5022868912134382,
+      "start": 309067434,
+      "hot_offset": 309068531,
+      "excerpt": " and Karavanken Alps traverse the country. The highest mountain peaks are Nanos, 4200 feet; Vremscica, 3360 feet; Sneznik, 5900 feet; Triglav, 9300 feet, on the top of which Jacob Aljaz, priest and tourist, erected a cyl"
+    },
+    {
+      "rank": 37,
+      "title": "Baldwin County, Alabama",
+      "bpb": 1.5014987131351045,
+      "start": 389745085,
+      "hot_offset": 389746122,
+      "excerpt": " historians believe that there is a under lying story to all this.As most residents of baldwin county know by now if not for a flu forcing people living in the city of blakely to move across the bay to less populated mob"
+    },
+    {
+      "rank": 38,
+      "title": "Banjo-Tooie",
+      "bpb": 1.4989442440985568,
+      "start": 963575310,
+      "hot_offset": 963575667,
+      "excerpt": "ght to life by Mumbo) can provide access (Or, if the player obtains grenade eggs later on and decides to backtrack, he/she can destroy it that way). That chamber is where players can enter cheats like Infinite Health and"
+    },
+    {
+      "rank": 39,
+      "title": "Buttocks",
+      "bpb": 1.4962466697333714,
+      "start": 276604466,
+      "hot_offset": 276605458,
+      "excerpt": "hind and its derivates (hind-quarters or the childish &quot;hiney&quot;),  rear or [[rear-end]], derrière (French for &quot;behind&quot;) - all strictly positional descriptions, as the inaccurate use of rump (as in 'rum"
+    },
+    {
+      "rank": 40,
+      "title": "Saint Matthias",
+      "bpb": 1.4924851500000271,
+      "start": 232383553,
+      "hot_offset": 232383859,
+      "excerpt": " interiore Æthiopia, ubi Hyssus maris portus et Phasis fluvius est, hominibus barbaris et carnivoris praedicavit Evangelium. Mortuus est autem in Sebastopoli, ibique prope templum Solis sepultus'' (&quot;Matthias preach"
+    },
+    {
+      "rank": 41,
+      "title": "Kaddish",
+      "bpb": 1.4871589291285845,
+      "start": 108528277,
+      "hot_offset": 108528277,
+      "excerpt": "|valign=top| here and in all other places\n|valign=top| ''di b'ʼatra haden v'di b'khol atar v'ʼatar''\n|valign=top dir=rtl| דִּי בְאַתְרָא הָדֵין וְדִי בְּכָל אֲתַר וַאֲתַר.\n|- b"
+    },
+    {
+      "rank": 42,
+      "title": "Duomo di Milano",
+      "bpb": 1.4870473459991171,
+      "start": 799363081,
+      "hot_offset": 799364710,
+      "excerpt": "ance masterpiece composed by a choir, a Temple by Pellegrini, two pulpits with giant [[telamon]]es covered in copper and bronze, and two large organs. Around the choir the two sacristies portals, some frescoes and a Mart"
+    },
+    {
+      "rank": 43,
+      "title": "Japanese name",
+      "bpb": 1.485914597636508,
+      "start": 655501333,
+      "hot_offset": 655502346,
+      "excerpt": "ogunate]]. Examples are Saitani Umetarō (才谷梅太郎) for [[Sakamoto Ryoma|Sakamoto Ryōma]] (坂本 龍馬), Niibori Matsusuke (新堀松輔) for [[Kido Takayoshi]] (木戸 孝允) and Tani Umenosuke (谷梅之助)"
+    },
+    {
+      "rank": 44,
+      "title": "Burger King",
+      "bpb": 1.485108856010709,
+      "start": 658505144,
+      "hot_offset": 658507442,
+      "excerpt": "ady\n*Fuel Your Fire\n*Get Your Burgers' Worth\n*BK4U\n*@ BK You Got It!\n*We do it like you'd do it!\n*The BEST Food for FAST Times.\n*It takes Two Hands to hold a Whopper\n*(''In an ad featuring [[Mr. T]]'') Mo Beef, Betta Tas"
+    },
+    {
+      "rank": 45,
+      "title": "Talmud",
+      "bpb": 1.479775213240463,
+      "start": 197084218,
+      "hot_offset": 197084767,
+      "excerpt": "bi [[Avraham Yishayahu Karelitz]] (the ''Chazon Ish'')\n*Rabbi [[Yaakov Yisrael Kanievsky]] (the ''Steipler Gaon'', author of ''Kehilos Yaakov'')\n*Rabbi [[Aharon Kotler]]\n*Rabbi [[Boruch Ber Lebowitz]] (the ''Bircas Shmue"
+    },
+    {
+      "rank": 46,
+      "title": "Marina Tsvetaeva",
+      "bpb": 1.4784553052916694,
+      "start": 129564396,
+      "hot_offset": 129565367,
+      "excerpt": " 1920 and 1922. All four narrative poems draw on folkloric plots. Tsvetaeva acknowledges her sources in the titles of the very long works, The Maiden-Tsar: A Fairy-tale Poem (Tsar'-devitsa: Poema-skazka, 1922) and &quot;"
+    },
+    {
+      "rank": 47,
+      "title": "Ant",
+      "bpb": 1.4761653958246044,
+      "start": 14209489,
+      "hot_offset": 14210507,
+      "excerpt": "idae) in Cretaceous amber from New Jersey, and their phylogenetic relationships. &lt;i&gt;American Museum Novitates&lt;/i&gt; &lt;b&gt;3208&lt;/b&gt;: 43pp, 24 figs., 1 tab.]\n* Jackson DE, Holcombe M, Ratnieks FLW (2004)"
+    },
+    {
+      "rank": 48,
+      "title": "Anti-French sentiment in the United States",
+      "bpb": 1.4746525781414361,
+      "start": 738371774,
+      "hot_offset": 738372988,
+      "excerpt": " 2004 POLITICS, IMMIGRATION AND MULTICULTURALISM IN FRANCE AND THE UNITED STATES Department of Politics and Center for European Studies New York University [http://www.ceri-sciences-po.org/archive/march04/artms.pdf PDF d"
+    },
+    {
+      "rank": 49,
+      "title": "Winsted, Connecticut",
+      "bpb": 1.4736453126865368,
+      "start": 477474109,
+      "hot_offset": 477476508,
+      "excerpt": "one: 860.379.6386) was dedicated in 1904 during the pastorate of The Rev. Benjamin Kidder. Architect: George W. Kramer (N.Y.). Builder: E. B. Parsons.  Stained glass windows: Tiffany Master Benjamin Sellers (N.Y.). The o"
+    },
+    {
+      "rank": 50,
+      "title": "Bliki",
+      "bpb": 1.4735164632202058,
+      "start": 862299620,
+      "hot_offset": 862300956,
+      "excerpt": "muse.org/cgi-bin/wiki/News OddMuse News], by Alex Schröder.\n** [http://talkeuro.com/ talkeuro - European Constitution in weblog/wiki form by Gavin Bell and co]\n** [http://www.zenofit.com Zen Of It] is a re-worked versio"
+    },
+    {
+      "rank": 51,
+      "title": "Edward Law, 1st Earl of Ellenborough",
+      "bpb": 1.47013929813206,
+      "start": 977557309,
+      "hot_offset": 977558319,
+      "excerpt": " to the belauded restoration. Ellenborough could not resist the temptation to copy Napoleon's magniloquent proclamation under the pyramids. The fraudulent folding doors were conveyed on a triumphal car to the fort of [[A"
+    },
+    {
+      "rank": 52,
+      "title": "Twelve bar blues",
+      "bpb": 1.469268667466614,
+      "start": 198868738,
+      "hot_offset": 198871163,
+      "excerpt": "gression:\n I7  /IV7  /I7     /v7   I7\n IV7 /VII7 /I7     /iii7 VI7\n ii7 /V7   /I7-VI7 /ii7  C7\n\nSee also: [[eight bar blues]], [[thirty-two-bar form]], [http://www.outsideshore.com/primer/primer/ms-primer-5-2.html#Blues "
+    },
+    {
+      "rank": 53,
+      "title": "Robert E. Howard",
+      "bpb": 1.468896131244441,
+      "start": 168786469,
+      "hot_offset": 168786796,
+      "excerpt": " prehistoric adventures of James Allison's pre-incarnations, evolving in the Valusian saga of [[Kull]], then moving forward to the times of [[Atlantis]] and [[Lemuria]] (from where [[Kathulos/Skull Face]] comes), onward "
+    },
+    {
+      "rank": 54,
+      "title": "Pat Metheny",
+      "bpb": 1.4686915784002212,
+      "start": 928234686,
+      "hot_offset": 928235326,
+      "excerpt": "). The rest are hired regular for Group Tour apperiances [[Mark Ledford]] Vocal, whitsle, guitar, trumpet, harmonica, [[Armando Marcal]] Percussion,  Pedro Aznar Vocal, whitsle, guitar, [[Richard Bonna]] Vocal, whitsle, "
+    },
+    {
+      "rank": 55,
+      "title": "Maya mythology",
+      "bpb": 1.4676087238005464,
+      "start": 327493428,
+      "hot_offset": 327494631,
+      "excerpt": " only the name of one survives: Chalybir.\n;Cacoch\n:A creator god.\n;Cakulha\n:A lightning god, an underling of Yaluk. His brother was Coyopa.\n;Camaxtli\n:A god of hunting, war, fate and fire (which he invented). He was one "
+    },
+    {
+      "rank": 56,
+      "title": "Sandie Shaw",
+      "bpb": 1.466590033440879,
+      "start": 849371707,
+      "hot_offset": 849373411,
+      "excerpt": "aw Supplement]] (1968)\n\n*[[Reviewing The Situation]] (1969)\n\n*[[Choose Life]] (1983)\n\n*[[Hello Angel]] (1988)\n\n*[[Nothing Less Than Brilliant]] (1994)\n\n*Pourvu Que Ca Dure - Chante On Francais (2003)\n\n*La Cantante Scalza"
+    },
+    {
+      "rank": 57,
+      "title": "Wikipedia:Village pump/September 2003 archive 1",
+      "bpb": 1.4658887840716848,
+      "start": 978877546,
+      "hot_offset": 978877546,
+      "excerpt": "; it seems to work, as does the autoblock of banned users' IP addresses... [[User:Evercat|Evercat]] 19:33, 16 Sep 2003 (UTC)\n\n::Plus one moving of Hephaestos' talk page around 20:30 GMT+2 which I already moved back, and "
+    },
+    {
+      "rank": 58,
+      "title": "Official Monster Raving Loony Party",
+      "bpb": 1.4640433348772248,
+      "start": 145846452,
+      "hot_offset": 145846452,
+      "excerpt": "ong with being fed up with the lack of gratitude &amp; backbiting from the &quot;Fun-da-Mental-ist&quot; that were happy enough to ask for his help to get them out of a number of scrapes - including a nasty election feud"
+    },
+    {
+      "rank": 59,
+      "title": "Jack London",
+      "bpb": 1.463192019771139,
+      "start": 259682154,
+      "hot_offset": 259682817,
+      "excerpt": " I conjure her up … [The second was] a proud-breasted woman, the perfect mother, made preeminently to know the lip clasp of a child. You know the kind, the type. &quot;The mothers of men&quot;, I call them. And so long"
+    },
+    {
+      "rank": 60,
+      "title": "Ganymede",
+      "bpb": 1.4617188154730663,
+      "start": 401623215,
+      "hot_offset": 401623844,
+      "excerpt": " a well-developed, muscular youth, albeit one engaged in incongruously infantile activities (such as rolling a hoop down the street.)\n\n[[Leochares]] (about B.C. 350), a Greek sculptor of Athens who was engaged with Scopa"
+    },
+    {
+      "rank": 61,
+      "title": "John Dee",
+      "bpb": 1.46115904324137,
+      "start": 104734531,
+      "hot_offset": 104734531,
+      "excerpt": "le claiming to come from another sphere, talk to a crystal ball, and attempt to convince him that there's no such thing as magic.\n*Dee is mentioned in a song [http://eressea.ru/library/enter/akkord/a_lora.shtml John Dee]"
+    },
+    {
+      "rank": 62,
+      "title": "Bollywood",
+      "bpb": 1.4601601196651732,
+      "start": 24163267,
+      "hot_offset": 24164206,
+      "excerpt": "aal mein barson?''\n::''Maut na aayi, teri yaad kyon aayi,''\n::''Haaye, lambi judaayi!''\n\n::We have been separated just a day or two,\n::How am I going to go on this way for years?\n::Death doesn't come; why, instead, do th"
+    },
+    {
+      "rank": 63,
+      "title": "Nintendo Entertainment System",
+      "bpb": 1.4601452935521422,
+      "start": 141715407,
+      "hot_offset": 141715407,
+      "excerpt": " expanded RAM if present on the cartridge\n** [[Read only memory|ROM]]: Up to 49128 bytes (just shy of 48 KiB) for ROM, expanded RAM, and cartridge I/O; [[bank switching]] can expand this by orders of magnitude\n** Audio: "
+    },
+    {
+      "rank": 64,
+      "title": "Ethnic groups in Gabon",
+      "bpb": 1.4600190976391676,
+      "start": 716393828,
+      "hot_offset": 716393828,
+      "excerpt": "Beti-Pahuin#Fang|Fang]]\n==Haut Ogooué==\nmbahouin\nobamba\ntéké\n\n==Moyen Ogooué==\n==Ngounié==\n*[[Bakélé]]\n*[[Bandjabi]]\n*[[Nzebie]]\n*[[Mitsogho]]\n\n----\nMitsogho People:\nThe Mitsoghos are the people of the Massifs de "
+    },
+    {
+      "rank": 65,
+      "title": "Japanese Baseball Hall of Fame",
+      "bpb": 1.4582115708467123,
+      "start": 795302474,
+      "hot_offset": 795302474,
+      "excerpt": "2)\n*Haruyasu Nakajima - (1963)\n*Tadashi Henry Wakabayashi - (1964)\n*Tetsuharu Kawakami - (1965)\n*Kazuto Tsuruoka - (1969)\n*Shunichi Amachi - (1970)\n*Nobuaki Nidegawa - (1970)\n*Shuichi Ishimoto - (1972)\n*Sadayoshi Fujimot"
+    },
+    {
+      "rank": 66,
+      "title": "List of Belgians",
+      "bpb": 1.4578428994757198,
+      "start": 420393190,
+      "hot_offset": 420393190,
+      "excerpt": "ja Dexters]]\n*[[Fabien Hauquier]] Model - Zeus of the world 2004\n*[[Zsofi Horvath]]\n*[[Phaedra Hoste]]\n*[[Hannelore Knuts]]\n*[[Anouk Lepère]], [[supermodel]] (born in [[Antwerp]]).\n*[[Stephanie Meire]]\n*[[Aurélie Neuke"
+    },
+    {
+      "rank": 67,
+      "title": "Isa",
+      "bpb": 1.451319601650572,
+      "start": 684104253,
+      "hot_offset": 684105504,
+      "excerpt": "abari, al-Qurtubi, Suyuti, al-Undlusi (Bahr al-Muhit), Abu al-Fadl al-Alusi (Ruh al-Maani) and many others clearly mentioned that verse (43:61) of Quran refers to the descent of Jesus before the Day of Resurrection, indi"
+    },
+    {
+      "rank": 68,
+      "title": "New Historians",
+      "bpb": 1.4511586695521046,
+      "start": 360667879,
+      "hot_offset": 360668688,
+      "excerpt": "The Jewish Past Revisted: Reflections on Modern Jewish Historians'' Co-Edited by David N. Myers David B. Ruderman ISBN 0-300-07216-3.\n* ''Fabricating Israeli history: The 'New Historians' '', Efraim Karsh, ISBN 0-714-680"
+    },
+    {
+      "rank": 69,
+      "title": "Bash",
+      "bpb": 1.4503381159715638,
+      "start": 26912674,
+      "hot_offset": 26912674,
+      "excerpt": ";/tt&gt; command can also be used in conditional statements, because its [[exit status]] is 0 or 1 depending on whether the condition is true or false:\n\n if ((VAR == Y * 3 + X * 2))\n then\n         echo Yes\n fi\n \n ((Z &gt"
+    },
+    {
+      "rank": 70,
+      "title": "Malbolge",
+      "bpb": 1.4465426557218215,
+      "start": 831773520,
+      "hot_offset": 831775584,
+      "excerpt": "y?=|{z]KwZY44Eq0/{mlk**\n  hKs_dG5[m_BA{?-Y;;Vb'rR5431M}/.zHGwEDCBA@98\\6543W10/.R,+O&lt;\n\n== Simplified workings of Malbolge ==\n\nMalbolge is [[machine language]] for a [[ternary]] [[virtual machine]], the Malbolge [[inter"
+    },
+    {
+      "rank": 71,
+      "title": "Alexander Shulgin",
+      "bpb": 1.440352148414056,
+      "start": 324014140,
+      "hot_offset": 324014140,
+      "excerpt": "===\n* 1963. &quot;Psychotomimetic agents related to mescaline&quot;. Experientia 19: 127. 19\n* 1963. &quot;Composition of the myristicin fraction from oil of nutmeg&quot;. Nature 197: 379. 20\n* 1963. &quot;Concerning the"
+    },
+    {
+      "rank": 72,
+      "title": "Dilbert",
+      "bpb": 1.4380672709967706,
+      "start": 49997192,
+      "hot_offset": 49999516,
+      "excerpt": "adise]]''\n# '''''What Do You Call A Sociopath In A Cubicle? Answer: A Coworker'''''\n# ''[[When Body Language Goes Bad]]''\n# ''[[Words You Don't Want to Hear During Your Annual Performance Review]]''\n# ''[[Don't Stand Whe"
+    },
+    {
+      "rank": 73,
+      "title": "AMD K6-2",
+      "bpb": 1.437045165295924,
+      "start": 957925833,
+      "hot_offset": 957927381,
+      "excerpt": "\n*[http://www.tomshardware.com/cpu/20000713/ Tomshardware: Socket 7 Tuning With AMD K6-2+]\n*[http://www.anandtech.com/cpuchipsets/showdoc.aspx?i=1406 Anandtech: Super7 Upgrade Guide]\n*[http://www.geek.com/procspec/amd/k6"
+    },
+    {
+      "rank": 74,
+      "title": "Grammatical conjugation",
+      "bpb": 1.4341197823592755,
+      "start": 81246111,
+      "hot_offset": 81246111,
+      "excerpt": "�s esam\n|noi siamo\n|'ham hain'\n|-\n|2nd plural\n|you are\n|(vōs) estis\n|vous êtes\n|ihr seid\n|(vosotros / vosotras) sois\n|vós sois\n|ni är\n|jūs esat\n|voi siete\n|'tum log ho/aap log ho/aap log hain'\n|-\n|3rd plural\n|they a"
+    },
+    {
+      "rank": 75,
+      "title": "Svalinn",
+      "bpb": 1.4330313637669858,
+      "start": 415304167,
+      "hot_offset": 415306258,
+      "excerpt": ", \n:hann stendr sólu fyrir, \n:skjöldr, skínanda goði; \n:björg ok brim, \n:ek veit, at brenna skulu, \n:ef hann fellr í frá. ''Grímnismál'' 38, [http://heimskringla.no/original/edda/grimnismal.php Guðni Jónsson's"
+    },
+    {
+      "rank": 76,
+      "title": "Wayne Gretzky",
+      "bpb": 1.4330066879154701,
+      "start": 216650605,
+      "hot_offset": 216651522,
+      "excerpt": "paper, pillow cases, breakfast cereal, chocolate bars, and a [[Mattel]] &quot;Great Gretzky&quot; doll. &lt;ref&gt;Rubylane.com, [http://www.rubylane.com/shops/mydollydearest/item/MT-BMB88 Wayne Gretsky NRFB by Mattel], "
+    },
+    {
+      "rank": 77,
+      "title": "Series finale",
+      "bpb": 1.4319151943076973,
+      "start": 934716279,
+      "hot_offset": 934717363,
+      "excerpt": " humans. In the end, Howlyn's son, Renee, Liam Kincaid, and Ra'jal (the last Taelon) leave aboard the Taelon mothership to explore the universe together.\n* '''''[[Lexx]]''''' - ''Yo Way Yo'' - As the alien threat reaches"
+    },
+    {
+      "rank": 78,
+      "title": "Rape",
+      "bpb": 1.4318154693528495,
+      "start": 167662278,
+      "hot_offset": 167662278,
+      "excerpt": "osis and Therapy , edited by Mark H. Beers, MD, and Robert Berkow, MD. Whitehouse Station, NJ: Merck Research Laboratories, 2002.\n* [[Susan Brownmiller|Brownmiller, Susan]]: ''Against Our Will : Men, Women, and Rape'', B"
+    },
+    {
+      "rank": 79,
+      "title": "Noah's Ark",
+      "bpb": 1.428640616902807,
+      "start": 407664078,
+      "hot_offset": 407666015,
+      "excerpt": "by sevens) to the gods; Ellil is angry that any human has escaped, but Ea upbraids him, saying, &quot;How couldst thou without thought send a deluge? On the sinner let his sin rest, on the wrongdoer rest his misdeed. For"
+    },
+    {
+      "rank": 80,
+      "title": "Blood on the Tracks",
+      "bpb": 1.4247076073838043,
+      "start": 18236152,
+      "hot_offset": 18237582,
+      "excerpt": "Up to Me&quot; as &quot;another buried treasure that becomes a sublime cover on [[Roger McGuinn]]'s ''Cardiff Rose'' (1976)...its armload of self-referencing touches operate as blueprints for ''Blood on the Tracks''' maj"
+    },
+    {
+      "rank": 81,
+      "title": "Temporomandibular joint disorder",
+      "bpb": 1.4245468791362055,
+      "start": 199527667,
+      "hot_offset": 199528742,
+      "excerpt": "oard of Oral-facial Pain.  Treatment is oriented to eliminating oral habits, physical therapy to the masticatory muscles and alleviating bad posure of the head and neck.  A flat plane full coverage oral appliance, non-re"
+    },
+    {
+      "rank": 82,
+      "title": "Prisoner (TV series)",
+      "bpb": 1.4236800697284384,
+      "start": 851283610,
+      "hot_offset": 851283610,
+      "excerpt": " who arrives inside on drug charges. \n* Glynis Ladd ([[Debbie Cumming]] - episodes 389-391), a prostitute and junkie. \n* Rosemary Kaye ([[Jodie Yemm]] - episodes 391-402), naive country girl who comes to the city looking"
+    },
+    {
+      "rank": 83,
+      "title": "Pan Am Flight 103",
+      "bpb": 1.4233542834263422,
+      "start": 398514954,
+      "hot_offset": 398516897,
+      "excerpt": "; &amp;mdash; 0357 310 68546.9. The code gave Topp information about the time and height of the plane: the last code he saw for the Clipper told him it was flying at 31,000 ft (9400 m) on a heading of 316 degrees magneti"
+    },
+    {
+      "rank": 84,
+      "title": "Psychokinesis",
+      "bpb": 1.4213606747607552,
+      "start": 160283215,
+      "hot_offset": 160284032,
+      "excerpt": "28\n* Imich, Alexander (ed.) ''Incredible Tales of the Paranormal'',  Bramble Books, 1995, ISBN 1-883647-03-7\n* Hasted, J.B., ''The Metal-Benders'', Routledge &amp; Kegan Paul, 1981, ISBN 7010005970\n* &quot;Dimension Desc"
+    },
+    {
+      "rank": 85,
+      "title": "Hamtaro",
+      "bpb": 1.4169434352132644,
+      "start": 737423363,
+      "hot_offset": 737425728,
+      "excerpt": " Maboroshi no Purincess/Princess of Vision&lt;/b&gt;:\n\nHamtaro and the Ham-Hams are peacefully sleeping when Hamtaro suddenly has a vison. It's a princess called Saro-shina calling for help! Suddenly, the Ham-Hams are ta"
+    },
+    {
+      "rank": 86,
+      "title": "Pheidippides",
+      "bpb": 1.416840700370979,
+      "start": 639427869,
+      "hot_offset": 639427869,
+      "excerpt": " Pheidippides, one race more! the meed is thy due!''\n:''Athens is saved, thank Pan, go shout!&quot; He flung down his shield''\n:''Ran like fire once more: and the space 'twixt the fennel-field''\n:''And Athens was stubble"
+    },
+    {
+      "rank": 87,
+      "title": "Children of Dune",
+      "bpb": 1.4160265793834577,
+      "start": 40972133,
+      "hot_offset": 40972133,
+      "excerpt": ". \n\nLeto's escape is not a complete one. He discovers that Namri had cut the heel pumps in his stillsuit and he has lost half his water. So he goes to Shuloch on his own terms. He meets a party of the men of Jucurutu/Shu"
+    },
+    {
+      "rank": 88,
+      "title": "Amulet",
+      "bpb": 1.415752567455076,
+      "start": 832630320,
+      "hot_offset": 832631633,
+      "excerpt": " [[lucky bamboo]] also allegedly make good amulets.\n\nFigures of [[elephant]]s allegedly attract good luck and money if one offers banknotes to them.  In [[Arab]] countries a hand with an eye amid the palm and two thumbs "
+    },
+    {
+      "rank": 89,
+      "title": "Belgrade",
+      "bpb": 1.4146289907146359,
+      "start": 317046966,
+      "hot_offset": 317046966,
+      "excerpt": "ailova]]\n* [[Skadarlija]]\n* [[Slavija]]\n* [[Terazije]]\n* [[Republic Square]] (square of Victory, of Theater)\n* [[Kosančićev venac]]\n* Mitrović passage - the shortest street in Belgrade\n\nFamous tourist and historical s"
+    },
+    {
+      "rank": 90,
+      "title": "Capua",
+      "bpb": 1.4141708867138083,
+      "start": 386771666,
+      "hot_offset": 386771666,
+      "excerpt": "ixed by the absence of tombs. Beloch fixes it at 4000 Oscan feet = 3609 English feet (1,100 m), nor is it absolutely certain (though it is in the highest degree probable, for [[Cicero]] praises its regular arrangement an"
+    },
+    {
+      "rank": 91,
+      "title": "Tourette syndrome",
+      "bpb": 1.413555028169997,
+      "start": 319437178,
+      "hot_offset": 319438294,
+      "excerpt": "ahl KR, Kolbe H, Dengler R.  [Gilles de la Tourette syndrome. Effect of nicotine, alcohol and marihuana on clinical symptoms]  ''Nervenarzt''. 1997 Dec;68(12):985-9. German. PMID 9465342&lt;/ref&gt;  In controlled studie"
+    },
+    {
+      "rank": 92,
+      "title": "Tablet PC",
+      "bpb": 1.4129924602522144,
+      "start": 624173479,
+      "hot_offset": 624175803,
+      "excerpt": "vertible====\n*Toshiba Portegé M200\n*Lenovo ThinkPad X41\n*Toshiba Satellite R15\n*Toshiba Tecra M4\n*Fujitsu LifeBook P1500\n\n\n==See also==\n*[[Desknote]]\n*[[Microsoft OneNote]]\n* [http://www.tabletevolution.com/ Tablet Evol"
+    },
+    {
+      "rank": 93,
+      "title": "List of dog breeds",
+      "bpb": 1.4119918914389609,
+      "start": 53764831,
+      "hot_offset": 53765612,
+      "excerpt": " (Groenendael)]]\n*[[Guatemalan Bull Terrier]] (Dogo Guatemalteco)\n*[[Gull Dong]]\n*[[Gull Terr]]\n\n==H==\n*[[Hairless Khala]]\n*[[Haldenstovare]]\n*[[Hamiltonstövare]]\n*[[Hanover Hound]]\n*[[Harrier (dog)|Harrier]]\n*[[Havanes"
+    },
+    {
+      "rank": 94,
+      "title": "Aum",
+      "bpb": 1.409453780887955,
+      "start": 811670997,
+      "hot_offset": 811673186,
+      "excerpt": "y.com/art/aumcd/index.html 1000 Aums online]\n* [http://www.rudraksha-ratna.com/articledt.php?art_id=180 Om - The Symbol of Absolute]\n* [http://www.mandalayoga.net/pretty_print.php?rub=what&amp;p=mantra_om&amp;lang=en The"
+    },
+    {
+      "rank": 95,
+      "title": "Lord of Light",
+      "bpb": 1.4074942153439294,
+      "start": 818737823,
+      "hot_offset": 818737823,
+      "excerpt": "ist of Heaven, but is also suspect because of his relationship to Sam.  His main concern is seducing comely demi-goddesses such as '''Maya''', the Mistress of Illusion.  Sam is more or less free to wander Heaven, even tr"
+    },
+    {
+      "rank": 96,
+      "title": "Black panther",
+      "bpb": 1.4061740214331768,
+      "start": 262779536,
+      "hot_offset": 262781973,
+      "excerpt": "otted with black, but generally plain: Upper lips white: At the corner of the mouth a black spot: Long hairs above each eye, and long whiskers on the upper lip: Lower lip, throat, belly, and the inside of the legs, whiti"
+    },
+    {
+      "rank": 97,
+      "title": "Menelek II of Ethiopia",
+      "bpb": 1.405494088483484,
+      "start": 941395989,
+      "hot_offset": 941396353,
+      "excerpt": "yal one of Shewa. \n\nIn [[1883]], Negus Sahle Maryam married [[Taytu Betul]], a noblewoman of Imperial blood, and a member of the leading families of the regions of [[Semien]], [[Gojjam]] and [[Begemder]].  Her uncle Deja"
+    },
+    {
+      "rank": 98,
+      "title": "Josemaría Escrivá",
+      "bpb": 1.4054205775022277,
+      "start": 453987011,
+      "hot_offset": 453987546,
+      "excerpt": " Ramón Garriga. 1977. ''El Cardenal Segura y el Nacional-Catolicismo''. Barcelona: Planeta. ISBN 84-320-5367-5.\n*Fabro Cornelio, Garofalo Salvatore, Raschini Maria Adelaida,  ''Santi nel mondo'' 1992\n*William Keenan, ''"
+    },
+    {
+      "rank": 99,
+      "title": "Abbey",
+      "bpb": 1.4052854623305862,
+      "start": 6370979,
+      "hot_offset": 6373392,
+      "excerpt": ". \n\nFIG. 4\n\nSt Mary's Abbey, York (Benedictine).--Churton's Monnastic Ruins.\nA. Church.                        O. Offices.\nB. Chapter-house.                 P. Cellars.\nC. Vestibule to ditto.            Q. Uncertain.\nE. "
+    },
+    {
+      "rank": 100,
+      "title": "Gorgon",
+      "bpb": 1.4035696021092054,
+      "start": 400385666,
+      "hot_offset": 400386332,
+      "excerpt": " reindeer head with staring eyes, very likely became the reindeer in the dance. Similarly, a masked corpse overcame death by putting on the mask of life, a different concept from our [[death mask]]. \n\nGimbutas cites gorg"
+    },
+    {
+      "rank": 101,
+      "title": "Math ap Mathonwy",
+      "bpb": 1.402552329760166,
+      "start": 412325086,
+      "hot_offset": 412325086,
+      "excerpt": " years: Hydwn, Hychdwn, and Bleidwn.\n\n===Gwydion and his nephew===\nAfter their punishment was over, Math asked their advice as to who should be his next virgin footholder. Gwydion suggested his sister, [[Arianrhod]]. To "
+    },
+    {
+      "rank": 102,
+      "title": "Dir en grey",
+      "bpb": 1.401159066374419,
+      "start": 960301314,
+      "hot_offset": 960302399,
+      "excerpt": "Withering to death.' reached #31 on the Official [[Finland|Finnish]] Album Chart, and the single 'Clever Sleazoid' reached #15 on its Singles Chart. These were the first times Dir en grey had placed on a non-Asian music "
+    },
+    {
+      "rank": 103,
+      "title": "Miracleman",
+      "bpb": 1.4007485088586795,
+      "start": 447480282,
+      "hot_offset": 447480282,
+      "excerpt": "arpsmith]]s'', the other called ''Qys'' (who were behind the body-swapping technology) came to Earth, ''[[Miraclewoman]]'' emerges and Kid Miracleman returns.\n\nIt is with the return of Kid Miracleman that Moore writes at"
+    },
+    {
+      "rank": 104,
+      "title": "Neil Peart",
+      "bpb": 1.4006949594772753,
+      "start": 141844613,
+      "hot_offset": 141845662,
+      "excerpt": "Roland]] V-Drums (DW shells)\n:Roland V-Cymbals\n:Roland TD-10 Brains\n:Fat Kat trigger pedals\n:Emu 4000 Samplers\n:Dauz trigger pad\n:Mallet Kat\n:Remo Drumheads\n:Pro-Mark 747 drumsticks (Oak)\n\n==Audio==\n[[Image:Neilpeart.jpg"
+    },
+    {
+      "rank": 105,
+      "title": "Crystal Springs, Mississippi",
+      "bpb": 1.4006857389151017,
+      "start": 522351152,
+      "hot_offset": 522352436,
+      "excerpt": " grapes; R. B. Thomas, owner and manager of four successful farms, F. M. (Francis Marion) Brewer, developer of Lanah Berry named for his daughter and first to grow peas, beans, and asparagus on large scale; John Hall, hi"
+    },
+    {
+      "rank": 106,
+      "title": "File Allocation Table",
+      "bpb": 1.3995393142901411,
+      "start": 304646956,
+      "hot_offset": 304648843,
+      "excerpt": "nbsp;TXT&quot;&lt;/tt&gt;.)\n\n&lt;pre&gt;\nunsigned char lfn_checksum(const unsigned char *pFcbName)\n{\n\tint i;\n\tunsigned char sum=0;\n\t\n\tfor (i=11; i; i--)\n\t\tsum = ((sum &amp; 1) ? 0x80 : 0) + (sum &gt;&gt; 1) + *pFcbName++"
+    },
+    {
+      "rank": 107,
+      "title": "Music of Finland",
+      "bpb": 1.3965887247943527,
+      "start": 844094709,
+      "hot_offset": 844094709,
+      "excerpt": "ing groups like Zero Nine and Stone, the latter being a fondly remembered speed metal act.\n\nIn [[1990s]] [[Miljoonasade]], [[Ultra Bra]] and the shamanic art-punk group [[CMX (band)|CMX]] had some success with Finnish ly"
+    },
+    {
+      "rank": 108,
+      "title": "Princess Leia Organa",
+      "bpb": 1.396239149965147,
+      "start": 294498336,
+      "hot_offset": 294500207,
+      "excerpt": " just as she has freed Han from his frozen imprisonment.  As punishment, Jabba has a [[Gammorean Guard]] bring her to himself and shove her closely against his body.  Leia attempts to warn Jabba that he'll pay for this, "
+    },
+    {
+      "rank": 109,
+      "title": "Persian Empire",
+      "bpb": 1.3926964753091344,
+      "start": 287326083,
+      "hot_offset": 287326083,
+      "excerpt": " Early Persia,&quot; Topoi\n* [[Abdolhossein Zarinkoob|Dr. Abd al-Husayn Zarrin’kub]] &quot;''Ruzgaran : tarikh-i Iran az aghz ta saqut saltnat Pahlvi''&quot; Sukhan, 1999. ISBN 964-6961-11-8\n* Dr. Ali Akbar Sarfaraz, D"
+    },
+    {
+      "rank": 110,
+      "title": "Adam Jones",
+      "bpb": 1.3919535640202283,
+      "start": 665115443,
+      "hot_offset": 665116099,
+      "excerpt": "dy|Sieg Howdy!]]''.\n* Jones has a special talent at drawing caricatures. \n* Jones is a big [[Devo]] fan.\n* He worked on a salad dressing commercial (it was never aired), Olympic stain (Albert Einstein makeups), [[Duracel"
+    },
+    {
+      "rank": 111,
+      "title": "The Naked Gun",
+      "bpb": 1.3919006236806135,
+      "start": 812412422,
+      "hot_offset": 812412422,
+      "excerpt": " dart fired from his cufflinks; the woman falls on top of the player ([[Reggie Jackson]]) who was about to shoot the Queen. (The crowd then cheers &quot;Enrico Palazzo's&quot; heroics.) Ludwig escapes to the top of the s"
+    },
+    {
+      "rank": 112,
+      "title": "Have I Got News For You",
+      "bpb": 1.3894984977984584,
+      "start": 590639999,
+      "hot_offset": 590642335,
+      "excerpt": " the show's first year came when the missing headline words round posed the question 'I MADE [[Margaret Thatcher|THATCHER]] ____ BOASTS [[Nigel Lawson|NIGEL]]'. To which Paul quickly suggested, '[[Oral sex|Swallow]]?,' l"
+    },
+    {
+      "rank": 113,
+      "title": "Spawn (comics)",
+      "bpb": 1.3893482176409262,
+      "start": 190069617,
+      "hot_offset": 190070938,
+      "excerpt": " four hundred pounds, and is composed compeltely of [[necroplasm]]. This gives him super strength and durability.\n\nSpawn wears a living symbiotic costume. Its cape, spikes, chains, and skulls are all part of one organism"
+    },
+    {
+      "rank": 114,
+      "title": "Al-Razi",
+      "bpb": 1.3892216734348806,
+      "start": 393145709,
+      "hot_offset": 393147022,
+      "excerpt": " vehicles.&lt;br/&gt; * The amount of heat (fire) used, 'bodies and stones', ''('al-ajsad' and 'al-ahjar)'' that can or cannot be transmuted into corporal substances such of metals and Id salts ''('al-amlah')''. &lt;br/&"
+    },
+    {
+      "rank": 115,
+      "title": "Edmund the Martyr",
+      "bpb": 1.3890162719142147,
+      "start": 624980377,
+      "hot_offset": 624980759,
+      "excerpt": " at him with javelins as if for their amusement, until he was all beset with their shots, as with a porcupine's bristles, even as Sebastian was. When Hingwar, the wicked seaman, saw that the noble king would not deny Chr"
+    },
+    {
+      "rank": 116,
+      "title": "Maldon, Essex",
+      "bpb": 1.3868715214213632,
+      "start": 963985520,
+      "hot_offset": 963986289,
+      "excerpt": "ing Facts==\n* In the Marvel Comics Universe, the superheroes [[Psylocke]] and [[Captain Britain]] were born and raised here.\n* Market Hill is the steepest B Road in Essex.\n* Private David Embleton won a Victoria Cross, i"
+    },
+    {
+      "rank": 117,
+      "title": "The Sting",
+      "bpb": 1.3851779178158645,
+      "start": 343489512,
+      "hot_offset": 343490859,
+      "excerpt": " plan.  First, Henry's lover and partner in crime, Billie ([[Eileen Brennan]]), lifts Lonnegan's wallet so he can buy his way into a private poker game, posing as a businessman named 'Shaw'. When 'Shaw' wins (&quot;He ch"
+    },
+    {
+      "rank": 118,
+      "title": "Gullah language",
+      "bpb": 1.3844390497298293,
+      "start": 714817008,
+      "hot_offset": 714818356,
+      "excerpt": ";E tell'um say 'e haffuh do'um.'' &quot;He told him that he had to do it.&quot;\n\n:''Duh him tell we say dem alltwo duh faa'muh.'' &quot;He's the one who told us that they are both farmers.&quot;\n\n:''Dem Buckruh dey duh '"
+    },
+    {
+      "rank": 119,
+      "title": "Repentance",
+      "bpb": 1.3841151448746671,
+      "start": 637258028,
+      "hot_offset": 637258028,
+      "excerpt": " their former sinful ways (B. M. 58b; &quot;Yad,&quot; l.c. vii. 8).\n\nRepentance occupies a prominent position in all the ethical writings of the Middle Ages.  [[Bahya ibn Paquda]] devotes a special section to it in his "
+    },
+    {
+      "rank": 120,
+      "title": "Simple Mail Transfer Protocol",
+      "bpb": 1.3839673416300533,
+      "start": 179457917,
+      "hot_offset": 179460203,
+      "excerpt": " on the client machine, for example\n\n telnet www.example.com 25\n\nwhich opens an SMTP connection from the sending machine to the host www.example.com.\n\n S: 220 www.example.com ESMTP Postfix\n C: HELO mydomain.com\n S: 250 H"
+    },
+    {
+      "rank": 121,
+      "title": "Airship",
+      "bpb": 1.382573383756868,
+      "start": 325238509,
+      "hot_offset": 325239601,
+      "excerpt": "owce w II Wojnie Światowej'' (Airships in the Second World War), Lotnictwo, 1992\n* Ces Mowthorpe, ''Battlebags: British Airships of the First World War'', 1995 ISBN 0905-778-138\n* US War Department , ''Airship Aerodynam"
+    },
+    {
+      "rank": 122,
+      "title": "SH-2 Seasprite",
+      "bpb": 1.381412314345088,
+      "start": 191618063,
+      "hot_offset": 191619384,
+      "excerpt": " completed as, or have been converted to the upgraded '''SH-2Gs Super Seasprite''' variant.&lt;br&gt;\nThe final variant of the '''SH-2(F)''' type took place in 1987 when several aircraft were up-fitted with chin mounted "
+    },
+    {
+      "rank": 123,
+      "title": "Passphrase",
+      "bpb": 1.3808660300529256,
+      "start": 622792783,
+      "hot_offset": 622794244,
+      "excerpt": " with the  [[Wikisource:Diceware word list (en)|Diceware word list]]), and six words are chosen randomly, then there are ''7776 X 7776 X 7776 X 7776 X7776 X  7776 = 221073919720733357899776'' possibilities, providing abo"
+    },
+    {
+      "rank": 124,
+      "title": "Maniac Mansion",
+      "bpb": 1.380533385260681,
+      "start": 126212009,
+      "hot_offset": 126213372,
+      "excerpt": " in BIG trouble right now!&quot;\n*''Weird Ed'', Fred and Edna's [[gigantism|macropalegic]] son, is a [[survivalist]] paramilitary maniac with a hair-trigger temper and an obsession with his pet [[hamster]].  In one notor"
+    },
+    {
+      "rank": 125,
+      "title": "The Magic Flute",
+      "bpb": 1.3793434098593929,
+      "start": 238777545,
+      "hot_offset": 238778533,
+      "excerpt": "\n''Change of scene: A garden. Pamina asleep.'' \n\nMonostatos approaches and gazes upon her with rapture. (Aria, Monostatos: &quot;Alles fühlt der Liebe Freuden&quot;) When the Queen of the Night appears and gives Pamina "
+    },
+    {
+      "rank": 126,
+      "title": "Rice University",
+      "bpb": 1.3789568472449831,
+      "start": 167123288,
+      "hot_offset": 167124671,
+      "excerpt": " &quot;jack&quot; or pull pranks on other colleges - such examples in the past include removing showerheads and encasing the Hanszen guardian. The most notorious and legendary jack was the 180 degree rotation of William "
+    },
+    {
+      "rank": 127,
+      "title": "Peter Symonds College",
+      "bpb": 1.3788186888940344,
+      "start": 741392313,
+      "hot_offset": 741393369,
+      "excerpt": " the [[Baltic Sea]] on the [[SS Neutralia]].\n\nDuring [[World War II]], 450 boys were evacuated from [[Portsmouth]] and squashed into the school. One school held lessons in the morning, the others in the afternoon. As new"
+    },
+    {
+      "rank": 128,
+      "title": "Lancaster University",
+      "bpb": 1.3783289872035982,
+      "start": 982036869,
+      "hot_offset": 982038274,
+      "excerpt": " Cancer Care and St. Johns Hospice\n**[[Waterstone's]]\n**Robinsons [[newsagents]]\n\n*Food Outlets\n**a [[Fish and chips|fish and chip]] shop\n**[[Pizza|Pizzetta]] Republic\n**Mama Mia's cafe\n**Gregg's the baker\n**Diggles sand"
+    },
+    {
+      "rank": 129,
+      "title": "Penny Arcade (comic)",
+      "bpb": 1.377962627527147,
+      "start": 159673300,
+      "hot_offset": 159675045,
+      "excerpt": "ft]] and [[NCSoft]], among others. Musical guests included the rock groups [[The Minibosses]] and The Neskimos, self-professed &quot;professional hardcore gangster rapper&quot; [[Chris Ward (rapper)|mc chris]], pianists "
+    },
+    {
+      "rank": 130,
+      "title": "White-winged Chough",
+      "bpb": 1.3749800333400195,
+      "start": 739558130,
+      "hot_offset": 739559961,
+      "excerpt": "odically through leaf litter for worms, insects, grain, and snails in a loose group, walking with a distinctive swagger, and calling softly to one another every few seconds. A rich find is the cause of general excitement"
+    },
+    {
+      "rank": 131,
+      "title": "Kirby (Nintendo)",
+      "bpb": 1.3735802746334564,
+      "start": 835879903,
+      "hot_offset": 835879903,
+      "excerpt": "upid in U.S. release), and smash. After beating the last Boss, the player will have access to the museum, which has all the powers that Kirby can obtain from enemies, except for UFO, cook, and master. Another form of Bea"
+    },
+    {
+      "rank": 132,
+      "title": "Wikipedia:Village pump/August 2003 archive 4",
+      "bpb": 1.3712182977535723,
+      "start": 943850158,
+      "hot_offset": 943850771,
+      "excerpt": "Copyright Violation Images==\n\n''Moved to [[WP:VD]] prune for salvage''\n== Mona Lisa copyright ok?==\n\n\n''Moved to [[WP:VD]] prune for salvage''\n--------\n\n\n\n==Watchlist &quot;cutoff&quot;==\n\n(687 pages watched not counting"
+    },
+    {
+      "rank": 133,
+      "title": "Wigtown",
+      "bpb": 1.37028999054752,
+      "start": 590000036,
+      "hot_offset": 590000036,
+      "excerpt": "|thumb|left|150px|The Armorial Crest of William Douglas Earl of Wigtown.]]One eighteenth-century historian of the county Samuel Robinson noted that ‘the greatest number of houses were of a homely character, thatched an"
+    },
+    {
+      "rank": 134,
+      "title": "Dundas Square",
+      "bpb": 1.3699201965588723,
+      "start": 938844596,
+      "hot_offset": 938846349,
+      "excerpt": "st on. The water runs under the dark rock slabs, and is thus heated by them, so that the fountain water is solar heated.  \n\nThree curved lighting masts along the south edge of the urbeach, made of [[hollow structural ste"
+    },
+    {
+      "rank": 135,
+      "title": "Radioteletype",
+      "bpb": 1.3692579690414122,
+      "start": 170391998,
+      "hot_offset": 170392314,
+      "excerpt": " &quot;Green Code&quot; Printer, a typewheel page printer (Patent No. 1,232,045; filed November 28, 1909;issued July 3, 1917). \n\nThe transmitters first used by the Krums were of the continuously- moving-tape variety. (A "
+    },
+    {
+      "rank": 136,
+      "title": "Jyotisha",
+      "bpb": 1.3679246291066693,
+      "start": 716494368,
+      "hot_offset": 716494368,
+      "excerpt": "li&gt;Vivah Kautuhal \n&lt;li&gt;Vivah Patal   \n&lt;li&gt;Vivah Pradeep \n&lt;li&gt;Vivah Saar\n&lt;li&gt;Vivah Vrindavan   \n&lt;li&gt;Vyvahaarochchya\n&lt;li&gt;Yoga Yatra\n&lt;li&gt;Vyvaharsaar''''\n&lt;li&gt;'''SAMHITAS''' "
+    },
+    {
+      "rank": 137,
+      "title": "Spider-Man (film)",
+      "bpb": 1.3674708664075519,
+      "start": 605041551,
+      "hot_offset": 605043998,
+      "excerpt": " in motion-picture space.\n*The last few shots of the spider dream sequence were taken from the [[Lucio Fulci]] film ''[[E tu vivrai nel terrore - L'aldilà]]''.\n*At the time of its release, the movie passed the US$100 mi"
+    },
+    {
+      "rank": 138,
+      "title": "Dead Ringers (comedy)",
+      "bpb": 1.3666951171561628,
+      "start": 893722907,
+      "hot_offset": 893722907,
+      "excerpt": "f prize-winning cat!&quot;\n*&quot;Welcome back to another special edition with me, [[Hugh Fearnley-Whittingstall]], the secret love child of [[Alan Davies]] and Dougal from ''[[The Magic Roundabout]]''...&quot;\n*&quot;He"
+    },
+    {
+      "rank": 139,
+      "title": "Cuyahoga River",
+      "bpb": 1.3663349982656208,
+      "start": 920220626,
+      "hot_offset": 920220835,
+      "excerpt": "0%20days)&amp;p_field_date-0=YMD_date&amp;p_params_date-0=date:B,E&amp;p_text_date-0=-180qzD&amp;p_perpage=10&amp;p_sort=YMD_date:D&amp;xcal_useweights=no]. Some environmental groups, including [http://www.americanrivers"
+    },
+    {
+      "rank": 140,
+      "title": "Modern naval tactics",
+      "bpb": 1.3660339071366006,
+      "start": 140692654,
+      "hot_offset": 140693394,
+      "excerpt": "0 km) ahead of the PIM, with a fighter escort, is perfect.\n\n=== The outer air battle ===\n\nIn this area the interceptor aircraft of the Combat Air Patrol (CAP) are the principal element, whether originating from a CVBG or"
+    },
+    {
+      "rank": 141,
+      "title": "Music of the Philippines",
+      "bpb": 1.3643832141546852,
+      "start": 986046623,
+      "hot_offset": 986048435,
+      "excerpt": "bal jousts) is a musical lighthearted style that is sung by a duo of both sexes sung in front of an audience. Teasing, jokes, and innuendos flow into the verses, the better ones being applauded by the audience. The ''gab"
+    },
+    {
+      "rank": 142,
+      "title": "Loop quantum gravity",
+      "bpb": 1.3623593548168829,
+      "start": 623525528,
+      "hot_offset": 623526090,
+      "excerpt": "2706&amp;month=01&amp;args=0601129&amp;%2Fabs=Show+Abstract&amp;search_year=past+year&amp;field_1=au&amp;query_1=&amp;subj_cond-mat=-%3E+cond-mat+subject+classes&amp;subj_physics=-%3E+physics+subject+classes   &quot;Loop"
+    },
+    {
+      "rank": 143,
+      "title": "Breakfast",
+      "bpb": 1.3614146179762667,
+      "start": 366157917,
+      "hot_offset": 366157917,
+      "excerpt": "erzo'' mid-morning, with egg dishes such as [[huevos rancheros]], meats, beans, tortillas, pastries, and fruits.  Today ''almuerzo'' generally means lunch, and the Mexican breakfast may be the lighter or heavier version,"
+    },
+    {
+      "rank": 144,
+      "title": "USS Tennessee (BB-43) Part 5",
+      "bpb": 1.361250806472321,
+      "start": 756529270,
+      "hot_offset": 756529270,
+      "excerpt": " at general quarters kept all hands tense and tired as the ships prowled off the island Firing at every likely target while reports of suicide attacks piled up.\n\nThe day of the landing, Easter Sunday, [[1 April]] [[1945]"
+    },
+    {
+      "rank": 145,
+      "title": "Scryed",
+      "bpb": 1.3605359699671067,
+      "start": 928974500,
+      "hot_offset": 928974500,
+      "excerpt": "ation devices. During the last episode he calls his alter &quot;Urizane Drive&quot;. He might have a crush on Scheris Adjani. At the end of the series, He makes a watermelon farm with Elian's help. He first appeared in E"
+    },
+    {
+      "rank": 146,
+      "title": "Abba Mari",
+      "bpb": 1.3577555727790644,
+      "start": 14264578,
+      "hot_offset": 14265961,
+      "excerpt": "ignan, on the death of Don [[Solomon Vidal]] and Rabbi Meshullam. Letter 33 contains the statement of Abba Mari that two letters which he desired to insert could not be discovered by him. MS. Ramsgate, No. 52, has the sa"
+    },
+    {
+      "rank": 147,
+      "title": "Gaur",
+      "bpb": 1.3577455434458927,
+      "start": 451261511,
+      "hot_offset": 451262774,
+      "excerpt": "ing black at the tips, they grow to a length of 80 cm / 32 inches.  A bulging grey-tan ridge connects the horns on the forehead. \n\n==Ontogeny and Reproduction==\n\n* Gestation Period: 275 days. \n* Young per Birth: 1, rarel"
+    },
+    {
+      "rank": 148,
+      "title": "Victoria Bitter",
+      "bpb": 1.3577409699048137,
+      "start": 213003348,
+      "hot_offset": 213005048,
+      "excerpt": "quot; (250mls in the State of NSW)). VB now comes in 500ml tinnies (2005).\n\nVB was one of the few Carlton &amp; United (CUB) full-strength beers to escape a lowering of alcohol percentage in 2002 from 4.9% to 4.6%.\n\nVB i"
+    },
+    {
+      "rank": 149,
+      "title": "Principal passes of the Alps",
+      "bpb": 1.3572494340751393,
+      "start": 395719828,
+      "hot_offset": 395719828,
+      "excerpt": "ps]]\n***[[Julian Alps]]\n***[[Karavanke]]\n***[[Kamnik Alps]]\n\n==Road tunnels==\n\nMain chain, from west to east:\n{| class=&quot;wikitable&quot;\n!name!!location!!countries!!length (km)\n|-\n|Tunnel de Tende||[[Tende]] to [[Cun"
+    },
+    {
+      "rank": 150,
+      "title": "Wikipedia:List of Wikipedians by fields of interest A-B",
+      "bpb": 1.3559155293022995,
+      "start": 603978273,
+      "hot_offset": 603980154,
+      "excerpt": " (PhD Pharmacology, has taught Intro, Cell, Neuro, Micro, Bichem, Physiology)\n*[[User:Josh Grosse|Josh]] (esp protozoa, insects, fish)\n*[[user:Kayellen|Kayellen]]  (herpetology mostly)\n*[[User:Kpjas|Kpjas]]\n*[[User:Mamma"
+    },
+    {
+      "rank": 151,
+      "title": "List of unseen characters",
+      "bpb": 1.355746498497108,
+      "start": 452650579,
+      "hot_offset": 452650579,
+      "excerpt": "ace of [[Destro]] was only revealed in the comic book series.\n* The village announcer heard over the public address system in [[The Prisoner]], voiced by [[Fenella Fielding]] but uncredited.\n* Tabitha's Cat, Fluffy, on ["
+    },
+    {
+      "rank": 152,
+      "title": "Harrow School",
+      "bpb": 1.3556506232459067,
+      "start": 722588789,
+      "hot_offset": 722588789,
+      "excerpt": "ir Herbert Baker.\n\n====The Beaks Room====\nThis is for Master's meetings and as a place for masters to meet at break every day.\n\n====The OH Room====\nSo called as the walls are decorated with paintings of previous Harrow H"
+    },
+    {
+      "rank": 153,
+      "title": "X Window System",
+      "bpb": 1.3549629057956485,
+      "start": 220598115,
+      "hot_offset": 220598479,
+      "excerpt": "udio System]]. More recent efforts have produced [[Enlightened Sound Daemon|EsounD]] (GNOME) and [[ARts]] (KDE).  Development has started on another system, [[Media Application Server]].\n\nUntil [[as of 2006 | recently]],"
+    },
+    {
+      "rank": 154,
+      "title": "Gender-neutral language",
+      "bpb": 1.3546543097715948,
+      "start": 385677426,
+      "hot_offset": 385677426,
+      "excerpt": "Wir brauchen eineN erfahreneN InformatikerIn''\n\n:Masculine form, with indication that both genders are implied:\n:''Wir brauchen einen erfahrenen Informatiker (m/w)''\n\n:Frequently, too, job ads will use a [[pseudo-English"
+    },
+    {
+      "rank": 155,
+      "title": "Homosexuality and Islam",
+      "bpb": 1.3535774510087601,
+      "start": 99215320,
+      "hot_offset": 99215941,
+      "excerpt": " refer to that between two men or between a man and a woman, being equally prohibited in all cases. The man is known as a ''luti'', which does not imply so much his nature as his role of penetrator. His partner, if paid,"
+    },
+    {
+      "rank": 156,
+      "title": "Counter-Strike equipment",
+      "bpb": 1.3526757070791398,
+      "start": 46233395,
+      "hot_offset": 46233395,
+      "excerpt": ". HE grenades typically do about 1-92 points of damage to un-armored opponents at the point of explosion and 1-50 points of damage to armored opponents. Great for softening enemies, finishing off wounded or scaring ambus"
+    },
+    {
+      "rank": 157,
+      "title": "Suleiman the Magnificent",
+      "bpb": 1.3523811507890497,
+      "start": 174932787,
+      "hot_offset": 174933133,
+      "excerpt": " again. He died during the [[Battle of Szigetvár]] in Szigetvár, Hungary, (1566, September 5 or 6 ).\n\n==The lawgiver==\n&quot;The primacy of Suleiman as a law-giver is at the foundation of his place in Islamic history a"
+    },
+    {
+      "rank": 158,
+      "title": "Madagascar (film)",
+      "bpb": 1.352155063976509,
+      "start": 958056517,
+      "hot_offset": 958056517,
+      "excerpt": " a star, an entertainer to visitors and in his mind the king of his empire – the zoo he has never left. His best friends are Marty, Melman and Gloria. He has an obsession with [[steak]]. He is also very [[hyperactive]]"
+    },
+    {
+      "rank": 159,
+      "title": "Polycystic ovary syndrome",
+      "bpb": 1.3518188329655942,
+      "start": 310990496,
+      "hot_offset": 310991166,
+      "excerpt": "in]] may be at the root of PCOS. Many women find [http://www.ivf.com/pcostreat.html insulin-lowering medications] such as [[metformin]] hydrochloride (Glucophage&amp;reg;), [[pioglitazone]] hydrochloride (Actos&amp;reg;)"
+    },
+    {
+      "rank": 160,
+      "title": "Moloch",
+      "bpb": 1.3514729931247784,
+      "start": 594939508,
+      "hot_offset": 594941836,
+      "excerpt": "pisode a robot clones a human 'Cain' from a strand of hair, and Moloch tries to find and destroy the human.\n\n* In the Wizards of the Coast TCG Hecatomb base set, Moloch is one of the rare God cards. The name also appeare"
+    },
+    {
+      "rank": 161,
+      "title": "List of ethnic slurs",
+      "bpb": 1.3493299264357286,
+      "start": 842486473,
+      "hot_offset": 842487704,
+      "excerpt": " Greeks from the Isle of Makaria, also known as [[Lesbos]].\n;''Levee Rat'' : (U.S.) degrading term projected to Cajun People and people of the swamp\n;''Lewinsky'' : (U.S.) promiscuous Jewish woman - usually overweight an"
+    },
+    {
+      "rank": 162,
+      "title": "Ivan Illich",
+      "bpb": 1.3491382592852672,
+      "start": 829554220,
+      "hot_offset": 829556462,
+      "excerpt": " want is designated by a noun. 'Housing' designates a commodity rather than an activity. People acquire knowledge, mobility, even sensitivity or health. They have not only work or fun but even sex.\n\n*I do think that if I"
+    },
+    {
+      "rank": 163,
+      "title": "Abbé Faria",
+      "bpb": 1.347740602321363,
+      "start": 858242882,
+      "hot_offset": 858243888,
+      "excerpt": " subject and takes place in his [[imagination]] (The Indian concept Sammohan Bhavana shakti); Magnetism is only a form of [[sleep]]. Although of the moral order, the magnetic action is often aided by physical, or rather "
+    },
+    {
+      "rank": 164,
+      "title": "Sign of the Unicorn",
+      "bpb": 1.3475399330571438,
+      "start": 816135351,
+      "hot_offset": 816135351,
+      "excerpt": " which had moments earlier killed his brother, Caine.  Fearing that he has been framed for Caine's murder,  Corwin summons Random, who tells Corwin how he came to be chased across shadow to end up in New York:\n\nRandom ha"
+    },
+    {
+      "rank": 165,
+      "title": "Bible code",
+      "bpb": 1.3471181033843607,
+      "start": 945083967,
+      "hot_offset": 945084485,
+      "excerpt": "&quot;. Wm. Morrow, 1997. ISBN 0688154638.\n* D. Witztum, E. Rips and Y. Rosenberg, Equidistant letter sequences in the Book of Genesis, ''Statistical Science'', 9 (1994) 429-438.\n* [http://cs.anu.edu.au/~bdm/dilugim/Stat"
+    },
+    {
+      "rank": 166,
+      "title": "Sanquhar",
+      "bpb": 1.347030211199489,
+      "start": 590036663,
+      "hot_offset": 590038837,
+      "excerpt": " to name but a few events.\n\n==Sources:==\n\n* Tom Wilson, ''Memorials of Sanquhar Kirkyard'' (pub Robert G.  Mann, &quot;Currier and Herald&quot; Press.  Sanquhar: J.M.Lang.  1912).\n* Sherry Irvine, ''Your Scottish Ancestr"
+    },
+    {
+      "rank": 167,
+      "title": "Pee-wee's Playhouse",
+      "bpb": 1.3464478435130323,
+      "start": 977411718,
+      "hot_offset": 977413084,
+      "excerpt": "y repairman;&quot;, [[Lynne Marie Stewart|Lynne Stewart]] as &quot;the most beautiful woman in Puppetland,&quot; [[Miss Yvonne]]; [[S. Epatha Merkerson]], as Reba the Mail Lady; [[Natasha Lyonne]] as one of the children,"
+    },
+    {
+      "rank": 168,
+      "title": "Wikipedia:Criticisms",
+      "bpb": 1.346283294652007,
+      "start": 925601262,
+      "hot_offset": 925601649,
+      "excerpt": "restricted internet comment, Wikitorial, which had to be closed down after just two days under a bombardment of pornographic postings.&quot; Is nothing sacred? So is Wikipedia a source of reference, or just a great big g"
+    },
+    {
+      "rank": 169,
+      "title": "Kali",
+      "bpb": 1.3457600228454252,
+      "start": 109683212,
+      "hot_offset": 109684355,
+      "excerpt": "oems to the Mother Goddess'' (ISBN 0934252947) by Ramprasad Sen\n\n*''Hymns to the Goddess and Hymn to Kali'' (ISBN 8185988161) by Sir John Woodroffe (aka Arthur Avalon)\n\n*''Aghora, at the left hand of God'' (ISBN 09147322"
+    },
+    {
+      "rank": 170,
+      "title": "Zheng He",
+      "bpb": 1.3452846478023186,
+      "start": 222631937,
+      "hot_offset": 222631937,
+      "excerpt": " named Ma Sanbao (&amp;#39340; &amp;#19977;&amp;#20445;), and came from [[Kunyang]] (昆阳, present day [[Jinning]] (晋宁)), [[Yunnan]] Province.  Zheng belonged to the [[Semur]] or Semu caste who practiced [[Islam]]."
+    },
+    {
+      "rank": 171,
+      "title": "Fox hunting",
+      "bpb": 1.344704771803848,
+      "start": 365523603,
+      "hot_offset": 365525312,
+      "excerpt": "orman French equivalent of 'il est haut' (he is up); ie. the stag has started running. By [[1340]] the four beasts of venery were the hare, the [[deer|hart]], the [[wolf]] and the wild boar. The five beasts of the chase "
+    },
+    {
+      "rank": 172,
+      "title": "1970s",
+      "bpb": 1.3446750311684639,
+      "start": 223138125,
+      "hot_offset": 223140228,
+      "excerpt": "ie industry of the region produced fine masterpieces like in [[Malayalam cinema]]. [[Adoor Gopalakrishnan]] made ''Swayamvaram'' in 1972, which got wide critical acclaim. This was followed by the movie ''Nirmalyam'' by ["
+    },
+    {
+      "rank": 173,
+      "title": "Lockheed AC-130",
+      "bpb": 1.343667042204093,
+      "start": 17070937,
+      "hot_offset": 17070937,
+      "excerpt": "AU-2/A Minigun]] (Fitted to MXU-470/A mounts)\n** 4x [[M61 Vulcan|20mm M61 cannon]]\n\n*'''AC-130A Surpise Package and Pave Pronto and AC-130E Pave Spectre'''\n** 4x [[Minigun|7.62mm GAU-2/A Minigun]] (Fitted to MXU-470/A mo"
+    },
+    {
+      "rank": 174,
+      "title": "Euphemism",
+      "bpb": 1.343498470139008,
+      "start": 59590106,
+      "hot_offset": 59591897,
+      "excerpt": " be above average. Likewise congenital amputee [[Kyle Maynard]] is one of the top wrestlers in his age/weight class in the US, despite having vestigial arms and legs, turning his much lower centre of gravity and superior"
+    },
+    {
+      "rank": 175,
+      "title": "Centenarian",
+      "bpb": 1.3433292300701245,
+      "start": 737175793,
+      "hot_offset": 737177468,
+      "excerpt": "), YMCA Secretary General\n*'''''[[Zofia Morawska]]''''' (1904-Living)\n*[[Margaret Murie]] (1902-2003), [[conservationist]]\n*[[Scott Nearing]] (1883-1983)\n*[[Sanzo Nosaka]] (1892-1993)\n*[[Frederick J. Schlink]] (1891-1995"
+    },
+    {
+      "rank": 176,
+      "title": "List of astronomical topics",
+      "bpb": 1.3431525584548143,
+      "start": 483458070,
+      "hot_offset": 483458584,
+      "excerpt": "5535 Annefrank]] \n*[[7066 Nessus]] \n*[[11169 Alkon]] \n*[[18610 Arthurdent]] \n*[[28978 Ixion]] \n*[[50000 Quaoar]] \n*[[90377 Sedna]] \n*[[90482 Orcus]] \n*[[99942 Apophis]]\n\n==A==\n* [[A New Theory of Magnetic Storms]] \n*[[A-"
+    },
+    {
+      "rank": 177,
+      "title": "J. R. R. Tolkien",
+      "bpb": 1.3423510002287617,
+      "start": 102068997,
+      "hot_offset": 102069936,
+      "excerpt": "s on fastasy)\n* 1953 ''Ofermod'' and ''Beorhtnoth's Death'', essays published with the poem ''The Homecoming of Beorhtnoth, Beorhthelm's Son'' in ''Essays and Studies by members of the English Association'', volume 6.\n* "
+    },
+    {
+      "rank": 178,
+      "title": "Polikarpov I-16",
+      "bpb": 1.3420157999366975,
+      "start": 692521223,
+      "hot_offset": 692521597,
+      "excerpt": "]] when they were finally replaced.\n\nSpecially modified I-16 were used in the [[Zveno experiments|Zveno]] [[parasite aircraft]] experiements using the [[Tupolev TB-3]] mothership.\n\n==Variants==\n*'''I-16 Type 1''' - pre-p"
+    },
+    {
+      "rank": 179,
+      "title": "Shaggy dog story",
+      "bpb": 1.3419460080291874,
+      "start": 183682060,
+      "hot_offset": 183682060,
+      "excerpt": " his seat, peering nervously at his friend, anxiously waiting to hear what he had to say. His friend said, &quot;Mister clown fellow? FUCK OFF.&quot;\n\n'''''Note:''' Don't get it? It's the concept of the yarn taken to its"
+    },
+    {
+      "rank": 180,
+      "title": "Tom the Dancing Bug",
+      "bpb": 1.341451715411094,
+      "start": 991944969,
+      "hot_offset": 991944969,
+      "excerpt": "ng people quickly accepting it.\n\n*'''Funny, Funny Celebs''' shows celebrities saying inane things to parody of the respect we give to celebrities and actors.\n\n*'''Chaos Butterfly''' parodies the [[butterfly effect]].\n\n*'"
+    },
+    {
+      "rank": 181,
+      "title": "Edmund Burke",
+      "bpb": 1.341233690493618,
+      "start": 62837293,
+      "hot_offset": 62837293,
+      "excerpt": " on this orb, which she hardly seemed to touch, a more delightful vision. I saw her just above the horizon, decorating and cheering the elevated sphere she just began to move in, - glittering like the morning star, full "
+    },
+    {
+      "rank": 182,
+      "title": "Mortification of the flesh",
+      "bpb": 1.3403801645142852,
+      "start": 453930620,
+      "hot_offset": 453933102,
+      "excerpt": "'s experience of pain (like all the human acts of Christ like sleeping, crying, speaking) whose subject is the divine Person is an ''infinite act''. This is based on the classic dictum that the acts belong to the Person "
+    },
+    {
+      "rank": 183,
+      "title": "Battle of Legnica",
+      "bpb": 1.3402228738512372,
+      "start": 659061546,
+      "hot_offset": 659063026,
+      "excerpt": ", at most, 20,000 in a mix of light and very light archer-cavalry.\n\nWhat Mongol sources remain state that the Polish invasion was a raid in force, of two tumens (20,000 men) under one of Ghenghis Khan's grandson's, Kaidu"
+    },
+    {
+      "rank": 184,
+      "title": "Frankenstein",
+      "bpb": 1.339464040206441,
+      "start": 69302431,
+      "hot_offset": 69302431,
+      "excerpt": "ramed Justine, and that he did so out of [[revenge]]. But now, the creature only wants one thing; he begs Victor to create a female companion for him so that he may have companionship.\n\nAt first, Victor agrees, but later"
+    },
+    {
+      "rank": 185,
+      "title": "Hellsing",
+      "bpb": 1.3392045560784103,
+      "start": 656304430,
+      "hot_offset": 656305597,
+      "excerpt": "fessionals by Walter but overall are no more effective against vampires than any other 'human' soldier demonstrated thus far, in other words nearly useless especially when in close-combat (with the obvious exception of I"
+    },
+    {
+      "rank": 186,
+      "title": "Azumanga Daioh",
+      "bpb": 1.3382553845235348,
+      "start": 913506833,
+      "hot_offset": 913508034,
+      "excerpt": "quot; Kasuga]]''' (春日 歩 ''Kasuga Ayumu'' a.k.a. '''&quot;Osaka&quot;''' 大阪 ''Ōsaka'')\n:Ayumu is a transfer student from [[Osaka]]. Tomo, expecting her to act like the stereotypical Osakan (loud, exuberant and "
+    },
+    {
+      "rank": 187,
+      "title": "Poker jargon",
+      "bpb": 1.3371538210870269,
+      "start": 149259552,
+      "hot_offset": 149259552,
+      "excerpt": "er with the ace-high draw &quot;backs into&quot; winning the pot against the player with only a king-high draw. Also to make a backdoor draw, for example, a player who starts a hand with three of a kind, but makes a runn"
+    },
+    {
+      "rank": 188,
+      "title": "Undergarment",
+      "bpb": 1.3370783174020715,
+      "start": 240084659,
+      "hot_offset": 240084659,
+      "excerpt": "ased accessibility. Most of these experimental designs had to do with new ways to hold closed the crotch flap common on most union suits and drawers. A new woven cotton fabric called [[nainsook]] gained popularity in the"
+    },
+    {
+      "rank": 189,
+      "title": "FAMAS",
+      "bpb": 1.33482396392962,
+      "start": 830310175,
+      "hot_offset": 830310175,
+      "excerpt": " instead of an assault rifle.\n\n*The FAMAS is in ''Half-Life: [[Counter-Strike]]'' series as a CT exclusive. Its name was dubbed as Clarion 5.56 due to legal reasons. The weapon is also available in ''[[Counter-Strike: So"
+    },
+    {
+      "rank": 190,
+      "title": "String quartet",
+      "bpb": 1.3346485112962323,
+      "start": 354253531,
+      "hot_offset": 354253770,
+      "excerpt": "ered Piesni Spiewaja (&quot;...songs are sung&quot;), String Quartet No. 3, Op. 67 in October 2005\n*[[Krzysztof Penderecki]] (born 1933): wrote two string quartets (1960, 1968); ''Die Unterbrochene Gedanke'' (1984)\n*[[R."
+    },
+    {
+      "rank": 191,
+      "title": "Wikipedia:Reference Desk archive 3",
+      "bpb": 1.3346407695842395,
+      "start": 736489654,
+      "hot_offset": 736490702,
+      "excerpt": " enough knowledge to enhance the article? I have no background in Chinese culture, so I can only name some customs, but not there meanings: lion dance/dragon dance, mandarines, cakes &amp; sweets, special music (like xma"
+    },
+    {
+      "rank": 192,
+      "title": "Sardinian language",
+      "bpb": 1.3341774165732414,
+      "start": 175354073,
+      "hot_offset": 175354073,
+      "excerpt": "). The suffix -/aiko/, widely used in Iberia, and perhaps of Celtic origins, as well as the ethnical suffix in -/itani/ and -/etani/ (as in the Sardinian ''Sulcitani'') have been noted as other Paleosardinian elements (v"
+    },
+    {
+      "rank": 193,
+      "title": "Thoth",
+      "bpb": 1.3337070262354673,
+      "start": 367099634,
+      "hot_offset": 367100715,
+      "excerpt": " cosmogony myth so that it is Thoth who gives birth to Ra/[[Atum]]/[[Nefertum]]/[[Khepri]], as a result of laying, as an ibis, an egg containing him. Later it was said that this was done in the form of a goose - literall"
+    },
+    {
+      "rank": 194,
+      "title": "University of Michigan",
+      "bpb": 1.332401948394719,
+      "start": 206405293,
+      "hot_offset": 206407148,
+      "excerpt": "8.htm Once Again the Biggest House, 1998]. ''The Michigan Stadium Story'' found at the Bentley Historical Library at www.umich.edu/~bhl/.\n#{{note|sports5}}[http://espn.go.com/endofcentury/s/other/bestrivalries.html The 1"
+    },
+    {
+      "rank": 195,
+      "title": "Restoration comedy",
+      "bpb": 1.3323900706357341,
+      "start": 594580387,
+      "hot_offset": 594580743,
+      "excerpt": " to attract audiences briefly revitalized Restoration drama, but also set it on a fatal downhill slope to the lowest common denominator of public taste. Rich's company notoriously offered [[Bartholomew Fair]]-type attrac"
+    },
+    {
+      "rank": 196,
+      "title": "Victoria Beckham",
+      "bpb": 1.3321102603321102,
+      "start": 273657410,
+      "hot_offset": 273657410,
+      "excerpt": "over to cover' for the most part.\n\n== Victoria the Fashion Designer ==\n\nIn 2004 Victoria came out with a mainly jeans fashion like for [[Rock and Republic]] called 'VB Rocks'.  The jeans were high end (retailing for roug"
+    },
+    {
+      "rank": 197,
+      "title": "Cascading Style Sheets",
+      "bpb": 1.3310848293685114,
+      "start": 654875235,
+      "hot_offset": 654875235,
+      "excerpt": "S Basics] - 18 chapters on learning CSS\n\n===Demonstrations===\n*[http://csszengarden.com/ ''CSS Zen Garden''] - Showcases the powerful abilities of CSS.\n*[http://cssbeauty.com/ ''CSS Beauty''] - CSS Design Showcase.\n*[htt"
+    },
+    {
+      "rank": 198,
+      "title": "Capoeira",
+      "bpb": 1.3309915516601991,
+      "start": 36871752,
+      "hot_offset": 36871752,
+      "excerpt": "s.  In this manner, it is truly the music that drives capoeira.\n\nThere are three basic kinds of songs in capoeira. A ''ladainha'' (litany) is a narrative solo usually sung at the beginning of a roda, often by the ''Mestr"
+    },
+    {
+      "rank": 199,
+      "title": "Airsoft",
+      "bpb": 1.3308994121828448,
+      "start": 681827115,
+      "hot_offset": 681827855,
+      "excerpt": "ag carriers), Arm&amp;Destroy objective/Bombing run/place the bomb (flag/bomb carrier).\n\n* Grab the flag\nOne flag is placed in a location away from all teams. The objective is to be the first to reach the flag. The playe"
+    },
+    {
+      "rank": 200,
+      "title": "Kigali",
+      "bpb": 1.3306856795100632,
+      "start": 320148334,
+      "hot_offset": 320148982,
+      "excerpt": "cano Express (to Butare), Virunga Express (to [[Ruhengeri]]), Muhabura Express (to Ruhengeri and [[Gisenyi]]) serve specific destinations. There are also taxi minibus services ([[Matatu|matatus]]) leaving from Kigali, wh"
+    },
+    {
+      "rank": 201,
+      "title": "Spanish cuisine",
+      "bpb": 1.3301450716193797,
+      "start": 179392729,
+      "hot_offset": 179394982,
+      "excerpt": "aces. Examples include the [[potato]] [[omelette]] (&quot;tortilla de patata&quot;), [[gazpacho]], [[paella]], [[stew]]s, [[migas]], [[sausages]] (such as [[embutido]]s, [[chorizo]], and [[morcilla]]), [[jamón serrano]]"
+    },
+    {
+      "rank": 202,
+      "title": "Androgen insensitivity syndrome",
+      "bpb": 1.3299327787179813,
+      "start": 303491220,
+      "hot_offset": 303491220,
+      "excerpt": " fetal [[abdomen]] a few weeks after [[conception]]. By 6 weeks of gestation, [[genitalia|genital]] anatomies of XY and XX fetuses are still indistinguishable, consisting of a tiny underdeveloped [[genital tubercle|butto"
+    },
+    {
+      "rank": 203,
+      "title": "Gasoline",
+      "bpb": 1.3292260224151704,
+      "start": 152813141,
+      "hot_offset": 152815253,
+      "excerpt": " EPA]\n'''Data'''\n* [http://tonto.eia.doe.gov/oog/info/gdu/gasdiesel.asp EIA - Gasoline and Diesel Fuel Update]\n* [http://www.gtz.de/en/themen/umwelt-infrastruktur/transport/10285.htm International Fuel Prices 2005] with "
+    },
+    {
+      "rank": 204,
+      "title": "Aden",
+      "bpb": 1.3287406733038132,
+      "start": 239372476,
+      "hot_offset": 239374283,
+      "excerpt": "b and other places in Yemen and the Hadhramaut make it clear that it and the [[Sabaeans|Sabean]] culture were well capable of it. Thus watch towers, since destroyed are possible. However, the Arab historians Ibn al Mojaw"
+    },
+    {
+      "rank": 205,
+      "title": "Abstract factory pattern",
+      "bpb": 1.3286086543168194,
+      "start": 254127868,
+      "hot_offset": 254127868,
+      "excerpt": "o_ptr&lt;Factory&gt; getFactory(int classKey);\n    virtual auto_ptr&lt;Control&gt; getControl() const = 0;\n };\n \n class ControlFactory : public Factory {\n public:\n    virtual auto_ptr&lt;Control&gt; getControl() const {\n"
+    },
+    {
+      "rank": 206,
+      "title": "Alberto Giacometti",
+      "bpb": 1.3282961670110958,
+      "start": 13597872,
+      "hot_offset": 13599458,
+      "excerpt": "00000K3&amp;artisttype=&amp;aotype=&amp;lang=en_EN&amp;sort=&amp;artistao=all&amp;genericid=A00000L7&amp;artistid=A00000L7&amp;upaction=%2Fdisplay%2Fartist.do Bust of Diego]'' - ([[1954]]) \n* ''Grande femme IV'' - (1960)"
+    },
+    {
+      "rank": 207,
+      "title": "BEAM robotics",
+      "bpb": 1.3282224861805707,
+      "start": 785434719,
+      "hot_offset": 785434719,
+      "excerpt": " movement). \n** Beacons : Transmits useable signal (usually a navigational blip) for other BEAMbots to use. \n** Pummers : Displays a &quot;light show&quot;.\n** Ornaments : A catch-all name for sitters (which are not beac"
+    },
+    {
+      "rank": 208,
+      "title": "Magic Knight Rayearth",
+      "bpb": 1.3280279124148393,
+      "start": 683593136,
+      "hot_offset": 683593136,
+      "excerpt": "y, including the ability to conjure up creatures that she draws on ceremonial paper and use them as an attacking force.\n\n===Sanyun===\nSanyun's is Aska's loyal servant and childhood friend. He's much more thoughtful and s"
+    },
+    {
+      "rank": 209,
+      "title": "Mead",
+      "bpb": 1.3278844194836852,
+      "start": 237758279,
+      "hot_offset": 237758279,
+      "excerpt": "s with traditional mead but has herbs and spices added.\n\n'''Hippocras''' - Hippocras is a combination of Pyment and spices.\n\n'''Braggot''' - Braggot (also called bracket or brackett) marks the invention of Ale. Originall"
+    },
+    {
+      "rank": 210,
+      "title": "Geisha",
+      "bpb": 1.3277886794281863,
+      "start": 445921721,
+      "hot_offset": 445921721,
+      "excerpt": "]] attire is that of a geisha's)\n* [[Kanzashi]]\n* [[Kimono]]\n* [[Saburuko]]\n* [[Shirabyoshi]]\n* ''[[Geisha of Gion]]'' by [[Mineko Iwasaki]], an autobiographical [[novel]]\n|}\n\n== External links ==\n* Graham-Diaz, Naomi, &"
+    },
+    {
+      "rank": 211,
+      "title": "Battle of Mogadishu",
+      "bpb": 1.3276957950608237,
+      "start": 467876863,
+      "hot_offset": 467877157,
+      "excerpt": " 1993 by a mortar round, Delta Force\n\n===Malaysian Personnel===\n* '''Pvt Mat Aznan Awang''' (posthumously promoted to Sgt) driver of a Malaysian Condor [[Armoured personnel carrier|APC]] hit by a RPG. Awarded Seri Pahlaw"
+    },
+    {
+      "rank": 212,
+      "title": "Icaria",
+      "bpb": 1.327591361254114,
+      "start": 721518078,
+      "hot_offset": 721518078,
+      "excerpt": " of Maria Poulianos, and father of seven young children - Nicholas, Despina, Vassilia, Fotini, Irini, Konstantinos, and Vassilios) gave his life in the struggle - killed in a Turkish ambush on July 17 - and is honored as"
+    },
+    {
+      "rank": 213,
+      "title": "Public house",
+      "bpb": 1.3267032238525684,
+      "start": 159084906,
+      "hot_offset": 159085887,
+      "excerpt": "ps Please!&quot; by UK punk band [[Splodgenessabounds]].\n\nAs a reaction against piped music, the Quiet Pub Guide was written, telling its readers where to go to avoid piped music.\n\n==Theme pubs==\nPubs that to cater for a"
+    },
+    {
+      "rank": 214,
+      "title": "Lunar rover",
+      "bpb": 1.3261619926823607,
+      "start": 116926589,
+      "hot_offset": 116926589,
+      "excerpt": " in opposite directions, giving a steering radius of 3.1 meters, or could be decoupled so only one set would be used for steering. Power was provided by two 36-volt silver-zinc potassium hydroxide non-rechargeable batter"
+    },
+    {
+      "rank": 215,
+      "title": "Martin Opitz von Boberfeld",
+      "bpb": 1.3256328488930473,
+      "start": 972135789,
+      "hot_offset": 972137176,
+      "excerpt": "tle beauty and less feeling. To this didactic and descriptive category belong his best poems, ''Trost-Gedichte in Widerwtirtigkeit des Krieges'' (written 1621, but not published until 1633); ''Zlatna, oder von der Ruhe d"
+    },
+    {
+      "rank": 216,
+      "title": "Adolphe Willette",
+      "bpb": 1.3252033968188393,
+      "start": 358855776,
+      "hot_offset": 358858142,
+      "excerpt": " his stories in scenes in the manner of Busch. He decorated several &quot;brasseries artistiques&quot; with wall-paintings, stained glass, &amp;c., notably Le Chat noir and La Palette d'or, and he painted the highly imag"
+    },
+    {
+      "rank": 217,
+      "title": "Rockall",
+      "bpb": 1.3251394129397098,
+      "start": 165623072,
+      "hot_offset": 165623072,
+      "excerpt": " tèid an Saoghal a sgrios”''.\n:(When Rocabarra returns, the world will likely come to be destroyed/ruined)\n\n==Geography==\nThe rock is the summit of an extinct [[volcano]] and is located at {{coor dms|57|35|48|N|13|41|"
+    },
+    {
+      "rank": 218,
+      "title": "Miracle on Ice",
+      "bpb": 1.325137679055901,
+      "start": 939736146,
+      "hot_offset": 939736516,
+      "excerpt": ", and delivered the famous, ad-libbed line for which the match would later be known:\n{{cquote|Eleven seconds, you got ten seconds, the countdown going on right now...Morrow up to Silk...five seconds left in the game! Do "
+    },
+    {
+      "rank": 219,
+      "title": "Blenheim Palace",
+      "bpb": 1.32458255223675,
+      "start": 591122010,
+      "hot_offset": 591123799,
+      "excerpt": "ions in the saloon, around the great silver centrepiece depicting the 1st Duke of Marlborough on horse back, that same piece that Consuelo Vanderbilt, a mere hundred years ago, liked to call the &quot;caché mari&quot; ("
+    },
+    {
+      "rank": 220,
+      "title": "Human Torch (Golden Age)",
+      "bpb": 1.32436740943927,
+      "start": 906710531,
+      "hot_offset": 906710531,
+      "excerpt": "The Torch would be revived one final time in [[John Byrne]]'s ''[[Avengers West Coast]]'' by the [[Scarlet Witch]] — who was searching for answers about her husband, the Vision — and Ann Raymond, wife of Tom &quot;To"
+    },
+    {
+      "rank": 221,
+      "title": "Werewolf",
+      "bpb": 1.3240591017259775,
+      "start": 218669266,
+      "hot_offset": 218669266,
+      "excerpt": "ur bodies&quot;) was the dictum of [[St. Thomas Aquinas]]. [[St. Patrick]] transformed [[Vereticus]], a king in Wales, into a wolf; and [[St. Natalis]] cursed an illustrious Irish family with the result that each member "
+    },
+    {
+      "rank": 222,
+      "title": "Loudspeaker",
+      "bpb": 1.3239228714910682,
+      "start": 273133332,
+      "hot_offset": 273135806,
+      "excerpt": " chamber]] (essentially a room with soundproofing that inhibits any reverberation or echo) to ensure the speaker will perform the way it is intended to. Some of the issues in speaker design are lobing, phase effects, off"
+    },
+    {
+      "rank": 223,
+      "title": "The Turner Diaries",
+      "bpb": 1.3239069827441678,
+      "start": 727899380,
+      "hot_offset": 727901533,
+      "excerpt": " readers that in Turner's day, a dollar could buy &quot;a half-kilo loaf of bread or about a quarter of a kilo of sugar.&quot; The second edition reads two dollars.\n*Another Organization cell has $200, and helps out Turn"
+    },
+    {
+      "rank": 224,
+      "title": "Battle of Tours",
+      "bpb": 1.3235573696224354,
+      "start": 276698763,
+      "hot_offset": 276700502,
+      "excerpt": " decline battle, depart with their loot, garrisoning the captured towns in southern Gaul, and return when they could force Martel to a battleground more to their liking, one that maximized the huge advantage they had of "
+    },
+    {
+      "rank": 225,
+      "title": "Poker jargon",
+      "bpb": 1.3229275387030133,
+      "start": 149264849,
+      "hot_offset": 149264849,
+      "excerpt": "community card game]]. ''If another spade hits the board, I'll have to fold.''\n:# The set of face-up cards of a particular player in a [[Stud poker|stud]] game. ''Zack's board didn't look too scary, so I bet into him aga"
+    },
+    {
+      "rank": 226,
+      "title": "Bushido",
+      "bpb": 1.3227109118345077,
+      "start": 355630387,
+      "hot_offset": 355631731,
+      "excerpt": "quot;Everyday wisdom, rather than house laws proper&quot;  Lord Nabeshima's written works also include a mention of bushido:\n\n:'''&quot;Bushido is in being crazy to die. Fifty or more could not kill one such a man&quot;'"
+    },
+    {
+      "rank": 227,
+      "title": "Computer art scene",
+      "bpb": 1.3220506957200329,
+      "start": 927180032,
+      "hot_offset": 927180032,
+      "excerpt": "Enhanced Graphics Adapter|EGA]] display of 640x350x16 colors.  While RIP never caught on in the BBS world, the art scene embraced it as a form of expression, if not a viable method of displaying art on a BBS.\n\n==VGA to p"
+    },
+    {
+      "rank": 228,
+      "title": "Lean manufacturing",
+      "bpb": 1.3218656991153994,
+      "start": 791045860,
+      "hot_offset": 791045860,
+      "excerpt": "s who put it out there sort it over, and take it back to the plant.'&quot; In other words, Ford saw the rust and realized that the steel plant was not recovering all of the iron.\n\nDesign for Manufacture (DFM) also is a F"
+    },
+    {
+      "rank": 229,
+      "title": "ISBN",
+      "bpb": 1.32088666353346,
+      "start": 95879766,
+      "hot_offset": 95880069,
+      "excerpt": "SBN &amp; ASIN searching.\n* [http://www.isbn-check.com ISBN check form] checks checksum; outputs list of possible correct ISBN when the input is incorrect.\n* [http://isbndb.com/ ISBNdb.com] - find books by ISBN, author, "
+    },
+    {
+      "rank": 230,
+      "title": "Netsuke",
+      "bpb": 1.3203165813433433,
+      "start": 909923550,
+      "hot_offset": 909923550,
+      "excerpt": "Japanese:&amp;#26681;&amp;#20184;) to serve a very practical function. (The two Japanese characters ne+tsuke mean &quot;root&quot; and &quot;to suspend or hang&quot; in reference to the roots and twigs used as toggles be"
+    },
+    {
+      "rank": 231,
+      "title": "Ganesha",
+      "bpb": 1.3197588702288627,
+      "start": 452760236,
+      "hot_offset": 452761283,
+      "excerpt": " (literally, ''I surrender myself to You, Lord of the hosts). \n\nIn the Vedas one can also find one of the most important and commonly chanted prayers to Ganesha, in the part which constitutes the beginning of the [[Ganap"
+    },
+    {
+      "rank": 232,
+      "title": "The Magician's Nephew",
+      "bpb": 1.319467071542383,
+      "start": 304849675,
+      "hot_offset": 304849675,
+      "excerpt": " this matters to God; the cabby is of common origin and his wife is a washerwoman. At the end of the book, Digory's father, who was working in [[India]] (then under British rule), inherits money and a large house, and th"
+    },
+    {
+      "rank": 233,
+      "title": "Bushido",
+      "bpb": 1.3190650664646293,
+      "start": 355610901,
+      "hot_offset": 355611590,
+      "excerpt": "y (文), and the interior essence or substance (武). Men who possess this quality will be as accomplished in the world of the arts as in the world of martial skill and courage.\n\nOne such example is Taira no Tadanori:\n\n:"
+    },
+    {
+      "rank": 234,
+      "title": "Neon Genesis Evangelion glossary",
+      "bpb": 1.3189542937379761,
+      "start": 917595187,
+      "hot_offset": 917597291,
+      "excerpt": "o]] in Episode 10. Asuka wears a modified plug suit with expandable thermal insulation in this episode, so the special suit may also be part of the D-type equipment.\n\n=== N² Weapon (A.K.A. N² Mine) ===\n[[Image:N2_Aeria"
+    },
+    {
+      "rank": 235,
+      "title": "Espionage",
+      "bpb": 1.3189246690903502,
+      "start": 65495003,
+      "hot_offset": 65496342,
+      "excerpt": "==Pop culture==\nCommon espionage in today's world has been dubbed snitching(other variations included ratting and tattle-tale). What seperates it from other forms of espionage is that it involves a traitor or victim rath"
+    },
+    {
+      "rank": 236,
+      "title": "Adelina Patti",
+      "bpb": 1.3183997217051768,
+      "start": 831229685,
+      "hot_offset": 831230782,
+      "excerpt": "ealing stage presence. In her prime she reportedly had a beautiful soprano voice of birdlike purity, and she excelled in both soubrette roles like Zerlina in [[Don Giovanni]], Rosina in [[Barber of Seville]] and famous c"
+    },
+    {
+      "rank": 237,
+      "title": "Click consonant",
+      "bpb": 1.3176740476190587,
+      "start": 48035647,
+      "hot_offset": 48036489,
+      "excerpt": "There are a few less well attested releases, such as a noisy laminal denti-alveolar lateral release (Ⅲ [triple pipe] in an ''ad hoc'' transcription), which contrasts with an apical postalveolar lateral in Mangetti Dune"
+    },
+    {
+      "rank": 238,
+      "title": "Animal rights",
+      "bpb": 1.316931164167248,
+      "start": 15571021,
+      "hot_offset": 15573156,
+      "excerpt": "6, pp. 41-60\n*[http://print.google.ca/print?id=83_7kgFJ8ggC&amp;dq=Kathryn+Paxton+George&amp;oi=print&amp;pg=1&amp;sig=NSLWKdGM6HGRlOTjgdqJ6z_RZPs&amp;prev=http://www.google.ca/search%3Fnum%3D100%26hl%3Den%26scoring%3Dd%"
+    },
+    {
+      "rank": 239,
+      "title": "Johnny the Homicidal Maniac",
+      "bpb": 1.316903342884752,
+      "start": 945832713,
+      "hot_offset": 945832713,
+      "excerpt": " time making friends. She is a pseudo-[[goth]] in order to make friends with others.  She dates Dillon because he's in a band.  Dillon uses the goth culture as a means of excluding and ridiculing others.  They come into "
+    },
+    {
+      "rank": 240,
+      "title": "Norm Coleman",
+      "bpb": 1.3167675226384403,
+      "start": 831973249,
+      "hot_offset": 831973249,
+      "excerpt": "://uk.news.yahoo.com/30102005/325/aziz-denies-naming-galloway-oil-probe.html] testimony from former Iraqi foreign minister [[Tariq Aziz]]. It also alleges that another officer of [[Mariam Appeal]], Galloway's then-wife, "
+    },
+    {
+      "rank": 241,
+      "title": "Battle of Crete",
+      "bpb": 1.314816678048466,
+      "start": 614232535,
+      "hot_offset": 614232535,
+      "excerpt": "ania]] gradually fell back along the lone road to [[Vitsilokoumos]], just to the north of Sphakia. About halfway there, near the village of [[Askifou]] lay a large crater nicknamed &quot;The Saucer.&quot; It was the only"
+    },
+    {
+      "rank": 242,
+      "title": "Economy of Gibraltar",
+      "bpb": 1.3146893014235035,
+      "start": 76463695,
+      "hot_offset": 76463936,
+      "excerpt": "poration Tax ===\nResident Companies Full Rate 35%\nSmall companies Rate 20%\nMarginal relief 7.5%\nSmall companies’ rate applies if taxable profits do not exceed £35,000\nand the company derives at least 80% of its turnov"
+    },
+    {
+      "rank": 243,
+      "title": "Franklin D. Roosevelt",
+      "bpb": 1.3143846060192017,
+      "start": 68698323,
+      "hot_offset": 68698601,
+      "excerpt": "; ''Public Opinion, 1935-1946'' (1951), massive compilation of many public opinion polls from USA \n* Gallup, George Horace, ed. ''The Gallup Poll; Public Opinion, 1935-1971''  3 vol (1972)  summarizes results of each pol"
+    },
+    {
+      "rank": 244,
+      "title": "Grief",
+      "bpb": 1.31435498291355,
+      "start": 826199910,
+      "hot_offset": 826199910,
+      "excerpt": " the door at the time they used to come home, or even incorrectly 'finding' the person, for example in a crowd, although intellectually realizing this is not so.  Actually feeling that one 'sees' or 'hears' the deceased "
+    },
+    {
+      "rank": 245,
+      "title": "Vendor lock-in",
+      "bpb": 1.313991464625462,
+      "start": 602744815,
+      "hot_offset": 602745439,
+      "excerpt": "aron Contorer as stating in a [[1997-02-21]] internal Microsoft memo drafted for [[Bill Gates]]: \n\n:&quot;The [[Windows API]] is so broad, so deep, and so functional that most [[independent software vendor|ISV]]s would b"
+    },
+    {
+      "rank": 246,
+      "title": "Final Fantasy Tactics",
+      "bpb": 1.3137692951819107,
+      "start": 302971986,
+      "hot_offset": 302971986,
+      "excerpt": " JP (Job Points) are rewarded for every successful action, such as attacking or casting a spell. JP are also used to &quot;buy&quot; new abilities within each job class. Accumulating enough JP, furthermore, results in a "
+    },
+    {
+      "rank": 247,
+      "title": "Orthanc",
+      "bpb": 1.3136013210743205,
+      "start": 772817675,
+      "hot_offset": 772819352,
+      "excerpt": " the shelter of the mountain-side, from which it ran and then returned again... one who passed in and came at length out of the echoing tunnel, beheld a plain, a great circle, somewhat hollowed like a vast shallow bowl: "
+    },
+    {
+      "rank": 248,
+      "title": "Boeing 777",
+      "bpb": 1.3133940867133282,
+      "start": 420579937,
+      "hot_offset": 420580851,
+      "excerpt": "200ER/-300, 212 ft 7 in (64.8 m) for -200LR/-200F/-300ER\n*Length: 209 ft 1 in (63.7 m) (-200), 242 ft 4 in (73.9 m) (-300/-300ER) and longer than 747-400\n\n==Trivia==\n*The 777's [[undercarriage]] is the largest ever used "
+    },
+    {
+      "rank": 249,
+      "title": "Jurassic Park",
+      "bpb": 1.3130721675007369,
+      "start": 365425345,
+      "hot_offset": 365425691,
+      "excerpt": " smaller than their 6 m (20ft) real-life counterparts, and has a totally speculative frill like the [[Australian]] [[frill-necked lizard]]. The frill was simply added for dramatic effect. The issue of their size may be e"
+    },
+    {
+      "rank": 250,
+      "title": "Camel",
+      "bpb": 1.312752105131477,
+      "start": 40683304,
+      "hot_offset": 40685056,
+      "excerpt": ", hence artificial insemination was required to impregnate the Llama female (Llama male to Dromedary female have proven unsuccessful). Though born even smaller than a Llama calf, the Cama had the short ears and long tail"
+    },
+    {
+      "rank": 251,
+      "title": "German alphabet",
+      "bpb": 1.3126418571979555,
+      "start": 836737152,
+      "hot_offset": 836738570,
+      "excerpt": " ''i'' and ''j''). They might look like dots (¨), acute accents ( ̋), vertical bars ( ̎), one horizontal bar/[[macron]] (¯), a brevis (˘), an N or tilde (˜) etc.\n\n=== Sharp s ===\nAlso, the ''es-zett'' or ''scharfes"
+    },
+    {
+      "rank": 252,
+      "title": "Merkava",
+      "bpb": 1.3118986623269642,
+      "start": 662495111,
+      "hot_offset": 662496994,
+      "excerpt": "ebrew]]: מערכת זחלים קפיצים ומרכובים - &quot;Tracks, springs and wheels system (abbv.: TSAWS)&quot;) are also improved to endure harsh ground conditions and minimize [[track-spreading]] incidents."
+    },
+    {
+      "rank": 253,
+      "title": "Purim",
+      "bpb": 1.3116772046604614,
+      "start": 733639361,
+      "hot_offset": 733639361,
+      "excerpt": "igures of Zeresh (Haman's wife) and two guards &amp;mdash; one to her right and the other to her left &amp;mdash; all attired in a flimsy manner and with pipes in their mouths. As soon as the reader began to read the Meg"
+    },
+    {
+      "rank": 254,
+      "title": "Erythropoietin",
+      "bpb": 1.3109621382553438,
+      "start": 789699582,
+      "hot_offset": 789699890,
+      "excerpt": " not prevail and two other brands of EPO are available: Eprex (J&amp;J) and NeoRecorman. (Roche). Two new long-acting forms may be launched in Europe in 2006: CERA (Roche) and [[Dynepo]] ([[Shire Pharmaceuticals Group|Sh"
+    },
+    {
+      "rank": 255,
+      "title": "Gimli Glider",
+      "bpb": 1.3108638967964517,
+      "start": 645247704,
+      "hot_offset": 645247704,
+      "excerpt": " particular day the area was covered with cars and campers for &quot;Family Day&quot;, and a race was being run on the former runway.\n\nAs they approached Quintal did a power-off &quot;[[gravity drop]]&quot; of the main ["
+    },
+    {
+      "rank": 256,
+      "title": "Joseph McCarthy",
+      "bpb": 1.310727198732927,
+      "start": 105719056,
+      "hot_offset": 105720225,
+      "excerpt": "ministration has greatly lost the confidence of the American people by its complacency to the threat of communism here at home and the leak of vital secrets to Russia through key officials of the Democtaric administratio"
+    },
+    {
+      "rank": 257,
+      "title": "OSI model",
+      "bpb": 1.310604661017349,
+      "start": 146756773,
+      "hot_offset": 146757997,
+      "excerpt": "IA-232]], [[EIA/TIA-449]], [[EIA-530]], [[G.703]])\n| &amp;nbsp;\n| Twinax\n| PHY (Physical Layer)\n|}\n\n==Parallel==\n\n[[Image:Rm-osi_parallel.png|thumb|600px|centre|This is parallel of OSI and standard letter communication b"
+    },
+    {
+      "rank": 258,
+      "title": "Miguel de Cervantes",
+      "bpb": 1.3100475116628234,
+      "start": 124253767,
+      "hot_offset": 124253767,
+      "excerpt": "es.\n\nThe essential connection of these episodes with the whole has sometimes escaped the observation of critics, who have regarded as merely parenthetical those parts in which Cervantes has most decidedly manifested the "
+    },
+    {
+      "rank": 259,
+      "title": "Transcendentalism",
+      "bpb": 1.310026670311328,
+      "start": 656699660,
+      "hot_offset": 656701837,
+      "excerpt": "ped short of their goal. We have had many harbingers and forerunners; but of a purely spiritual life, history has afforded no example. I mean, we have yet no man who has leaned entirely on his character, and eaten angels"
+    },
+    {
+      "rank": 260,
+      "title": "Baldur's Gate series",
+      "bpb": 1.3096601399029268,
+      "start": 364522349,
+      "hot_offset": 364523640,
+      "excerpt": " hope to escape the clutches of Irenicus. However, as they battle their way out, the grand ''City of Coin'' [[Athkatla]]'s marbled arches greet them as well as a furious battle being fought out between unidentified perso"
+    },
+    {
+      "rank": 261,
+      "title": "Coal",
+      "bpb": 1.3095882164226917,
+      "start": 36978045,
+      "hot_offset": 36978045,
+      "excerpt": "ite]] [[strip mine]] pit in the portion of the [[Coal Region]] called [[Centralia, Pennsylvania]] from 1962. It burns underground today, 44 years later.\n\nThe reddish siltstone rock that caps many ridges and buttes in the"
+    },
+    {
+      "rank": 262,
+      "title": "Sikhism",
+      "bpb": 1.30937168697783,
+      "start": 181573595,
+      "hot_offset": 181575310,
+      "excerpt": "dom|British]] army and signed treaties with [[China]].\n\n===All welcomed===\nMembers of all religions may visit Sikh temples ([[Gurdwara]]s = the doorway to God) but are asked to observe the following rules out of respect "
+    },
+    {
+      "rank": 263,
+      "title": "Giacomo Leopardi",
+      "bpb": 1.3091846810319934,
+      "start": 269406176,
+      "hot_offset": 269406841,
+      "excerpt": " believe that every beat of life had died out in his soul to the moment in which the lyrical and the sentimental were reawakened in him. A strange torpor had rendered him apathetic, indifferent to suffering, to love, to "
+    },
+    {
+      "rank": 264,
+      "title": "Trigun",
+      "bpb": 1.3091026204978473,
+      "start": 202557932,
+      "hot_offset": 202558293,
+      "excerpt": " same series. The 11th [[tankōbon]] was published at the end of [[2004]].\n\nThe T.V. series TRIGUN closely follows the first two enlarged manga, but at the start of the Trigun Maximum books the two go in diffrent directi"
+    },
+    {
+      "rank": 265,
+      "title": "Etruscan language",
+      "bpb": 1.308057151296408,
+      "start": 58990259,
+      "hot_offset": 58991578,
+      "excerpt": "-reliefs of a horseman, a [[mermaid]], a harp and soldiers, with text. It was claimed to have been discovered about 1940 in a tomb uncovered during digging for a canal along the [[Strouma]] river in south-western Bulgari"
+    },
+    {
+      "rank": 266,
+      "title": "Fortune 500",
+      "bpb": 1.3076994703319622,
+      "start": 909898284,
+      "hot_offset": 909898284,
+      "excerpt": "11,215.4||18.5\n\n|-\n\n|194||[[Sun Microsystems]]||11,185.0||-388.0\n\n|-\n\n|195||[[TXU]]||11,161.0||485.0\n\n|-\n\n|196||[[PG&amp;E Corp.]]||11,080.0||4,504.0\n\n|-\n\n|197||[[General Mills]]||11,070.0||1,055.0\n\n|-\n\n|198||[[CHS]]||11"
+    },
+    {
+      "rank": 267,
+      "title": "Billy Childish",
+      "bpb": 1.3067779706287332,
+      "start": 393268549,
+      "hot_offset": 393268549,
+      "excerpt": "own! (1989) Thee Headcoats\n*Long Legged Baby (1989) Wild Billy Childish &amp; the Natural Born Lovers\n*Surely They Were the Sons of God (1989) ''(Compilation)'' Thee Mighty Caesars\n*19th Nervous Shakedown (1990) ''(Compi"
+    },
+    {
+      "rank": 268,
+      "title": "Clock",
+      "bpb": 1.3067713395409126,
+      "start": 39728806,
+      "hot_offset": 39730805,
+      "excerpt": " approximate version intended to be relaxing, such as &quot;About twelve thirty&quot; &lt;ref&gt;[http://muse.jhu.edu/cgi-bin/access.cgi?uri=/journals/modernism-modernity/v006/6.1whittier-ferguson.html  Project Muse]&lt;"
+    },
+    {
+      "rank": 269,
+      "title": "Battle Angel Alita",
+      "bpb": 1.3062195680857578,
+      "start": 317895296,
+      "hot_offset": 317895296,
+      "excerpt": " fight winds its way into the sewers and kindles hidden instincts within Alita. Facing almost certain death, Makaku decides to incinerate both of them atop a massive cistern. However, Alita's newfound abilities of the Be"
+    },
+    {
+      "rank": 270,
+      "title": "MPAA film rating system",
+      "bpb": 1.3061943490911931,
+      "start": 386904195,
+      "hot_offset": 386904195,
+      "excerpt": " the degree to which any such things are truly unintended, since the ratings now have a clearly established use as part of the marketing strategy for a film, the whole question of children tending to scorn &quot;unchalle"
+    },
+    {
+      "rank": 271,
+      "title": "Pyrénée",
+      "bpb": 1.3061497583556954,
+      "start": 913247329,
+      "hot_offset": 913248385,
+      "excerpt": "s how to use an accompanying [[can opener]] and gorges herself sick.\n\nWhen the [[winter]] [[snow]] sets in the eagle shows Pyrénée a fur coat and boots that were once worn by the Ancient, and she uses them to keep warm"
+    },
+    {
+      "rank": 272,
+      "title": "Successful aircraft types",
+      "bpb": 1.3060202265834067,
+      "start": 730454699,
+      "hot_offset": 730455885,
+      "excerpt": " 5,000+. \n** [[MiG-15]]: simple and widespread early jet fighter: 1948 to ?,  \n** [[MiG-21]]: the most numerous and widely used jet fighter in the world: 1958 to ?, about 10,000+\n\n\n'''Close support/ground attack aircraft"
+    },
+    {
+      "rank": 273,
+      "title": "Fielding (cricket)",
+      "bpb": 1.3052097193629533,
+      "start": 356454195,
+      "hot_offset": 356454195,
+      "excerpt": " on, and fine leg, making it a 7-2 field. Although there are only two fielders on the leg side, they should get relatively little work as long as the bowlers maintain a line outside off stump.\n\nAs fields get progressivel"
+    },
+    {
+      "rank": 274,
+      "title": "Big Bang",
+      "bpb": 1.3050480883919213,
+      "start": 23083969,
+      "hot_offset": 23083969,
+      "excerpt": "ble: Mariner of the Nebulae''. \n#{{note|steadystate}} F. Hoyle '&quot;A New Model for the Expanding universe&quot;, ''Monthly Notices of the Royal Astronomical Society'', '''108''' (1948), 372.\n#{{note|finestructure}} A."
+    },
+    {
+      "rank": 275,
+      "title": "Anton Bruckner",
+      "bpb": 1.3047897112916542,
+      "start": 264206308,
+      "hot_offset": 264208052,
+      "excerpt": "ener&quot;. Of thirty such pieces, ''Helgoland'' is the only secular vocal work Bruckner thought worth bequeathing to the Vienna National Library.\n\nBruckner never wrote an opera, because he wanted a libretto &quot;entire"
+    },
+    {
+      "rank": 276,
+      "title": "Definition of music",
+      "bpb": 1.3047122073354163,
+      "start": 50951092,
+      "hot_offset": 50951092,
+      "excerpt": "iology would entail risibly small profits. There is, of course, more to it than that. --&gt; By 'poietic' I understand describing the ''link'' among the composer's intentions, his creative procedures, his mental schemas,"
+    },
+    {
+      "rank": 277,
+      "title": "Bolivarian Revolution",
+      "bpb": 1.3042935323257054,
+      "start": 914468345,
+      "hot_offset": 914470271,
+      "excerpt": "illennium Development Goals.&quot;\n* {{note|un_09Sep2005_1}} [[United Nations]]. ([[UN]], 09 Sep 2005). [http://www.un.org/womenwatch/daw/cedaw/cedaw34/countries-reporting/0444575s.pdf &quot;Examen de los informes presen"
+    },
+    {
+      "rank": 278,
+      "title": "Deir Yassin massacre",
+      "bpb": 1.3041512916604066,
+      "start": 362699558,
+      "hot_offset": 362699933,
+      "excerpt": "a Gorodenchik, MZ.)''\n\nEzra Yachin recalled, &quot;To take a house, you had either to throw a grenade or shoot your way into it. If you were foolish enough to open doors, you got shot down -- sometimes by men dressed up "
+    },
+    {
+      "rank": 279,
+      "title": "Big Bang nucleosynthesis",
+      "bpb": 1.3036493194444043,
+      "start": 264390208,
+      "hot_offset": 264391672,
+      "excerpt": " the Baryon Density and How Reliable Is It?\n | journal= Phys.Rev. D\n | volume=63\n | year=2001\n | pages= 063512\n | id = {{arxiv|archive=astro-ph|id=0008495}}\n }} '''Report-no''': FERMILAB-Pub-00-239-A\n* Jedamzik, Karsten,"
+    },
+    {
+      "rank": 280,
+      "title": "Heinrich Böll",
+      "bpb": 1.303441586974081,
+      "start": 404207457,
+      "hot_offset": 404209557,
+      "excerpt": "ibrary]].\n\n== Selected bibliography ==\n* ''Der Zug war pünktlich'' (''The Train Was on Time''), [[1949]]\n* ''Das Vermächtnis'' (''A Soldier's Legacy''), written [[1948]]-[[1949]]; publ. [[1981]]\n* ''Wanderer, kommst du"
+    },
+    {
+      "rank": 281,
+      "title": "List of gay-rights organizations",
+      "bpb": 1.3033287595185545,
+      "start": 929685262,
+      "hot_offset": 929687191,
+      "excerpt": "ofil frigjøring]] [http://www.llh.no/]\n\n==[[Romania]]==\n* [[ACCEPT]]\n\n==[[Sweden]]==\n* [[RFSL]], Riksförbundet för sexuellt likaberättigande (the national gayrights organization)\n* [[HomO]], The Ombudsman against Dis"
+    },
+    {
+      "rank": 282,
+      "title": "David Blaine",
+      "bpb": 1.3032382300641518,
+      "start": 305138257,
+      "hot_offset": 305138257,
+      "excerpt": " shown to be not all they seemed. Blaine was attached to the Eye by a harness running to his leg. The 'blood' pouring from Blaine's ear area was fake. \n\n[[London]] mayor [[Ken Livingstone]] criticised the stunt, saying i"
+    },
+    {
+      "rank": 283,
+      "title": "Mars, Pennsylvania",
+      "bpb": 1.303216684922781,
+      "start": 557085940,
+      "hot_offset": 557085940,
+      "excerpt": "vison farm. These farms all met at the corner of Pittsburgh Street and Crowe Avenue, which was the crossroad of the Valencia-Evans City Road and a road from the Old Plank Road (Rte. 8) and to Perry Highway on the west. \n"
+    },
+    {
+      "rank": 284,
+      "title": "Gnosticism",
+      "bpb": 1.3028285383084959,
+      "start": 78846361,
+      "hot_offset": 78846361,
+      "excerpt": " in [[Samaria]] (modern-day [[Palestine]]) as the inceptor of Gnosticism, 'its source and root' (''Adversus Haereses'', I.22.2).  From there he charted an apparent spread of the teachings of Simon through the ancient 'kn"
+    },
+    {
+      "rank": 285,
+      "title": "Lernaean Hydra",
+      "bpb": 1.3022887242706158,
+      "start": 408724446,
+      "hot_offset": 408724446,
+      "excerpt": "Eratosthenes]], ''Catasterismi'')\n\nWhen [[Eurystheus]], the agent of ancient [[Hera]] who was assigning to Heracles [[The Twelve Labours]], found out that it was Heracles' nephew who had handed him the firebrand, he decl"
+    },
+    {
+      "rank": 286,
+      "title": "Woody Woodpecker",
+      "bpb": 1.3013965909786442,
+      "start": 750958720,
+      "hot_offset": 750958720,
+      "excerpt": ". With his innate chutzpah and brash demeanor, the character was a natural hit during [[World War II]]. His image appeared on US aircraft and mess halls, and audiences on the homefront watched Woody cope with familiar pr"
+    },
+    {
+      "rank": 287,
+      "title": "2001 anthrax attacks",
+      "bpb": 1.300750224233546,
+      "start": 229040567,
+      "hot_offset": 229040567,
+      "excerpt": "hy|Leahy]] read:\n:09-11-01\n:YOU CAN NOT STOP US.\n:WE HAVE THIS ANTHRAX.\n:YOU DIE NOW.\n:ARE YOU AFRAID?\n:DEATH TO AMERICA.\n:DEATH TO ISRAEL.\n:ALLAH IS GREAT.\n\nThe notes were apparently photocopied and then trimmed. [http:"
+    },
+    {
+      "rank": 288,
+      "title": "Hyksos",
+      "bpb": 1.3005431539420675,
+      "start": 460986839,
+      "hot_offset": 460987399,
+      "excerpt": " History'', Revised Edition (1965) (Fascicle 6).\n*Helck, Wolfgang.  ''Die Beziehungen Ägyptens zu Vorderasien im 3. und 2. Jahrtausend v. Chr.'' (1962) [''Ägyptologische Abhandlungen'', Band 5].  An important review ar"
+    },
+    {
+      "rank": 289,
+      "title": "Biodiesel",
+      "bpb": 1.2999756452381794,
+      "start": 721605910,
+      "hot_offset": 721606893,
+      "excerpt": " cogeneration facility and at an undisclosed 1000-megawatt power facility in the southwestern U.S. {{ref|www.csmonitor.com/2006/0111/p01s03-sten.html}}\n\n==Fuel quality, standards and properties==\nBiodiesel is a clear amb"
+    },
+    {
+      "rank": 290,
+      "title": "University College London",
+      "bpb": 1.2998828824515376,
+      "start": 300147010,
+      "hot_offset": 300147010,
+      "excerpt": " Theatre\n*''[[The Mummy Returns]]'' uses bits of UCL (mainly the Main Quad) to masquerade as the [[British Museum]]\n*''[[Agatha Christie's Poirot]]'', 9th series, 5 Little Pigs episode, filmed in old main library entranc"
+    },
+    {
+      "rank": 291,
+      "title": "Selwyn College, Cambridge",
+      "bpb": 1.2994408348690039,
+      "start": 600579354,
+      "hot_offset": 600581864,
+      "excerpt": " four crosses paty those to the dexter Argent those to the sinister Or For the See of Lichfield inpaling Argent on a Bend cotised Sable three Annulets Or for Selwyn all within a Bordure Sable And for Crest On a Wreath Or"
+    },
+    {
+      "rank": 292,
+      "title": "Office of Strategic Services",
+      "bpb": 1.2991089661812687,
+      "start": 146334195,
+      "hot_offset": 146334195,
+      "excerpt": "I]] and [[Military intelligence#United States Army|G-2]] believed that Donovan's oddball outfit, built as it was from scratch with not a few corners cut in the hiring of its staff, had to be riddled with [[subversion (po"
+    },
+    {
+      "rank": 293,
+      "title": "List of Formula One constructors",
+      "bpb": 1.2983775331301304,
+      "start": 855866357,
+      "hot_offset": 855867686,
+      "excerpt": "utitia]]\n*[[Ecurie Maarsbergen]]\n*[[Ecurie Rosier]]\n*[[Enrico Plate]]\n*[[Equipe Gordini]]\n*[[Frank Williams Racing Cars]]\n*[[FR Gerard Cars]]\n*[[Goldie-Hexagon Racing]]\n*[[John Willment Automobiles]]\n*[[North American Ra"
+    },
+    {
+      "rank": 294,
+      "title": "Hilary Swank",
+      "bpb": 1.298191414432653,
+      "start": 430359128,
+      "hot_offset": 430359128,
+      "excerpt": "ow what I did in this life to deserve this. I'm just a girl from a [[trailer park]] who had a dream. She has [[ADHD]] ([[Attention Deficit Hyperactivity Disorder]]) (she's on [[Ritalin]]), but she work hard and became ac"
+    },
+    {
+      "rank": 295,
+      "title": "Weekly Shonen Jump",
+      "bpb": 1.2981810681622608,
+      "start": 999767122,
+      "hot_offset": 999768345,
+      "excerpt": "you Hitman REBORN!]]''\n*''[[Kinnikuman]]'' (the toy line of that show was released in the U.S. as &quot;M.U.S.C.L.E.&quot;)\n*''[[Kochira Katsushika-ku Kameari Kōen-mae Hashutsujo]]''\n*''[[Legendz]]''\n*''[[Mazinger Z]]''"
+    },
+    {
+      "rank": 296,
+      "title": "Spica",
+      "bpb": 1.2977808548315894,
+      "start": 191329621,
+      "hot_offset": 191331466,
+      "excerpt": "allery named for Spica. (Spanish)\n*[http://www.marco-peuschel.de/merkurvenushellesterne.html Tables] of past and future eclipses of bright stars by the [[inner planet]]s. (German).\n*[http://www.alcyone.de/SIT/bsc/bsc_sea"
+    },
+    {
+      "rank": 297,
+      "title": "Ford Mustang",
+      "bpb": 1.2974667781146794,
+      "start": 466603720,
+      "hot_offset": 466604801,
+      "excerpt": "ists basically threw out the company handbook on design limitations, pushing the stamping technology of the time to its limit in such design areas as the sweep of the rear lower valence and the remarkably complicated fro"
+    },
+    {
+      "rank": 298,
+      "title": "Entrepreneurship",
+      "bpb": 1.2967615080480606,
+      "start": 61436302,
+      "hot_offset": 61436302,
+      "excerpt": " Venturing'', vol 12, 1997.\n* Cantillon, R. ''Essai sur la Nature du Commerce in Général''. 1759 [http://www.econlib.org/library/NPDBooks/Cantillon/cntNTContents.html] \n* Casson, M. (1982) ''The Entrepreneur: An Econom"
+    },
+    {
+      "rank": 299,
+      "title": "Republic of China",
+      "bpb": 1.2966300477108172,
+      "start": 166396064,
+      "hot_offset": 166398042,
+      "excerpt": " &quot;head of a loose coalition,&quot; as observed by [[Albert Wedemeyer]].\n\n&lt;!--Very reputable academic source for the above.  If you have more info about Blue Shirts that is accurate, then feel free to edit THAT pa"
+    },
+    {
+      "rank": 300,
+      "title": "Priory of Sion",
+      "bpb": 1.296482945627596,
+      "start": 763955220,
+      "hot_offset": 763956309,
+      "excerpt": " with all French Registration Papers and Statutes, those of the Priory of Sion are available to the public. We also find an accompanying title to the name which reads as: ‘Chevalerie d’Institutions et Règles Catholi"
+    },
+    {
+      "rank": 301,
+      "title": "Manchester",
+      "bpb": 1.2962488799379086,
+      "start": 129788463,
+      "hot_offset": 129790475,
+      "excerpt": " God Created Manchester''. Sarah Champion. Wordsmith. ISBN 1873205015\n**''The Hacienda Must be Built''. Edited by Jon Savage. International Music Publications ISBN 0863598579\n**''Shake, Rattle and Rain - Popular Music in"
+    },
+    {
+      "rank": 302,
+      "title": "Abnoba",
+      "bpb": 1.2961726613787576,
+      "start": 412192868,
+      "hot_offset": 412194720,
+      "excerpt": "oto-Indo-European language|Proto-Indo-European]] *''nebh-''. One meaning is '' wetness ''. The first segment would be from *ab-, ''water'', as in [[Old Irish]] ab, from *aba, ''flow''. One interpretation would be '' rive"
+    },
+    {
+      "rank": 303,
+      "title": "Music of Cameroon",
+      "bpb": 1.2958834454420032,
+      "start": 850777248,
+      "hot_offset": 850778638,
+      "excerpt": "mediately popular, and his hits, like &quot;Mengalla Maurice&quot; and &quot;Bekono Nga N'Konda&quot;, became radio favorites throughout the country beginning in the early 60s. Further innovations followed, as Messi repl"
+    },
+    {
+      "rank": 304,
+      "title": "Rape",
+      "bpb": 1.295618361595651,
+      "start": 167649570,
+      "hot_offset": 167649961,
+      "excerpt": " A low number would undercut a belief about rape as being as old as the story of Joseph and [[Potiphar]]'s wife: that some women, out of shame or vengeance ... claim that their consensual encounters or rebuffed advances "
+    },
+    {
+      "rank": 305,
+      "title": "Huayan",
+      "bpb": 1.2953594626821698,
+      "start": 934503242,
+      "hot_offset": 934504494,
+      "excerpt": " form is empty and nonexistent (wu so yu(i)), the second type reverses that claim by asserting that any empty phenomenon is an expression of, and the medium for, the ultimate truth of emptiness. The union of opposites ef"
+    },
+    {
+      "rank": 306,
+      "title": "Jewish views of religious pluralism",
+      "bpb": 1.295199495222974,
+      "start": 698769345,
+      "hot_offset": 698771349,
+      "excerpt": "verse||Zephaniah|3:9|HE}}). Thus the messianic hope, and the Torah, and the commandments have become familiar topics of conversation among those even on far isles, and among many people, uncircumcized of flesh and heart."
+    },
+    {
+      "rank": 307,
+      "title": "View camera",
+      "bpb": 1.2948440020536975,
+      "start": 402024616,
+      "hot_offset": 402027075,
+      "excerpt": " lens axis front tilt, here are the trade offs in choosing between a small degree of tilt (say less than 3) and a larger tilt: A small tilt causes a wider or fatter wedge but one that is far off axis from the cone of lig"
+    },
+    {
+      "rank": 308,
+      "title": "Polaris",
+      "bpb": 1.294540133704831,
+      "start": 149358265,
+      "hot_offset": 149358265,
+      "excerpt": " two smaller companions: an F3 V main sequence star about 2700 [[astronomical unit|AU]] away and a close companion about 20 AU distant. The main star is a Population II [[cepheid variable]], the pulsations of which cause"
+    },
+    {
+      "rank": 309,
+      "title": "Mana",
+      "bpb": 1.2943688878093054,
+      "start": 440307030,
+      "hot_offset": 440308093,
+      "excerpt": "agic point]]s than here. -- TowerDragon --&gt;\n&lt;!--This section, in my opinion, needs its own article: &quot;mana (gaming)&quot; --&gt;\n\n==References==\n* Codrington, Robert Henry. 1891. ''The Melanesians.''\n** [http:/"
+    },
+    {
+      "rank": 310,
+      "title": "Robotech",
+      "bpb": 1.2941084615386256,
+      "start": 170346208,
+      "hot_offset": 170346914,
+      "excerpt": "ases as part of an industry trend to entice buyers to [http://www.g4tv.com/webexclusives/features/51016/DVD_Patrol_DoubleDip_Mania.html &quot;double-dip,&quot;] or buy more than one edition of the same DVD.\n\n* [[Manga En"
+    },
+    {
+      "rank": 311,
+      "title": "GNU Compiler Collection",
+      "bpb": 1.293964846782128,
+      "start": 77814684,
+      "hot_offset": 77815705,
+      "excerpt": "phoSys]] family\n\nLesser-known target processors supported in the standard release have included [[A29K]], [[Advanced Risc Computing|ARC]], [[Atmel AVR]], [[C4x]], [[CRIS]], [[D30V]], [[DSP16xx]], [[FR-30]], [[FR-V]], [[I"
+    },
+    {
+      "rank": 312,
+      "title": "Courage the Cowardly Dog",
+      "bpb": 1.2938229730221318,
+      "start": 970259666,
+      "hot_offset": 970259666,
+      "excerpt": " Wrath of the Librarian ([[15 November]] [[2002]])\n# Remembrance of Courage Past / Perfect ([[22 November]] [[2002]])\n\nIn total, there were 53 Courage the Cowardly Dog episodes, including the Music Special.\n\n==Trivia==\n*"
+    },
+    {
+      "rank": 313,
+      "title": "Confucius",
+      "bpb": 1.292635919609454,
+      "start": 35528781,
+      "hot_offset": 35529908,
+      "excerpt": ". A good example is found in this famous anecdote:\n\n::When the stables were burnt down, on returning from court, Confucius said, &quot;Was anyone hurt?&quot; He did not ask about the horses.\n:::::::''Analects'' X.11, tr."
+    },
+    {
+      "rank": 314,
+      "title": "Variety (magazine)",
+      "bpb": 1.2925300406813485,
+      "start": 868085529,
+      "hot_offset": 868085529,
+      "excerpt": "ahn&quot; as a synonym for &quot;information superhighway&quot; never caught on.\n\nIts most famous headline, [http://www.variety.com/index.asp?layout=variety100&amp;content=jump&amp;jump=article&amp;articleID=VR1117922332"
+    },
+    {
+      "rank": 315,
+      "title": "UEFA Cup",
+      "bpb": 1.2924560618019465,
+      "start": 820371590,
+      "hot_offset": 820372988,
+      "excerpt": "|-\n|6||[[FK Ventspils]]||2000/01-2005/06\n|-\n|6||[[Wisła Kraków]]||2000/01-2005/06\n|}\n** Apart from FC Köln, [[Vitória FC]] (Setúbal) also has a series of 7 seasons if we take the Fairs' Cup into account: [[1968]]/[["
+    },
+    {
+      "rank": 316,
+      "title": "Creativity",
+      "bpb": 1.2923924385598249,
+      "start": 593386952,
+      "hot_offset": 593388762,
+      "excerpt": "ow it arises.\n\n==Measuring creativity==\n[[Creativity]] of thousands Japanese which expressed in [[Problem Solving]] capability and Problem Recognizing capability has been measured in Japanese firms. Details:http://iccinc"
+    },
+    {
+      "rank": 317,
+      "title": "Frog",
+      "bpb": 1.2923498837457486,
+      "start": 241857523,
+      "hot_offset": 241859914,
+      "excerpt": "Pobblebonk02.jpg|[[Eastern Banjo Frog]] (''Limnodynastes&lt;br/&gt;dumerili'')\nImage:Agalychnis callidryas.jpg|[[Agalychnis callidryas|Red-eyed Tree Frog]] (''Agalychnis callidryas'')\nImage:RanaRidibundaFemale.jpg|[[Mars"
+    },
+    {
+      "rank": 318,
+      "title": "The Lord of the Rings: The Return of the King (film)",
+      "bpb": 1.2920999663280321,
+      "start": 685526116,
+      "hot_offset": 685526778,
+      "excerpt": "]], which [[Gandalf]] retrieves.\n\nThat night, after a post-battle party in [[Edoras]], [[Pippin]], fascinated by the seeing stone, takes it from [[Gandalf]], ignoring [[Meriadoc Brandybuck|Merry]]'s urgings to leave it a"
+    },
+    {
+      "rank": 319,
+      "title": "Borobudur",
+      "bpb": 1.2920882408399808,
+      "start": 823812952,
+      "hot_offset": 823813321,
+      "excerpt": ". There are also many alcoves along the lower levels which used to contain similar statues. Again, many of these are missing or damaged.\n\nThe whole volume of this massive [[andesite]] monument reaches the number of 56.00"
+    },
+    {
+      "rank": 320,
+      "title": "Mauser",
+      "bpb": 1.2918826166950024,
+      "start": 967444546,
+      "hot_offset": 967445966,
+      "excerpt": "ag to .458 Lott.\n*[[Sigarms]] currently makes a Mauser M98 [[Safari (hunting)| Safari]] rifle, chambered in .416 Rigby, .450 Dakota, .458 Lott, and .500 Jeffry.\n*[[Zastava]] manufactures several 98 Mauser variants, the b"
+    },
+    {
+      "rank": 321,
+      "title": "Surrey",
+      "bpb": 1.2917886288181235,
+      "start": 282883435,
+      "hot_offset": 282884783,
+      "excerpt": " with fine views and walks.   \n    \n[[Frensham Common]] home to a variety of plant, animal and birdlife. Scenic with pleasant walks (and horse rides). Frensham Great Pond houses assorted sailing activities whilst Frensha"
+    },
+    {
+      "rank": 322,
+      "title": "Buffy Summers",
+      "bpb": 1.2915577438666475,
+      "start": 251569085,
+      "hot_offset": 251569420,
+      "excerpt": " military organization was creating a third, supreme race, starting with Adam, a human-demon-cybernetics hybrid and a Big Bad of the fourth season.  Buffy briefly joined the Initiative, until Professor Walsh sent her int"
+    },
+    {
+      "rank": 323,
+      "title": "Ido",
+      "bpb": 1.2915394833459781,
+      "start": 96613923,
+      "hot_offset": 96614704,
+      "excerpt": "ttp://www.geocities.com/Athens/Forum/5037/OJhist.html\n#{{note|eventoj}} Eventoj, no. 103, ISSN 01215-959 X. ''Ci'' estas senvalora balasto'' (Ci is useless ballast). 1996. Available at http://www.eventoj.hu/arkivo/eve-10"
+    },
+    {
+      "rank": 324,
+      "title": "You Can't Do That on Television",
+      "bpb": 1.291423012224348,
+      "start": 312386452,
+      "hot_offset": 312388504,
+      "excerpt": "ipe, as was [[baby shampoo]] so that it would wash out of the actors' hair more easily.  Especially in the later years of the show, cast members who were slimed frequently looked upward into the slime as it was falling s"
+    },
+    {
+      "rank": 325,
+      "title": "Bodhidharma",
+      "bpb": 1.291332423688619,
+      "start": 24377432,
+      "hot_offset": 24379092,
+      "excerpt": " martial arts historians has demonstrated that the [[Yijinjing|Yijin jing]] and Xisuijing are most likely Ming dynasty (1368-1644) texts due to the presence of technical terminology from the Daoist &quot;inner alchemy&qu"
+    },
+    {
+      "rank": 326,
+      "title": "Ran (film)",
+      "bpb": 1.290560336698892,
+      "start": 387285649,
+      "hot_offset": 387286253,
+      "excerpt": ", who had been estranged from Kurosawa since ''[[Red Beard]]''.&lt;ref&gt;http://www2.tky.3web.ne.jp/~adk/kurosawa/filmo/ran.html&lt;br&gt;http://www.pbs.org/wnet/gperf/shows/kurosawa/asktheexpert/answers.html&lt;/ref&gt"
+    },
+    {
+      "rank": 327,
+      "title": "Macclesfield",
+      "bpb": 1.2898864612749357,
+      "start": 846425393,
+      "hot_offset": 846425701,
+      "excerpt": " School, Macclesfield]], a much more recent development; both are low-to-middle ranking public (i.e. private, fee-paying) schools ([http://www.dfes.gov.uk/cgi-bin/performancetables/dfe2x2_04.pl?Code=&amp;No=875&amp;Base="
+    },
+    {
+      "rank": 328,
+      "title": "Japanese battleship Yamato",
+      "bpb": 1.289821769461202,
+      "start": 764265760,
+      "hot_offset": 764267193,
+      "excerpt": " the [[hull (watercraft)|hull]] structure.  The undulating line of the main deck forward saved structural weight without reducing hull girder strength. Tests of models in a [[model basin]] led to the adoption of a [[tran"
+    },
+    {
+      "rank": 329,
+      "title": "Koala",
+      "bpb": 1.2892574560571746,
+      "start": 110634015,
+      "hot_offset": 110634015,
+      "excerpt": "aws for grip, usually moving quite slowly but can climb rapidly when needed. Koalas will leap confidently from one tree to another if they are reasonably close together. Longer distances are traversed on the ground in a "
+    },
+    {
+      "rank": 330,
+      "title": "Pebble bed reactor",
+      "bpb": 1.289088418193266,
+      "start": 594804293,
+      "hot_offset": 594804293,
+      "excerpt": "ables in one seed.\n\nEach seed, from the inside out, consists of:\n\n*5. the fission fuel in the form of metal oxides or carbides (a containment), \n\n*6. low density porous pyrolytic carbon, high density nonporous pyrolytic "
+    },
+    {
+      "rank": 331,
+      "title": "Arab music",
+      "bpb": 1.2888231748314576,
+      "start": 861989837,
+      "hot_offset": 861990883,
+      "excerpt": "struments such as the [['oud]], [[qanún]], [[rabab]], nay, [[violin]] (which was introduced in the 1840s or 50s), [[riq]] and [[goblet drum|dumbek]].  In Iraq, the traditional ensemble, known as the chalghi, includes on"
+    },
+    {
+      "rank": 332,
+      "title": "Temple University",
+      "bpb": 1.2887244920132428,
+      "start": 836894703,
+      "hot_offset": 836896159,
+      "excerpt": "vision,\nOf a deathless name.\nHail! Alma Mater,\nHonor, Praise to thee.\nWe pledge our lives,\nOur hearts in loyalty.\nWisdom, Truth, and Virtue\nBuilt our Temple great;\nPerseverance conquers\nHigher to create.&quot;\n\n=== Fight"
+    },
+    {
+      "rank": 333,
+      "title": "The Night's Dawn Trilogy",
+      "bpb": 1.287804828852998,
+      "start": 155788349,
+      "hot_offset": 155788349,
+      "excerpt": " environment.\n\n===Mastrit-PJ===\nThe home planet of the Tyrathca, Mastrit-PJ was abandoned many thousands of years ago.\n\n===Mirchusko===\nA gas giant, home to the Tranquillity habitat and the Ruin Ring.\n\n===New California="
+    },
+    {
+      "rank": 334,
+      "title": "Alessandro Allori",
+      "bpb": 1.287302827416964,
+      "start": 8379747,
+      "hot_offset": 8381414,
+      "excerpt": " I (Palazzo Vecchio)]], Florence)[http://www.ocaiw.com/jmpopera.php?id=18012 image]\n*''Sussana and the Elders'' , [http://69.20.65.141/art/customer/product.php?productid=23225&amp;cat=1089&amp;page=8&amp;maincat=T]\n*''Al"
+    },
+    {
+      "rank": 335,
+      "title": "Delphi",
+      "bpb": 1.286598325405792,
+      "start": 48758962,
+      "hot_offset": 48760317,
+      "excerpt": " Delphi also has a school, a lyceum and a square (''[[plateia]]'').  The communities include [[Chrysso (Phokida), Greece|Chrysso]] which in ancient times was Crissa.\n\n==See also==\n*[[Greek art]]\n\n==Footnotes==\n* {{ent|1|"
+    },
+    {
+      "rank": 336,
+      "title": "Swabian Alb",
+      "bpb": 1.2859633380853883,
+      "start": 726998405,
+      "hot_offset": 726999783,
+      "excerpt": "Nördlinger Ries]] is a large meteorite crater (15 million years old).\n\n[[Image:Swabian_Alb-blautopf.jpg|thumb|The Blautopf (literally: &quot;blue pot&quot;), a source which owes its name to the almost surreal blue of it"
+    },
+    {
+      "rank": 337,
+      "title": "Ford Thunderbird",
+      "bpb": 1.2857229397447791,
+      "start": 949966012,
+      "hot_offset": 949968036,
+      "excerpt": " the car, with suggestions ranging from the exotic to the ridiculous (Hep Cat, Beaver, Detroiter, Runabout, Arcturus, Savile, El Tigre, and Coronado were submitted among the 5,000 suggestions). One serious suggestion was"
+    },
+    {
+      "rank": 338,
+      "title": "Childbirth",
+      "bpb": 1.2851887389377075,
+      "start": 406927276,
+      "hot_offset": 406927276,
+      "excerpt": "ely rarely, because the baby's head does not fit properly into the mother's pelvis ([[Cephalo-pelvic disproportion|Cephalo-Pelvic Disproportion]] (CPD)). True CPD is typically seen in women with [[rickets]] and bone defo"
+    },
+    {
+      "rank": 339,
+      "title": "Othello",
+      "bpb": 1.2851629759628151,
+      "start": 144739897,
+      "hot_offset": 144742008,
+      "excerpt": "ary audience would have seen black skin as a sign of [[barbarism]] or [[satanism]] as Aaron is in Shakespeare's [[Titus Andronicus]]: a &quot;swarth [[Cimmeria]]n... of body's hue spotted, detested and abominable&quot;. "
+    },
+    {
+      "rank": 340,
+      "title": "Anemia",
+      "bpb": 1.2849454735365609,
+      "start": 407242669,
+      "hot_offset": 407244269,
+      "excerpt": "orlands.jspzQzpgzEzzSzppdocszSzuszSzcommonzSzdorlandszSzdorlandzSzdmd_a_37zPzhtm] or following a [[blood transfusion]].\n\n==Specific anemias==\n* [[Fanconi anemia]] is a hereditary disease featuring [[aplastic anemia]] and"
+    },
+    {
+      "rank": 341,
+      "title": "Airbus A380",
+      "bpb": 1.2849281109107367,
+      "start": 703603449,
+      "hot_offset": 703603449,
+      "excerpt": " Ethernet (AFDX)/ ARINC 664&lt;h5&gt;&lt;!-- this is done with a strange mangled html variant to keep the headings out of the TOC the browser will get valid html--&gt;\nThe avionics data communication networks employed is"
+    },
+    {
+      "rank": 342,
+      "title": "Oulu",
+      "bpb": 1.2844347209292268,
+      "start": 768647758,
+      "hot_offset": 768648142,
+      "excerpt": "ality of [[Oulunsalo]], is the second busiest in Finland.\n\nThe best known cultural exports of the city of Oulu are [[Air guitar]] World Championships, [[Mieskuoro Huutajat]] (also known as the [[Screaming Men]]), and met"
+    },
+    {
+      "rank": 343,
+      "title": "Miss Saigon",
+      "bpb": 1.2840650512087308,
+      "start": 834851607,
+      "hot_offset": 834851607,
+      "excerpt": " for the night's show at the club. They all long to be 'Miss Saigon' - the favored dancer of the evening who is raffled off to spend a night with whomever claims the winning ticket. All the girls share a common desire - "
+    },
+    {
+      "rank": 344,
+      "title": "Chinese character",
+      "bpb": 1.2840336284945904,
+      "start": 425737643,
+      "hot_offset": 425737643,
+      "excerpt": "�� ''liáng'' indicates the pronunciation of the character and the radical 木 ''mù'' (&quot;wood&quot;) its meaning of &quot;supporting beam&quot;. Characters of this type constitute the majority of Chinese logograms. "
+    },
+    {
+      "rank": 345,
+      "title": "Howland Island",
+      "bpb": 1.283852367698697,
+      "start": 84287621,
+      "hot_offset": 84289695,
+      "excerpt": "IFIC.html Howland Island day beacon]\n* [http://kapalama.ksbe.edu/archives/historical/huipanalaau/end.php Eyewitness account of the Japanese raids on Howland Island (includes a grainy photo of Itascatown)]\n*[http://pacifi"
+    },
+    {
+      "rank": 346,
+      "title": "Rules of Go",
+      "bpb": 1.2836428428716236,
+      "start": 458180627,
+      "hot_offset": 458180627,
+      "excerpt": "ack's initial advantage of moving first can be offset by ''komi'' (compensation points): a fixed number of points, agreed before the game, added to White's score at the end of the game.  The correct value of komi (to pro"
+    },
+    {
+      "rank": 347,
+      "title": "Indianapolis 500",
+      "bpb": 1.283444806286226,
+      "start": 640290824,
+      "hot_offset": 640290824,
+      "excerpt": " arguable that to the average fan the replacement of at least fairly-well-known foreign drivers by almost-unknown American ones was not perceived as a real gain.\n\nIn 2000 [[Chip Ganassi]], while still racing in the CART "
+    },
+    {
+      "rank": 348,
+      "title": "Konqueror",
+      "bpb": 1.283257063612291,
+      "start": 111461671,
+      "hot_offset": 111463930,
+      "excerpt": "ed IOslaves) to access [[ZIP (file format)|ZIP file]]s and other archives, smb (Windows) shares, to process ed2k links (edonkey/emule), or even to browse [[audio CD]]s, (&quot;audiocd:/&quot;) and [[ripping|rip]] them vi"
+    },
+    {
+      "rank": 349,
+      "title": "Long gun",
+      "bpb": 1.283064810908943,
+      "start": 115090705,
+      "hot_offset": 115092124,
+      "excerpt": "d and they flip up with each shot, making the weapon less effective in fights that test firepower or stealth, such as non – muzzle contact shots and special, covert, and undercover operations.  For civilians however, g"
+    },
+    {
+      "rank": 350,
+      "title": "Wikipedia:Measurements Debate",
+      "bpb": 1.2827799091262768,
+      "start": 595491113,
+      "hot_offset": 595492926,
+      "excerpt": "ed in hectares (100,000 Ha+). In addition, the average person has a sense of how big the classic NZ &quot;1/4 acre&quot; section is, and can usually relate to a hectare being 10 of those, whereas a sq km is much harder t"
+    },
+    {
+      "rank": 351,
+      "title": "Family Affairs",
+      "bpb": 1.2827052897513314,
+      "start": 821907186,
+      "hot_offset": 821908563,
+      "excerpt": "ie's bubbly best friend Claire Toomey ([[Tina Hall]]), Annie's baby-obsessed friend Maria ([[Annie Miles]]) and Duncan's loyal drinking partners Tim ([[Idris Elba]]) and Roy ([[Miles Petit]]). \n\nLater in 1997 Maria's ex-"
+    },
+    {
+      "rank": 352,
+      "title": "Asbestos",
+      "bpb": 1.2826839786648598,
+      "start": 10492211,
+      "hot_offset": 10492211,
+      "excerpt": "er Brickman]], a professor at [[Cardozo Law School]], in a recent speech on the phenomenon.[http://www.manhattan-institute.org/html/cjf_40.htm]  For example, [[Fred Baron|Baron &amp; Budd, P.C.]], a renowned [[Dallas, Te"
+    },
+    {
+      "rank": 353,
+      "title": "Iron Man",
+      "bpb": 1.282505586842927,
+      "start": 360474790,
+      "hot_offset": 360474790,
+      "excerpt": "ed innocents as well as criminals, so he spray-painted it gold (''Tales of Suspense'' #40). This bulky first version armor was changed in ''Tales of Suspense'' #48 into a more-form fitting design, sporting a red and gold"
+    },
+    {
+      "rank": 354,
+      "title": "Abbey",
+      "bpb": 1.282278128586151,
+      "start": 6390356,
+      "hot_offset": 6390743,
+      "excerpt": " cloister. The buildings are plain and solid. The northern court contains the cells, 14 in number. \n\nIt is surrotmded by a double stone wall, the two walls being about 30 ft. or 40 ft. apart. Between these, each in its o"
+    },
+    {
+      "rank": 355,
+      "title": "Eddy Merckx",
+      "bpb": 1.2822678067849234,
+      "start": 622031678,
+      "hot_offset": 622031678,
+      "excerpt": " de France'' victory, later that year, as his best ever.\n\nThe end of his great Tour-career came in [[1975]]. At that year's Tour de France, he attempted to win his sixth, but became a victim of [[violence in sports|viole"
+    },
+    {
+      "rank": 356,
+      "title": "Don Giovanni",
+      "bpb": 1.2821869796752916,
+      "start": 239515033,
+      "hot_offset": 239516442,
+      "excerpt": "biel]] that the finale was &quot;long ago&quot; discarded and is an &quot;anti-climax&quot;.  Another &quot;traditional&quot; approach is to cut Don Ottavio's aria ''Il mio tesoro'', since in the [[Vienna|Viennese]] prem"
+    },
+    {
+      "rank": 357,
+      "title": "Aix-en-Provence",
+      "bpb": 1.281860566350587,
+      "start": 396167679,
+      "hot_offset": 396168361,
+      "excerpt": " has thermal springs, remarkable for their heat as well as for containing lime and carbonic acid. \nThe bathing establishment was built in 1705 near the site of the ancient baths of Sextius, of which vestiges still remain"
+    },
+    {
+      "rank": 358,
+      "title": "Evolutionism",
+      "bpb": 1.2810015292808101,
+      "start": 60571582,
+      "hot_offset": 60574151,
+      "excerpt": "astrophe!&quot;  Between the times of conflagration, he describes the spontaneity with which life springs forth again to populate the earth. \n\n:Organic life beneath the shoreless waves\n:Was born and nurs'd in ocean's pea"
+    },
+    {
+      "rank": 359,
+      "title": "IBM PCjr",
+      "bpb": 1.2805190815816172,
+      "start": 918478580,
+      "hot_offset": 918479596,
+      "excerpt": " [[Intel 8088]], 4.77 MHz\n* '''Memory:''' 64K on the motherboard expandable to 128K via a card in a dedicated slot.  Later third-party add-ons and modifications raised the limit to 736K.\n* '''Operating system:''' IBM [[P"
+    },
+    {
+      "rank": 360,
+      "title": "USS Alliance (1778)",
+      "bpb": 1.2804735788949662,
+      "start": 872132448,
+      "hot_offset": 872132795,
+      "excerpt": " had managed to restore ''Alliance'' to top trim and to ready her for sea. Since the other ships in his squadron had by this time, for complex diplomatic and legalistic reasons, shifted to flying French colors Jones deci"
+    },
+    {
+      "rank": 361,
+      "title": "Trail",
+      "bpb": 1.2798522879824692,
+      "start": 359096123,
+      "hot_offset": 359096123,
+      "excerpt": "rail should be almost, but not quite, level in cross-section.\n\nAchieving the proper slope in hilly terrain usually requires the excavation of '''sidehill''' trail.  This is trailway that is constructed by establishing a "
+    },
+    {
+      "rank": 362,
+      "title": "Samuel Clarke",
+      "bpb": 1.2795867547243727,
+      "start": 722282681,
+      "hot_offset": 722284888,
+      "excerpt": "ophical position J Hunt's ''Religious Thought in England'', passim, but particularly in vol. ii. 447-457, and vol. iii. 20-29 and 109-115, &amp;c.; Rob. Ziinmermann in the ''Denkschriften d. k. Akademie der Wissenschafte"
+    },
+    {
+      "rank": 363,
+      "title": "Ferdinand Porsche",
+      "bpb": 1.2795268017534707,
+      "start": 362826283,
+      "hot_offset": 362828373,
+      "excerpt": " one of the ordered cars in advance. He replaced the refused bank credit with payments-in-advance and wrote a letter to the bank's director to thank him for refusing.\n \nThe serial version made in Stuttgart had a [[steel]"
+    },
+    {
+      "rank": 364,
+      "title": "Jury instructions",
+      "bpb": 1.2792996333119733,
+      "start": 105949779,
+      "hot_offset": 105949779,
+      "excerpt": " l'attention la plus scrupuleuse les charges qui seront portées contre X, de ne trahir ni les intérêts de l'accusé, ni ceux de la société qui l'accuse, ni ceux de la victime ; de ne communiquer avec personne jusqu'"
+    },
+    {
+      "rank": 365,
+      "title": "Digit ratio",
+      "bpb": 1.2792750029991624,
+      "start": 459397970,
+      "hot_offset": 459397970,
+      "excerpt": " the very odd Europe vs. North American straight man effect (reviewed in McFadden et al 2005).  Difference in digit ratio between identical twins discordant for sexual orientation (Hall &amp; Love 2003)\n* [[Fraternal bir"
+    },
+    {
+      "rank": 366,
+      "title": "Table of Chinese monarchs",
+      "bpb": 1.2789258259301415,
+      "start": 357089960,
+      "hot_offset": 357091260,
+      "excerpt": "sheng (證聖 zheng4 sheng4) [[695]]&lt;br&gt;\nTiancewansui (天冊萬歲 tian1 ce4 wan4 sui4) [[695]]-[[696]]&lt;br&gt;\nWansuidengfeng (萬歲登封 wan4 sui4 deng1 feng1) [[696]]&lt;br&gt;\nWansuitongtian (萬歲通天 "
+    },
+    {
+      "rank": 367,
+      "title": "Duluth, Minnesota",
+      "bpb": 1.2789033814064679,
+      "start": 347953239,
+      "hot_offset": 347955604,
+      "excerpt": "PG|275px|right|thumb|[[Lester River]], Duluth.]]\nLocal [[Amplitude Modulation|AM Radio]] Stations:\n\n*560 - [[WEBC]] - &quot;The Fan&quot; Sports Talk\n*610 - [[KDAL]] - News/Talk/Full Service \n*710 - [[WDSM]] - News/Talk\n"
+    },
+    {
+      "rank": 368,
+      "title": "Colchis",
+      "bpb": 1.278697131950785,
+      "start": 402722279,
+      "hot_offset": 402723025,
+      "excerpt": "-Comté'', 659, Editeurs: M. Clavel-Lévêque, E. Geny, P. Lévêque.   Paris: Presses Universitaires Franc-Comtoises, 1999. ISBN 2-913322-42-5\n\n* Otar Lordkipanidze. ''Phasis: The River and City of Colchis.'' ''Geograph"
+    },
+    {
+      "rank": 369,
+      "title": "Great Race of Yith",
+      "bpb": 1.2786145198542391,
+      "start": 849268947,
+      "hot_offset": 849268947,
+      "excerpt": "&lt;blockquote&gt;\n[T]he Great Race ... waxed well-nigh omniscient, and turned to the task of setting up exchanges with the minds of other planets, and of exploring their pasts and futures. It sought likewise to fathom t"
+    },
+    {
+      "rank": 370,
+      "title": "Peace movement",
+      "bpb": 1.2784399367393702,
+      "start": 270399995,
+      "hot_offset": 270400725,
+      "excerpt": "on refused to comply, claiming the report was no more than a “non-binding recommendation&quot;. A Peace Now march in Jeruslaem, calling for Sharon’s , resignation, was brutally assaulted by extreme-right mobs, culmin"
+    },
+    {
+      "rank": 371,
+      "title": "Ghost in the Shell",
+      "bpb": 1.2783857217049954,
+      "start": 81323919,
+      "hot_offset": 81326422,
+      "excerpt": "etective can reconstruct a person's psyche based on study of their external memory Kusanagi has a sound position.\n\nBatou, on the other hand, is sentimental. He keeps a pet dog, has safe houses full of books and art, and "
+    },
+    {
+      "rank": 372,
+      "title": "Cedric Diggory",
+      "bpb": 1.2781445122038146,
+      "start": 594973874,
+      "hot_offset": 594973874,
+      "excerpt": "\nHe was the second of the champions to reach the mer-village and successfully saved Cho, his hostage, using a bubblehead charm.  He surfaced one minute over the one hour time limit earning him forty-seven points for the "
+    },
+    {
+      "rank": 373,
+      "title": "Swimsuit",
+      "bpb": 1.2780198625115164,
+      "start": 801558879,
+      "hot_offset": 801558879,
+      "excerpt": " bikini shrank in all directions until it sometimes covered little more than the nipples and genitalia, although less revealing models giving more support to the breasts remained popular.  At the same time, [[Fashion des"
+    },
+    {
+      "rank": 374,
+      "title": "Coca",
+      "bpb": 1.2778543395951638,
+      "start": 305906045,
+      "hot_offset": 305906373,
+      "excerpt": " the pharmaceutical industry where it is used for various surgical procedures. [http://www.narconews.com/Issue35/article1159.html] In Colombia, the Paeces, a Tierradentro ([[Cauca]]) indigenous community, started in Dece"
+    },
+    {
+      "rank": 375,
+      "title": "Charles Auguste Louis Joseph, duc de Morny",
+      "bpb": 1.2771289309645055,
+      "start": 712781905,
+      "hot_offset": 712783966,
+      "excerpt": " by H Castille, ''M. de Morny'' (1859), and Arthur de Ia Guéronnihre, ''Etudes el portraits politiques'' (1856).\n\nSee also F Loliée, ''Le Duc de Morny'', adapted by B O'Donnell. A volume, ''Extraits des mémoires de Mo"
+    },
+    {
+      "rank": 376,
+      "title": "Sega Dreamcast",
+      "bpb": 1.2769650386427658,
+      "start": 188881959,
+      "hot_offset": 188881959,
+      "excerpt": "|The European blue Dreamcast loading logo.]]\n\nThe Dreamcast in [[Europe]] had its spiral logo in blue, similar to the logo on earlier Sega systems. This change in logo is thought to have been for [[copyright]] reasons. A"
+    },
+    {
+      "rank": 377,
+      "title": "Perseus (constellation)",
+      "bpb": 1.2769477679852201,
+      "start": 770155583,
+      "hot_offset": 770155583,
+      "excerpt": "fak): The brightest [[star]] of this constellation is also called Algenib (a name which is used for other stars as well, e. g. [[Gamma Pegasi|&amp;gamma;&amp;nbsp;Peg]]). Mirfak (Arabic for ''elbow'') is a supergiant of "
+    },
+    {
+      "rank": 378,
+      "title": "Paul Celan",
+      "bpb": 1.2766015697280866,
+      "start": 843587073,
+      "hot_offset": 843589516,
+      "excerpt": "&quot; and an &quot;irreparable offense&quot;, making particular reference to Celan's pointed expression of:\n\n:einer Hoffnung, heute\n:auf eines Denkenden\n:kommendes\n:Wort\n:im Herzen,\n\n:&lt;nowiki&gt;[&lt;/nowiki&gt;a hop"
+    },
+    {
+      "rank": 379,
+      "title": "Time and the Rani",
+      "bpb": 1.2764409125794296,
+      "start": 994899775,
+      "hot_offset": 994899775,
+      "excerpt": "gg\n*Urak - Richard Gauntlett\n*Lanisha - John Segal\n*Special Voices - [[Peter Tuddenham]], Jacki Webb  \n\n\n==Notes==\n#This story's working title was ''Strange Matter''.\n#This story was novelised by Pip and Jane Baker and p"
+    },
+    {
+      "rank": 380,
+      "title": "Blast beat",
+      "bpb": 1.2757697120385303,
+      "start": 333409682,
+      "hot_offset": 333409682,
+      "excerpt": "]] or china cymbals can often be featured. Bell accents on the ride cymbal are often employed  in the same manner as accents in funkier drumming styles in order to give the beat an emphasized 'push'. Diverse patterns and"
+    },
+    {
+      "rank": 381,
+      "title": "Moller Skycar",
+      "bpb": 1.2757530896846463,
+      "start": 686076945,
+      "hot_offset": 686078376,
+      "excerpt": "to be driven to a [[vertiport]]). Although current plans call for use of alcohol fuel, cheap, lightweight fuel, such as [[LH2 | liquid hydrogen]], could be used as an alternative to [[gasoline]], as in the [[BMW]] H2R co"
+    },
+    {
+      "rank": 382,
+      "title": "Wireless Application Protocol",
+      "bpb": 1.274366942947743,
+      "start": 219175236,
+      "hot_offset": 219176955,
+      "excerpt": "eliver Polyphonic ringtones]\n* [http://www.en.wapedia.org Wapedia] - Web page of project aiming to bring Wikipedia content to mobile devices (see also WAP URLs)\n\n=== WAP URLs === WAP URLs currently active for use in WAP "
+    },
+    {
+      "rank": 383,
+      "title": "Newtownards",
+      "bpb": 1.2743443530190366,
+      "start": 447862958,
+      "hot_offset": 447862958,
+      "excerpt": " the name 'Movilla', which is Magh Bile in [[Irish language|Irish]], meaning 'The plain of the sacred tree'. The name suggests that before the introduction of Christianity in Ireland, the land was a sacred pagan site. Th"
+    },
+    {
+      "rank": 384,
+      "title": "Farscape",
+      "bpb": 1.2733931304851644,
+      "start": 356854781,
+      "hot_offset": 356855411,
+      "excerpt": "redits (Season 1 and 2):\n\n'''''&quot;My name is John Crichton, an astronaut. A radiation wave hit and I got shot through a wormhole. Lost in some distant part of the universe on a ship, a living ship, full of strange ali"
+    },
+    {
+      "rank": 385,
+      "title": "Wikipedia:Accuracy dispute",
+      "bpb": 1.2733389771059995,
+      "start": 822248644,
+      "hot_offset": 822249013,
+      "excerpt": " as much as Hawaii and Alaska. Source: CIA - The World Factbook (2006).\n\n=== [[Authors_Banned_or_Blacklisted_by_USCF_Sales]] ===\n\nSam Sloan is using Wikipedia to publicize his unverifiable attacks on the United States Ch"
+    },
+    {
+      "rank": 386,
+      "title": "Sweyn I of Denmark",
+      "bpb": 1.2731585801537386,
+      "start": 250276618,
+      "hot_offset": 250277640,
+      "excerpt": " Chronicle states that &quot;before the month of August came king Sweyn with his fleet to [[Sandwich]]. He went very quickly about [[East Anglia]] into the [[Humber]]'s mouth, and so upward along the [[Trent]] till he ca"
+    },
+    {
+      "rank": 387,
+      "title": "Teledildonics",
+      "bpb": 1.272911855838649,
+      "start": 935049003,
+      "hot_offset": 935049549,
+      "excerpt": " to the phone via bluetooth], for [[toothing]] too. \n*[http://www.sinulator.com/ The Sinulator lets anyone control your sex toy over the Internet, wirelessly].\n* [http://onyx.he.net/~hotmoves/LIC/dildonics/ Lost in Cyber"
+    },
+    {
+      "rank": 388,
+      "title": "Astroturfing",
+      "bpb": 1.272728857823042,
+      "start": 840413503,
+      "hot_offset": 840413846,
+      "excerpt": "ondescript, safe in military prison). Two contemporary musicians are hired to record a song in the idiom of turn-of-the-century acoustic [[Delta blues]], as was archived definitively by [[Alan Lomax]]. The modern studio "
+    },
+    {
+      "rank": 389,
+      "title": "Slavic mythology",
+      "bpb": 1.2724896378000372,
+      "start": 970012330,
+      "hot_offset": 970014750,
+      "excerpt": " Rite of Spring]]'', [[Igor Stravinsky]] sought to evoke the imagery and rhythms of pagan Slavic ritual.]]\nMisinterpretation of Thiethmar's historic description of Wendish paganism led to confusion between a god, Svarogi"
+    },
+    {
+      "rank": 390,
+      "title": "Sibley-Monroe checklist 11",
+      "bpb": 1.2724172092588584,
+      "start": 770798612,
+      "hot_offset": 770799167,
+      "excerpt": "udina]]'' [[Lark-like Brushrunner]]\n* ''[[Eremobius phoenicurus]]'' [[Band-tailed Earthcreeper]]\n* ''[[Siptornis striaticollis]]'' [[Spectacled Prickletail]]\n* ''[[Metopothrix aurantiacus]]'' [[Orange-fronted Plushcrown]"
+    },
+    {
+      "rank": 391,
+      "title": "Electric Six",
+      "bpb": 1.2723004306296548,
+      "start": 947341234,
+      "hot_offset": 947341234,
+      "excerpt": "ance and Fashion'. The band reformed by 2001 to record and release the first release of 'Danger! High Voltage' and record the track 'Dealin' with death and stealin' in the name of the Lord' with Troy Gregory for his 'Syb"
+    },
+    {
+      "rank": 392,
+      "title": "Collodion process",
+      "bpb": 1.2722501534219604,
+      "start": 735058355,
+      "hot_offset": 735058355,
+      "excerpt": "lin and sensitive salt.\n\nAfter washing for a considerable time, the [[pellicle]] was dried naturally or washed with alcohol, and then the pyroxylin redissolved in ether and alcohol, leaving an emulsion of silver bromide,"
+    },
+    {
+      "rank": 393,
+      "title": "Wikipedia:Bad Jokes and Other Deleted Nonsense/ASCII cows",
+      "bpb": 1.2721203882515861,
+      "start": 441365282,
+      "hot_offset": 441366388,
+      "excerpt": "==s\n/\\(* \\| __ \\\\----==s  \\))              /\\(* \\| __ \\\\----==s  \\))\n     |/))*  | \\   )*\\||/))//                |/))*  | \\   )*\\||/))//\n            ~  ~\\/--\\*)                            ~  ~\\/--\\*)\n       Dreaming Cow "
+    },
+    {
+      "rank": 394,
+      "title": "W00t",
+      "bpb": 1.27204413187977,
+      "start": 682409672,
+      "hot_offset": 682409672,
+      "excerpt": " to &quot;w00t&quot;.\n\n* Several of The [[Urban Dictionary]]'s more than sixteen definitions for w00t define it as the acronym of the phrase &quot;We Own Other Team&quot; from [[first-person shooter]] games (fps), first "
+    },
+    {
+      "rank": 395,
+      "title": "List of Belgians",
+      "bpb": 1.2716809467124728,
+      "start": 420414402,
+      "hot_offset": 420415162,
+      "excerpt": "elgium''\n*[[Ann Demeulemeester]]\n*[[Carine Lauwers]]\n*[[Martin Margiela]]\n*[[Raf Simons]]\n*[[Olivier Strelli]]\n*[[Walter Van Beirendonck]]\n*[[Dries Van Noten]]\n*[[Dirk Van Saene]]\n*[[Marina Yee]]\n\n=== Painters ===\n\n''Mai"
+    },
+    {
+      "rank": 396,
+      "title": "Deus ex machina",
+      "bpb": 1.271655423687785,
+      "start": 910293392,
+      "hot_offset": 910295822,
+      "excerpt": "ottom]]'', Ritchie and Eddie are trapped atop of a crumbling ferris wheel.  Facing certain death they pray for their lives - literally.  God's hand promptly appears and Ritchie and Eddie, looking stunned climb aboard.  N"
+    },
+    {
+      "rank": 397,
+      "title": "Mau Mau Uprising",
+      "bpb": 1.271024494063323,
+      "start": 651699354,
+      "hot_offset": 651700852,
+      "excerpt": "henge]]; [[Waruhiu Itote]] (known as General China), leader of Mount Kenya Mau Mau; and [[Dedan Kimathi]], leader of Mau Mau of Aberdari forest.\n\n===Response of the settlers and government===\nOn [[24 January]] [[1953]] M"
+    },
+    {
+      "rank": 398,
+      "title": "Mary Pickford",
+      "bpb": 1.2706791430808784,
+      "start": 119952209,
+      "hot_offset": 119952209,
+      "excerpt": "ed with Victor Films and an unpublicized marital separation began. \n* [[1913]]: appeared as the star (with [[Lillian Gish]] in a small role) in Belasco's Broadway production ''A Good Little Devil'' for  $175 a week, rais"
+    },
+    {
+      "rank": 399,
+      "title": "Dante Alighieri",
+      "bpb": 1.2705697656404684,
+      "start": 50228991,
+      "hot_offset": 50228991,
+      "excerpt": " in the Church of San Pier Maggiore (later called San Francesco). Bernardo Bembo, praetor of [[Venice]], in 1483 took care of his remains by organizing a better tomb.\n\nOn the grave, some verses of Bernardo Canaccio, a fr"
+    },
+    {
+      "rank": 400,
+      "title": "A Hard Day's Night (film)",
+      "bpb": 1.270108093130007,
+      "start": 855288187,
+      "hot_offset": 855289267,
+      "excerpt": "ekily on their own fame: for instance, at one point a fan takes [[John Lennon]] for John Lennon; he demurs, saying his face isn't quite right.  The fan eventually agrees.\n\n==Reception==\n\n''[[New York Times]]'' film criti"
+    },
+    {
+      "rank": 401,
+      "title": "Serbo-Croatian language",
+      "bpb": 1.2696601857941165,
+      "start": 180241625,
+      "hot_offset": 180241625,
+      "excerpt": "�  Љ  љ М м\n A a B b V v G g D d Đ đ E e Ž ž Z z I i J j K k L l Lj lj M m\n\n Н н  Њ  њ О о П п Р р С с Т т Ћ ћ У у Ф ф Х х Ц ц Ч ч  Џ  џ Ш ш\n N n Nj nj O o P p R r S s T t Ć ć U u "
+    },
+    {
+      "rank": 402,
+      "title": "Geography of Peru",
+      "bpb": 1.2696525231711882,
+      "start": 151150858,
+      "hot_offset": 151150858,
+      "excerpt": "es. \n\nThe '''central coast''' ([[La Libertad]], [[Ancash]] and [[Lima]] regions) have a spring-like climate pretty much for most of the year. Foggy and sunny days intermingle around the humid sand dunes most of the year."
+    },
+    {
+      "rank": 403,
+      "title": "Sushi",
+      "bpb": 1.2694173784244325,
+      "start": 183732752,
+      "hot_offset": 183732752,
+      "excerpt": " in all the different [[List of types of sushi|kinds of ''sushi'']] is [[#Sushi rice|sushi rice]]. Variety arises in the choice of the fillings and toppings, the other condiments, and in the manner they are put together."
+    },
+    {
+      "rank": 404,
+      "title": "Kakinomoto no Hitomaro",
+      "bpb": 1.2690046300873246,
+      "start": 111071013,
+      "hot_offset": 111073189,
+      "excerpt": "oto clan man died and the Japanese thinker [[Umehara Takeshi]] supposed Saru (柿本佐留) and Hitomaro were identical (Saru is same to 猿, monkey at sound and it is supposed as an official blame to him).\n\nThe Kakinomo"
+    },
+    {
+      "rank": 405,
+      "title": "Forge",
+      "bpb": 1.2689543625020088,
+      "start": 69436720,
+      "hot_offset": 69436720,
+      "excerpt": "ers are very large, having reciprocating weights in the thousands of pounds.  Smaller power hammers (500 pounds or less reciprocating weight) and hydraulic presses are common in art smithies as well.\n\nIn industry a disti"
+    },
+    {
+      "rank": 406,
+      "title": "Quality function deployment",
+      "bpb": 1.2689308100199586,
+      "start": 835426869,
+      "hot_offset": 835427918,
+      "excerpt": "rix of Matrices and Four-Phase QFD]. Dr. Akao never approved of these &quot;Americanizations&quot; because they reduced QFD to a cookbook mentality instead of the dynamic approach he intended. In 2000, he instructed the "
+    },
+    {
+      "rank": 407,
+      "title": "William Empson",
+      "bpb": 1.2687913665033368,
+      "start": 216802063,
+      "hot_offset": 216803838,
+      "excerpt": ", Frank Kermode commended him as a ''most noteworthy poet'', and chose it as ''International Book of the Year'' at the TLS.\n\n== Person &amp; Character ==\n\nEmpson was a charismatic personality, variously described as gruf"
+    },
+    {
+      "rank": 408,
+      "title": "Phylloxera",
+      "bpb": 1.2686567866988814,
+      "start": 801849381,
+      "hot_offset": 801849381,
+      "excerpt": "oxera_cartoon.png|thumb|right|Cartoon of the phylloxera enjoying fine European wines (from Punch, 6 Sep. 1890)]]\n\n'''Grape Phylloxera''' (''Daktulosphaira vitifoliae'', family '''Phylloxeridae''', superfamily [[aphid|Aph"
+    },
+    {
+      "rank": 409,
+      "title": "Indira Gandhi",
+      "bpb": 1.2684234461718817,
+      "start": 97608809,
+      "hot_offset": 97611050,
+      "excerpt": "est rallies paralyzed life in many states. J.P. Narayan's [[Janata]] coalition even called upon the police to disobey orders if asked to fire on an unarmed public. Public disenchantment combined with hard economic times "
+    },
+    {
+      "rank": 410,
+      "title": "Pillory",
+      "bpb": 1.2677895374914372,
+      "start": 924483414,
+      "hot_offset": 924484151,
+      "excerpt": "her harmless items like rotten food or injurious ones, even heavy stones: blinding and permanent maiming could be the consequences. \nThe criminal could also be sentenced to further punishments while in the pillory: humil"
+    }
+  ]
+}

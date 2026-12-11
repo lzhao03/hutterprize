@@ -1,0 +1,16 @@
+{
+  "epochs": 10,
+  "tokens_per_epoch": 394377352,
+  "updates_per_epoch": 12036,
+  "source": "/home/leon/Projects/hutterprize/forks/inkling-output-gate",
+  "commit": "58c36c65d8071a4707a23b8ae553382473e2795d",
+  "data": "/home/leon/Projects/hutterprize/runs/byte_transformer/enwik9-raw-bpe2048-full-corpus-20261210a/data",
+  "seed": 42,
+  "score_full_slice_each_epoch": true,
+  "lr_schedule": "linear warmup then global cosine",
+  "warmup_steps": 50,
+  "warmup_start": 0.0001,
+  "peak_lr": 0.001,
+  "final_lr": 1e-05,
+  "total_updates": 120360
+}
